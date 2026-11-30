@@ -1,0 +1,58 @@
+{
+ "proposition": {
+  "P1": "存在同一段文本与同一份值级证据，在两种语义元数据下真值不同（一个断裂一个不断裂），而任何只读值的检查器给出相同判定",
+  "P2": "对 P1 的对子，叠加任意多层值级检查都不改变判定",
+  "P3": "若表示由 unit 决定措辞，则两份元数据渲染出不同文本，判定可分"
+ },
+ "text": "leaves 5690 tokens with 143 untraced tokens.",
+ "evidence": {
+  "corpus.tokens": {
+   "value": 5690
+  },
+  "corpus.untraced": {
+   "value": 143
+  }
+ },
+ "META1": {
+  "corpus.untraced": {
+   "unit": "occurrence",
+   "distinct": 68
+  }
+ },
+ "META2": {
+  "corpus.untraced": {
+   "unit": "distinct",
+   "distinct": 143
+  }
+ },
+ "truth": {
+  "E1": "BROKEN",
+  "E2": "OK"
+ },
+ "P1": true,
+ "P2": true,
+ "P3": true,
+ "rendered": {
+  "E1": "leaves 5690 tokens with 143 untraced occurrences.",
+  "E2": "leaves 5690 tokens with 143 untraced distinct tokens."
+ },
+ "negative_control": [
+  "FAIL",
+  [
+   "数字不在证据里: [4.5]",
+   "百分比 4.5 与文本内两数之商不符"
+  ]
+ ],
+ "real_corpus_fields": [
+  "A_struct",
+  "B_config",
+  "C_year",
+  "D_computed",
+  "E_data",
+  "n_tokens",
+  "n_unclassified",
+  "n_untraced",
+  "name"
+ ],
+ "real_corpus_has_unit": false
+}

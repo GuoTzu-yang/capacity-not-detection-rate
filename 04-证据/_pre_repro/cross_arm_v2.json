@@ -1,0 +1,54 @@
+{
+ "tau": 0.9,
+ "n_I": 435,
+ "n_R": 9770,
+ "n_papers": 27,
+ "note": "不报 ΣTV 与占比：TV 不可加",
+ "observed": {
+  "F1 形态": 0.2401,
+  "F2 池距离": 0.3228,
+  "F3 表格位置": 0.1009
+ },
+ "permutation": {
+  "F1 形态": {
+   "tv_equal_size": 0.2437,
+   "p_value": 0.001,
+   "null_mean": 0.0344,
+   "null_p95": 0.0644
+  },
+  "F2 池距离": {
+   "tv_equal_size": 0.3287,
+   "p_value": 0.001,
+   "null_mean": 0.0387,
+   "null_p95": 0.069
+  },
+  "F3 表格位置": {
+   "tv_equal_size": 0.1172,
+   "p_value": 0.001,
+   "null_mean": 0.0141,
+   "null_p95": 0.0345
+  }
+ },
+ "subsample_sensitivity": {
+  "F1 形态": {
+   "min": 0.1885,
+   "median": 0.2368,
+   "max": 0.2736
+  },
+  "F2 池距离": {
+   "min": 0.2598,
+   "median": 0.3195,
+   "max": 0.377
+  },
+  "F3 表格位置": {
+   "min": 0.0874,
+   "median": 0.1011,
+   "max": 0.1149
+  }
+ },
+ "f3_mapping_sensitivity": {
+  "first": 0.1009,
+  "frequent": 0.0966,
+  "last": 0.2057
+ }
+}

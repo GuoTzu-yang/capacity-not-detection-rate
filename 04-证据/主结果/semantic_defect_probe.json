@@ -1,0 +1,67 @@
+{
+ "generated_by": "02-方法/可重跑/semantic_defect_probe.py",
+ "claim": "绑定自洽证明『值由该脚本算出』，不证明『该脚本算得对』",
+ "epistemic_type": "existential / constructive — 不是抽样估计",
+ "why_not_injection": "改 value 破第三验、改脚本破脚本指纹、改输出破输出指纹；三项全对而值错，只能出现在脚本一开始就算错时",
+ "n_variants": 4,
+ "n_valid": 4,
+ "variants": [
+  {
+   "id": "wrong-operator-mul",
+   "kind": "operator",
+   "expr": "x * 2",
+   "truth": 9,
+   "produced": 6,
+   "real_traced": 1,
+   "real_untraced": 0,
+   "mutated_traced": 0,
+   "mutated_untraced": 1,
+   "judge_passes": true,
+   "sample_detects_mutation": true,
+   "valid": true
+  },
+  {
+   "id": "wrong-constant-offbyone",
+   "kind": "constant",
+   "expr": "x * 3 + 1",
+   "truth": 9,
+   "produced": 10,
+   "real_traced": 1,
+   "real_untraced": 0,
+   "mutated_traced": 0,
+   "mutated_untraced": 1,
+   "judge_passes": true,
+   "sample_detects_mutation": true,
+   "valid": true
+  },
+  {
+   "id": "wrong-operator-sub",
+   "kind": "operator",
+   "expr": "x - 3",
+   "truth": 9,
+   "produced": 0,
+   "real_traced": 1,
+   "real_untraced": 0,
+   "mutated_traced": 0,
+   "mutated_untraced": 1,
+   "judge_passes": true,
+   "sample_detects_mutation": true,
+   "valid": true
+  },
+  {
+   "id": "wrong-scale",
+   "kind": "scale",
+   "expr": "(x * 3) / 2",
+   "truth": 9,
+   "produced": 4.5,
+   "real_traced": 1,
+   "real_untraced": 0,
+   "mutated_traced": 0,
+   "mutated_untraced": 1,
+   "judge_passes": true,
+   "sample_detects_mutation": true,
+   "valid": true
+  }
+ ],
+ "note": "r23 的判据：构造+变异是演绎式证伪证据，mechanism-anchored，结论覆盖全类；50 条注入是统计式估计证据，distribution-anchored，结论止于样本。定性命题只欠前者。异构实例展示机制覆盖面，不是抽样。"
+}

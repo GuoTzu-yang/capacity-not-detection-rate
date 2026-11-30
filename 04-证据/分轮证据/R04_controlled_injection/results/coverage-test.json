@@ -1,0 +1,14 @@
+{
+ "total": 729,
+ "by_class": {
+  "integer": 597,
+  "1dp": 66,
+  ">=3dp": 33,
+  "2dp": 29,
+  "sci": 4
+ },
+ "judged": 37,
+ "unjudged": 692,
+ "coverage": 5.08,
+ "gate_reported_integers": 259
+}

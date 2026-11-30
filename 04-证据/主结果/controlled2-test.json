@@ -1,0 +1,91 @@
+[
+ {
+  "tag": "C0_base",
+  "rc": 0,
+  "n_notfound": 0,
+  "per": [
+   [
+    "found",
+    0
+   ]
+  ]
+ },
+ {
+  "tag": "M1_arithmetic",
+  "rc": 2,
+  "n_notfound": 1,
+  "per": [
+   [
+    "not_found",
+    1
+   ]
+  ]
+ },
+ {
+  "tag": "M2_unit",
+  "rc": 0,
+  "n_notfound": 0,
+  "per": [
+   [
+    "found",
+    0
+   ]
+  ]
+ },
+ {
+  "tag": "M3_population",
+  "rc": 2,
+  "n_notfound": 1,
+  "per": [
+   [
+    "found",
+    0
+   ],
+   [
+    "not_found",
+    2
+   ]
+  ]
+ },
+ {
+  "tag": "M4_stale",
+  "rc": 2,
+  "n_notfound": 1,
+  "per": [
+   [
+    "found",
+    0
+   ],
+   [
+    "not_found",
+    2
+   ]
+  ]
+ },
+ {
+  "tag": "M5_fabricated",
+  "rc": 2,
+  "n_notfound": 1,
+  "per": [
+   [
+    "found",
+    0
+   ],
+   [
+    "not_found",
+    1
+   ]
+  ]
+ },
+ {
+  "tag": "C1_absent",
+  "rc": 2,
+  "n_notfound": 1,
+  "per": [
+   [
+    "not_found",
+    1
+   ]
+  ]
+ }
+]

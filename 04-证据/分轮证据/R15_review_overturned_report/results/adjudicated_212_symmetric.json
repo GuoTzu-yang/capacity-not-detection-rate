@@ -1,0 +1,28 @@
+{
+ "n_valid": 154,
+ "n_l3": 14,
+ "base_rate": 0.0909,
+ "ci95": [
+  0.0549,
+  0.1468
+ ],
+ "dist": {
+  "L1": 130,
+  "NOISE": 58,
+  "L3": 14,
+  "L2": 10
+ },
+ "aonly_adjudicated": {
+  "8": "L1",
+  "33": "L1",
+  "24": "NOISE"
+ },
+ "binary_kappa": 0.3621,
+ "binary_confusion": {
+  "both": 6,
+  "onlyA": 3,
+  "onlyB": 15,
+  "neither": 188
+ },
+ "note": "对称裁定：补裁 A-only i=8,24,33；二分类 κ 已算并触发可推翻条件 2"
+}

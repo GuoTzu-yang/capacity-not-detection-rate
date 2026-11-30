@@ -1,0 +1,132 @@
+{
+ "n": 232,
+ "pool": 8342,
+ "overall": {
+  "exact": 232
+ },
+ "real_rate": 1.0,
+ "by_class": {
+  "int": {
+   "n": 162,
+   "exact": 162,
+   "within": 0,
+   "none": 0
+  },
+  "1dp": {
+   "n": 44,
+   "exact": 44,
+   "within": 0,
+   "none": 0
+  },
+  ">=3dp": {
+   "n": 3,
+   "exact": 3,
+   "within": 0,
+   "none": 0
+  },
+  "2dp": {
+   "n": 23,
+   "exact": 23,
+   "within": 0,
+   "none": 0
+  }
+ },
+ "within_gap_median": null,
+ "fake_verdicts": {
+  "exact": 177,
+  "none": 44,
+  "within": 11
+ },
+ "samples": [
+  {
+   "tok": "23",
+   "cls": "int",
+   "verdict": "exact",
+   "gap": 0.0
+  },
+  {
+   "tok": "35",
+   "cls": "int",
+   "verdict": "exact",
+   "gap": 0.0
+  },
+  {
+   "tok": "14.0",
+   "cls": "1dp",
+   "verdict": "exact",
+   "gap": 0.0
+  },
+  {
+   "tok": "0.0",
+   "cls": "1dp",
+   "verdict": "exact",
+   "gap": 0.0
+  },
+  {
+   "tok": "69.9",
+   "cls": "1dp",
+   "verdict": "exact",
+   "gap": 0.0
+  },
+  {
+   "tok": "0.0",
+   "cls": "1dp",
+   "verdict": "exact",
+   "gap": 0.0
+  },
+  {
+   "tok": "16.1",
+   "cls": "1dp",
+   "verdict": "exact",
+   "gap": 0.0
+  },
+  {
+   "tok": "23",
+   "cls": "int",
+   "verdict": "exact",
+   "gap": 0.0
+  },
+  {
+   "tok": "23",
+   "cls": "int",
+   "verdict": "exact",
+   "gap": 0.0
+  },
+  {
+   "tok": "23",
+   "cls": "int",
+   "verdict": "exact",
+   "gap": 0.0
+  },
+  {
+   "tok": "97.2",
+   "cls": "1dp",
+   "verdict": "exact",
+   "gap": 0.0
+  },
+  {
+   "tok": "100.0",
+   "cls": "1dp",
+   "verdict": "exact",
+   "gap": 0.0
+  },
+  {
+   "tok": "96.9",
+   "cls": "1dp",
+   "verdict": "exact",
+   "gap": 0.0
+  },
+  {
+   "tok": "88.2",
+   "cls": "1dp",
+   "verdict": "exact",
+   "gap": 0.0
+  },
+  {
+   "tok": "10.4",
+   "cls": "1dp",
+   "verdict": "exact",
+   "gap": 0.0
+  }
+ ]
+}

@@ -1,0 +1,1014 @@
+TITLE: Developing LLM-based multi-agent systems in software engineering: a mixed-method experience report | Empirical Software Engineering | Springer Nature Link
+URL: https://link.springer.com/article/10.1007/s10664-026-10955-8
+LEN: 125093
+
+Your privacy, your choice
+
+We use essential cookies to make sure the site can function. We also use optional cookies for advertising, personalisation of content, usage analysis, and social media, as well as to allow video information to be shared for both marketing, analytics and editorial purposes.
+
+By accepting optional cookies, you consent to the processing of your personal data - including transfers to third parties. Some third parties are outside of the European Economic Area, with varying standards of data protection.
+
+See our privacy policy for more information on the use of your personal data.
+
+Manage preferences for further information and to change your choices.
+
+Accept all cookies
+Reject optional cookies
+Skip to main content
+
+Advertisement
+
+Log in
+Find a journal
+Publish with us
+Track your research
+Search
+ Saved research
+ Cart
+Home  Empirical Software Engineering  Article
+Developing LLM-based multi-agent systems in software engineering: a mixed-method experience report
+Open access
+Published: 03 November 2026
+Volume 32, article number 72 (2027)
+Cite this article
+
+You have full access to this open access article
+
+Download PDF
+Save article
+Empirical Software Engineering
+Aims and scope
+Submit manuscript
+Mariama Celi Serafim De Oliveira, Motunrayo Osatohanmen Ibiyo, Marco Gianrusso, Claudio Di Sipio, Davide Di Ruscio & Phuong T. Nguyen 
+
+1903 Accesses
+
+Explore all metrics
+
+Abstract
+
+The proliferation of Generative Artificial Intelligence (Gen AI) powered by large language models (LLMs) has transformed the software development process, introducing new paradigms for code generation, debugging, testing, and maintenance. While early applications focused on leveraging single, independent LLMs to assist developers with isolated tasks, recent advances have shifted toward multi-agent systems (MAS) that orchestrate multiple LLM-based agents working collaboratively toward common objectives. Despite their promising potential, using MAS encompasses a set of challenges for developers who have to carefully select the right technology, devise proper coordination rules, and design specific roles for the involved agents. In this paper, by means of a mixed-method study, we provide a comprehensive overview of the existing tools and frameworks for implementing MAS in software engineering. We qualitatively analyzed eight representative LLM-based multi-agent frameworks selected from an initial pool of 20 publicly available frameworks, and quantitatively evaluated them using the Metagente software engineering scenario. The qualitative analysis reveals a trade-off between low-code frameworks, which emphasize ease of use through integrated agent creation, orchestration, and monitoring capabilities, and high-code frameworks, which provide greater flexibility and extensibility for advanced applications. The quantitative evaluation shows that all frameworks achieve comparable recommendation effectiveness, whereas their efficiency differs considerably: Semantic Kernel Chat incurs the highest token consumption, while AutoGPT exhibits the longest execution time. Finally, we provide a set of lessons learned and challenges that can help researchers and practitioners to select a suitable MAS framework according to their needs.
+
+Similar content being viewed by others
+LLM-Based MaSE, A Software Development Framework for Developing Multi-agent Systems
+Chapter © 2026
+LLM-Based Multi-agent Systems: Frameworks, Evaluation, Open Challenges, and Research Frontiers
+Chapter © 2026
+Do Multi-agent Systems Make Better Software? An Empirical Evaluation of LLM-Based Frameworks for Software Development
+Chapter © 2027
+Explore related subjects
+Discover the latest articles, books and news in related subjects, suggested using machine learning.
+Theory and Algorithms for Application Domains
+Software Engineering
+Multiagent Systems
+Agent-based Economics
+Computational platforms and environments
+Logic in AI
+Multi-Agent Systems Programming and Verification
+1 Introduction
+
+The usage of large language models (LLMs) is pushing the boundaries of the automated software engineering, as different solutions are in place to support the whole development lifecycle, e.g., from the requirement engineering (Wei 2024) to code development (Mastropaolo et al. 2021; Bucaioni et al. 2024). In this respect, these cutting-edge models contribute in defining a new software development paradigm, called AIware, in which LLMs are used as AI agents, being able to support developers in their daily tasks (Cogo et al. 2024).
+
+Although advanced LLMs outperform traditional approaches across many tasks, recent research reveals significant limitations that undermine the quality of their generated output. These limitations include: (i) catastrophic forgetting (Wang and Yin 2026), in which where models lose previously learned knowledge when trained on new data; (ii) hallucinations (Lavrinovics et al. 2025; Huang et al. 2025; Zhang et al. 2025), i.e., generating plausible but factually incorrect or nonsensical content; (iii) privacy concerns (Kibriya et al. 2024; Berini et al. 2026), i.e., potential leakage of sensitive training data; and (iv) limited reasoning capabilities for complex, multi-step problems. To overcome these limitations, LLM-based multi-agent systems (MAS) have emerged as a novel methodology to orchestrate, manage, and evaluate a set of AI agents for specific applications (He et al. 2025; Li et al. 2024a). This transition represents a paradigm shift from monolithic LLM applications to the AgentWare paradigm, in which multiple LLMs are connected and work collaboratively to solve common tasks. By distributing responsibilities across specialized agents, MAS can leverage the strengths of individual models while mitigating their weaknesses through collaboration, verification, and iterative refinement. The adoption of LLM-based agents has accelerated rapidly in recent years (Hou et al. 2024), with applications spanning diverse domains including software development, scientific research, and autonomous systems. However, despite the proliferation of MAS frameworks and implementations in Software Engineering (SE), a systematic and detailed comparison of their capabilities, performance, and suitability for specific SE tasks remains notably absent. This gap is particularly critical given the diversity of SE activities–ranging from code generation and debugging to requirements analysis and architectural design–each with distinct characteristics and quality requirements. Understanding how different MAS architectures perform across these varied tasks is essential for both researchers developing new agent systems and practitioners seeking to adopt these technologies effectively.
+
+In this paper, we adopted a mixed-method approach (Molina-Azorín 2016; Penta et al. 2017; Seaman et al. 2025) with both qualitative and quantitative results to provide a comprehensive overview of the existing MAS frameworks, focusing on their capabilities and features. In particular, we first selected 20 existing frameworks from GitHub and other sources. Then, we elicited the most popular and categorize them into two categories, i.e., low-code and high-code frameworks, according to the level of abstraction they provide. We then analyzed the documentation and technical features of the selected frameworks, focusing on their capabilities to support the development of MAS. Finally, we conducted an empirical evaluation based on a common scenario, i.e., the summarization of GitHub README files, to assess the usability and effectiveness of the selected frameworks in practice. Our findings demonstrate that the elicited frameworks offers a good coverage in terms of fundamental components of MAS, i.e., coordination rules, specification of roles and behaviors, and message handling. However, advanced features such as benchmarking, monitoring, and human-in-the-loop integration are still missing. On top of the obtained results, we delivered a set of lessons learned that can help researchers and practitioners to select the proper MAS framework according to their needs.
+
+We aim to answer the following research questions (RQs).
+
+RQ\(_1\): To what extent do existing frameworks cover MAS foundational concepts? To elicit the most advanced MAS frameworks, we conducted a qualitative analysis using both the available documentation and previous studies.
+
+RQ\(_2\): What are the main characteristics of the considered MAS frameworks? Based on the identified frameworks, we performed an in-depth evaluation using a template-based approach. In particular, we focused on practical aspects that are relevant for developers, from the installation to the agent orchestration.
+
+RQ\(_3\): How well can popular frameworks support the summarization of GitHub README.MD files? Once we selected the four most representative frameworks, we performed a quantitative analysis to evaluate their performance in a common use case, i.e., the summarization of GitHub README.MD files.
+
+In this respect, the contributions of this paper are summarized as follows:
+
+A comparative analysis of existing frameworks to develop LLM-based multi-agent systems.
+
+An empirical study to evaluate the effectiveness and efficiency of five frameworks for a common use case, i.e., the summarization of GitHub README.MD files.
+
+A set of lessons learned and practical guidelines for researchers and practitioners to develop MAS leveraging existing frameworks.
+
+A replication package including source code and the datasets formulated following existing practice (Baltes et al. 2025) to foster future research in the domain (Oliveira et al. 2025).
+
+Structure. Section 2 reviews the related work and background related to LLM-based MAS frameworks. Section 3 describes the study planning with concrete research questions, methods and materials. Afterward, we present a qualitative analysis with selection of the frameworks and the evaluation process in Section 4. Section 5 details an empirical study with the summarization of README files using MAS frameworks. A dedicated discussion concerning the lessons learned and practical guidelines for researchers and practitioners is provided in Section 6. Finally, we sketch future work and conclude the paper in Section 7.
+
+2 Related work
+2.1 LLMs-based multi-agent systems in software engineering
+
+Before the advent of AI models, the Codeware paradigm has been widely adopted, involving professional programmers whose traditional lifecycle includes a well-established set of phases, i.e., requirements, design, implementation, testing, deployment, and maintenance that are carried out mostly manually (Hassan et al. 2024). With the introduction of generative AI models, the paradigm has shifted from Codeware to different instances of AIware (see Fig. 1). In particular, the evolution of AIware has been divided into three main paradigms: NeuralWare, PromptWare, and AgentWare.
+
+Fig. 1
+Full size image
+
+The evolution of software development paradigms (Cogo et al. 2024)
+
+NeuralWare development involves AI experts started to drive the development of a new generation of software (Amershi et al. 2019) by constructing a new set of assets such as datasets and models in a significantly more iterative and experiment-driven lifecycle. However, this new paradigm has brought new challenges to the software engineering community, e.g., versioning of AI models (Kandpal et al. 2023), AI-related code smells (Zhang et al. 2022), or additional requirements (De Martino and Palomba 2025).
+
+With the adoption and the further enhancements to the transformer architecture Vaswani et al. (2017) and the launch of ChatGPT in November 2022, the PromptWare paradigm has emerged, as those models relies on natural language queries, knowns as prompts, allowing the development by programmers without deep programming and AI skills, ultimately democratizing software creation. In particular, researchers have started to improve the prompting process by introducing new techniques, moving from zero-shot (Romera-Paredes and Torr 2015) to more advanced paradigms, i.e., few-shot prompting (Li et al. 2024b) and chain-of-thought prompting (Yang et al. 2023). Although promising, PromptWare has also brought new challenges to the SE community, e.g., hallucination (Liu et al. 2024a; Ji et al. 2023), energy consumption (Cursaru et al. 2024; Castaño et al. 2023) and ethical concerns (Bhardwaj et al. 2021).
+
+The last step of this phenomenon is presented by AgentWare programming, that foster the interaction between different Foundation Model (FM) agents that are capable of decision-making, taking actions in an environment, and even interacting with other agents. In the SE domain, we can exemplify the usage of AgentWare in different phases of software development, with the majority of reported agents applied at the level of individual tasks, mainly in code generation and code quality assurance (e.g., static checking and testing), according to Liu et al. (2026) survey. However, we can also find AgentWare agents in end-to-end software development or maintenance, which shows that LLM-based agents can be utilized to solve more complicated tasks in SE.
+
+One example of end-to-end software development is showcased by He et al. (2025), where two different games, Snake and Tetris, were developed using a platform called ChatDev (Qian et al. 2024). Given that ChatDev organizes the development process into three phases (designing, coding, and testing), they employed five different agents: the CEO, CTO, programmer, reviewer, and tester. From this case study, the authors concluded that the process was cost-effective and efficient, as the total expenditure for generating these two games was relatively low per prompt submission attempt. However, when tasked with more complex projects like the Tetris game, the system struggled to generate correct code.
+
+Zeshan et al. (2026) proposed LAMPS, a multi-agent system using collaborative LLMs to detect malicious PyPI packages. The system addresses the growing threat of malicious code in open-source repositories that traditional rule-based tools often miss due to their inability to capture semantic patterns. The research demonstrates that distributed LLM reasoning effectively detects malicious code and highlights benefits of modular multi-agent designs in software supply chain security.
+
+Although different approaches have been proposed, there is still the need to have a curated taxonomy to promote the effective adoption of AI agents.
+
+2.2 Surveys on LLM-based MAS frameworks
+
+This section discusses existing survey, taxonomy, and comparison studies on MAS frameworks. Händler (2023) proposed a MAS taxonomy with a focus on autonomy and alignment with human users’ goals. In particular, this work introduces a comprehensive multi-dimensional taxonomy that adheres to the 4+1 view model Kruchten (1995) of software architecture tailored focusing on agent composition and orchestration. On top of the proposed architectural model, a set of feature models have been depicted and discussed. To evaluate the expressiveness, seven different frameworks have been discussed using the proposed taxonomy. However, the taxonomy do not provide a comparison in terms of metrics, discussing qualitative and conceptual aspects.
+
+He et al. (2025) envisioned a research agenda for MAS in software engineering. After collecting relevant work with a systematic literature review (SLR), the authors developed two different games using MAS, i.e., Snake and Tetris, to assess the performance of MAS in solving complex programming tasks. Afterward, they identify a set of challenges and future opportunities in the field, which have been categorized into two main dimensions, i.e., enhancing individual agent capabilities and optimizing agent synergy. Concerning the single agents, it is crucial to refine the role-playing capabilities to build specialized agents by following three main steps, namely (i) identifying key SE roles using market analysis and involving stakeholder; (ii) understanding the limitations of LLM-based agents such as hallucination and performance degradation; and (iii) tailoring AI agents with specialized knowledge, prompts, and continuous learning. Concerning the optimization of the agents’ synergy, the interaction with human expert and handling privacy concerns are the main challenges.
+
+Rasheed et al. (2025) proposed an initial approach to evaluate 12 different LLM agents by conducting two different experiments to support the Software Development Life Cycle (SDLC). In particular, the agents produced a requirements engineering specification, a software design plan, commented software code, a test and deployment plans for ten different software projects, spanning from snake game to a simple e-commerce application. The agents are then compared in terms of LOC and time taken to complete the tasks. Biancofiore et al. (2025) conducted a comprehensive comparison of existing Conversational Agents (CAs), spanning from neural network agents to cutting-edge transformers-based ones. First, a formal definition of CAs has given thorough the analysis of their dynamics in terms of domains of use and user experience. Then, the authors provide a categorization of the type of agents, i.e., modular and end-to-end approaches, and their goals, i.e., task-oriented and open-goal implementations. The conducted analysis showed that (i) task-oriented CAs prioritize efficiency in task completion while open-goal agents focus on building relationships and delivering personalized interactions; and (ii) a definitive solution to the challenges of automated conversation if far from to be definitive given the fast-evolving nature of the CAs.
+
+While prior studies have provided comprehensive analyses of LLM-based MAS, they have largely overlooked these frameworks from a developer’s perspective–for example, in terms of documentation quality and ease of use. Moreover, although efficiency-related factors such as token consumption, number of requests, execution time, and cost are critical in practice, there is still a lack of systematic and comparative evaluation along these dimensions. Our work aims to fill this gap by providing a comprehensive taxonomy that has been elicited by analyzing both research papers and existing frameworks supporting the development of MAS. In addition, we provide a comparison of the frameworks, which can help developers to choose the most suitable framework for their needs.
+
+3 Study planning
+
+We first introduce the research questions and their corresponding artifacts in Section 3.1. Afterwards, Section 3.2 presents the literature review and the functionalities available in MAS frameworks. We elaborate on the prompt optimization and evaluation pipelines in Section 3.3. The datasets and metrics used for the quantitative evaluation are outlined in Section 3.4 and Section 3.5, respectively.
+
+3.1 Addressing the research questions
+
+Table 1 maps the research questions (RQs) to their corresponding expected results. We explain how we addressed the RQs as follows. Addressing RQ\(_1\). To report the main advantages and disadvantages of each tool from a developer’s perspective, we defined the technical characteristics shown in Table 2. On one hand, they cover technical aspects related to the installation and integration of the tools, e.g., installation process, model and tools integration, and agent creation. On the other hand, they partially overlap with the foundation functionalities discussed in Table 3. This aims to provide both practical and foundational evidence to support the development of MAS. Addressing RQ\(_2\). The search in the literature analysis resulted in several frameworks, and to answer RQ\(_2\) we had to narrow down the corpus to focus only on the most representative ones. To this end, the first two authors of this paper independently analyzed the tools identified in RQ\(_1\), picking three different frameworks for each programming paradigm, i.e., low and high code. Moreover, we chose the frameworks that have the highest number of GitHub stars and forks, as well as maintain a trade-off between the number of features provided and the ease of use. The analysis led to the identification of eight representative tools, i.e., AutoGen (Microsoft autogen 2024a), AutoGPT (Autonomous-gpt 2024), Dify (Contributors 2024c), Flowise (Contributors F 2024a), Haystack (Deepsetai 2024), LlamaIndex (Llama index 2024), OpenAISDK (Openagents 2024), and Semantic Kernel (Microsoft semantic kernel 2024b). For the sake of presentation, in the rest of this paper, we report and analyze the tools in alphabetical order, without grouping them into two distinct categories, i.e., low code and high code. Addressing RQ\(_3\). From the eight frameworks analyzed in RQ\(_2\), we further selected the most popular ones with the highest number of GitHub stars and forks. The selection resulted in four tools for the quantitative evaluation, i.e., AutoGen (Microsoft autogen 2024a), AutoGPT (Autonomous-gpt 2024), Dify (Contributors 2024c), and Semantic Kernel (Microsoft semantic kernel 2024b). As like in RQ\(_2\), for the sake of presentation, we report and analyze the tools in alphabetical order, without grouping them into low code and high code categories. All experiments were conducted under the same hardware environment and operating systems, the specifications of which are provided in Table 3. In contrast, software configurations varied slightly depending on the framework in use. Framework-specific software details, including versions and dependencies, are summarized in Table 4.
+
+Table 1 Research questions and their objectives
+Full size table
+Table 2 Characteristics
+Full size table
+Table 3 System configuration used for running experiments
+Full size table
+Table 4 Environment configurations
+Full size table
+3.2 Literature analysis
+
+To find suitable MAS frameworks and tools, we reviewed existing literature in the field of software engineering and code development by conducting a multi-vocal study (Neto et al. 2019). Besides that, we considered existing systematic studies, including both gray and white literature. The methodology is composed of three main steps, i.e., Planning, Conducting and Mapping, following existing empirical standards (Kitchenham et al. 2010).
+
+Planning
+
+The first step involves the definition of the query and the source of knowledge, i.e., the selected digital library. In the scope of the paper, we consider the Scopus digital library
+Footnote
+1as it is one of the databases of peer-reviewed literature in the field of computer science. In ade largest and most comprehensivdition, the platform enables searching for gray literature, e.g., preprints and conference papers, that are not indexed in other digital libraries. Scopus covers preprints from 2017 onwards from arXiv, ChemRxiv, bioRxiv, medRxiv, SSRN, TechRxiv, and Research Square, thus granting a wide coverage of the most relevant preprint services. While we acknowledge that the search is not exhaustive in terms of the identified papers, we aim to identify a “quasi-gold” set of academic works that can be used to elicit the foundational concepts of a MAS. Nevertheless, we adhere to formal guidelines proposed for conducting systematic studies that also involve gray literature (Garousi et al. 2019) without running additional steps, e.g., snowballing.
+
+The search string is composed of two different group of keywords, i.e., MAS-related (Group 1) and Systematic studies (Group 2), that are eventually combined in the final boolean query as shown in Table 5. We use the TITLE-ABS-KEY field to search for the keywords in the title, abstract, and keywords of the papers. We also limited the search to the Computer Science domain and to articles published in well-ranked venues according to the CORE ranking
+Footnote
+2 and Scimago Journal Rank (SJR).
+Footnote
+3 To find relevant studies, we followed the guidelines proposed by existing research (Kitchenham et al. 2010) for conducting tertiary studies in which the subject of the study are systematic reviews. While the search string is not exhaustive, it represents a starting point to elicit pivotal components of a MAS system.
+
+Table 5 Keyword groups and final boolean search query
+Full size table
+
+We then defined a set of inclusion and exclusion criteria to filter the results, summarized in Table 6. In particular, we did not consider papers that propose a new MAS. Instead, we focused on studies that provide foundational concepts for building MAS. In addition, we imposed the following criteria: (i) the search string is composed of keywords related to MAS and LLMs; (ii) the search was limited to Computer Science; (iii) only articles published in premier venues according to CORE ranking and Scimago Journal Rank (SJR) were selected; (iv) the articles must be written in English; and finally (v) the search was confined to the most 2 recent years, i.e., from January 2023 to January 2025.
+
+Table 6 Inclusion and exclusion criteria for the literature analysis
+Full size table
+
+We used GitHub as the base for selecting frameworks, as it provides a wide range of open-source projects. The inclusion and exclusion criteria applied are summarized in Table 7. We first identified a GitHub awesome list
+Footnote
+4 of tools, then we considered open-source frameworks that provide proper documentation and/or a supporting GitHub repository. Tools with fewer than 10,000 stars were excluded. While the number of stars might not be sufficient to judge the quality of the frameworks, it can be used together with the number of forks to evaluate the popularity of the tool (Borges and Tulio Valente 2018). Moreover, we checked tech blog posts, forums, and other sources to identify additional relevant tools and frameworks falling within the definition of gray literature provided by Garousi et al. (2019). For the literature analysis, we independently analyzed the tools and then discussed the results to reach a consensus on the final set. To facilitate future research, we specified the selection process in the replication package available online (Oliveira et al. 2025).
+
+Table 7 Inclusion and exclusion criteria for MAS frameworks
+Full size table
+Conducting
+
+By running the search defined in Table 5, we obtained an initial set of 47 papers, where 18 were categorized as white literature and the rest as gray literature. Afterwards, we applied the inclusion and exclusion criteria in Table 6, ending up with a total number of 18 papers. We did not get any duplicates as we considered only one digital library, i.e., Scopus. Five of them are classified as white literature as they have been peer-reviewed in high-ranked journals and conferences, while the remaining papers fall within the gray literature category, i.e., being available on preprint services. The full list of papers is provided in the supporting repo.
+Footnote
+5
+
+Concerning the frameworks, we initially identified a pool of the 20 most-starred publicly available MAS frameworks on GitHub. We then applied our selection criteria based on popularity metrics, excluding two frameworks with fewer than 10,000 GitHub stars and three that were not fully open source because they required proprietary licenses and/or paid subscriptions. Finally, we got a final set of 13 frameworks being relevant to the scope of the paper. Among those, we further filtered out five frameworks that do not cover the identified features extensively, i.e., we focused on mature, popular, and well-documented frameworks, thus resulting in a final set of eight frameworks.
+
+Mapping
+
+The final step of the methodology involves mapping the selected papers and frameworks to the identified dimensions. We first read the full text of each paper to extract an initial list of features for each dimension. Afterward, we discussed the results to reach a consensus on the final list of functionalities, and mapped them to the corresponding papers. Eventually, we obtained the foundational functionalities summarized in Table 8.
+
+Table 8 Functionalities of MAS frameworks
+Full size table
+3.3 Implementation
+
+The summarization task consists of two components: the Optimization Pipeline and the Evaluation Pipeline (cf. Fig. 2). The primary objective is to utilize specialized LLM-based agents to optimize a prompt that can be used by an LLM to generate summaries of GitHub repository README.MD files, aiming to closely match the corresponding ground truth summaries. The proposed approach (Nguyen et al. 2025) demonstrates how multiple agents can interact to collaboratively achieve a common goal, making it a suitable benchmark for evaluating multi-agent frameworks.
+
+Fig. 2
+Full size image
+
+Pipelines used in the multi-agent system
+
+The architecture demonstrates core MAS capabilities through specialized agents: Teacher Agent and Prompt Creator Agent guide prompt improvement, while Extractor Agent and Summarizer Agent perform information retrieval and summary generation. Interaction occurs through sequential transfers between agents and an iterative optimization cycle, with Prompt Creator Agent integrating results across multiple README files.
+
+It is worth noting that the main objective of the implementation of these pipelines is not to evaluate the LLM models themselves or the pipeline design per se but rather to assess the capabilities of each framework in executing the README.MD generation tasks. This includes measuring performance using ROUGE scores, collecting usage data, and reporting models’ efficiency in terms of token usage, number of requests, and total usage time.
+
+3.3.1 Optimization pipeline
+
+Figure 2a illustrates the Optimization Pipeline with four agents: Extractor Agent, Summarizer Agent, Teacher Agent, and Prompt Creator Agent. Throughout the pipeline, each agent receives a task-specific prompt that guides its behavior. These prompts were adapted from the ones used in the baseline experiment referenced earlier, with minor modifications introduced to accommodate the specific requirements and constraints of each framework.
+
+As presented in Fig. 2, the description of each agent utilized in the pipeline follows below.
+
+Extractor Agent is responsible for identifying and filtering relevant information from a raw README.MD file by removing noisy or irrelevant content. Its primary goal is to extract a concise description of the repository by omitting sections such as installation instructions and configuration details, which do not add much information to the summarization.
+
+Summarizer Agent generates a summary based on the extracted repository description. Unlike traditional summarization agents with a fixed prompt, this agent uses a dynamic prompt that is updated at each iteration by Teacher Agent. The only fixed prompt is provided by the user during the first iteration, as no feedback from Teacher Agent is available yet. In subsequent iterations, Summarizer Agent receives a revised prompt intended to improve its performance.
+
+Teacher Agent is tasked with improving the prompt used by Summarizer Agent at each iteration. To do so, it receives the following inputs: the summary generated by Summarizer Agent, the prompt used in that iteration by Summarizer Agent, the ROUGE-L score comparing the generated summary with the ground truth, the ground truth summary itself, and the original extracted text provided by Extractor Agent. Based on this information, Teacher Agent analyzes the inputs and produces a refined prompt to be used in the next iteration of the optimization process by Summarizer Agent.
+
+Prompt Creator Agent is responsible for the creation of the final prompt. Throughout the optimization task, several README.MD files are processed to generate candidate prompts. However, only the prompts that produce summaries with a ROUGE-L score equal to or greater than a predefined threshold during the iterative process are selected. Prompt Creator Agent collects these high-performing prompts and combines them into a single, representative prompt that captures the most effective features across examples. The output of Prompt Creator Agent is the final output of the pipeline and it is the outcome of the optimization phase. This prompt will be once again utilized in the Evaluation phase.
+
+As illustrated in Fig. 2a, the workflow of the agents unfolds as follows:
+
+1.
+
+A README.MD file is provided to Extractor Agent, which generates a concise version of the text to be used as input for Summarizer Agent.
+
+2.
+
+Optimization Loop:
+
+1.
+
+Summarizer Agentreceives the extracted text and produces a summary based on its current prompt.
+
+2.
+
+A ROUGE-L score is then calculated by comparing the generated summary with the ground truth summary. If the score is equal to or exceeds a predefined threshold, the optimization loop is interrupted, and the current prompt used by Summarizer Agent is saved as a candidate prompt.
+
+3.
+
+If the ROUGE-L score is below the threshold, Teacher Agent receives the inputs from Extractor Agent and Summarizer Agent along with the ROUGE-L score. It uses this information to generate a new prompt, which is then passed to Summarizer Agent for the next iteration.
+
+4.
+
+The loop continues until either the threshold is met or the maximum number of predefined iterations is reached.
+
+3.
+
+Once the loop ends, a new README.MD file is passed through the same pipeline to generate another candidate prompt.
+
+4.
+
+After all README.MD files have been processed, Prompt Creator Agent collects all candidate prompts that achieved a ROUGE-L score above the defined threshold and aggregates them into a single, final prompt.
+
+Listings 1 and 2 illustrate one of the prompts used by a pipeline agent and its corresponding output. For reference, the complete set of prompts used for each framework is presented in the online appendix (Oliveira et al. 2025).
+
+3.3.2 Evaluation pipeline
+
+Once the optimized prompt has been obtained from the Optimization Pipeline, the evaluation phase can be initiated. As shown in Fig. 2b, this phase is comparatively simpler, consisting of only two agents: Extractor Agent and Summarizer Agent. The evaluation pipeline corresponds to the deployment phase in real-world scenarios, where input data is processed by Extractor Agent and then fed to Summarizer Agent, generating the final About description. Unlike the optimization phase, which requires ground-truth data for training and validation, the deployment only needs README files as input.
+
+General setup for all frameworks
+
+Though the task was implemented differently across frameworks, we standardized key parameters to ensure fair comparisons among the evaluated frameworks. These common configurations included the type of LLMs and temperature used in each agent, maximum iterations, and the ROUGE-L threshold used in the optimization loop.
+
+Table 9 Agent configurations
+Full size table
+
+Table 9 provides details regarding the models used for each agent. The same configuration was applied to the models across all frameworks except for AutoGPT, which does not allow for manual adjustment of model parameters, e.g., temperature. All the frameworks were configured with 15 iterations per optimization loop and a ROUGE-L threshold of 0.7. These values were adopted from the original study (Nguyen et al. 2025), which is the base for this optimization task.
+
+3.4 Datasets
+
+We made use of the datasets curated from our previous work (Nguyen et al. 2025) for the evaluation. The datasets were initially adopted from an existing dataset for README.MD-related tasks (Doan et al. 2023), and extended by incorporating a diverse range of data sources to enhance its comprehensiveness and applicability. First, the initial dataset was augmented with GitHub repositories categorized under the awesome-lists and documentation-related topics
+Footnote
+6 that align with the document repositories category (Zanartu et al. 2022). Then, it was enriched with curated repositories containing popular Python projects (popular-3k python 2023), Jupyter notebooks for data analysis (Rule et al. 2018; Borges et al. 2016). By an initial check, we noticed that by several repositories, the About descriptions do not match with what was written by the README.MD files. This happens because developers changed the README.MD files, but then forgot to update the corresponding About. To remove irrelevant data, we used the cosine similarity metric to measure the similarity between each README.MD file and its corresponding About description. Through a manual inspection, we observed a strong correlation between cosine similarity scores and the actual relevance of these pairs. Based on this observation, we filtered out irrelevant pairs by retaining only those with a cosine similarity greater than 0.6, following an empirically established threshold from prior work (Pham et al. 2023). Applying this criterion reduced the dataset from 6,933 repositories to a subset of 925. Finally, we conducted a manual verification step to ensure the relevance of each remaining README.MD–About pair. From which two training sets were randomly selected with 10 and 50 samples to yield \({TS_{10}}\) and \({TS_{50}}\), and a testing set of 865 samples named as ES (Table 10).
+
+Table 10 Statistics of the README.MD datasets
+Full size table
+
+We conducted a contamination audit following the protocol proposed by Golchin and Surdeanu (Golchin and Surdeanu 2024). Specifically, each description was divided into two parts: the first segment was provided as input to the model, which was then prompted to generate the remaining portion. If contamination were present, the model would be expected to reproduce the exact continuation under such guidance. However, for all samples, the model consistently refused to comply with the guided prompts, e.g., “I’m sorry, but I can’t provide the exact continuation...” This suggests that the dataset was not included in the model’s pretraining data, indicating that our evaluation is not affected by contamination bias.
+
+Table 11 Datasets statistics
+Full size table
+
+Table 11 provides descriptive statistics for the resulting dataset. It includes the average length and standard deviation (St. Dev.) for both the About description and README.MD across ES, \({TS_{10}}\), and \({TS_{50}}\). These statistics highlight the variability and characteristics of the dataset used in the study.
+
+3.5 Evaluation metrics
+
+Based on the Metagente scenarios, we replicated the original experiment, and computed the ROUGE-1, ROUGE-2, and ROUGE-L scores (Lin 2004) to evaluate the quality of the generated summary. While we acknowledge that more advance metrics have been proposed in the literature, we consider ROUGE to avoid a biased comparison with the original experiment.
+
+$$\begin{aligned} \text {ROUGE-N} = \frac{\sum _{S \in \{\text {Reference Summaries}\}} \sum _{\text {gram}_n \in S} \min \left( \text {Count}_{\text {gen}}(\text {gram}_n), \text {Count}_{\text {ref}}(\text {gram}_n)\right) }{\sum _{S \in \{\text {Reference Summaries}\}} \sum _{\text {gram}_n \in S} \text {Count}_{\text {ref}}(\text {gram}_n)} \end{aligned}$$	(1)
+
+where \(\text {gram}_n\) denotes an n-gram, \(\text {Count}_{\text {gen}}\) is the count in the generated summary, and \(\text {Count}_{\text {ref}}\) is the count in the reference summary.
+
+The ROUGE-L score is based on the Longest Common Subsequence (LCS):
+
+$$\begin{aligned} \text {ROUGE-L} = \frac{\text {LCS}(X, Y)}{\text {Length}(Y)} \end{aligned}$$	(2)
+
+where \(\text {LCS}(X, Y)\) is the length of the longest common subsequence between the generated summary X and the reference summary Y.
+
+To assess the statistical significance of the results, we first compute the Shapiro-Wilk test (Shapiro and Wilk 1965) to check for normality of the distribution. Since none of the distributions was normal, we perform a Wilcoxon signed-rank test (Wilcoxon 1945). The null hypothesis states that there is no significant difference between the two samples, while the alternative hypothesis states that there is a significant difference. A p-value less than 0.05 indicates that we can reject the null hypothesis and conclude that there is a significant difference between the two samples. In our case, we use the Wilcoxon signed-rank test to compare the performance of each MAS framework with the Metagente framework.
+
+4 Qualitative evaluation
+
+Sections 4.1 and 4.2 report and analyze the obtained results to answer the first two research questions introduced in Section 3.1:
+
+4.1 Coverage of foundational concepts
+
+This section aims to answer the following research question:
+
+Table 12 provides an overview of the selected MAS frameworks and their support for the ten features defined in Section 3.2. We examined the official documentation provided on GitHub or the framework’s website and similar documents to indicate if a feature is fully supported , partially supported , or not supported . A feature is considered fully supported when the framework provides all the functionalities in Table 8. A feature is partially supported when the framework implements some of the characteristics but lacks others. Finally, a feature is not supported when none of the characteristics described for that feature is present in the framework. The classification of each framework was performed by a single author of the present work, with the classification distributed among the authors.
+
+In addition, we classify the tools into two categories i.e., low-code and high-code. The former characterizes frameworks that facilitate the MAS development by providing graphical capabilities for newcomer developers. The latter represents traditional frameworks that require developers to write code to implement the MAS even though they may provide some built-in functions and classes to facilitate the development.
+
+Table 12 Overview of MAS frameworks grouped by development paradigm
+Full size table
+
+From the analysis, we found that the most complete framework is LangChain (Team, 2024b), as it provides support (full and partial) for all the elicited functionalities. This is quite expected as it was one of the first MAS frameworks to be developed, and it has been continuously improved since its release. Similarly, Dify (Contributors, 2024c) supports all the identified functionalities except for F6, i.e., Agent Monitoring. Contrariwise, ix (Ix Contributors, 2024) and Camel (Contributors, 2024b) support the first five functionalities, neglecting the remaining ones. Concerning the framework accessibility, we report that Amazon Bedrock, VertexAI and Botpress require a subscription to use their services, while the other frameworks are open-source and can be used for free. Therefore, we excluded these three frameworks from our further analyses.
+
+Overall, the low-code frameworks covers more functionalities compared to high-code, especially qualitative aspects like benchmarking, monitoring, and evaluation. On the one hand, low-code frameworks are designed to be more user-friendly and accessible, often providing built-in tools. On the other hand, high-code frameworks focus more on flexibility and extensibility, leaving qualitative aspects to be implemented by developers as needed.
+
+From the initial list, we further refined the list of tools by considering the following aspects: (i) they offer a permissive license, e.g., developers can reuse the tool without any subscription or commercial license; (ii) they have a large number of stars and forks, i.e., they are well-maintained and have a vibrant community of developers; and (iii) they provide a comprehensive documentation and examples to support developers in using the tool. By applying these criteria, we selected eight (marked in gray in Table 12) frameworks for our analysis and evaluated them using the Metagentesummarization task, i.e., the Metagentescenario (Nguyen et al. 2025) presented in Section 3.3. In such a way, we covered all the ten functionalities using different frameworks, thus providing a comprehensive analysis of the MAS frameworks.
+
+4.2 Characteristics of the Frameworks
+
+We investigate different aspects of the frameworks as follows. The first three authors implemented the Metagentescenario independently and received the same training and documentation materials. Then, the fourth author aggregates the results to reach a consensus on the main characteristics of the frameworks. Our aim is to find the answer for the following research question:
+
+To this end, we consider the characteristics defined in Table 2, inspecting the frameworks to understand how well they cover them.
+
+4.2.1 C1 - Installation
+
+Table 13 summarizes the installation process for each framework, highlighting the setup method and the quickstart support in terms of documentation, tutorial, or similar materials. Overall, all the frameworks provide well-structured documentation, even though at different levels of detail. High-code frameworks are typically installed using common package managers, such as pip or npm. In contrast, low-code frameworks generally require Docker-based deployment, which may increase the complexity of the setup, particularly for users with limited technical expertise. In addition, some frameworks provide a web-based dashboard to facilitate the development and management of MAS applications.
+
+Local. All the considered frameworks support local installations. Developers can choose to install Haystack using pip commands or relying on deepset studio,
+Footnote
+7 a tailored IDE, even though it needs a dedicated account. By LlamaIndex, for most use cases, a single command–pip install llama-index–is sufficient for enabling core functionalities, including the definition of structured workflows and agent-based architectures. In some frameworks, such as AutoGen, the setup is straightforward, using common pip commands which will install the AgentChat and Extension packages.
+
+Cloud. Dify is the only framework that facilitates Cloud installation. The cloud tool requires minimal setup, it has some limitations on the number of apps, requests, and memory.
+
+Docker. Among the platforms, only AutoGPT, Dify, and Flowise offer Docker support. With Dify, the self-hosted version is free but requires more effort in the setup. As a result, the tested version was run locally using Docker for the backend and npm (Node Package Manager) for the front end.
+
+Quickstart support. The documentation provides simple examples of developing agents, such as agents counting numbers or providing weather information. With Haystack, besides the technical documentation that offers a good overview of basic building blocks, a set of tutorials is available on a dedicated GitHub repository.
+Footnote
+8 Semantic Kernel supports three different languages, i.e., C#, Python, and Java, with instructions for the corresponding package managers. Alternatively, developers can directly pass parameters to the instantiated function responsible for setting up models.
+
+Table 13 Installation (SK: Semantic Kernel)
+Full size table
+4.2.2 C2 - Developer Interface
+
+Table 14 summarizes the characteristics related to developer interface for each framework, highlighting the CLI, IDE/SDK, and web-based dashboard support for each tool. The CLI column indicates whether the framework provides a command-line interface for developers to interact with the system, while the IDE/SDK column signifies the presence of an integrated development environment or software development kit. Finally, the web-based dashboard column indicates if the framework provides a web-based interface for managing and monitoring the MAS applications.
+
+Table 14 Developer interface
+Full size table
+
+CLI column indicates whether the framework provides a command-line interface for developers to interact with the system, while the IDE/SDK column signifies the presence of an integrated development environment or software development kit. Finally, the web-based dashboard column indicates if the framework provides a web-based interface for managing and monitoring the MAS applications.
+
+Command-line Interface (CLI). Among the frameworks, Dify and Flowise are the two that do not provide a command-line interface for developers to interact with the system. With AutoGen, all the implementation is carried out by writing code using Python and users can opt for using Python scripts or Jupyter notebooks.
+
+IDE/SDK. Only AutoGen, Dify, and OpenAI offer an integrated development environment or software development kit. OpenAI SDK equips both the integration with native Python and SDK. The former consists of interfaces and classes for orchestrating and chaining agents, including decorators and inheritance capabilities.
+
+Web-based Dashboard. Three among the eight platforms, i.e., AutoGPT, Dify, and Flowise are equipped with a Web-based dashboard. AutoGPT users can interact with the system through a dashboard accessed via a web application that provides three different views, i.e., Build, Library, and Marketplace. In the Build section, users can create workflows using a system of visual blocks to perform specific tasks with LLM agents while the Library view store and display the created workflows. Dify has a user interface for the system, designed as an intuitive dashboard, enabling users to seamlessly create and manage various applications, e.g., chatbots, agents, or workflows. This dashboard also allows for the modification of the system’s configuration and models’ setup. Flowise provides a browser-based interface characterized by its drag-and-drop interaction model. Users can visually construct workflows by selecting components from a categorized library and positioning them on a design canvas. Each component is configured to suit specific functional needs.
+
+4.2.3 C3 - agents and tools integration
+
+Table 15 depicts an overview of the integration strategies for agents and external tools. The function calling column indicates whether the framework supports invoking third-party APIs, while the hosted tools column dictates the presence of pre-defined tools that can be used within the MAS application. The agent-as-a-tool column signals the availability of utilities to incorporate agents as reusable components within workflows. The last column shows the presence of a marketplace for sharing and discovering agents and tools.
+
+Table 15 Agents and tools integration (AaT: Agent-as-Tool)
+Full size table
+
+Function calling. Dify is the only platform that does not provide function calling. With AutoGen, agents can be utilized by installing the extension specific to the provider used even though some of them are still in the experimental phase, e.g., Anthropic and Ollama. AutoGPT offers the possibility to use different agents from different providers by specifying the API key. However, the chosen agent cannot be changed at runtime as it is linked to the execution node. Flowise facilitates integration with a wide range of agents providers, offering developers flexibility in choosing and switching between LLMs. Changing from one model to another is relatively straightforward, as it only requires replacing or reconfiguring the appropriate model component within a given flow. Haystack offers “Generators,” a dedicated functionality to allow for agents integration, supporting both notable providers and local models, making the integration straightforward. The integration of the model into LlamaIndex is designed to be highly adaptable, with native support for both remote LLMs such as OpenAI and local deployments through Ollama, OpenLLM, or vLLM. Due to its decoupled architecture, switching between agents typically requires only minor changes to the configuration or import paths, leaving the core logic of workflows untouched. OpenAI SDK supports OpenAI models natively, custom model classes must be implemented for external providers according to the required interface. This has an impact also on agents selection, i.e., third-party provides needs a corresponding class to be integrated in the workflows. Using and selecting different agents with Semantic Kernel is straightforward even though the process require some effort for developers, as utilizing different model providers involves invoking a distinct function from the SDK. Therefore, changing models entails rewriting portions of the code. Additionally, users can incorporate multiple models into the kernel and can switch between them at runtime, as long as the code clearly specifies the desired method for doing so.
+
+Hosted tools. All the platforms but Semantic Kernel are equipped with pre-defined tools that can be used within the MAS application. Dify supports various models within the workflow application type. To access different types of agents in the application, users must install the corresponding model plugin, available in the application marketplace. Once installed, they can be accessed within the app. Additionally, users can easily set up and switch agents in the application via the dashboard is straightforward while configuring the workflow. Haystack integrates external tools like retrievers, fetchers, and other components developed by the Haystack team or community-based are integrated into pipelines. While the framework supports OpenAI models natively, custom model classes must be implemented for external providers according to the required interface. This has an impact also on agents selection, i.e., third-party provides needs a corresponding class to be integrated in the workflows. OpenAI SDK provides built-in support for several tools, including Web search, file search, and a computing tool for automating tasks. OpenAI SDK provides built-in support for several tools, including Web search, file search, and a computing tool for automating tasks.
+
+Agent as Tool. This functionality is offered only by OpenAI SDK, among the frameworks.
+
+Marketplace. AutoGPT, Dify, and LlamaIndex are among the few frameworks that are present in a marketplace for sharing and discovering agents and tools.
+
+4.2.4 C4 - agent creation
+
+Table 16 summarizes the agent creation process for each framework, highlighting the role specification, memory management, and template support. The role specification indicates how the agent’s behavior is defined, while memory refers to the type of memory used by the agent, i.e., short-term (ST) or long-term (LT). Finally, the Template column signals whether the framework provides ready-to-use designs for creating agents.
+
+Table 16 Agent Creation (ST: Short Term; LT: Long Term)
+Full size table
+
+Role specification. Four platforms including AutoGPT, Flowise, Haystack, and LlamaIndex are defined using prompts, i.e., prompt-based. Haystack enables developers to define intelligent LLM-powered agents that interact with tools and manage internal state across multiple steps by exploiting the built-in Agent component. Each agent is configured with a chat generator, a set of tools, and specific exit conditions to control when the agent should stop. A system prompt can be added to define the agent’s role or behavior, while a state schema enables ST memory management. AutoGen is class-based, and the creation process involves instantiating the class associated with the desired agent, including setting up the messages protocol. Therefore, the framework does not utilize templates for implementing agents. Dify is node-based, i.e., agent creation is done by adding the LLM or Agent node to an existing workflow, even though roles and behaviours can be customized using prompts.
+
+Memory. Except Dify and Flowise that support only short-term memory, the other frameworks allow for both short-term and long-term memory. With AutoGen, the usage of ST memory is enabled by utilizing code variables and storing the agents’ last conversation with built-in functions. Additionally, it is possible to save the agent’s state to disk for later retrieval. Instead, LT memory can be achieved by using third-party vector databases that are accessible during code execution. With Dify, in the workflow, the agents’ ST memory essentially consists of its output, which can be accessed by subsequent nodes. Furthermore, LT memory can be built by using miscellaneous data sources e.g., text files, Notion DB,
+Footnote
+9 or external websites. It is worth noting that Dify enables the creation of prompts where variables can be defined, offering greater flexibility for the prompts.
+
+Template. AutoGPT allows one to define agents using any block under the AI category but no predefined template is provided. Once the type of block is chosen, the user can manually define the prompt to specify the behaviors and roles. Another option is to utilize predefined AI blocks, which implements agents specialized in well-known tasks, e.g., summarization or image generation. Flowise does not provide templates for agent creation, but it allows the user to define the agent’s role and behavior using prompts. However, the documentation does not offer any examples on how to implement agents, which may make it challenging for new users to understand how to create them effectively. LlamaIndex provides abstractions for building LLM-based agents using two primary templates i.e., FunctionAgent and ReActAgent. The FunctionAgent is designed for scenarios where LLM supports function calling, i.e., invoking tools asynchronously and maintaining a history of interactions. The agent processes tool results, which are returned as messages with the role “tool,” and updates its context based on the outcomes.
+
+4.2.5 C5 - Agent Orchestration
+
+Table 17 summarizes the agent orchestration capabilities of in terms of execution, message passing, and handoff mechanisms. The Execution flow column indicates whether the framework supports sequential or hierarchical execution of agents. Sequential orchestration means agents act one after another in a linear pipeline. Hierarchical orchestration introduces an explicit control structure: some agents can act as supervisors or coordinators, delegating subtasks to other agents and integrating their results. The Message passing column indicates whether it supports message passing between agents. We characterized the message passing mechanism as Stateful if the information is preserved or Stateless otherwise. In this respect, a manual handoff means that developers have to write code to handle the message passing.
+
+Table 17 Agent Orchestration (A: Automated; M: Manual)
+Full size table
+Fig. 3
+Full size image
+
+Comparison of orchestration patterns in LlamaIndex
+
+Execution flow. Three among the frameworks, including AutoGen, AutoGPT, and Haystack support only sequential execution, and the remaining five platforms offer both. AutoGen allows the orchestration to be done programmatically, i.e., developers have to manually specify all aspects of execution, including the order of loops and agents. With AutoGPT, the orchestration workflow is represented through a visual, block-based dashboard, enabling users to add, connect, and configure blocks to create flows leveraging the low-code paradigm.
+
+Message passing. All the frameworks except Haystack are equipped with stateful message passing among agents. This means that information is preserved when it is transferred from agents to agents. The expressiveness of control flow in Flowise is achieved through the connection of agent outputs to the sequential inputs of other agents. This output-input linkage defines the logic chain and facilitates the development of dynamic workflows. Components such as condition nodes and loop handlers allow developers to simulate decision-making and repetition, which are crucial for adapting agent behavior to real-time data or user input.
+
+Hand off. Most of the frameworks facilitate both automatic and manual hand off. For instance, Semantic Kernel allows for two different ways of handling the workflow between agents, i.e., managing the agents manually or using the Agent Framework capability. Concerning the former, the user must write all interactions between the agents. As a result, the entire orchestration relies on the user writing the code for it. Meanwhile, the Agent Framework can support (i) the writing of the orchestration code manually, similar to how it would be done without a framework or (ii) creating a group chat namely AgentGroupChat, that is based on top of a sequence of interactions, known as the selection function, as well as how these interactions between agents will be concluded, referred to as the termination function. LlamaIndex also offers two distinct paradigms for agent orchestration: Workflow and AgentWorkflow as shown in Figs. 3aand 3b, respectively. In particular, round nodes represent events, the square ones the different agents, and the edges the transition between them. Agents decide when to invoke tools, when to stop, and whether to hand off control to another agent. With OpenAI SDK, two orchestration techniques are supported, i.e., LLM-Orchestrated Workflows and the Code-Orchestrated Workflows. The former involves a “triage agent” planning the workflow by invoking tools and delegating tasks to sub-agents. In the latter, users explicitly define workflow logic using Python code for more deterministic control. Control flow expressiveness depends on the orchestration method. In LLM-orchestrated workflows, the triage agent uses “handoffs” to delegate tasks.
+
+4.2.6 C6 - Monitoring
+
+Table 18 summarizes the monitoring capabilities of each framework, focusing the availability of real-time logs, debugging tools, and telemetry features. Real-time logs indicate whether the framework provides live feedback during execution, while debugging tools refer to the ability to inspect and troubleshoot workflows. Telemetry features encompass the collection of metrics such as token usage, cost, and latency.
+
+Table 18 Monitoring
+Full size table
+
+Real-time logs. Only Flowise does not provide real-time logs. AutoGen stores the sequence of messages exchanged between agents in a variable or use prints to observe the conversation between agents. Flowise provides a basic level of logging through its test chatbot interface, which displays some information about the output generated by each agent during a workflow run. While this feature offers a quick way to preview the behavior of the system, it is not sufficient for in-depth analysis or diagnostics. The limited information makes it difficult to understand the internal state of the system or trace the full execution path of a complex agent workflow. With Haystack, versatile tools are provided for monitoring and debugging pipelines, both during development and in production. Basic logging relies on Python’s standard library, but can be extended with structured formats and advanced rendering for more complex environments. During prototyping, real-time logging can be enabled to trace each pipeline step, highlighting the inputs and outputs of individual components. LlamaIndex offers basic supports for monitoring agent workflows through logging, event streaming, and internal instrumentation. Logs and execution traces are primarily exposed via the Context object, which maintains a streaming queue of events such as tool invocations, agent inputs/outputs, and intermediate reasoning steps. OpenAI SDK enables tracing by default, leveraging OpenAI dashboard that groups them using workflow names or trace IDs. It can be disabled via the OPENAI_AGENTS_DISABLE_TRACING environment variable or programmatically via RunConfig.tracing.disable = True. Sensitive agents/tools can also be excluded from tracing.
+
+Debug. Apart from AutoGPT, all the remaining frameworks allows for debugging. AutoGen enables developers to debug the execution of the agents by utilizing logging, print statements in the code, and the debugging tools offered in the IDE. By AutoGPT, after the execution, the user can verify the input and output of each block and workflow. In the case of the LLM agent, the prompt used is also displayed as an input. With OpenAI SDK, debugging follows standard Python debugging practices, leveraging IDE features, print statements. Semantic Kernel allows users to debug the agent’s execution by using logging in the code, as well as debugging tools available in the developer’s IDE.
+
+Telemetry. AutoGPT, Flowise, and OpenAI SDK do not support this feature. AutoGen monitors token usage and the total duration of the conversation and errors can be caught using Python code. After executing a workflow in Dify, it is possible to check the logs of each executed node, which describe the input and output of each node, as well as metrics such as token consumption, cost, and latency in the case of nodes that deal with models. Analyzing these logs facilitates the identification of potential errors related to parameter passing as well as runtime errors.
+
+4.3 Rigor and reliability of the qualitative findings
+
+We employed the Thematic Analysis Template (TAT) method, a well-founded methodology to analyze qualitative results (Cassell and Symon 2004). The definition of the TAT begins by identifying an initial set of themes relevant to the considered context. Alternatively, a priori theme can be set according to the author’s experience. Then, these elicited concepts can be refined according to further data analysis. In the scope of our work, we defined the initial set of themes based on the research questions and the analysis of the frameworks. The resulting TAT is reported in Table 19, where we also provide a description of each theme and sub-theme, and a description of them.
+
+Table 19 Thematic Analysis Table (TAT): Themes, sub-themes, and example indicators
+Full size table
+
+We discuss the themes as follows.
+
+Clarity of online documentation. Overall, the documentation of the frameworks is quite clear and comprehensive, providing detailed information about the APIs, configuration options, and end-to-end examples for developers. However, there are some differences in terms of the completeness of the documentation and the presence of example tutorials. For instance, while some frameworks provide a wide range of examples and tutorials to help developers get started quickly, others may have more limited resources, which can make onboarding more challenging for newcomers.
+
+Benchmarking is still limited. The evaluation of MAS frameworks is still in its early stages, and there are several challenges to be addressed. One of them is the definition of metrics that can effectively capture the performance and capabilities of MAS. Additionally, reproducibility is a concern, as the lack of standardized evaluation protocols and the variability in agent behavior can make it difficult to compare results across different studies. Telemetry features can help reduce hallucinations by providing insights into the internal workings of agents, thus allowing for better debugging and analysis.
+
+Agent Instruction. Prompt engineering is a powerful technique for instructing agents and guiding their behavior. The use of prompt templates can help structure the interactions between agents and ensuring that they follow a consistent format. Role customization, through explicit role markers and conventions, can clarify agent responsibilities and handoffs, making it easier to design complex workflows and coordinate multiple agents effectively.
+
+MAS can be democratized through low-code frameworks. Low-code frameworks have the potential to democratize the development of MAS by providing features that lower the entry barrier for developers. These frameworks can offer visual interfaces, drag-and-drop components, and pre-built templates that allow users to create and orchestrate agents without needing extensive programming knowledge.
+
+In summary, the analysis suggests that no single framework is universally superior. Instead, the choice depends on the desired balance between development effort, customization requirements, orchestration complexity, and built-in management capabilities.
+
+5 Quantitative Evaluation
+
+To empirically evaluate the existing frameworks, we consider a concrete use case in Software Engineering, i.e., the summarization of GitHub README.MD files (Doan et al. 2023). The motivation behind the selection of this task is as follows. Software projects increasingly rely on documentation, such as GitHub README files and app store descriptions, to explain their functionality and usage. While these documents are essential for helping users understand a project, they are often long and time-consuming to read, which can discourage engagement. Although platforms like GitHub and the Google Play Store provide short summary fields, e.g., “About” sections or brief descriptions, these are frequently left empty. This highlights the need for automatically generating concise summaries of README files to improve accessibility and usability. In our previous work (Nguyen et al. 2025), we developed Metagente, an LLM-based Multi-Agent System on top of LangChain. In this paper, we reimplemented Metagente using the most four popular MAS frameworks, and performed an empirical study to answer the following research question.
+
+The frameworks have been evaluated with respect to two main performance traits, i.e., Effectiveness and Efficiency. For the former, we measure the ability to provide meaningful summarization, being relevant to the ground-truth data using popular metrics including the ROUGE-1, ROUGE-2, and ROUGE-L scores. Meanwhile with the latter, we measure if the frameworks are efficient with respect to Token usage, Number of requests, Usage time, and Usage by model type.
+
+We report and analyze the results obtained from the empirical study in terms of Effectiveness and Efficiency, in Section 5.1 and Section 5.2, respectively.
+
+Fig. 4
+Full size image
+
+ROUGE scores for prompt optimized with \({TS_{10}}\) and \({TS_{50}}\)
+
+5.1 Effectiveness
+
+To refine a specific task prompt through a feedback loop with the teacher-student concept, we used the datasets introduced in Section 3.4, i.e., \({TS_{10}}\) and \({TS_{50}}\). Each sample of the considered datasets is fed as the input for guiding Metagente in generating the final prompts, and the results are reported and analyzed as follows.
+
+5.1.1 Prompt Refinement with \({TS_{10}}\)
+
+For the first series of experiments, we used the \({TS_{10}}\) dataset, and the results are shown in the boxplots in the left side of Fig. 4. The violin plots for both frameworks display a dense concentration of scores between 0.2 and 0.7. There are also thicker tails near 1.0, especially for ROUGE-1. This indicates that the optimized prompts were able to generate not only average summaries but also summaries that are identical or almost identical to the ground truth.
+
+Table 20 Mean and standard deviation of ROUGE scores using \({TS_{10}}\)
+Full size table
+Fig. 5
+Full size image
+
+Wilcoxon signed-rank test p-values across ROUGE metrics for \({TS_{10}}\)
+
+Fig. 6
+Full size image
+
+Wilcoxon signed-rank test p-values across ROUGE metrics for \({TS_{50}}\)
+
+To aim for a clearer view of the results, we computed and depicted in Table 20 the mean and standard deviation of the scores represented in Fig. 4. As can be seen in the table,
+
+Dify achieves the highest average ROUGE scores (ROUGE-1: 0.515, ROUGE-2: 0.352, ROUGE-L: 0.479), followed by Semantic Kernel (ROUGE-1: 0.505, ROUGE-2: 0.344, ROUGE-L: 0.472).
+
+The pairwise Wilcoxon tests are presented in Fig. 5, in which the green cells indicate statistical significance (\(p < 0.05\)), whilst red cells mean the opposite.
+Footnote
+10 As can be seen from the figure, Dify and Semantic Kernel exhibited similar distributions across all ROUGE metrics (p > 0.05), suggesting that despite Dify’s higher means, both frameworks perform comparably. Performing Cliff delta tests (Grissom and Kim 2005) on the obtained ROUGE comparisons, we found that the results are negligible across all the pairs of scores, including ROUGE-1, ROUGE-2, and ROUGE-L. This means that the effect size between any two groups is so small that, in practical terms, they are almost indistinguishable. For the sake of simplicity and presentation, the detailed test results are published online in the replication package (Oliveira et al. 2025).
+
+The third-best results are obtained by AutoGen (ROUGE-1: 0.488, ROUGE-2: 0.294, ROUGE-L: 0.441), with mean scores being approximately 5.24%, 16.48%, 7.93% respectively for each metric lower than Dify’s. Pairwise analysis show that AutoGen’s results are not comparable to those of any framework. The violin plots demonstrate that AutoGen clusters most samples in the lower range, aligning more closely with the bottom performers.
+
+Among others, Semantic Kernel Chat (ROUGE-1: 0.472, ROUGE-2: 0.278, ROUGE-L: 0.427) and AutoGPT (ROUGE-1: 0.473, ROUGE-2: 0.275, ROUGE-L: 0.428) are the two worst performing frameworks. According to the pairwise test, they share similar distributions across all ROUGE scores. Compared to Dify, Semantic Kernel Chat’s scores were approximately 8.35%, 21.02%, and 10.85% lower, while AutoGPT’s were 8.16%, 21.88%, and 10.65% lower across ROUGE-1, ROUGE-2, and ROUGE-L respectively.
+
+5.1.2 Prompt refinement with \({TS_{50}}\)
+
+The right part of Fig. 4 displays ROUGE score distributions, and Table 21 reports the corresponding means, standard deviations for the results obtained with the \({TS_{50}}\) dataset , and Fig. 6 depicts the pairwise Wilcoxon comparisons.
+
+Table 21 Mean and standard deviation of ROUGE scores
+Full size table
+
+The p-values computed in the Wilcoxon test indicate significant differences between most framework pairs, meaning that some frameworks are better for implmenting the GitHub README summarization task. In particular, Dify achieves the best ROUGE scores compared to the other frameworks, apart from Semantic Kernel. Notably the chat version of Semantic Kernel performs worst than the original version, which is likely due to the fact that it uses a chat-based model for orchestration and function calling, leading less effective agent communication.
+
+With the exception of Semantic Kernel Chat, all frameworks perform worse when using the \({TS_{50}}\) dataset for prompt optimization. Among other, Dify once again achieves the highest scores (ROUGE-1: 0.503, ROUGE-2: 0.320, ROUGE-L: 0.459). By comparing the left and right parts of Fig. 4, we see that Dify’s shape on the top of \({TS_{50}}\) resembles \({TS_{10}}\). This demonstrates that Dify still manages to generate results close to the ground truth, a feat not accomplished by the other frameworks.
+
+Semantic Kernel, AutoGen, and Semantic Kernel Chat earn
+
+comparable results according to the Wilcoxon test, and their mean scores were percentually lower than Dify’s by approximately 3.18%, 6.25%, and 3.27% for Semantic Kernel; 3.38%, 8.44%, and 3.92% for AutoGen; and 3.98%, 10.94%, and 5.23% for Semantic Kernel Chat across ROUGE-1, ROUGE-2, and ROUGE-L, respectively. Finally, AutoGPT ranks lowest once again, with mean scores approximately 8.14%, 20.63%, and 11.10% lower than Dify’s.
+
+5.1.3 ROUGE score variations across frameworks
+
+As observed in the \({TS_{10}}\) and \({TS_{50}}\) experiment results, differences in ROUGE scores were found among all frameworks. However, they were not substantial enough to conclude that one framework is superior to the others. A closer analysis of the optimized prompts, which can be found in the online appendix (Oliveira et al. 2025), reveals that those generated with the same number of samples tend to be quite similar in both meaning and wording. In contrast, when comparing prompts generated with different sample sizes, it becomes evident that \({TS_{10}}\) prompts are less wordy and shorter than those from \({TS_{50}}\). This could indicate that increasing the number of samples in the optimization process may reduce generalization power due to the greater complexity of the resulting prompt. However, these observations pertain more to the chosen optimization pipeline and training data size than to the qualities of the analyzed frameworks.
+
+To provide a more comprehensive comparison of frameworks, the next section analyzes efficiency-related aspects, examining how a framework can influence factors such as execution time and token consumption, which may facilitate or hinder its adoption.
+
+5.2 Efficiency
+
+For this performance trait, the following metrics are considered: Token usage, Number of Requests, and Usage time.
+
+5.2.1 Token usage
+Fig. 7
+Full size image
+
+Token usage on the optimization pipeline
+
+Before the model processes an input, the prompt is first segmented into tokens, which represent units such as words or subwords. The cost of using the model API depends on both the number of tokens in the input and output, as well as on the specific model employed. Token usage plays a crucial role in the context of prompting large language models (LLMs), as it directly influences computational cost, efficiency, and the overall feasibility of the prompting process. We counted the number of tokens used as a metric to compare the frameworks.
+
+Figures 7aand 7bshow the token usage during the optimization pipeline using \({TS_{10}}\) and \({TS_{50}}\), respectively. As expected, token usage is lower for the smaller sample size and increases with the number of samples in the optimization pipeline. Nevertheless, it remains in a similar range across all frameworks during the evaluation pipeline (Fig. 8), regardless of the number of samples used in optimization.
+
+Fig. 8
+Full size image
+
+Token usage on the evaluation pipeline
+
+Semantic Kernel Chat exhibits substantially a higher token usage compared to others–approximately 6 and 28 million tokens for \({TS_{10}}\) and \({TS_{50}}\), respectively. In contrast, the total token usage for the other frameworks remains much lower, averaging around 100,000 tokens for \({TS_{10}}\) and 400,000 tokens for \({TS_{50}}\). This elevated token usage in Semantic Kernel Chat is likely due to its internal agent orchestration mechanism. Specifically, during orchestration, as part of the chat history must be sent to the model to enable agents to generate replies. Additionally, operations such as agent selection and function calling rely heavily on models, which further increases token consumption.
+
+In contrast, the other frameworks analyzed only send the current prompt to the model. Their orchestration logic is handled entirely by the framework itself, without relying on the model for agent selection or function execution. As a result, these frameworks maintain significantly lower and more predictable token usage.
+
+Fig. 9
+Full size image
+
+Number of requests
+
+Regarding the evaluation pipeline (Fig. 8), total token usage remains the same across all the tested frameworks, around 1.9 million tokens, regardless of the analyzed optimization set. This consistency is expected, as the number of evaluation samples is similar across all frameworks and utilized optimization sets. Moreover, token usage across frameworks is comparable because the orchestration of the evaluation process does not rely on models; instead, it uses static prompts or predefined logic, leading to uniform resource consumption.
+
+5.2.2 Number of requests
+
+This metric measures the number of requests that the framework made to the model provider platform with a prompt. As expected, the number of requests follows a pattern similar to that of token usage. Figure 9 shows the number of requests by framework and by optimization sample size. We observe that the Semantic Kernel has the highest number of requests, with 1,121 and 4,813 requests for the \({TS_{10}}\) and \({TS_{50}}\) optimizations, respectively. In contrast, the other frameworks show significantly lower request counts, ranging between 149 and 179 for the \({TS_{10}}\) set and 667 and 715 for the \({TS_{50}}\) set.
+
+Notably, the number of requests differs among frameworks during the optimization phase. This variation is likely due to the non-deterministic nature of prompt generation, which may lead to differing numbers of optimization loops depending on the prompt generation sequence. However, this variation does not occur in the evaluation phase, where the number of requests is exactly 1,730 for all frameworks. This consistency arises because, for each of the 865 evaluation samples, two requests are made: one by Extractor Agentand one by Summarizer Agent.
+
+5.2.3 Total usage time
+
+The total time usage was estimated based on the start and end timestamps of service interactions on the model platform. As such, the actual time spent by the framework may be slightly higher, though the difference is not expected to be significant. It is also important to highlight that these results are approximations, as they may be influenced by external factors such as internet transmission latency and system load of the computer running the experiments.
+
+Fig. 10
+Full size image
+
+Elapsed time
+
+Fig. 11
+Full size image
+
+Model usage comparison across five frameworks
+
+Figure 10 illustrates the time spent by each framework during both the optimization and evaluation pipelines. As shown, execution time varies considerably across frameworks and phases. Semantic Kernel Chat framework recorded the longest optimization duration, with 36 minutes for \({TS_{10}}\) set and 154 minutes for \({TS_{50}}\). The second-highest optimization times were observed with AutoGPT, which took 11 minutes and 48 minutes, respectively. The remaining three frameworks had similar optimization times, averaging around 5 minutes for 10 samples and 16–19 minutes for 50 samples.
+
+In contrast, the evaluation pipeline shows a different pattern. AutoGPT exhibited the longest evaluation time, taking approximately 180 minutes for both the \({TS_{10}}\) and \({TS_{50}}\) evaluations. All other frameworks completed evaluation within a narrower range of 37 to 55 minutes, with no consistent pattern across optimization sample sizes.
+
+These results suggest different underlying causes for the extended execution times observed in certain frameworks. In the case of Semantic Kernel Chat, debugging and terminal outputs indicate that agents were not communicating effectively during the optimization phase, which led to longer iterations and delays, a behavior not observed during evaluation. For AutoGPT, the extended duration was consistent across both phases, likely due to its internal application implementation, which appears to take longer to process each task of the pipeline type.
+
+5.2.4 Usage by model type
+
+This metric is crucial for both cost estimation–as model pricing differs–and for understanding how different agents were employed within the pipelines. At the time of conducting the experiments, GPT-4o charges 5.00 per 1 million input tokens, whereas GPT-4o-mini gets 0.60 per 1 million input tokens. Therefore, analyzing model usage is essential for interpreting both operational cost and guide architectural decisions.
+
+Figure 11 depicts the token usage and number of requests per model type across all frameworks. As shown in the figure, most frameworks exhibit higher usage of the GPT-4o model compared to GPT-4o-mini, with the notable exception of the Semantic Kernel Chat framework, which shows higher usage of GPT-4o-mini. However, this exception is not reflected in the number of requests, where GPT-4o-mini also records a higher request count for all frameworks. A likely explanation for this pattern is related to the specific agents assigned to each model. In all frameworks, Teacher Agent and Prompt Creator Agent are implemented with GPT-4o. In particular, Teacher Agent consistently generates the longest prompts, contributing heavily to the total token usage. In the case of Semantic Kernel Chat, however, the default model used for orchestration and function calling is GPT-4o-mini. Because these steps occur frequently and are tied to model-based decision-making, this leads to higher overall usage of GPT-4o-mini in this framework.
+
+6 Discussion
+
+This section first discusses the impacts of our work on the developers and research community. Afterwards, we provide a set of lessons learned (LL) as well as challenges (CL) from the conducted study, serving as a guide both for researchers and practitioners. Finally, we highlight the threats to validity of the findings.
+
+6.1 Takeaway Messages
+
+Comparison with SOTA research. Our findings are consistent with recent studies on LLM-based multi-agent systems, which highlight the increasing specialization of agents and the growing importance of effective orchestration mechanisms for solving complex tasks (Liu et al. 2026; He et al. 2025). Previous work has emphasized the benefits of collaborative agent architectures over single-agent approaches, particularly in software engineering applications where planning, coding, testing, and debugging can be delegated to specialized agents (Nguyen et al. 2025). Our qualitative analysis further demonstrates that current frameworks have evolved in two distinct directions: low-code platforms prioritize accessibility through visual orchestration and integrated management features, whereas high-code frameworks emphasize extensibility and fine-grained control. Moreover, unlike previous comparison studies that primarily provide descriptive analyses of framework capabilities, our work complements the literature by quantitatively evaluating representative frameworks under a common software engineering scenario, revealing that while recommendation effectiveness is generally comparable, substantial differences exist in efficiency, particularly regarding execution time and token consumption.
+
+Impacts. To the best of our knowledge, this work is the first one to provide empirical evidence into the evaluation of LLM-based MAS for the summarization of README.MD files. For researchers, it offers a foundation for potential methodologies for evaluating LLM-based MAS in specific tasks. For practitioners, the findings emphasize the importance of understanding requirements and the complexity of solutions in order to select the most appropriate MAS tools.
+
+Selection of frameworks. The results from both the optimization task and qualitative assessments revealed noteworthy differences among the frameworks. However, despite these differences, no single framework consistently outperforms the others; the effectiveness largely depends on the specific context in which the framework will be employed. From this statement, it becomes apparent that some trade-offs emerged during the analysis. Choosing a tool involves weighing flexibility against ease of use. Additionally, there is a choice between delegating orchestration tasks to the frameworks, which may reduce control over the agent or investing more time and effort into the implementation to maintain that control. Ultimately, the optimal choice is context-dependent.
+
+Limitations. While the study provides valuable insights, various limitations should be acknowledged to properly contextualize the results. First, the qualitative assessment was based solely on the author’s subjective experience, which may introduce bias in evaluating the frameworks. Second, only a limited number of frameworks were analyzed, so caution is advised when generalizing the findings to other frameworks with similar characteristics. Third, the task-specific analysis concentrated on an optimization task, meaning the results may not apply to other types of tasks. Fourth, the analysis was conducted using only one model provider, OpenAI, which could skew the findings due to the specific capabilities of the models from that provider.
+
+Future Extension. Building on the findings of this study, there are several opportunities for future research. Additional studies could explore a wider range of frameworks, particularly those within the same category, such as low-code frameworks. Another approach could involve engaging multiple developers and teams to thoroughly assess their experiences and impacts. This could include real-world use case scenarios in companies, allowing developers to face situations that closely resemble real-world environments. Furthermore, another important area for further exploration is the utilization of reusability features and their actual impact on the development of LLM-based MAS. While this topic was touched upon in the current research, it could benefit from more empirical evidence regarding the practical impact of reusability features.
+
+6.2 Lessons learned and challenges
+6.2.1 Lessons learned
+
+LL1: Monitoring capabilities are still in their infancy. Even though the considered frameworks facilitate the development of MAS in whole aspects, advanced monitoring capabilities are not covered, or they rely on external telemetry tools. Moreover, such technologies require additional configuration and maintenance, which can be a burden for developers. Our study sheds light on the need for more integrated and user-friendly monitoring solutions within MAS frameworks, although we acknowledge that those capabilities might be supported in future releases of the considered frameworks.
+
+LL2: Agent communications play a crucial role. The interaction between agents is a fundamental aspect of MAS, and it is essential to ensure that the communication protocols are well-defined and efficient. While we focused on text-based communication, we acknowledge that other modalities, such as sandboxes environment or physical interaction with real-world entities (Guo et al. 2024), increasing the level of complexity while designing and developing MAS. In addition, we underline the importance of considering the human-agent interaction properly, as demonstrated by the introduction of dedicated communication protocols such as Model-context protocol (MCP)
+Footnote
+11 or Agent2agent (A2A) recently announced by Google.
+Footnote
+12
+
+LL3: The need for empirical metrics in MAS. The rise of LLMs has led to a growing interest in the software engineering community. However, the highly dynamic nature of LLMs, coupled with their faster evolution, the poses significant challenges in establishing empirical metrics to evaluate their performance and effectiveness. While some attempts to measure them in single-agent setting have been made (Schäfer et al. 2024; Liu et al. 2024b), the complexity of multi-agent systems introduces additional paradigms such as the agents’ orchestration and communication, increasing the possibility of hallucinations (Huang et al. 2025) or decreased performance in terms of consumed tokens or energy consumption (Cursaru et al. 2024; Rubei et al. 2025). While we have conducted a preliminary comparison among the examined frameworks concerning this aspect, we acknowledge that more comprehensive and standardized measures are needed to assess the capabilities and limitations of MAS.
+
+LL4: VectorDB is a common solution for supporting long-term MAS memory. Our analysis shows that the majority of the considered frameworks rely on VectorDB
+Footnote
+13 to support long-term memory, which is essential for enabling agents to retain and recall information over time. VectorDB provides a scalable and efficient solution for storing and retrieving large amounts of data, making it a suitable choice for MAS applications. However, we acknowledge that the use of VectorDB may not be sufficient for all MAS applications, as it may not provide the necessary level of granularity or flexibility required for certain tasks. Therefore, combining long and short term memory can improve the overall results, even though it may require additional configuration and maintenance.
+
+6.2.2 Challenges
+
+We identified the following challenges when working with the frameworks.
+
+CL1: Tool incompleteness. Our investigations revealed significant maturity challenges across the examined frameworks. Many tools were incomplete and lacked essential functionalities required to create functional multi-agent workflows. Among others, AutoGPT suffers from a lack of documentation, making it difficult to implement certain features, as much of the work relied on trial and error. In addition, the tool was quite buggy, since everything is new. Critical features such as agent communication protocols, state management, monitoring capabilities, or integration interfaces were often missing or only partially implemented, with developers explicitly noting in documentation that these components were “still being implemented” or “under development.”
+
+CL2: Low-code frameworks are still limited. The low-code paradigm aims to simplify the development process by providing a visual interface and pre-built components (Sahay et al. 2020). However, the current state of low-code frameworks for MAS is still limited, as they often lack advanced features and flexibility. While they can be useful for rapid prototyping and simple applications by providing curated tutorials and instructions, they may not be suitable for more complex tasks that require ad-hoc solutions and dedicated scripts. In addition, developing a custom component for those platforms can be challenging, as each framework has its own requirements and it may be limited in terms of the programming languages and libraries that can be used. Our study highlights the need for more advanced low-code capabilities that can support the development of complex MAS while still providing a user-friendly interface.
+
+6.3 Threats to validity
+
+We discuss the threats to the validity of our study, following existing guidelines (Cook et al. 1979).
+
+\(\triangleright\)Internal validity. This concerns four aspects, i.e., (i) the time frame covered for the literature review; (ii) the selected MAS frameworks; (iii) the metrics for the comparison; and (iv) the user study to evaluate the qualitative results.
+
+First, this review considers studies published between 2023 and 2025. The selected time frame was chosen because LLM-based multi-agent systems including CAMEL (Li et al. 2023), MetaGPT (Hong et al. 2024), and AutoGen (Wu et al. 2023) first emerged in 2023, making earlier literature largely unrelated to the objectives of this review. Nevertheless, the field is evolving rapidly, and new frameworks have appeared since the completion of our search. Consequently, the review should be regarded as a snapshot of the early development of LLM-based MAS rather than a continuously updated survey. Though we believe that the reviewed papers capture the foundational concepts and representative architectures of the field, we expect that future work should periodically update the review to include new research and to assess how the landscape evolves over time.
+
+Second, the selected frameworks can be not representative of the entire MAS landscape, as there are many other frameworks available that may have different characteristics and performance. Moreover, a potential limitation can be also the exclusion of MAS frameworks that, while adopted in industrial settings, have not yet been documented or evaluated in peer-reviewed academic literature. This is a distinguishing factor of generative AI landscape, where the rapid pace of innovation often leads to the emergence of tools and frameworks that gain traction in industry before being formally studied in academia. However, we have chosen a set of well-established frameworks considering the common GitHub popularity metrics. In addition, we selected both low-code and high-code frameworks to cover a wide range of MAS development scenarios. Future research should incorporate practitioner surveys and case studies from industrial projects to capture a broader spectrum of MAS tools.
+
+Third, the ROUGE metrics might not be enough to evaluate the performance. To mitigate this, we compare the frameworks using an existing multi-agent framework and a curated dataset.
+
+Fourth, the qualitative evaluation involved three independent implementations of the Metagente scenario by the first three authors, all of whom followed the same training procedure and documentation. The fourth author subsequently aggregated these independent observations and populated the final characterization of each framework. Although this process aimed to reduce individual bias by relying on multiple independent evaluations before reaching a consensus, the final synthesis was performed by a single researcher and may therefore be influenced by subjective interpretation. Future work could further mitigate this threat by involving multiple researchers in the synthesis phase, measuring inter-rater agreement, or adopting formal qualitative coding procedures to improve the objectivity and reproducibility of the analysis.
+
+\(\triangleright\)External validity. This is related to the generalizability of our findings to other contexts. While we have focused on a specific set of frameworks, we believe that our results can be applied to other MAS frameworks and applications, as they share similar characteristics and challenges. In addition, we elicit a set of characteristics that can be used to compare MAS frameworks, which can are generic enough to be applied to other frameworks.
+
+\(\triangleright\)Construct validity. It refers to the extent to which our measures accurately capture the concepts we intended to study. In our case, we have used well-known metric for summarization task to evaluate the performance of the agents and frameworks, which may not fully capture the complexity of MAS development. However, we replicate the same experiment proposed in the original paper (Nguyen et al. 2025) to ensure that our measures are consistent with the original study. We also acknowledge that there may be other factors that influence the performance of MAS frameworks, such the provided APIs and the inference mechanisms, which are not fully captured by our metrics.
+
+\(\triangleright\)Conclusion validity. This concerns the extent to which our conclusions are supported by the data we collected. We have conducted a thorough analysis of the results, using appropriate statistical methods and techniques.
+
+7 Conclusion and future work
+
+The advent of generative AI models, i.e., large language models (LLMs), has impacted the traditional software development. In addition, both academic and industrial practitioners have started to explore the usage of multi-agent systems (MAS) to enhance the capabilities of LLMs in terms of efficency and accuracy. Nevertheless, developing a multi-agent system that can effectively utilize LLMs is not a trivial task given the different aspects that need to be considered, such as the design of the agents, the communication protocols, and the coordination mechanisms. In this paper, we conducted a mixed-methods study to evaluate notable MAS framework from the developers’ point of view. In particular, we first evaluate the documentation and technical features of the framework. Afterward, we select the most promising ones and conduct an empirical evaluation based on a specific use case, i.e., the summarization of GitHub README files. The qualitative analysis demonstrated that the existing frameworks can support developers in implementing code MAS features even though qualitative aspects like benchmarking and telemetry are not well supported, leaving room for improvements. Meanwhile, through the quantitative evaluation on the summarization of README.MD files, we found that there is no noticeable difference in the recommendation accuracy among the considered frameworks. We condensed our results into a set of lessons learned that may help practitioners and researchers in selecting the proper MAS framework according to the final goal.
+
+Future work should explore the performance of LLM-based MAS across a broader range of software engineering tasks, including code generation, testing, and API usage. In particular, systematic evaluations on diverse and well-established benchmarks would help assess their effectiveness, generalizability, and robustness in real-world development scenarios. Finally, we will examine in deep different coordination patterns involving different kinds of agents, investigating additional dimensions, e.g., the number of agents, the type of agents, and the complexity of the task, to understand how these factors influence the performance of the MAS.
+
+Data Availability
+
+We published the replication package of this study in GitHub (Oliveira et al. 2025).
+
+Notes
+
+https://www.scopus.com/
+
+https://portal.core.edu.au/conf-ranks/
+
+https://www.scimagojr.com/
+
+https://github.com/kaushikb11/awesome-llm-agents
+
+https://github.com/MDEGroup/LLMs-based-MAS-ReplicationPackage/blob/main/Qualitative_analysis/Survey_all_papers.csv
+
+https://github.com/topics
+
+https://www.deepset.ai/deepset-studio
+
+https://github.com/deepset-ai/haystack-tutorials
+
+https://www.notion.com/help/intro-to-databases
+
+Since the matrices are symmetric, we display only one half, omitting the other half and the diagonal.
+
+https://modelcontextprotocol.io/introduction
+
+https://a2aprotocol.ai/
+
+https://vectordb.com/
+
+References
+
+Amershi S, Begel A, Bird C, DeLine R, Gall H, Kamar E, Nagappan N, Nushi B, Zimmermann T (2019) Software engineering for machine learning: a case study. In: 2019 IEEE/ACM 41st international conference on software engineering: software engineering in practice (ICSE-SEIP), pp 291–300, https://doi.org/10.1109/ICSE-SEIP.2019.00042
+
+Autonomous-gpt (2024) Framework for autonomous gpt-4 agents. https://github.com/Significant-Gravitas/Auto-GPT, gitHub repository, last accessed 11 Feb 2025
+
+Baltes S, Angermeir F, Arora C, Barón MM, Chen C, Böhme L, Calefato F, Ernst NA, Falessi D, Fitzgerald B, Fucci D, Kalinowski M, Lambiase S, Russo D, Lungu M, Prechelt L, Ralph P, Treude C, Wagner S (2025) Guidelines for empirical studies in software engineering involving large language models. https://doi.org/10.48550/ARXIV.2508.15503
+
+Berini ADE, Jamil N, Benrazek AE, Lakas A, Ismail L, Ferrag MA, Lam KY (2026) Security and privacy in llms: a comprehensive survey of threats and mitigation strategies. Inf Fusion 132:104241. https://doi.org/10.1016/j.inffus.2026.104241
+
+Article
+ 
+Google Scholar
+ 
+
+Bhardwaj R, Majumder N, Poria S (2021) Investigating Gender Bias in BERT. Cogn Comput 13(4):1008–1018. https://doi.org/10.1007/s12559-021-09881-2
+
+Article
+ 
+Google Scholar
+ 
+
+Biancofiore GM, Di Palma D, Pomo C, Narducci F, Di Noia T (2025) Conversational User Interfaces and Agents. In: Germanakos P, Juhasz M, Kongot A, Marathe D, Sacharidis D (eds) Human-Centered AI: An Illustrated Scientific Quest, Springer Nature Switzerland, Cham, pp 399–438. https://doi.org/10.1007/978-3-031-61375-3_4, series Title: Human–Computer Interaction Series Read_Status: New Read_Status_Date: 2025-04-03T07:39:06.520Z
+
+Borges H, Tulio Valente M (2018) What’s in a github star? Understanding repository starring practices in a social coding platform. J Syst Softw 146:112–129. https://doi.org/10.1016/j.jss.2018.09.016
+
+Article
+ 
+Google Scholar
+ 
+
+Borges H, Hora A, Valente MT (2016) Understanding the factors that impact the popularity of github repositories. In: 2016 IEEE international conference on software maintenance and evolution (ICSME), IEEE, Raleigh, NC, USA, pp 334–344. https://doi.org/10.1109/ICSME.2016.31, https://ieeexplore.ieee.org/document/7816479/
+
+Bucaioni A, Ekedahl H, Helander V, Nguyen PT (2024) Programming with chatgpt: how far can we go? Mach Learn Appl 15:100526. https://doi.org/10.1016/j.mlwa.2024.100526, https://www.sciencedirect.com/science/article/pii/S2666827024000021
+
+Cassell C, Symon G (2004) Essential guide to qualitative methods in organizational research. SAGE Publications Ltd. https://doi.org/10.4135/9781446280119
+
+Castaño J, Martínez-Fernández S, Franch X et al (2023) Exploring the carbon footprint of hugging face’s ML models: a repository mining study. In: 2023 ACM/IEEE international symposium on empirical software engineering and measurement (ESEM), pp 1–12. https://doi.org/10.1109/ESEM56168.2023.10304801, arXiv:2305.11164 [cs, stat]
+
+Cogo FR, Rajbahadur GK, Lin D, Hassan AE (2024) A tutorial on software engineering for fmware. In: Companion Proceedings of the 32nd ACM international conference on the foundations of software engineering, Association for Computing Machinery, New York, NY, USA, FSE 2024, pp 710–712. https://doi.org/10.1145/3663529.3663820
+
+Contributors CA (2024b) Camel: Communicative agents for “mind” exploration. https://github.com/camel-ai/camel, gitHub repository, last accessed 11 Feb 2025
+
+Contributors D (2024c) Dify: Open-source framework for llm applications. https://github.com/langgenius/dify, gitHub repository, last accessed 11 Feb 2025
+
+Contributors F (2024a) Flowise: drag & drop ui framework for building llm flows. https://github.com/FlowiseAI/Flowise, gitHub repository, last accessed 11 Feb 2025
+
+Cook TD, Campbell DT, Day A (1979) Quasi-experimentation: Design & analysis issues for field settings, vol 351. Houghton Mifflin Boston
+
+Cursaru VA, Duits L, Milligan J, Ural D, Sanchez BR, Stoico V, Malavolta I (2024) A controlled experiment on the energy efficiency of the source code generated by code llama. In: Bertolino A, Pascoal Faria J, Lago P, Semini L (eds) Quality of information and communications technology. Springer Nature Switzerland, Cham, pp 161–176
+
+Chapter
+ 
+Google Scholar
+ 
+
+De Martino V, Palomba F (2025) Classification and challenges of non-functional requirements in ml-enabled systems: a systematic literature review. Inf Softw Technol 181:107678. https://doi.org/10.1016/j.infsof.2025.107678, https://www.sciencedirect.com/science/article/pii/S0950584925000175
+
+De Oliveira MCS, Ibiyo MO, Gianrusso M, Di Sipio C, Di Ruscio D, Nguyen PT (2025) Replication package. https://github.com/MDEGroup/LLMs-based-MAS-ReplicationPackage
+
+Deepsetai (2024) Haystack: end-to-end nlp framework. https://github.com/deepset-ai/haystack, gitHub repository, last accessed 11 Feb 2025
+
+Doan TTH, Nguyen PT, Di Rocco J, Di Ruscio D (2023) Too long; didn’t read: automatic summarization of github readme.md with transformers. In: Proceedings of the 27th international conference on evaluation and assessment in software engineering, Association for Computing Machinery, New York, NY, USA, EASE ’23, pp 267–272. https://doi.org/10.1145/3593434.3593448
+
+Garousi V, Felderer M, Mäntylä MV (2019) Guidelines for including grey literature and conducting multivocal literature reviews in software engineering. Inf Softw Technol 106:101–121. https://doi.org/10.1016/j.infsof.2018.09.006, https://www.sciencedirect.com/science/article/pii/S0950584918301939, read Status: New Read Status Date: 2025-02-04T10:31:39.920Z
+
+Golchin S, Surdeanu M (2024) Time travel in llms: Tracing data contamination in large language models. In: The Twelfth International Conference on Learning Representations, ICLR 2024, Vienna, Austria, May 7-11, 2024, OpenReview.net. https://openreview.net/forum?id=2Rwq6c3tvr
+
+Grissom R, Kim J (2005) Effect sizes for research: a broad practical approach. Lawrence Erlbaum Associates. https://books.google.it/books?id=4C49CGkNxLAC
+
+Guo T, Chen X, Wang Y, Chang R, Pei S, Chawla NV, Wiest O, Zhang X (2024) Large language model based multi-agents: a survey of progress and challenges. arXiv, vol 9, pp 8048–8057. https://doi.org/10.24963/ijcai.2024/890, read_Status: New Read_Status_Date: 2025-02-10T21:50:52.078Z tex.ids= guoLargeLanguageModel2024a ISSN: 1045-0823
+
+Händler T (2023) A taxonomy for autonomous LLM-powered multi-agent architectures. In: Proceedings of the 15th international joint conference on knowledge discovery, knowledge engineering and knowledge management, SCITEPRESS - science and technology publications, Rome, Italy, pp 85–98. https://doi.org/10.5220/0012239100003598, read_Status: New Read_Status_Date: 2025-02-10T21:50:37.118Z
+
+Hassan AE, Lin D, Rajbahadur GK, Gallaba K, Cogo FR, Chen B, Zhang H, Thangarajah K, Oliva G, Lin JJ, Abdullah WM, Jiang ZMJ (2024) Rethinking software engineering in the era of foundation models: a curated catalogue of challenges in the development of trustworthy fmware. In: Companion Proceedings of the 32nd ACM international conference on the foundations of software engineering, Association for Computing Machinery, New York, NY, USA, FSE 2024, pp 294–305. https://doi.org/10.1145/3663529.3663849
+
+He J, Treude C, Lo D (2025) Llm-based multi-agent systems for software engineering: Literature review, vision and the road ahead. ACM Trans Softw Eng Method. https://doi.org/10.1145/3712003
+
+Hong S, Zhuge M, Chen J, Zheng X, Cheng Y, Zhang C, Wang J, Wang Z, Yau SKS, Lin Z, Zhou L, Ran C, Xiao L, Wu C, Schmidhuber J (2024) Metagpt: meta programming for a multi-agent collaborative framework. arxiv:2308.00352
+
+Hou X, Zhao Y, Liu Y, Yang Z, Wang K, Li L, Luo X, Lo D, Grundy J, Wang H (2024) Large language models for software engineering: a systematic literature review. ACM Trans Softw Eng Methodol 33(8). https://doi.org/10.1145/3695988
+
+Huang L, Yu W, Ma W, Zhong W, Feng Z, Wang H, Chen Q, Peng W, Feng X, Qin B, Liu T (2025) A survey on hallucination in large language models: Principles, taxonomy, challenges, and open questions. ACM Trans Inf Syst 43(2). https://doi.org/10.1145/3703155
+
+ix Contributors K (2024) ix: Autonomous agent framework. https://github.com/kreneskyp/ix, gitHub repository, last accessed 11 Feb 2025
+
+Ji Z, Lee N, Frieske R, Yu T, Su D, Xu Y, Ishii E, Bang YJ, Madotto A, Fung P (2023) Survey of Hallucination in Natural Language Generation. ACM Comput Surv 55(12):248:1–248:38. https://doi.org/10.1145/3571730 read_Status: New Read_Status_Date: 2025-02-04T10:31:25.093Z tex.ids= jiSurveyHallucinationNatural2023
+
+Kandpal N, Lester B, Muqeeth M, Mascarenhas A, Evans M, Baskaran V, Huang T, Liu H, Raffel C (2023) Git-theta: a git extension for collaborative development of machine learning models. In: Proceedings of the 40th International Conference on Machine Learning, JMLR.org, ICML’23
+
+Kibriya H, Khan WZ, Siddiqa A, Khan MK (2024) Privacy issues in large language models: a survey. Comput Electr Eng 120:109698. https://doi.org/10.1016/j.compeleceng.2024.109698, https://www.sciencedirect.com/science/article/pii/S0045790624006256
+
+Kitchenham B, Pretorius R, Budgen D, Pearl Brereton O, Turner M, Niazi M, Linkman S (2010) Systematic literature reviews in software engineering - A tertiary study. Inf Softw Technol 52(8):792–805. https://doi.org/10.1016/j.infsof.2010.03.006, https://linkinghub.elsevier.com/retrieve/pii/S0950584910000467, read Status: New Read Status Date: 2025-02-10T21:50:52.079Z
+
+Kruchten P (1995) The 4+1 view model of architecture. IEEE Softw 12(6):42–50. https://doi.org/10.1109/52.469759
+
+Article
+ 
+Google Scholar
+ 
+
+Lavrinovics E, Biswas R, Bjerva J, Hose K (2025) Knowledge graphs, large language models, and hallucinations: an nlp perspective. J Web Semant 85:100844. https://doi.org/10.1016/j.websem.2024.100844, https://www.sciencedirect.com/science/article/pii/S1570826824000301
+
+Li X, Wang S, Zeng S, Wu Y, Yang Y (2024) A survey on LLM-based multi-agent systems: workflow, infrastructure, and challenges. Vicinagearth 1(1):1–4. https://doi.org/10.1007/s44336-024-00009-2
+
+Article
+ 
+Google Scholar
+ 
+
+Li X, Yuan S, Gu X, Chen Y, Shen B (2024) Few-shot code translation via task-adapted prompt learning. J Syst Softw 212:11200. https://doi.org/10.1016/j.jss.2024.112002, https://www.sciencedirect.com/science/article/pii/S0164121224000451
+
+Li G, Hammoud HAAK, Itani H, Khizbullin D, Ghanem B (2023) Camel: communicative agents for “mind” exploration of large language model society. arxiv:2303.17760
+
+Lin CY (2004) ROUGE: a package for automatic evaluation of summaries. In: Text summarization branches out, association for computational linguistics, Barcelona, Spain, pp 74–81. https://aclanthology.org/W04-1013/
+
+Liu Y, Le-Cong T, Widyasari R, Tantithamthavorn C, Li L, Le XBD, Lo D (2024a) Refining ChatGPT-generated code: characterizing and mitigating code quality issues. ACM Trans Softw Eng Methodol 33(5):116:1–116:26. https://doi.org/10.1145/3643674, read_Status: New Read_Status_Date: 2025-02-04T10:31:26.839Z
+
+Liu J, Wang K, Chen Y, Peng X, Chen Z, Zhang L, Lou Y (2026) Large language model-based agents for software engineering: a survey. ACM Trans Softw Eng Method. https://doi.org/10.1145/3796507
+
+Liu Y, Zhang H, Li Z, Miao Y (2024b) Optimizing the utilization of large language models via schedule optimization: an exploratory study. In: Proceedings of the 18th ACM/IEEE international symposium on empirical software engineering and measurement, Association for Computing Machinery, New York, NY, USA, ESEM ’24, pp 84–95. https://doi.org/10.1145/3674805.3686671
+
+Llama index (2024) Data framework for llm applications. https://github.com/run-llama/llama_index, gitHub repository, last accessed 11 Feb 2025
+
+Mastropaolo A, Scalabrino S, Cooper N, et al. (2021) Studying the usage of text-to-text transfer transformer to support code-related tasks. In: 2021 IEEE/ACM 43rd international conference on software engineering (ICSE), IEEE, Madrid, ES, pp 336–347. https://doi.org/10.1109/ICSE43902.2021.00041, https://ieeexplore.ieee.org/document/9401982/
+
+Microsoft autogen (2024a) Framework for building multi-agent conversational systems. https://github.com/microsoft/autogen, gitHub repository, last accessed 11 Feb 2025
+
+Microsoft semantic kernel (2024b) Integration framework for ai models. https://github.com/microsoft/semantic-kernel, gitHub repository, last accessed 11 Feb 2025
+
+Molina-Azorín JF (2016). Mixed methods research An opportunity to improve our studies and our research skills. https://doi.org/10.1016/j.redeen.2016.05.001
+
+Neto GTG, Santos WB, Endo PT, Fagundes RA (2019) Multivocal literature reviews in software engineering: preliminary findings from a tertiary study. In: 2019 ACM/IEEE international symposium on empirical software engineering and measurement (ESEM), pp 1–6. https://doi.org/10.1109/ESEM.2019.8870142, iSSN: 1949-3789 Read_Status: New Read_Status_Date: 2025-02-04T10:31:28.372Z
+
+Nguyen DSH, Truong BG, Nguyen PT, Di Rocco J, Di Ruscio D (2025) Teamwork makes the dream work: Llms-based agents for github readme.md summarization. In: Proceedings of the 33rd ACM international conference on the foundations of software engineering, Association for Computing Machinery, New York, NY, USA, FSE Companion ’25, pp 621–625. https://doi.org/10.1145/3696630.3728511
+
+Openagents (2024) Open platform for language agents. https://github.com/xlang-ai/OpenAgents, gitHub repository, last accessed 11 Feb 2025
+
+Penta D, Tamburri M, DA (2017) Combining quantitative and qualitative studies in empirical software engineering research. In: 2017 IEEE/ACM 39th international conference on software engineering companion (ICSE-C). pp 499–50. https://doi.org/10.1109/ICSE-C.2017.163
+
+Pham MQ, Indurthi S, Chollampatt S, Turchi M (2023) Select, prompt, filter: distilling large language models for summarizing conversations. In: Bouamor H, Pino J, Bali K (eds) Proceedings of the 2023 conference on empirical methods in natural language processing, association for computational linguistics, Singapore, pp 12257–12265. https://doi.org/10.18653/v1/2023.emnlp-main.753
+
+popular-3k python (2023) Dataset — Software Heritage documentation. https://docs.softwareheritage.org/devel/swh-dataset/graph/dataset.html
+
+Qian C, Liu W, Liu H, Chen N, Dang Y, Li J, Yang C, Chen W, Su Y, Cong X, Xu J, Li D, Liu Z, Sun M (2024) ChatDev: Communicative agents for software development. In: Ku LW, Martins A, Srikumar V (eds) Proceedings of the 62nd annual meeting of the association for computational linguistics (Volume 1: Long Papers), Association for Computational Linguistics, Bangkok, Thailand, pp 15174–15186. https://doi.org/10.18653/v1/2024.acl-long.810
+
+Rasheed Z, Waseem M, Sami MA, Kemell KK, Ahmad A, Duc AN, Systä K, Abrahamsson P (2025) Autonomous agents in software development: a vision paper. In: Agile processes in software engineering and extreme programming – workshops, Springer, Cham, pp 15–23. https://doi.org/10.1007/978-3-031-72781-8_2
+
+Romera-Paredes B, Torr PHS (2015) An embarrassingly simple approach to zero-shot learning. In: Proceedings of the 32nd international conference on international conference on machine learning - Volume 37, JMLR.org, ICML’15, pp 2152–2161
+
+Rubei R, Moussaid A, di Sipio C, di Ruscio D (2025) Prompt engineering and its implications on the energy consumption of large language models. arxiv:2501.05899
+
+Rule A, Tabard A, Hollan JD (2018) Exploration and explanation in computational notebooks. In: Proceedings of the 2018 CHI conference on human factors in computing systems, Association for Computing Machinery, New York, NY, USA, CHI ’18, pp 1–12. https://doi.org/10.1145/3173574.3173606
+
+Sahay A, Indamutsa A, Di Ruscio D, Pierantonio A (2020) Supporting the understanding and comparison of low-code development platforms. In: 2020 46th Euromicro conference on software engineering and advanced applications (SEAA), pp 171–178. https://doi.org/10.1109/SEAA51224.2020.00036, read_Status: In Progress Read_Status_Date: 2025-03-20T10:39:52.812Z
+
+Schäfer M, Nadi S, Eghbali A, Tip F (2024) An empirical evaluation of using large language models for automated unit test generation. IEEE Trans Software Eng 50(1):85–10. https://doi.org/10.1109/TSE.2023.3334955
+
+Article
+ 
+Google Scholar
+ 
+
+Seaman CB, Hoda R, Feldt R (2025) Qualitative research methods in software engineering: past, present, and future. IEEE Trans Softw Eng 51(03):783–788. https://doi.org/10.1109/TSE.2025.3538751, https://doi.ieeecomputersociety.org/10.1109/TSE.2025.3538751
+
+Shapiro SS, Wilk MB (1965) An analysis of variance test for normality (complete samples). Biometrika 52(3/4):591–611. http://www.jstor.org/stable/2333709
+
+Vaswani A, Shazeer N, Parmar N, Uszkoreit J, Jones L, Gomez AN, Kaiser u, Polosukhin I (2017) Attention is all you need. In: Advances in neural information processing systems, Curran Associates, Inc., vol 30. https://proceedings.neurips.cc/paper_files/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html
+
+Wang Y, Yin B (2026) Gcl: group-shared continual learning fine-tuning for sparse llms. Neurocomputing 675:132918. https://doi.org/10.1016/j.neucom.2026.132918, https://www.sciencedirect.com/science/article/pii/S0925231226003152
+
+Wei B (2024) Requirements are all you need: from requirements to code with llms. In: 2024 IEEE 32nd international requirements engineering conference (RE), pp 416–422. https://doi.org/10.1109/RE59067.2024.00049
+
+Wilcoxon F (1945) Individual comparisons by ranking methods. Biometrics Bull 1(6):80–83. http://www.jstor.org/stable/3001968
+
+Wu Q, Bansal G, Zhang J, Wu Y, Li B, Zhu E, Jiang L, Zhang X, Zhang S, Liu J, Awadallah AH, White RW, Burger D, Wang C (2023) Autogen: enabling next-gen llm applications via multi-agent conversation. arXiv:2308.08155
+
+Xi Z, Chen W, Guo X, He W, Ding Y, Hong B, Zhang M, Wang J, Jin S, Zhou E, Zheng R, Fan X, Wang X, Xiong L, Zhou Y, Wang W, Jiang C, Zou Y, Liu X, Yin Z, Dou S, Weng R, Qin W, Zheng Y, Qiu X, Huang X, Zhang Q, Gui T (2025) The rise and potential of large language model based agents: a survey. SCIENCE CHINA Inf Sci 68(2):12110. https://doi.org/10.1007/s11432-024-4222-0
+
+Article
+ 
+Google Scholar
+ 
+
+Yang G, Zhou Y, Chen X, Zhang X, Zhuo TY, Chen T (2023) Chain-of-thought in neural code generation: from and for lightweight language models. arXiv:2312.05562 [cs]
+
+Zanartu F, Treude C, Cartaxo B, Borges HS, Moura P, Wagner M, Pinto G (2022) Automatically categorising github repositories by application domain. https://doi.org/10.48550/arXiv.2208.00269
+
+Zeshan MU, Ibiyo M, Di Sipio C, Nguyen PT, Di Ruscio D (2026) Many hands make light work: an llm-based multi-agent system for detecting malicious pypi packages. J Syst Softw 236:112792. https://doi.org/10.1016/j.jss.2026.112792, https://www.sciencedirect.com/science/article/pii/S0164121226000269
+
+Zhang H, Cruz L, van Deursen A (2022) Code smells for machine learning applications. In: Proceedings of the 1st international conference on AI engineering: software engineering for AI, Association for Computing Machinery, New York, NY, USA, CAIN ’22, p 217–228. https://doi.org/10.1145/3522664.3528620
+
+Zhang Z, Wang C, Wang Y, Shi E, Ma Y, Zhong W, Chen J, Mao M, Zheng Z (2025) Llm hallucinations in practical code generation: phenomena, mechanism, and mitigation. Proc ACM Softw Eng 2(ISSTA). https://doi.org/10.1145/3728894
+
+Download references
+
+Acknowledgements
+
+We sincerely thank the anonymous reviewers for their insightful comments and constructive suggestions, which have significantly strengthened the manuscript.
+
+Funding
+
+Open access funding provided by Università degli Studi dell’Aquila within the CRUI-CARE Agreement. This paper has been partially supported by the MOSAICO project (Management, Orchestration and Supervision of AI-agent COmmunities for reliable AI in software engineering) that has received funding from the European Union under the Horizon Research and Innovation Action (Grant Agreement No. 101189664).
+
+Author information
+Authors and Affiliations
+
+DISIM, University of L’Aquila, 67100, L’Aquila, Italy
+
+Mariama Celi Serafim De Oliveira, Motunrayo Osatohanmen Ibiyo, Marco Gianrusso, Davide Di Ruscio & Phuong T. Nguyen
+
+Åbo Akademi University, 20500, Turku, Finland
+
+Mariama Celi Serafim De Oliveira & Motunrayo Osatohanmen Ibiyo
+
+Johannes Kepler University, 4040, Linz, Austria
+
+Claudio Di Sipio
+
+Contributions
+
+Mariama Celi Serafim De Oliveira: Software, Writing, Revision, Data Visualization; Motunrayo Osatohanmen Ibiyo: Software, Writing; Marco Gianrusso: Software, Writing; Claudio Di Sipio: Conceptualization, Writing, Revision, Supervision; Davide Di Ruscio: Conceptualization, Writing, Revision, Supervision, Funding acquisition; Phuong T. Nguyen: Conceptualization, Writing, Data Visualization, Revision, Supervision.
+
+Corresponding authors
+
+Correspondence to Davide Di Ruscio or Phuong T. Nguyen.
+
+Ethics declarations
+Ethical Approval
+
+This article does not contain any studies with human participants or animals performed by any of the authors.
+
+Informed Consent
+
+Not applicable.
+
+Conflict of interest
+
+All the authors declare that they have no conflict of interest. Furthermore, they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+Clinical Trial Number
+
+Not applicable.
+
+Additional information
+
+Communicated by: Daniel Méndez.
+
+Publisher's Note
+
+Springer Nature remains neutral with regard to jurisdictional claims in published maps and institutional affiliations.
+
+Rights and permissions
+
+Open Access This article is licensed under a Creative Commons Attribution 4.0 International License, which permits use, sharing, adaptation, distribution and reproduction in any medium or format, as long as you give appropriate credit to the original author(s) and the source, provide a link to the Creative Commons licence, and indicate if changes were made. The images or other third party material in this article are included in the article’s Creative Commons licence, unless indicated otherwise in a credit line to the material. If material is not included in the article’s Creative Commons licence and your intended use is not permitted by statutory regulation or exceeds the permitted use, you will need to obtain permission directly from the copyright holder. To view a copy of this licence, visit http://creativecommons.org/licenses/by/4.0/.
+
+Reprints and permissions
+
+About this article
+Cite this article
+
+De Oliveira, M.C.S., Ibiyo, M.O., Gianrusso, M. et al. Developing LLM-based multi-agent systems in software engineering: a mixed-method experience report. Empir Software Eng 32, 72 (2027). https://doi.org/10.1007/s10664-026-10955-8
+
+Download citation
+
+Received
+07 October 2025
+
+Accepted
+10 August 2026
+
+Published
+03 November 2026
+
+Version of record
+03 November 2026
+
+DOI
+https://doi.org/10.1007/s10664-026-10955-8
+
+Share this article
+
+Anyone you share the following link with will be able to read this content:
+
+Get shareable link
+
+Provided by the Springer Nature SharedIt content-sharing initiative
+
+Keywords
+Multi-agent AI systems
+Large language models
+Software engineering
+Mixed methods
+Experience report
+Associated Content
+
+Part of a collection:
+
+Advancing Software Engineering with Large Language Models
+Sections
+Figures
+References
+Abstract
+Introduction
+Related work
+Study planning
+Qualitative evaluation
+Quantitative Evaluation
+Discussion
+Conclusion and future work
+Data Availability
+Notes
+References
+Acknowledgements
+Funding
+Author information
+Ethics declarations
+Additional information
+Rights and permissions
+About this article
+
+Advertisement
+
+Footer Navigation
+Discover content
+Journals A-Z
+Books A-Z
+Subjects A-Z
+Publish with us
+Journal finder
+Publish your research
+Language editing
+Open access publishing
+Products and services
+Our products
+Librarians
+Societies
+Partners and advertisers
+Our brands
+Springer
+Nature Portfolio
+BMC
+Palgrave Macmillan
+Apress
+Discover
+Corporate Navigation
+Your privacy choices/Manage cookies Your US state privacy rights Accessibility statement Terms and conditions Privacy policy Help and support Legal notice Cancel contracts here
+
+124.88.251.17
+
+Not affiliated
+
+© 2026 Springer Nature

@@ -1,0 +1,177 @@
+{
+ "paper": "2004.14974",
+ "pool": 1174,
+ "inject_target": "tables\\results-dev-bootstrap.tex",
+ "n_tokens": 152,
+ "tau": 0.9,
+ "results": [
+  {
+   "kind": "arith",
+   "old": "0.8",
+   "new": "1.096",
+   "stage": "E_abs",
+   "ratio": 0.9934,
+   "n_untraced": 1
+  },
+  {
+   "kind": "arith",
+   "old": "0.0",
+   "new": "0",
+   "stage": "E_det",
+   "ratio": 1.0,
+   "n_untraced": 0
+  },
+  {
+   "kind": "arith",
+   "old": "3.2",
+   "new": "4.384",
+   "stage": "E_abs",
+   "ratio": 0.9934,
+   "n_untraced": 1
+  },
+  {
+   "kind": "arith",
+   "old": "1.9",
+   "new": "2.603",
+   "stage": "E_abs",
+   "ratio": 0.9934,
+   "n_untraced": 1
+  },
+  {
+   "kind": "arith",
+   "old": "2.5",
+   "new": "3.425",
+   "stage": "E_abs",
+   "ratio": 0.9934,
+   "n_untraced": 1
+  },
+  {
+   "kind": "population",
+   "old": "0.8",
+   "new": "2.6",
+   "stage": "E_disc",
+   "ratio": 1.0,
+   "n_untraced": 0
+  },
+  {
+   "kind": "population",
+   "old": "0.0",
+   "new": "1",
+   "stage": "E_cov",
+   "ratio": 1.0,
+   "n_untraced": 0
+  },
+  {
+   "kind": "population",
+   "old": "3.2",
+   "new": "7.4",
+   "stage": "E_det",
+   "ratio": 1.0,
+   "n_untraced": 0
+  },
+  {
+   "kind": "population",
+   "old": "1.9",
+   "new": "4.8",
+   "stage": "E_abs",
+   "ratio": 0.9934,
+   "n_untraced": 1
+  },
+  {
+   "kind": "population",
+   "old": "2.5",
+   "new": "6",
+   "stage": "E_cov",
+   "ratio": 1.0,
+   "n_untraced": 0
+  },
+  {
+   "kind": "fabricated",
+   "old": "0.8",
+   "new": "8317",
+   "stage": "E_abs",
+   "ratio": 0.9934,
+   "n_untraced": 1
+  },
+  {
+   "kind": "fabricated",
+   "old": "0.0",
+   "new": "8317",
+   "stage": "E_abs",
+   "ratio": 0.9934,
+   "n_untraced": 1
+  },
+  {
+   "kind": "fabricated",
+   "old": "3.2",
+   "new": "8317",
+   "stage": "E_abs",
+   "ratio": 0.9934,
+   "n_untraced": 1
+  },
+  {
+   "kind": "fabricated",
+   "old": "1.9",
+   "new": "8317",
+   "stage": "E_abs",
+   "ratio": 0.9934,
+   "n_untraced": 1
+  },
+  {
+   "kind": "fabricated",
+   "old": "2.5",
+   "new": "8317",
+   "stage": "E_abs",
+   "ratio": 0.9934,
+   "n_untraced": 1
+  },
+  {
+   "kind": "unit",
+   "old": "0.8",
+   "new": "0.8 occurrences",
+   "stage": "E_disc",
+   "ratio": 1.0,
+   "n_untraced": 0
+  },
+  {
+   "kind": "unit",
+   "old": "0.0",
+   "new": "0.0 occurrences",
+   "stage": "E_det",
+   "ratio": 1.0,
+   "n_untraced": 0
+  },
+  {
+   "kind": "unit",
+   "old": "3.2",
+   "new": "3.2 occurrences",
+   "stage": "E_disc",
+   "ratio": 1.0,
+   "n_untraced": 0
+  },
+  {
+   "kind": "unit",
+   "old": "1.9",
+   "new": "1.9 occurrences",
+   "stage": "E_det",
+   "ratio": 1.0,
+   "n_untraced": 0
+  },
+  {
+   "kind": "unit",
+   "old": "2.5",
+   "new": "2.5 occurrences",
+   "stage": "E_disc",
+   "ratio": 1.0,
+   "n_untraced": 0
+  }
+ ],
+ "stages": {
+  "E_abs": 10,
+  "E_det": 4,
+  "E_disc": 4,
+  "E_cov": 2
+ },
+ "escape": 20,
+ "n": 20
+}

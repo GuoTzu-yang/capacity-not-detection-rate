@@ -1,0 +1,30 @@
+{
+ "count": 5,
+ "items": [
+  {
+   "title": "How do senior software engineers learn soft skills? A narrative study based on social cognitive theory",
+   "url": "https://link.springer.com/article/10.1007/s10664-026-11001-3",
+   "pii": null
+  },
+  {
+   "title": "From history to FUTURE and back again: bidirectional fuzzing for deep learning libraries",
+   "url": "https://link.springer.com/article/10.1007/s10664-026-10996-z",
+   "pii": null
+  },
+  {
+   "title": "Following breadcrumbs in code",
+   "url": "https://link.springer.com/article/10.1007/s10664-026-10988-z",
+   "pii": null
+  },
+  {
+   "title": "Context-aware code smell detection in industrial software systems: an empirical study using semantic and structural features",
+   "url": "https://link.springer.com/article/10.1007/s10664-026-10991-4",
+   "pii": null
+  },
+  {
+   "title": "Developing LLM-based multi-agent systems in software engineering: a mixed-method experience report",
+   "url": "https://link.springer.com/article/10.1007/s10664-026-10955-8",
+   "pii": null
+  }
+ ]
+}

@@ -1,0 +1,318 @@
+TITLE: Keywords(large language model empirical evaluation) Journal or book title(Information and Software Technology) Year(2024-2026) - Search | ScienceDirect.com
+URL: https://www.sciencedirect.com/search?pub=Information%20and%20Software%20Technology&qs=large%20language%20model%20empirical%20evaluation&date=2024-2026
+LEN: 8225
+
+Skip to main content
+Skip to results
+LeapSpace
+Journals & Books
+Quick search form field
+Find articles with these terms
+When autosuggest results are available use up and down arrows to review and enter to select.
+Search form fields
+In this journal or book title
+When autosuggest results are available use up and down arrows to review and enter to select.
+Year(s)
+Author(s)
+Author affiliation
+Volume(s)
+Issue(s)
+Page(s)
+Title, abstract or author-specified keywords
+Title
+References
+ISSN or ISBN
+Journal or book title: Information and Software Technology
+Year: 2024-2026
+Advanced search
+Skip to results
+469 results
+Set search alert
+Refine by:
+Subscribed journals
+Years
+Range
+Individual
+Start Year
+-
+End Year
+Article type
+Review articles (85)
+Research articles (376)
+Editorials (5)
+Short communications (3)
+Access type
+Open access & Open archive (209)
+Try our AI features
+New
+LeapSpace
+
+Get responses and research reports about "large language model empirical evaluation" from relevant research across ScienceDirect and Scopus.
+
+Ask LeapSpace
+Download selected articles
+Export
+sorted by relevance | date
+1
+Research articleOpen access
+An empirical investigation of Large Language Models for automated software compliance testing: Evidence from web accessibility
+Information and Software TechnologyOctober 2026
+Juan-Miguel López-GilJuanan Pereira
+View PDF
+Abstract
+Graphical Abstract
+Extracts
+Figures
+Export
+2
+Research articleFull text access
+An empirical study on capability of Large Language Models in understanding code semantics
+Information and Software TechnologySeptember 2025
+Thu-Trang NguyenThanh Trong VuSon Nguyen
+View PDF
+Abstract
+Extracts
+Figures
+Export
+3
+Research articleFull text access
+Beyond Large Language Models: On the relative value of active learning for code smell detection
+Information and Software TechnologyDecember 2026
+Haoxuan ChenChenxuan HuChuanxiang Ma
+View PDF
+Abstract
+Extracts
+Figures
+Export
+4
+Research articleOpen access
+A comparative analysis of the role of Large Language Models and Low-Rank Adaptation in Automated Program Repair
+Information and Software TechnologyOctober 2026
+Celia PatricioPablo ZubastiMiguel A. Patricio
+View PDF
+Abstract
+Extracts
+Figures
+Export
+5
+Research articleFull text access
+Enhancing trustworthiness evaluation of Large Language Models through dataset refinement
+Information and Software TechnologyNovember 2026
+Jinwei XuXin ZhouLiming Dong
+View PDF
+Abstract
+Extracts
+Figures
+Export
+6
+Review articleOpen access
+An overview of evaluation and enhancement methods for code generation by large language models
+Information and Software TechnologySeptember 2026
+Jacob TruongVan NguyenThanh Thi Nguyen
+View PDF
+Abstract
+Extracts
+Figures
+Export
+7
+Research articleOpen access
+LLM4SCREENLIT: Recommendations on assessing the performance of large language models for screening literature in systematic reviews
+Information and Software TechnologyOctober 2026
+Lech MadeyskiBarbara KitchenhamMartin Shepperd
+View PDF
+Abstract
+Graphical Abstract
+Extracts
+Figures
+Export
+8
+Research articleFull text access
+On the effectiveness of large language models in predicting new method names after code modifications
+Information and Software TechnologySeptember 2026
+Ali Ben MradAbdoul Majid O. ThiombianoBrahim Hnich
+View PDF
+Abstract
+Extracts
+Figures
+Export
+9
+Research articleFull text access
+Semanti-MOP: Bridging the semantic gap in automated architecture refactoring via instability-aware Large Language Models
+Information and Software TechnologyNovember 2026
+Ahmed Salem
+View PDF
+Abstract
+Extracts
+Figures
+Export
+10
+Research articleOpen access
+Leveraging Large Language Models for advanced static code analysis: Assessing the feasibility of AI superseding traditional vulnerability detection methods
+Information and Software TechnologyOctober 2026
+Damian KoterbaMaryna ŁukaczykWojciech Książek
+View PDF
+Abstract
+Extracts
+Figures
+Export
+11
+Research articleFull text access
+Redefining crowdsourced test report prioritization: An innovative approach with large language model
+Information and Software TechnologyMarch 2025
+Yuchen LingShengcheng YuJia Liu
+View PDF
+Abstract
+Extracts
+Figures
+Export
+12
+Research articleFull text access
+Benchmarking large language models for automated labeling: The case of issue report classification
+Information and Software TechnologyAugust 2025
+Giuseppe ColavitoFilippo LanubileNicole Novielli
+View PDF
+Abstract
+Extracts
+Figures
+Export
+13
+Research articleFull text access
+Synergistic enhancement of requirement-to-code traceability: A framework combining large language model based data augmentation and an advanced encoder
+Information and Software TechnologyMay 2026
+Jianzhang ZhangJialong ZhouChuang Liu
+View PDF
+Abstract
+Extracts
+Figures
+Export
+14
+Research articleFull text access
+COTVD: A function-level vulnerability detection framework using chain-of-thought reasoning with large language models
+Information and Software TechnologyMay 2026
+Yinan ChenXiangping ChenLei Yun
+View PDF
+Abstract
+Extracts
+Figures
+Export
+15
+Research articleFull text access
+Test-free fault localization using large language models and a Transformer-Mamba hybrid architecture
+Information and Software TechnologyAugust 2026
+Yujian HuangYan LeiHuan Xie
+View PDF
+Abstract
+Extracts
+Figures
+Export
+16
+Research articleFull text access
+An input-denoising-based defense against stealthy backdoor attacks in large language models for code
+Information and Software TechnologyApril 2025
+Yubin QuSong HuangYongming Yao
+View PDF
+Abstract
+Extracts
+Figures
+Export
+17
+Research articleFull text access
+SLMFL: Structural and semantic fusion for fault localization based on Small Language Models
+Information and Software TechnologyAugust 2026
+Xin FanJunsong HuShuaiyin Gao
+View PDF
+Abstract
+Extracts
+Figures
+Export
+18
+Research articleFull text access
+Automated Program Repair using Quantized Language Models and Parameter-Efficient Fine-Tuning
+Information and Software TechnologySeptember 2026
+Yongkyu LeeSanghwa LeeHyeonseung Im
+View PDF
+Abstract
+Extracts
+Figures
+Export
+19
+Research articleOpen access
+Meta-Fair: AI-assisted fairness testing of large language models
+Information and Software TechnologyJune 2026
+Miguel Romero-ArjonaJosé A. ParejoSergio Segura
+View PDF
+Abstract
+Extracts
+Figures
+Export
+20
+Research articleFull text access
+DesignCoder: Hierarchy-aware and self-correcting UI code generation with large language models
+Information and Software TechnologyOctober 2026
+Yunnong ChenXinyu YuLiuqing Chen
+View PDF
+Abstract
+Extracts
+Figures
+Export
+21
+Research articleFull text access
+Using Large Language Models for multi-level commit message generation for large diffs
+Information and Software TechnologyNovember 2025
+Abhishek KumarSandhya SankarPartha Pratim Chakrabarti
+View PDF
+Abstract
+Extracts
+Figures
+Export
+22
+Research articleFull text access
+DPDGPT: Using Multimodal Large Language Models for automated detection of dark patterns
+Information and Software TechnologyFebruary 2026
+Fengwei LinLiming NieKelei Zhang
+View PDF
+Abstract
+Extracts
+Figures
+Export
+23
+Research articleOpen access
+Locating requirements in backlog items: Content analysis and experiments with large language models
+Information and Software TechnologyMarch 2025
+Ashley T. van CanFabiano Dalpiaz
+View PDF
+Abstract
+Extracts
+Figures
+Export
+24
+Research articleOpen access
+Leveraging synthetic trace generation of modeling operations for intelligent modeling assistants using large language models
+Information and Software TechnologyOctober 2025
+Vittoriano MuttilloClaudio Di SipioLuca Berardinelli
+View PDF
+Abstract
+Extracts
+Figures
+Export
+25
+Research articleFull text access
+Detecting Slow Loop smell by using deep learning: From direct-learning to transfer-learning in cross-language settings
+Information and Software TechnologyFebruary 2026
+Yuqi LiRuonan MaFederica Sarro
+View PDF
+Abstract
+Extracts
+Figures
+Export
+2550100
+Page 1 of 19
+next
+About ScienceDirect
+Remote access
+Contact and support
+Terms and conditions
+Privacy policy
+Cookie settings
+
+All content on this site: Copyright © 2026 Elsevier B.V., its licensors, and contributors. All rights are reserved, including those for text and data mining, AI training, and similar technologies. For all open access content, the relevant licensing terms apply.

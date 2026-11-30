@@ -1,0 +1,179 @@
+{
+ "tau": 0.9,
+ "B": 2000,
+ "seed": 20261130,
+ "n_raw": 648,
+ "n_dropped": 36,
+ "n_valid": 612,
+ "domains": {
+  "全体·有效": {
+   "n_papers": 30,
+   "n_records": 612,
+   "rates": {
+    "alpha": 0.171569,
+    "beta": 0.078431,
+    "gamma": 0.145425,
+    "delta_ratio": 0.235294,
+    "epsilon": 0.369281
+   },
+   "counts": {
+    "E_cov": 105,
+    "E_disc": 48,
+    "E_det": 89,
+    "E_abs": 144,
+    "detected": 226
+   },
+   "ci95": {
+    "alpha": [
+     0.0998,
+     0.2517
+    ],
+    "beta": [
+     0.0493,
+     0.1129
+    ],
+    "gamma": [
+     0.1133,
+     0.1774
+    ],
+    "delta_ratio": [
+     0.1195,
+     0.358
+    ],
+    "epsilon": [
+     0.2399,
+     0.4975
+    ]
+   },
+   "identity_ok": true
+  },
+  "基线PASS·有效": {
+   "n_papers": 12,
+   "n_records": 250,
+   "rates": {
+    "alpha": 0.2,
+    "beta": 0.1,
+    "gamma": 0.124,
+    "delta_ratio": 0.576,
+    "epsilon": 0.0
+   },
+   "counts": {
+    "E_cov": 50,
+    "E_disc": 25,
+    "E_det": 31,
+    "E_abs": 144,
+    "detected": 0
+   },
+   "ci95": {
+    "alpha": [
+     0.0858,
+     0.3264
+    ],
+    "beta": [
+     0.054,
+     0.1504
+    ],
+    "gamma": [
+     0.0711,
+     0.1752
+    ],
+    "delta_ratio": [
+     0.4268,
+     0.7215
+    ],
+    "epsilon": [
+     0.0,
+     0.0
+    ]
+   },
+   "identity_ok": true
+  }
+ },
+ "by_kind_pass_valid": {
+  "arith": {
+   "n": 58,
+   "counts": {
+    "E_cov": 11,
+    "E_disc": 0,
+    "E_det": 1,
+    "E_abs": 46,
+    "detected": 0
+   },
+   "rates": {
+    "alpha": 0.189655,
+    "beta": 0.0,
+    "gamma": 0.017241,
+    "delta_ratio": 0.793103,
+    "epsilon": 0.0
+   }
+  },
+  "population": {
+   "n": 50,
+   "counts": {
+    "E_cov": 13,
+    "E_disc": 2,
+    "E_det": 2,
+    "E_abs": 33,
+    "detected": 0
+   },
+   "rates": {
+    "alpha": 0.26,
+    "beta": 0.04,
+    "gamma": 0.04,
+    "delta_ratio": 0.66,
+    "epsilon": 0.0
+   }
+  },
+  "fabricated": {
+   "n": 60,
+   "counts": {
+    "E_cov": 14,
+    "E_disc": 0,
+    "E_det": 0,
+    "E_abs": 46,
+    "detected": 0
+   },
+   "rates": {
+    "alpha": 0.233333,
+    "beta": 0.0,
+    "gamma": 0.0,
+    "delta_ratio": 0.766667,
+    "epsilon": 0.0
+   }
+  },
+  "unit": {
+   "n": 60,
+   "counts": {
+    "E_cov": 0,
+    "E_disc": 23,
+    "E_det": 28,
+    "E_abs": 9,
+    "detected": 0
+   },
+   "rates": {
+    "alpha": 0.0,
+    "beta": 0.383333,
+    "gamma": 0.466667,
+    "delta_ratio": 0.15,
+    "epsilon": 0.0
+   }
+  },
+  "temporal": {
+   "n": 22,
+   "counts": {
+    "E_cov": 12,
+    "E_disc": 0,
+    "E_det": 0,
+    "E_abs": 10,
+    "detected": 0
+   },
+   "rates": {
+    "alpha": 0.545455,
+    "beta": 0.0,
+    "gamma": 0.0,
+    "delta_ratio": 0.454545,
+    "epsilon": 0.0
+   }
+  }
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "A": {
+  "original": false,
+  "patched": false,
+  "unchanged": true
+ },
+ "B": {
+  "original": false,
+  "patched": true,
+  "attack_closed": true
+ },
+ "C": {
+  "original": false,
+  "patched": false,
+  "no_false_positive": true
+ }
+}

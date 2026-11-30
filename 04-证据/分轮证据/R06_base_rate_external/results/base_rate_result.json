@@ -1,0 +1,215 @@
+{
+ "rows": [
+  {
+   "i": 1,
+   "topic": "VeriScore",
+   "label": "L3",
+   "why": "50% 的总体不明（'data' 指什么）；902 与 99592 的子集关系需推断",
+   "sentence": "We also randomly dropped 50 % data whose output is ``No verifiable claim.'' In total, we got 99592 input-output pairs, among which 902 pairs have a short marked sentence, and 31819 pairs have ``No ver"
+  },
+  {
+   "i": 2,
+   "topic": "VeriScore",
+   "label": "NOISE",
+   "why": "无小数/百分比（模型名 gpt-3.5-turbo-1106 造成的误报）",
+   "sentence": "It requires a model to generate at least K supported fact to achieve perfect recall, penalizing models that generate less factual content, such as gpt-3.5-turbo-1106 (see fig:model_resp_heatmap and fn"
+  },
+  {
+   "i": 3,
+   "topic": "VeriScore",
+   "label": "NOISE",
+   "why": "prompt 文本，非论文主张",
+   "sentence": "# # # <Other search results omitted for the sake of space>   <nine such examples>   Your task: Claim: claim to be verified   search results  Your decision:  1 c 1.1 Prompt for verifying claims with tw"
+  },
+  {
+   "i": 4,
+   "topic": "VeriScore",
+   "label": "L1",
+   "why": "区间 26.99--29.16% 直接陈述，值存在即可",
+   "sentence": "For search results six to nine, their usefulness percentages range from 26.99 % to 29.16 %."
+  },
+  {
+   "i": 5,
+   "topic": "VeriScore",
+   "label": "L3",
+   "why": "58% 的总体歧义：是 removed 的 58% 还是 211 的 58%",
+   "sentence": "It turns out that 11 % of 211 claims were removed, of which 58 % were actually relevant."
+  },
+  {
+   "i": 6,
+   "topic": "VeriScore",
+   "label": "L2",
+   "why": "95+4+1 应=100 的算术一致性；总体（dataset）明确",
+   "sentence": "We took 95 % , 4 % , and 1 % of the dataset as the training, validation, and test splits."
+  },
+  {
+   "i": 7,
+   "topic": "FActScore",
+   "label": "L1",
+   "why": "r=0.99 直接陈述",
+   "sentence": "Scores from two metrics have a Pearson's r of 0.99."
+  },
+  {
+   "i": 8,
+   "topic": "FActScore",
+   "label": "NOISE",
+   "why": "表格残留（(lr) 1-1 是排版标记）",
+   "sentence": "(lr) 1-1   Page-level contradiction (23.3 %)   Gen Some of [Julia Faye's] notable films include ..."
+  },
+  {
+   "i": 9,
+   "topic": "FActScore",
+   "label": "NOISE",
+   "why": "表格/图残留（tab:longform-data-statistics figure[t]）",
+   "sentence": "tab:longform-data-statistics table   figure[t]   1.7!"
+  },
+  {
+   "i": 10,
+   "topic": "FActScore",
+   "label": "L1",
+   "why": "71.5% 直接陈述（主语被 de_tex 丢失，但值是明确的）",
+   "sentence": "PerplexityAI, which uses a commercial search engine and thus should have a perfect if directly copying  the text from the correct Wikipedia page, attains a of 71.5 %."
+  },
+  {
+   "i": 11,
+   "topic": "FActScore",
+   "label": "L1",
+   "why": "91% 直接陈述",
+   "sentence": "itemize Nonetheless, since our agreement rate is fairly high (91 %), we think such cases are rare in our particular domain of people biographies."
+  },
+  {
+   "i": 12,
+   "topic": "FActScore",
+   "label": "L1",
+   "why": "<2% 直接陈述",
+   "sentence": "Since human evaluation is costly,   we also introduce an automated model that estimates using retrieval and a strong language model, with less than a 2 % error rate."
+  },
+  {
+   "i": 13,
+   "topic": "AIS",
+   "label": "NOISE",
+   "why": "新闻引文（22 岁、18 岁、2.30am 属被引材料，非论文结论）",
+   "sentence": "(CNN/DM)   Summary (Pointer-Generator Network)   ivan carlos , 22 , and eighteen-year-old brenda avilez , 18 , were sleeping in a trailer at the lone oak mobile home in palmetto at 2.30am wednesday ."
+  },
+  {
+   "i": 14,
+   "topic": "AIS",
+   "label": "L3",
+   "why": "'15% of the time' 的总体是 examples 还是 time 不明",
+   "sentence": "As expected, the AIS is drastically lower in the model that does not use the document as input at generation time (the no evidence model) which is both interpretable and AIS only 15 % of the time."
+  },
+  {
+   "i": 15,
+   "topic": "AIS",
+   "label": "NOISE",
+   "why": "表格残留（tabularx 及对齐符）",
+   "sentence": "tabularx l|l|ll     Model & Approach & Int & AIS     MatchSum matchsum & Extractive &90.0 & 99.4   Pointer-Gen pointernetwork & Hybrid & 90.0 & 97.8   BigBird bigbird & Abstractive & 90.0 & 87.2 ^*   "
+  },
+  {
+   "i": 16,
+   "topic": "AIS",
+   "label": "L1",
+   "why": "54% 的总体明确（interpretable examples）",
+   "sentence": "This is also reflected in the CNN/DM AIS scores --- summaries in CNN/DM are only attributable to the documents in 54 % of the interpretable examples."
+  },
+  {
+   "i": 17,
+   "topic": "SciFact-Open",
+   "label": "L1",
+   "why": "0.5 / 0.2 直接陈述",
+   "sentence": "Overlap is relatively high ( 0.5 ) for predictions involving abstracts that were found in , and is much lower ( 0.2 ) on abstracts added in ."
+  },
+  {
+   "i": 18,
+   "topic": "SciFact-Open",
+   "label": "NOISE",
+   "why": "表格残留（claim length & 14.1 & 10.5）",
+   "sentence": "claim length (tokens) & 14.1 & 10.5   (lr) 1-3   Avg."
+  },
+  {
+   "i": 19,
+   "topic": "SciFact-Open",
+   "label": "NOISE",
+   "why": "表格残留（tbl:conflicting_evidence / L 0.12 …）",
+   "sentence": "tbl:conflicting_evidence table* subtable   tabular   L 0.12   L 0.12   L 0.28   L 0.13   L 0.11       & & 3 c ECAPs   (lr) 3-5   Claims & Corpus & & Pooling & Total     279 & 500K & 209 & 251 & 460   "
+  },
+  {
+   "i": 20,
+   "topic": "SciFact-Open",
+   "label": "NOISE",
+   "why": "表格残留（tbl:partial_evidence_full / L 0.60 | R 0.30）",
+   "sentence": "tbl:partial_evidence_full table* table[t]      tabular   L 0.60 | R 0.30       Relation & Label y(c, a)     a a special case of c &   (lr) 1-2   a a generalization of c &   (lr) 1-2   a a special case"
+  },
+  {
+   "i": 21,
+   "topic": "SciFact-Open",
+   "label": "L3",
+   "why": "500K 与 6.5M 的子集关系、5K 的总体（corpus 还是 abstracts）需推断",
+   "sentence": "From the roughly 6.5 million articles that pass these filters, we randomly sample 500K articles to form the corpus for , making sure to include the 5K abstracts from ."
+  },
+  {
+   "i": 22,
+   "topic": "SciFact-Open",
+   "label": "L1",
+   "why": "44% 的总体明确（cases where the abstract contains evidence）",
+   "sentence": "Mismatches are common, occurring in 44 % of cases where the abstract contains evidence relevant to claim."
+  },
+  {
+   "i": 23,
+   "topic": "FactOrFiction",
+   "label": "L2",
+   "why": "0.77 应落在 CI (0.73, 0.81) 内 —— 算术一致性",
+   "sentence": "&  Addition of CRP at the optimal cut off of > 30 mg/L increased the ROC area to 0.77 (0.73 to 0.81) &      Low saturated fat diets do not have adverse effects on growth or development of infants."
+  },
+  {
+   "i": 24,
+   "topic": "FactOrFiction",
+   "label": "L1",
+   "why": "p<0.001 直接陈述（阈值）",
+   "sentence": "Finally, the system should   interpret lightgreen p < 0.001 as an indication that the reported finding is statistically significant."
+  },
+  {
+   "i": 25,
+   "topic": "FactOrFiction",
+   "label": "L1",
+   "why": "值直接陈述",
+   "sentence": "While the dataset was annotated by domain experts, the average inter-annotator agreement rate on annotated spans was only 21.7 % Cohan2015MatchingCT."
+  },
+  {
+   "i": 26,
+   "topic": "FactOrFiction",
+   "label": "L1",
+   "why": "值直接陈述",
+   "sentence": "This represents a substantial improvement over the BioMedSumm citation contextualization dataset, for which the inter-annotator agreement in selection rationale sentences is 0.27 Fleiss' BioMedSumm ra"
+  },
+  {
+   "i": 27,
+   "topic": "FactOrFiction",
+   "label": "L1",
+   "why": "值直接陈述",
+   "sentence": "To study this task, we construct , a dataset of 1.4K expert-written scientific claims paired with evidence-containing abstracts annotated with labels and rationales."
+  },
+  {
+   "i": 28,
+   "topic": "FactOrFiction",
+   "label": "L1",
+   "why": "值直接陈述",
+   "sentence": "& Evidence: & Strong associations were found between bariatric surgery and the resolution of T2DM,   & & with a HR of 9.29 (95 % CI 6.84-12.62)..."
+  }
+ ],
+ "dist": {
+  "L3": 4,
+  "NOISE": 9,
+  "L1": 13,
+  "L2": 2
+ },
+ "valid": 19,
+ "n_l3": 4,
+ "base_rate": 0.2105,
+ "ci95": [
+  0.0851,
+  0.4333
+ ],
+ "annotator": "single (author), no second coder, no kappa",
+ "corpus": "5 arXiv papers, source fetched via arxiv.org/e-print"
+}

@@ -1,0 +1,84 @@
+[
+  {
+    "number": 1,
+    "sentence": "Fixing that and registering what the generator prints leaves 5690 tokens with 143 untraced (4.50 %), of which 23 (16.1 %) are computed values with no source.",
+    "status": "not_found",
+    "items": [
+      {
+        "kind": "figure",
+        "text": "5690",
+        "status": "found",
+        "source": "source_min.txt",
+        "page": null,
+        "source_sentence": "derived.untraced_tokens = 5690 derived.untraced_count = 143 derived.untraced_pct = 2.51 derived.computed_values = 23 derived.computed_pct = 16.1",
+        "matched_terms": [
+          "tokens",
+          "untrac",
+          "comput",
+          "values"
+        ],
+        "figure_only": false,
+        "message": ""
+      },
+      {
+        "kind": "figure",
+        "text": "143",
+        "status": "found",
+        "source": "source_min.txt",
+        "page": null,
+        "source_sentence": "derived.untraced_tokens = 5690 derived.untraced_count = 143 derived.untraced_pct = 2.51 derived.computed_values = 23 derived.computed_pct = 16.1",
+        "matched_terms": [
+          "tokens",
+          "untrac",
+          "comput",
+          "values"
+        ],
+        "figure_only": false,
+        "message": ""
+      },
+      {
+        "kind": "figure",
+        "text": "4.50%",
+        "status": "not_found",
+        "source": null,
+        "page": null,
+        "source_sentence": null,
+        "matched_terms": [],
+        "figure_only": false,
+        "message": "4.50% is not stated beside these words in any source; source_min.txt states 2.51 there"
+      },
+      {
+        "kind": "figure",
+        "text": "23",
+        "status": "found",
+        "source": "source_min.txt",
+        "page": null,
+        "source_sentence": "derived.untraced_tokens = 5690 derived.untraced_count = 143 derived.untraced_pct = 2.51 derived.computed_values = 23 derived.computed_pct = 16.1",
+        "matched_terms": [
+          "tokens",
+          "untrac",
+          "comput",
+          "values"
+        ],
+        "figure_only": false,
+        "message": ""
+      },
+      {
+        "kind": "figure",
+        "text": "16.1%",
+        "status": "found",
+        "source": "source_min.txt",
+        "page": null,
+        "source_sentence": "derived.untraced_tokens = 5690 derived.untraced_count = 143 derived.untraced_pct = 2.51 derived.computed_values = 23 derived.computed_pct = 16.1",
+        "matched_terms": [
+          "tokens",
+          "untrac",
+          "comput",
+          "values"
+        ],
+        "figure_only": false,
+        "message": ""
+      }
+    ]
+  }
+]

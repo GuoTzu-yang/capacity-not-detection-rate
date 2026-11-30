@@ -1,0 +1,100 @@
+{
+ "total": 864,
+ "resolvable": 769,
+ "virtual": 73,
+ "failed": 22,
+ "mismatch": 0,
+ "fail_kinds": {
+  "no-file": 22
+ },
+ "fail_detail": [
+  [
+   "audit.agreement",
+   "no-file:audit"
+  ],
+  [
+   "audit.n_sample",
+   "no-file:audit"
+  ],
+  [
+   "audit.d_auto",
+   "no-file:audit"
+  ],
+  [
+   "audit.d_excused",
+   "no-file:audit"
+  ],
+  [
+   "audit.n_untraced",
+   "no-file:audit"
+  ],
+  [
+   "audit.agree_count",
+   "no-file:audit"
+  ],
+  [
+   "meta.timing_total",
+   "no-file:meta"
+  ],
+  [
+   "meta.step_1",
+   "no-file:meta"
+  ],
+  [
+   "meta.step_2",
+   "no-file:meta"
+  ],
+  [
+   "meta.step_3",
+   "no-file:meta"
+  ],
+  [
+   "meta.step_4",
+   "no-file:meta"
+  ],
+  [
+   "meta.step_5",
+   "no-file:meta"
+  ],
+  [
+   "meta.step_6",
+   "no-file:meta"
+  ],
+  [
+   "meta.step_7",
+   "no-file:meta"
+  ],
+  [
+   "meta.step_8",
+   "no-file:meta"
+  ],
+  [
+   "meta.step_9",
+   "no-file:meta"
+  ],
+  [
+   "context.paper_tokens",
+   "no-file:context"
+  ],
+  [
+   "context.n_distinct_all",
+   "no-file:context"
+  ],
+  [
+   "context.max_load",
+   "no-file:context"
+  ],
+  [
+   "context.median_load",
+   "no-file:context"
+  ],
+  [
+   "context.n_sections_with_numbers",
+   "no-file:context"
+  ],
+  [
+   "context.max_load_pct",
+   "no-file:context"
+  ]
+ ]
+}

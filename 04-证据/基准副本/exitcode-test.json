@@ -1,0 +1,51 @@
+[
+ {
+  "case": "1g",
+  "rc": 0,
+  "n_notfound": 0,
+  "last": "Wrote C:\\Users\\21246\\Documents\\deepseek-harness\\default-workspace\\model1-arch\\out\\controll",
+  "n_sent": 1
+ },
+ {
+  "case": "1b",
+  "rc": 2,
+  "n_notfound": 1,
+  "last": "Wrote C:\\Users\\21246\\Documents\\deepseek-harness\\default-workspace\\model1-arch\\out\\controll",
+  "n_sent": 1
+ },
+ {
+  "case": "2_gb",
+  "rc": 2,
+  "n_notfound": 1,
+  "last": "Wrote C:\\Users\\21246\\Documents\\deepseek-harness\\default-workspace\\model1-arch\\out\\controll",
+  "n_sent": 2
+ },
+ {
+  "case": "2_bg",
+  "rc": 2,
+  "n_notfound": 1,
+  "last": "Wrote C:\\Users\\21246\\Documents\\deepseek-harness\\default-workspace\\model1-arch\\out\\controll",
+  "n_sent": 2
+ },
+ {
+  "case": "3_gbb",
+  "rc": 2,
+  "n_notfound": 2,
+  "last": "Wrote C:\\Users\\21246\\Documents\\deepseek-harness\\default-workspace\\model1-arch\\out\\controll",
+  "n_sent": 3
+ },
+ {
+  "case": "3_bbb",
+  "rc": 2,
+  "n_notfound": 3,
+  "last": "Wrote C:\\Users\\21246\\Documents\\deepseek-harness\\default-workspace\\model1-arch\\out\\controll",
+  "n_sent": 3
+ },
+ {
+  "case": "4_gbbb",
+  "rc": 2,
+  "n_notfound": 3,
+  "last": "Wrote C:\\Users\\21246\\Documents\\deepseek-harness\\default-workspace\\model1-arch\\out\\controll",
+  "n_sent": 4
+ }
+]

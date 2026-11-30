@@ -1,0 +1,315 @@
+TITLE: Keywords(large language model empirical evaluation) Journal or book title(Journal of Systems and Software) Year(2024-2026) - Search | ScienceDirect.com
+URL: https://www.sciencedirect.com/search?pub=Journal%20of%20Systems%20and%20Software&qs=large%20language%20model%20empirical%20evaluation&date=2024-2026
+LEN: 7945
+
+Skip to main content
+Skip to results
+LeapSpace
+Journals & Books
+Quick search form field
+Find articles with these terms
+When autosuggest results are available use up and down arrows to review and enter to select.
+Search form fields
+In this journal or book title
+When autosuggest results are available use up and down arrows to review and enter to select.
+Year(s)
+Author(s)
+Author affiliation
+Volume(s)
+Issue(s)
+Page(s)
+Title, abstract or author-specified keywords
+Title
+References
+ISSN or ISBN
+Journal or book title: Journal of Systems and Software
+Year: 2024-2026
+Advanced search
+Skip to results
+531 results
+Set search alert
+Refine by:
+Subscribed journals
+Years
+Range
+Individual
+Start Year
+-
+End Year
+Article type
+Review articles (27)
+Research articles (499)
+Editorials (5)
+Access type
+Open access & Open archive (245)
+Try our AI features
+New
+LeapSpace
+
+Get responses and research reports about "large language model empirical evaluation" from relevant research across ScienceDirect and Scopus.
+
+Ask LeapSpace
+Download selected articles
+Export
+sorted by relevance | date
+1
+Research articleOpen access
+Assessing small language models for code generation: An empirical study with benchmarks
+Journal of Systems and SoftwareJune 2026
+Md Mahade HasanMuhammad WaseemPekka Abrahamsson
+View PDF
+Abstract
+Extracts
+Figures
+Export
+2
+Research articleFull text access
+An empirical study on low-code programming using traditional vs large language model support
+Journal of Systems and SoftwareApril 2026
+Yongkun LiuJiachi ChenZibin Zheng
+View PDF
+Abstract
+Extracts
+Figures
+Export
+3
+Research articleFull text access
+Can large language models identify and refactor code clones? An empirical study
+Journal of Systems and SoftwareApril 2026
+Xing QianEman Abdullah AlOmar
+View PDF
+Abstract
+Extracts
+Figures
+Export
+4
+Research articleFull text access
+A metamorphic testing perspective on knowledge distillation for language models of code: Does the student deeply mimic the teacher?
+Journal of Systems and SoftwareOctober 2026
+Md. Abdul AwalMrigank RochanChanchal K. Roy
+View PDF
+Abstract
+Extracts
+Figures
+Export
+5
+Research articleOpen access
+Automatic translation of natural language requirements into CTL specifications using Large Language Models: A multi-approach evaluation
+Journal of Systems and SoftwareOctober 2026
+Rim ZrelliHenrique Amaral MissonGabriela Nicolescu
+View PDF
+Abstract
+Extracts
+Figures
+Export
+6
+Research articleFull text access
+Exploring the potential and limitations of large language models for novice program fault localization
+Journal of Systems and SoftwareApril 2026
+Hexiang XuHengyuan LiuYong Liu
+View PDF
+Abstract
+Extracts
+Figures
+Export
+7
+Research articleOpen access
+MLOps pipeline generation for reinforcement learning: A low-code approach using large language models
+Journal of Systems and SoftwareMay 2026
+Stephen John WarnettEvangelos NtentosUwe Zdun
+View PDF
+Abstract
+Extracts
+Figures
+Export
+8
+Research articleOpen access
+Specification-driven code translation powered by Large Language Models: How far are we?
+Journal of Systems and SoftwareNovember 2026
+Soumit Kanti SahaFazle RabbiJinqiu Yang
+View PDF
+Abstract
+Extracts
+Figures
+Export
+9
+Research articleFull text access
+An empirical study on bugs in TypeScript programming language
+Journal of Systems and SoftwareAugust 2025
+Ziyuan WangYun FangNannan Wang
+View PDF
+Abstract
+Extracts
+Figures
+Export
+10
+Research articleFull text access
+From reactive to predictive: A pattern-Aware framework for kubernetes autoscaling with large language model integration
+Journal of Systems and SoftwareJuly 2026
+Canberk DumanSüleyman Eken
+View PDF
+Abstract
+Extracts
+Figures
+Export
+11
+Research articleOpen access
+Exploring the integration of large language models in industrial test maintenance processes
+Journal of Systems and SoftwareDecember 2026
+Jingxiong LiuLudvig LemnerJoakim Wennerberg
+View PDF
+Abstract
+Graphical Abstract
+Extracts
+Figures
+Export
+12
+Research articleOpen access
+Analyzing the dependability of Large Language Models for code clone generation
+Journal of Systems and SoftwareDecember 2025
+Azeeza EagalKathryn T. StoleeJohn-Paul Ore
+View PDF
+Abstract
+Extracts
+Figures
+Export
+13
+Research articleFull text access
+Impact of code context and prompting strategies on automated unit test generation with modern general-purpose large language models
+Journal of Systems and SoftwareJuly 2026
+Jakub WalczakPiotr TomalakArtur Laskowski
+View PDF
+Abstract
+Extracts
+Export
+14
+Research articleFull text access
+On the effectiveness of large language models for query expansion in code search
+Journal of Systems and SoftwareDecember 2025
+Xiangzheng LiuJianxun LiuYiming Yin
+View PDF
+Abstract
+Extracts
+Figures
+Export
+15
+Research articleFull text access
+SysLLMatic: Large language models are software system optimizers
+Journal of Systems and SoftwareOctober 2026
+Huiyun PengArjun GupteJames C. Davis
+View PDF
+Abstract
+Extracts
+Figures
+Export
+16
+Research articleFull text access
+The fire tries gold: Evaluating pre-trained language models for multi-label vulnerability detection in ethereum smart contracts
+Journal of Systems and SoftwareJanuary 2026
+Trung Kien LuuDoan Minh TrungVan-Hau Pham
+View PDF
+Abstract
+Extracts
+Figures
+Export
+17
+Research articleFull text access
+Sóley: Automated detection of logic vulnerabilities in Ethereum smart contracts using large language models
+Journal of Systems and SoftwareAugust 2025
+Majd SoudWaltteri NuutinenGrischa Liebel
+View PDF
+Abstract
+Extracts
+Figures
+Export
+18
+Research articleFull text access
+BPHM: A large language model-enabled bio-inspired prognostics and health management framework for autonomous reliability assurance in cloud-edge systems
+Journal of Systems and SoftwareNovember 2026
+Sa MengZhihan XiongLiang Luo
+View PDF
+Abstract
+Extracts
+Figures
+Export
+19
+Research articleFull text access
+What developers ask about openai APIs: An empirical study on stack overflow
+Journal of Systems and SoftwareAugust 2026
+Xiang ChenJibin WangZhanqi Cui
+View PDF
+Abstract
+Extracts
+Figures
+Export
+20
+Research articleFull text access
+Can federated fine-tuning improve LLM-based code summarization? An empirical investigation on open-source repositories
+Journal of Systems and SoftwareNovember 2026
+Jahnavi KumarMokshith Reddy TanguturiSridhar Chimalakonda
+View PDF
+Abstract
+Extracts
+Figures
+Export
+21
+Research articleFull text access
+Enhancing large language models for text-to-testcase generation
+Journal of Systems and SoftwareDecember 2025
+Saranya AlagarsamyChakkrit TantithamthavornAldeida Aleti
+View PDF
+Abstract
+Extracts
+Figures
+Export
+22
+Research articleOpen access
+LMAT: An adaptive tracing approach based on efficient system behavior analysis using language models
+Journal of Systems and SoftwareAugust 2026
+Kasra DarvishiMorteza NoferestiNaser Ezzati-Jivan
+View PDF
+Abstract
+Extracts
+Figures
+Export
+23
+Research articleFull text access
+Improving the ability of pre-trained language model by imparting large language model’s experience
+Journal of Systems and SoftwareApril 2026
+Xin YinChao NiXiaohu Yang
+View PDF
+Abstract
+Extracts
+Figures
+Export
+24
+Research articleFull text access
+Correctness assessment of code generated by Large Language Models using internal representations
+Journal of Systems and SoftwareDecember 2025
+Tuan-Dung BuiThanh Trong VuHieu Dinh Vo
+View PDF
+Abstract
+Extracts
+Figures
+Export
+25
+Review articleFull text access
+Software refactoring research with large language models: A systematic literature review
+Journal of Systems and SoftwareMay 2026
+Sofia MartinezLuo XuEman Abdullah Alomar
+View PDF
+Abstract
+Extracts
+Figures
+Export
+2550100
+Page 1 of 22
+next
+About ScienceDirect
+Remote access
+Contact and support
+Terms and conditions
+Privacy policy
+Cookie settings
+
+All content on this site: Copyright © 2026 Elsevier B.V., its licensors, and contributors. All rights are reserved, including those for text and data mining, AI training, and similar technologies. For all open access content, the relevant licensing terms apply.

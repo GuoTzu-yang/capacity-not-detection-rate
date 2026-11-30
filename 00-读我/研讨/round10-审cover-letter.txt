@@ -1,0 +1,24 @@
+这是一篇要投 Journal of Systems and Software 的论文的 cover letter 正文。作者母语不是英语。
+
+请只做两件事，不要写整篇改写稿：
+1. 挑出**会让编辑犹豫或皱眉**的句子（不是语法错，是「读起来不像本领域资深作者写的」），最多 5 句，每句给出问题类型 + 一句修改。
+2. 指出**有没有一句在事实上过度承诺**（因为审稿人可能拿它反过来打）。
+
+不要列优点，不要评价结构。
+
+---
+Dear Editor-in-Chief,
+
+Please consider the enclosed manuscript, "A Gate That Absorbs: Why Aggregate-Threshold Self-Checks Fail as Rates and Only Make Sense as Capacities", for publication in the Journal of Systems and Software as a research article.
+
+Automated numerical self-checks in report-generation pipelines typically aggregate to a single pass ratio — for example, a report passes if the fraction of traceable numbers is at least 0.9. Such checks are evaluated, when they are evaluated at all, by their miss rate. We show that miss rate is the wrong estimand for this class of gate.
+
+The reason is algebraic. A single injected defect can raise the untraced count by at most one, while the gate's verdict only flips once the untraced count exceeds (1−τ)·N. Therefore any single-item detection rate is identically zero for a gate of this form — not empirically low, but mathematically unable to be nonzero. We confirm this on 250 valid injections: the "escaped" coordinate is 0.000 with a bootstrap interval of [0.000, 0.000] over 2,000 resamples, i.e. an algebraic consequence rather than a measurement.
+
+What carries information instead is a capacity: the number of same-class defects a document can still absorb before the verdict flips. We derive this capacity in closed form from the gate's own criteria, k_need = floor(N(1-tau)) + 1 - base_unt, and validate it on all 30 documents in our corpus — 12 measured by bisection (residual exactly 0 on every one), and the remaining 18 obtained analytically as non-positive values, i.e. documents that were already past the tolerance before any defect was injected.
+
+We read the journal's scope as requiring that all articles should provide evidence to support their claims, e.g. through empirical studies, simulation, formal proofs or other types of validation. Our contribution is deliberately of that kind rather than a framework proposal: empirical (612 valid defect injections across 30 external documents, with per-document cluster bootstrap and equal-size label permutation tests), formal (the capacity expression above, plus a demonstration that two algebraically identical formulations of the absorption capacity diverge by one under IEEE-754 and that the divergence is already frozen into a persisted field in the artifact we audited), and actionable (a threshold-calibration table: to guarantee every passing document retains capacity >= 5, tau must not exceed 0.85 in this corpus; at the currently common 0.90, documents close to the threshold are left with capacity 1-2).
+
+We state this in the manuscript and repeat it here, because it is the most likely source of misunderstanding: our escape proportion is internal to our injection protocol and does not extrapolate to real-world defect distributions. We quantify that limitation rather than merely conceding it — the injected and real arms are separable on three measured factors (defect form TV 0.244, pool distance TV 0.329, table position TV 0.117; permutation p = 0.0010 for each). The paper therefore reports a robustness characterisation, not an effectiveness claim.
+
+Every number in the three main tables is produced by a named script in the accompanying artifact; a single PowerShell loop regenerates all of them. The artifact also records two negative results and one defect in our own measurement code that we found and fixed, on the view that a measurement paper's credibility rests on what it reports against itself.

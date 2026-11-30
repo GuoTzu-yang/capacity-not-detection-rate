@@ -1,0 +1,44 @@
+[
+  {
+    "number": 1,
+    "sentence": "We found 143 untraced values.",
+    "status": "found",
+    "items": [
+      {
+        "kind": "figure",
+        "text": "143",
+        "status": "found",
+        "source": "source_min.txt",
+        "page": null,
+        "source_sentence": "derived.untraced_tokens = 5690 derived.untraced_count = 143 derived.untraced_pct = 2.51 derived.computed_values = 23 derived.computed_pct = 16.1",
+        "matched_terms": [
+          "untrac",
+          "values"
+        ],
+        "figure_only": false,
+        "message": ""
+      }
+    ]
+  },
+  {
+    "number": 2,
+    "sentence": "We found 143 untraced values.",
+    "status": "found",
+    "items": [
+      {
+        "kind": "figure",
+        "text": "143",
+        "status": "found",
+        "source": "source_min.txt",
+        "page": null,
+        "source_sentence": "derived.untraced_tokens = 5690 derived.untraced_count = 143 derived.untraced_pct = 2.51 derived.computed_values = 23 derived.computed_pct = 16.1",
+        "matched_terms": [
+          "untrac",
+          "values"
+        ],
+        "figure_only": false,
+        "message": ""
+      }
+    ]
+  }
+]

@@ -1,0 +1,51 @@
+{
+ "C0_base": {
+  "tag": "C0_base",
+  "status": "found",
+  "figures": 5,
+  "found": 5,
+  "sentence": "Fixing that and registering what the generator prints leaves 5690 tokens with 143 untraced"
+ },
+ "M1_arithmetic": {
+  "tag": "M1_arithmetic",
+  "status": "not_found",
+  "figures": 5,
+  "found": 4,
+  "sentence": "Fixing that and registering what the generator prints leaves 5690 tokens with 143 untraced"
+ },
+ "M2_unit": {
+  "tag": "M2_unit",
+  "status": "found",
+  "figures": 5,
+  "found": 5,
+  "sentence": "Fixing that and registering what the generator prints leaves 5690 tokens with 143 untraced"
+ },
+ "M3_population": {
+  "tag": "M3_population",
+  "status": "found",
+  "figures": 5,
+  "found": 5,
+  "sentence": "Fixing that and registering what the generator prints leaves 5690 tokens with 143 untraced"
+ },
+ "M4_stale": {
+  "tag": "M4_stale",
+  "status": "found",
+  "figures": 5,
+  "found": 5,
+  "sentence": "Fixing that and registering what the generator prints leaves 5690 tokens with 143 untraced"
+ },
+ "M5_fabricated": {
+  "tag": "M5_fabricated",
+  "status": "found",
+  "figures": 5,
+  "found": 5,
+  "sentence": "Fixing that and registering what the generator prints leaves 5690 tokens with 143 untraced"
+ },
+ "C1_absent": {
+  "tag": "C1_absent",
+  "status": "not_found",
+  "figures": 5,
+  "found": 4,
+  "sentence": "Fixing that and registering what the generator prints leaves 5690 tokens with 1430 untrace"
+ }
+}

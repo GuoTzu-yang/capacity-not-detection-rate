@@ -1,0 +1,2586 @@
+[
+ {
+  "path": ".github/workflows/release.yml",
+  "size": 2357
+ },
+ {
+  "path": ".github/workflows/validate.yml",
+  "size": 842
+ },
+ {
+  "path": "assets/social-preview.png",
+  "size": 45565
+ },
+ {
+  "path": "demo/03_nhanes_obesity/qc/_pipeline_log.md",
+  "size": 3389
+ },
+ {
+  "path": "demo/03_nhanes_obesity/qc/reporting_checklist.md",
+  "size": 3544
+ },
+ {
+  "path": "demo/03_nhanes_obesity/qc/self_review.md",
+  "size": 4312
+ },
+ {
+  "path": "demo/03_nhanes_obesity/presentation/presentation.pptx",
+  "size": 326436
+ },
+ {
+  "path": "demo/03_nhanes_obesity/manuscript/manuscript.md",
+  "size": 15419
+ },
+ {
+  "path": "demo/03_nhanes_obesity/manuscript/manuscript_final.docx",
+  "size": 16636
+ },
+ {
+  "path": "demo/03_nhanes_obesity/manuscript/title_page.md",
+  "size": 1573
+ },
+ {
+  "path": "demo/03_nhanes_obesity/data/nhanes_2017_2018.csv",
+  "size": 709758
+ },
+ {
+  "path": "demo/03_nhanes_obesity/analysis/figures/_figure_manifest.md",
+  "size": 632
+ },
+ {
+  "path": "demo/03_nhanes_obesity/analysis/figures/hba1c_distribution.pdf",
+  "size": 21135
+ },
+ {
+  "path": "demo/03_nhanes_obesity/analysis/figures/hba1c_distribution.png",
+  "size": 97098
+ },
+ {
+  "path": "demo/03_nhanes_obesity/analysis/figures/or_forest_plot.pdf",
+  "size": 19973
+ },
+ {
+  "path": "demo/03_nhanes_obesity/analysis/figures/or_forest_plot.png",
+  "size": 127595
+ },
+ {
+  "path": "demo/03_nhanes_obesity/analysis/figures/prevalence_by_age_bmi.pdf",
+  "size": 18210
+ },
+ {
+  "path": "demo/03_nhanes_obesity/analysis/figures/prevalence_by_age_bmi.png",
+  "size": 85772
+ },
+ {
+  "path": "demo/03_nhanes_obesity/analysis/figures/prevalence_by_bmi.pdf",
+  "size": 19503
+ },
+ {
+  "path": "demo/03_nhanes_obesity/analysis/figures/prevalence_by_bmi.png",
+  "size": 81520
+ },
+ {
+  "path": "demo/03_nhanes_obesity/analysis/figures/strobe_flow.d2",
+  "size": 1526
+ },
+ {
+  "path": "demo/03_nhanes_obesity/analysis/figures/strobe_flow.png",
+  "size": 264815
+ },
+ {
+  "path": "demo/03_nhanes_obesity/analysis/figures/strobe_flow.svg",
+  "size": 48574
+ },
+ {
+  "path": "demo/03_nhanes_obesity/analysis/tables/prevalence_by_bmi.csv",
+  "size": 233
+ },
+ {
+  "path": "demo/03_nhanes_obesity/analysis/tables/regression_results.csv",
+  "size": 490
+ },
+ {
+  "path": "demo/03_nhanes_obesity/analysis/tables/table1.csv",
+  "size": 1151
+ },
+ {
+  "path": "demo/03_nhanes_obesity/analysis/_analysis_outputs.md",
+  "size": 976
+ },
+ {
+  "path": "demo/03_nhanes_obesity/analysis/analyze.py",
+  "size": 18017
+ },
+ {
+  "path": "demo/03_nhanes_obesity/analysis/create_pptx.py",
+  "size": 21059
+ },
+ {
+  "path": "demo/02_metafor_bcg/qc/_pipeline_log.md",
+  "size": 3639
+ },
+ {
+  "path": "demo/02_metafor_bcg/qc/reporting_checklist.md",
+  "size": 3655
+ },
+ {
+  "path": "demo/02_metafor_bcg/qc/self_review.md",
+  "size": 4544
+ },
+ {
+  "path": "demo/02_metafor_bcg/presentation/presentation.pptx",
+  "size": 673548
+ },
+ {
+  "path": "demo/02_metafor_bcg/manuscript/manuscript.md",
+  "size": 15888
+ },
+ {
+  "path": "demo/02_metafor_bcg/manuscript/manuscript_final.docx",
+  "size": 17153
+ },
+ {
+  "path": "demo/02_metafor_bcg/manuscript/title_page.md",
+  "size": 1252
+ },
+ {
+  "path": "demo/02_metafor_bcg/data/bcg_raw.csv",
+  "size": 783
+ },
+ {
+  "path": "demo/02_metafor_bcg/analysis/figures/_figure_manifest.md",
+  "size": 574
+ },
+ {
+  "path": "demo/02_metafor_bcg/analysis/figures/bubble_plot.pdf",
+  "size": 48636
+ },
+ {
+  "path": "demo/02_metafor_bcg/analysis/figures/bubble_plot.png",
+  "size": 275712
+ },
+ {
+  "path": "demo/02_metafor_bcg/analysis/figures/forest_plot.pdf",
+  "size": 5741
+ },
+ {
+  "path": "demo/02_metafor_bcg/analysis/figures/forest_plot.png",
+  "size": 360353
+ },
+ {
+  "path": "demo/02_metafor_bcg/analysis/figures/funnel_plot.pdf",
+  "size": 20880
+ },
+ {
+  "path": "demo/02_metafor_bcg/analysis/figures/funnel_plot.png",
+  "size": 177507
+ },
+ {
+  "path": "demo/02_metafor_bcg/analysis/figures/funnel_trimfill.pdf",
+  "size": 20964
+ },
+ {
+  "path": "demo/02_metafor_bcg/analysis/figures/funnel_trimfill.png",
+  "size": 176054
+ },
+ {
+  "path": "demo/02_metafor_bcg/analysis/figures/prisma_flow.d2",
+  "size": 2135
+ },
+ {
+  "path": "demo/02_metafor_bcg/analysis/figures/prisma_flow.png",
+  "size": 353904
+ },
+ {
+  "path": "demo/02_metafor_bcg/analysis/figures/prisma_flow.svg",
+  "size": 49564
+ },
+ {
+  "path": "demo/02_metafor_bcg/analysis/tables/leave_one_out.csv",
+  "size": 653
+ },
+ {
+  "path": "demo/02_metafor_bcg/analysis/tables/metaregression_table.csv",
+  "size": 127
+ },
+ {
+  "path": "demo/02_metafor_bcg/analysis/tables/study_results.csv",
+  "size": 854
+ },
+ {
+  "path": "demo/02_metafor_bcg/analysis/tables/summary_table.csv",
+  "size": 319
+ },
+ {
+  "path": "demo/02_metafor_bcg/analysis/_analysis_outputs.md",
+  "size": 1056
+ },
+ {
+  "path": "demo/02_metafor_bcg/analysis/analyze.R",
+  "size": 11723
+ },
+ {
+  "path": "demo/02_metafor_bcg/analysis/create_pptx.py",
+  "size": 23288
+ },
+ {
+  "path": "demo/01_wisconsin_bc/submission/radiology_ai/checklist.md",
+  "size": 1086
+ },
+ {
+  "path": "demo/01_wisconsin_bc/submission/radiology_ai/cover_letter.md",
+  "size": 2302
+ },
+ {
+  "path": "demo/01_wisconsin_bc/qc/_pipeline_log.md",
+  "size": 2780
+ },
+ {
+  "path": "demo/01_wisconsin_bc/qc/reporting_checklist.md",
+  "size": 3931
+ },
+ {
+  "path": "demo/01_wisconsin_bc/qc/self_review.md",
+  "size": 10800
+ },
+ {
+  "path": "demo/01_wisconsin_bc/presentation/presentation.pptx",
+  "size": 171938
+ },
+ {
+  "path": "demo/01_wisconsin_bc/manuscript/manuscript.md",
+  "size": 16763
+ },
+ {
+  "path": "demo/01_wisconsin_bc/manuscript/manuscript_final.docx",
+  "size": 343050
+ },
+ {
+  "path": "demo/01_wisconsin_bc/manuscript/title_page.md",
+  "size": 1442
+ },
+ {
+  "path": "demo/01_wisconsin_bc/data/breast_cancer_clinical.csv",
+  "size": 140268
+ },
+ {
+  "path": "demo/01_wisconsin_bc/analysis/figures/_figure_manifest.md",
+  "size": 936
+ },
+ {
+  "path": "demo/01_wisconsin_bc/analysis/figures/confusion_matrices.pdf",
+  "size": 24642
+ },
+ {
+  "path": "demo/01_wisconsin_bc/analysis/figures/confusion_matrices.png",
+  "size": 71946
+ },
+ {
+  "path": "demo/01_wisconsin_bc/analysis/figures/roc_curve.pdf",
+  "size": 26384
+ },
+ {
+  "path": "demo/01_wisconsin_bc/analysis/figures/roc_curve.png",
+  "size": 118385
+ },
+ {
+  "path": "demo/01_wisconsin_bc/analysis/figures/stard_flow.d2",
+  "size": 1903
+ },
+ {
+  "path": "demo/01_wisconsin_bc/analysis/figures/stard_flow.png",
+  "size": 218892
+ },
+ {
+  "path": "demo/01_wisconsin_bc/analysis/figures/stard_flow.svg",
+  "size": 21059
+ },
+ {
+  "path": "demo/01_wisconsin_bc/analysis/tables/diagnostic_accuracy.csv",
+  "size": 269
+ },
+ {
+  "path": "demo/01_wisconsin_bc/analysis/tables/predictions.csv",
+  "size": 7232
+ },
+ {
+  "path": "demo/01_wisconsin_bc/analysis/tables/table1_demographics.csv",
+  "size": 159
+ },
+ {
+  "path": "demo/01_wisconsin_bc/analysis/_analysis_outputs.md",
+  "size": 694
+ },
+ {
+  "path": "demo/01_wisconsin_bc/analysis/analyze.py",
+  "size": 10334
+ },
+ {
+  "path": "demo/01_wisconsin_bc/analysis/create_pptx.py",
+  "size": 28444
+ },
+ {
+  "path": "docs/setup/common-issues.md",
+  "size": 5384
+ },
+ {
+  "path": "docs/setup/mac.md",
+  "size": 4048
+ },
+ {
+  "path": "docs/setup/mcp-setup.md",
+  "size": 3126
+ },
+ {
+  "path": "docs/setup/README.md",
+  "size": 3315
+ },
+ {
+  "path": "docs/setup/windows.md",
+  "size": 4310
+ },
+ {
+  "path": "docs/anthropic_devrel_pitch.md",
+  "size": 5060
+ },
+ {
+  "path": "docs/artifact_contract.md",
+  "size": 7792
+ },
+ {
+  "path": "docs/awesome_submission.md",
+  "size": 7279
+ },
+ {
+  "path": "docs/classroom_distribution_plan.md",
+  "size": 4788
+ },
+ {
+  "path": "docs/classroom_materials.md",
+  "size": 5895
+ },
+ {
+  "path": "docs/openclaw_issue_draft.md",
+  "size": 2887
+ },
+ {
+  "path": "docs/phase1c_scope.md",
+  "size": 4785
+ },
+ {
+  "path": "docs/rule-application-map.md",
+  "size": 5082
+ },
+ {
+  "path": "docs/SKILL_TEMPLATE.md",
+  "size": 5694
+ },
+ {
+  "path": "docs/skill_yml_schema_v2.md",
+  "size": 6930
+ },
+ {
+  "path": "docs/ssot_schema_v1.md",
+  "size": 9501
+ },
+ {
+  "path": "docs/zotero_policy.md",
+  "size": 3996
+ },
+ {
+  "path": "installers/install.py",
+  "size": 5516
+ },
+ {
+  "path": "installers/install-macos.command",
+  "size": 455
+ },
+ {
+  "path": "installers/install-windows.cmd",
+  "size": 438
+ },
+ {
+  "path": "installers/install-windows.ps1",
+  "size": 554
+ },
+ {
+  "path": "INTAKE/from_CK07_session_2026-05-20_to_21.md",
+  "size": 13981
+ },
+ {
+  "path": "scripts/build_classroom_release.py",
+  "size": 3308
+ },
+ {
+  "path": "scripts/extraction_consensus_log_init.py",
+  "size": 3283
+ },
+ {
+  "path": "scripts/init_project.py",
+  "size": 10123
+ },
+ {
+  "path": "scripts/migrate_project_to_ssot.py",
+  "size": 6962
+ },
+ {
+  "path": "scripts/prisma_5way_consistency.py",
+  "size": 6583
+ },
+ {
+  "path": "scripts/tag_cleanup_gate.sh",
+  "size": 2404
+ },
+ {
+  "path": "scripts/validate_project_contract.py",
+  "size": 9477
+ },
+ {
+  "path": "scripts/validate_skill_contracts.py",
+  "size": 6927
+ },
+ {
+  "path": "scripts/validate_skills.sh",
+  "size": 17336
+ },
+ {
+  "path": "scripts/verify_package_integrity.py",
+  "size": 5940
+ },
+ {
+  "path": "skills/write-protocol/references/ethics_checklist.md",
+  "size": 5955
+ },
+ {
+  "path": "skills/write-protocol/references/protocol_template.md",
+  "size": 10411
+ },
+ {
+  "path": "skills/write-protocol/SKILL.md",
+  "size": 11089
+ },
+ {
+  "path": "skills/write-paper/references/section_templates/methods_statistical.md",
+  "size": 11247
+ },
+ {
+  "path": "skills/write-paper/references/section_guides/discussion.md",
+  "size": 6787
+ },
+ {
+  "path": "skills/write-paper/references/section_guides/introduction.md",
+  "size": 3998
+ },
+ {
+  "path": "skills/write-paper/references/section_guides/methods.md",
+  "size": 6455
+ },
+ {
+  "path": "skills/write-paper/references/section_guides/results.md",
+  "size": 4169
+ },
+ {
+  "path": "skills/write-paper/references/section_guides/step7_1_classical_qc.md",
+  "size": 3493
+ },
+ {
+  "path": "skills/write-paper/references/section_guides/step7_4a_audit_recovery.md",
+  "size": 4324
+ },
+ {
+  "path": "skills/write-paper/references/section_guides/title_abstract.md",
+  "size": 4389
+ },
+ {
+  "path": "skills/write-paper/references/paper_types/ai_validation.md",
+  "size": 11218
+ },
+ {
+  "path": "skills/write-paper/references/paper_types/animal_study.md",
+  "size": 9083
+ },
+ {
+  "path": "skills/write-paper/references/paper_types/case_report.md",
+  "size": 9499
+ },
+ {
+  "path": "skills/write-paper/references/paper_types/cross_national.md",
+  "size": 17100
+ },
+ {
+  "path": "skills/write-paper/references/paper_types/letter.md",
+  "size": 4607
+ },
+ {
+  "path": "skills/write-paper/references/paper_types/meta_analysis.md",
+  "size": 10163
+ },
+ {
+  "path": "skills/write-paper/references/paper_types/nhis_cohort.md",
+  "size": 15302
+ },
+ {
+  "path": "skills/write-paper/references/paper_types/original_article.md",
+  "size": 9670
+ },
+ {
+  "path": "skills/write-paper/references/paper_types/technical_note.md",
+  "size": 5949
+ },
+ {
+  "path": "skills/write-paper/references/journal_profiles/Abdominal_Radiology.md",
+  "size": 5059
+ },
+ {
+  "path": "skills/write-paper/references/journal_profiles/Academic_Radiology.md",
+  "size": 3554
+ },
+ {
+  "path": "skills/write-paper/references/journal_profiles/AJNR.md",
+  "size": 6381
+ },
+ {
+  "path": "skills/write-paper/references/journal_profiles/AJR.md",
+  "size": 5195
+ },
+ {
+  "path": "skills/write-paper/references/journal_profiles/Annals_of_Internal_Medicine.md",
+  "size": 6387
+ },
+ {
+  "path": "skills/write-paper/references/journal_profiles/Artificial_Intelligence_in_Medicine.md",
+  "size": 3492
+ },
+ {
+  "path": "skills/write-paper/references/journal_profiles/British_Journal_of_Radiology.md",
+  "size": 7104
+ },
+ {
+  "path": "skills/write-paper/references/journal_profiles/Chest.md",
+  "size": 16319
+ },
+ {
+  "path": "skills/write-paper/references/journal_profiles/Clinical_and_Molecular_Hepatology.md",
+  "size": 7981
+ },
+ {
+  "path": "skills/write-paper/references/journal_profiles/Clinical_Radiology.md",
+  "size": 5409
+ },
+ {
+  "path": "skills/write-paper/references/journal_profiles/CVIR.md",
+  "size": 6159
+ },
+ {
+  "path": "skills/write-paper/references/journal_profiles/Diabetes_Metabolism_Journal.md",
+  "size": 6978
+ },
+ {
+  "path": "skills/write-paper/references/journal_profiles/Diagnostic_and_Interventional_Radiology.md",
+  "size": 12383
+ },
+ {
+  "path": "skills/write-paper/references/journal_profiles/Endocrinology_and_Metabolism.md",
+  "size": 7164
+ },
+ {
+  "path": "skills/write-paper/references/journal_profiles/European_Journal_of_Preventive_Cardiology.md",
+  "size": 9182
+ },
+ {
+  "path": "skills/write-paper/references/journal_profiles/European_Radiology.md",
+  "size": 6321
+ },
+ {
+  "path": "skills/write-paper/references/journal_profiles/Hepatology_Communications.md",
+  "size": 8234
+ },
+ {
+  "path": "skills/write-paper/references/journal_profiles/Hepatology_International.md",
+  "size": 6435
+ },
+ {
+  "path": "skills/write-paper/references/journal_profiles/IEEE_TMI.md",
+  "size": 7383
+ },
+ {
+  "path": "skills/write-paper/references/journal_profiles/INSI.md",
+  "size": 7234
+ },
+ {
+  "path": "skills/write-paper/references/journal_profiles/Investigative_Radiology.md",
+  "size": 3487
+ },
+ {
+  "path": "skills/write-paper/references/journal_profiles/JACC_Advances.md",
+  "size": 11404
+ },
+ {
+  "path": "skills/write-paper/references/journal_profiles/JACC_Asia.md",
+  "size": 9152
+ },
+ {
+  "path": "skills/write-paper/references/journal_profiles/JACR.md",
+  "size": 3699
+ },
+ {
+  "path": "skills/write-paper/references/journal_profiles/JAMA.md",
+  "size": 8569
+ },
+ {
+  "path": "skills/write-paper/references/journal_profiles/JAMA_Network_Open.md",
+  "size": 8114
+ },
+ {
+  "path": "skills/write-paper/references/journal_profiles/JCSM.md",
+  "size": 13680
+ },
+ {
+  "path": "skills/write-paper/references/journal_profiles/JKMS.md",
+  "size": 8048
+ },
+ {
+  "path": "skills/write-paper/references/journal_profiles/JMIR.md",
+  "size": 3737
+ },
+ {
+  "path": "skills/write-paper/references/journal_profiles/JMIR_Medical_Education.md",
+  "size": 3559
+ },
+ {
+  "path": "skills/write-paper/references/journal_profiles/JNIS.md",
+  "size": 10179
+ },
+ {
+  "path": "skills/write-paper/references/journal_profiles/Journal_of_Clinical_Endocrinology_and_Metabolism.md",
+  "size": 9356
+ },
+ {
+  "path": "skills/write-paper/references/journal_profiles/Journal_of_Stroke.md",
+  "size": 7500
+ },
+ {
+  "path": "skills/write-paper/references/journal_profiles/JVIR.md",
+  "size": 6124
+ },
+ {
+  "path": "skills/write-paper/references/journal_profiles/KJR.md",
+  "size": 10367
+ },
+ {
+  "path": "skills/write-paper/references/journal_profiles/Korean_Circulation_Journal.md",
+  "size": 8558
+ },
+ {
+  "path": "skills/write-paper/references/journal_profiles/Korean_Journal_of_Internal_Medicine.md",
+  "size": 7990
+ },
+ {
+  "path": "skills/write-paper/references/journal_profiles/Lancet_Gastroenterology_and_Hepatology.md",
+  "size": 8917
+ },
+ {
+  "path": "skills/write-paper/references/journal_profiles/Liver_International.md",
+  "size": 8668
+ },
+ {
+  "path": "skills/write-paper/references/journal_profiles/Medical_Image_Analysis.md",
+  "size": 6828
+ },
+ {
+  "path": "skills/write-paper/references/journal_profiles/Nature_Medicine.md",
+  "size": 7921
+ },
+ {
+  "path": "skills/write-paper/references/journal_profiles/NEJM.md",
+  "size": 6655
+ },
+ {
+  "path": "skills/write-paper/references/journal_profiles/Neuroradiology.md",
+  "size": 5732
+ },
+ {
+  "path": "skills/write-paper/references/journal_profiles/npj_Digital_Medicine.md",
+  "size": 3729
+ },
+ {
+  "path": "skills/write-paper/references/journal_profiles/Nutrition_Metabolism_and_Cardiovascular_Diseases.md",
+  "size": 8479
+ },
+ {
+  "path": "skills/write-paper/references/journal_profiles/PLOS_Medicine.md",
+  "size": 8280
+ },
+ {
+  "path": "skills/write-paper/references/journal_profiles/Radiology.md",
+  "size": 7328
+ },
+ {
+  "path": "skills/write-paper/references/journal_profiles/RYAI.md",
+  "size": 5600
+ },
+ {
+  "path": "skills/write-paper/references/journal_profiles/Skeletal_Radiology.md",
+  "size": 4589
+ },
+ {
+  "path": "skills/write-paper/references/journal_profiles/Stroke.md",
+  "size": 8786
+ },
+ {
+  "path": "skills/write-paper/references/journal_profiles/The_BMJ.md",
+  "size": 5946
+ },
+ {
+  "path": "skills/write-paper/references/journal_profiles/The_Lancet.md",
+  "size": 5546
+ },
+ {
+  "path": "skills/write-paper/references/journal_profiles/The_Lancet_Digital_Health.md",
+  "size": 4059
+ },
+ {
+  "path": "skills/write-paper/references/journal_profiles/World_Journal_of_Hepatology.md",
+  "size": 7083
+ },
+ {
+  "path": "skills/write-paper/SKILL.md",
+  "size": 58609
+ },
+ {
+  "path": "skills/write-paper/skill.yml",
+  "size": 1234
+ },
+ {
+  "path": "skills/verify-refs/scripts/verify_cli.sh",
+  "size": 1923
+ },
+ {
+  "path": "skills/verify-refs/scripts/verify_refs.py",
+  "size": 17361
+ },
+ {
+  "path": "skills/verify-refs/references/manual_checkpoint_guide.md",
+  "size": 3727
+ },
+ {
+  "path": "skills/verify-refs/SKILL.md",
+  "size": 5716
+ },
+ {
+  "path": "skills/verify-refs/skill.yml",
+  "size": 1158
+ },
+ {
+  "path": "skills/sync-submission/scripts/author_registry_example.yaml",
+  "size": 1396
+ },
+ {
+  "path": "skills/sync-submission/scripts/blind_sweep.py",
+  "size": 7906
+ },
+ {
+  "path": "skills/sync-submission/scripts/sync_submission.py",
+  "size": 6439
+ },
+ {
+  "path": "skills/sync-submission/SKILL.md",
+  "size": 8587
+ },
+ {
+  "path": "skills/sync-submission/skill.yml",
+  "size": 1052
+ },
+ {
+  "path": "skills/setup-medsci/references/setup-checklist.md",
+  "size": 3802
+ },
+ {
+  "path": "skills/setup-medsci/SKILL.md",
+  "size": 5906
+ },
+ {
+  "path": "skills/self-review/SKILL.md",
+  "size": 34727
+ },
+ {
+  "path": "skills/self-review/skill.yml",
+  "size": 1083
+ },
+ {
+  "path": "skills/search-lit/references/parse_pubmed.py",
+  "size": 8664
+ },
+ {
+  "path": "skills/search-lit/references/pubmed_eutils.sh",
+  "size": 3567
+ },
+ {
+  "path": "skills/search-lit/SKILL.md",
+  "size": 17403
+ },
+ {
+  "path": "skills/search-lit/skill.yml",
+  "size": 1489
+ },
+ {
+  "path": "skills/revise/SKILL.md",
+  "size": 17756
+ },
+ {
+  "path": "skills/revise/skill.yml",
+  "size": 1135
+ },
+ {
+  "path": "skills/replicate-study/references/harmonization_3country.csv",
+  "size": 11226
+ },
+ {
+  "path": "skills/replicate-study/references/harmonization_knhanes_nhanes.csv",
+  "size": 10632
+ },
+ {
+  "path": "skills/replicate-study/references/methodology_extraction_template.md",
+  "size": 3168
+ },
+ {
+  "path": "skills/replicate-study/SKILL.md",
+  "size": 7755
+ },
+ {
+  "path": "skills/render-pdf-doc/scripts/check_deps.sh",
+  "size": 984
+ },
+ {
+  "path": "skills/render-pdf-doc/scripts/infer_colwidths.py",
+  "size": 5003
+ },
+ {
+  "path": "skills/render-pdf-doc/scripts/render_pdf.sh",
+  "size": 2874
+ },
+ {
+  "path": "skills/render-pdf-doc/references/known_pitfalls.md",
+  "size": 2491
+ },
+ {
+  "path": "skills/render-pdf-doc/references/pandoc_korean_cheatsheet.md",
+  "size": 2141
+ },
+ {
+  "path": "skills/render-pdf-doc/templates/anchor-doc.md",
+  "size": 764
+ },
+ {
+  "path": "skills/render-pdf-doc/templates/briefing-handout.md",
+  "size": 710
+ },
+ {
+  "path": "skills/render-pdf-doc/templates/proposal-cover.md",
+  "size": 812
+ },
+ {
+  "path": "skills/render-pdf-doc/templates/reference-table.md",
+  "size": 621
+ },
+ {
+  "path": "skills/render-pdf-doc/SKILL.md",
+  "size": 5850
+ },
+ {
+  "path": "skills/render-pdf-doc/skill.yml",
+  "size": 2390
+ },
+ {
+  "path": "skills/publish-skill/scripts/audit_skill.sh",
+  "size": 10256
+ },
+ {
+  "path": "skills/publish-skill/references/license-compatibility-matrix.md",
+  "size": 4661
+ },
+ {
+  "path": "skills/publish-skill/references/pii-patterns.md",
+  "size": 3430
+ },
+ {
+  "path": "skills/publish-skill/SKILL.md",
+  "size": 13738
+ },
+ {
+  "path": "skills/present-paper/scripts/extract_pdf_figures.py",
+  "size": 9682
+ },
+ {
+  "path": "skills/present-paper/scripts/inject_pronunciation_notes.py",
+  "size": 6053
+ },
+ {
+  "path": "skills/present-paper/scripts/inject_speaker_notes.py",
+  "size": 3990
+ },
+ {
+  "path": "skills/present-paper/scripts/strip_notes_for_sharing.py",
+  "size": 5508
+ },
+ {
+  "path": "skills/present-paper/scripts/trim_caption.py",
+  "size": 9408
+ },
+ {
+  "path": "skills/present-paper/references/critic_rubrics/slide.md",
+  "size": 7514
+ },
+ {
+  "path": "skills/present-paper/references/slide_visual_styles/nature_lancet.md",
+  "size": 7913
+ },
+ {
+  "path": "skills/present-paper/references/generate_pptx_templates.py",
+  "size": 22919
+ },
+ {
+  "path": "skills/present-paper/references/medical_presentation_templates.md",
+  "size": 14924
+ },
+ {
+  "path": "skills/present-paper/references/slide_design_principles.md",
+  "size": 10436
+ },
+ {
+  "path": "skills/present-paper/references/workflow-checklist.md",
+  "size": 3769
+ },
+ {
+  "path": "skills/present-paper/templates/build_pptx_nature_lancet.py",
+  "size": 28271
+ },
+ {
+  "path": "skills/present-paper/SKILL.md",
+  "size": 28899
+ },
+ {
+  "path": "skills/peer-review/references/reviewer_profiles/AJR.md",
+  "size": 1260
+ },
+ {
+  "path": "skills/peer-review/references/reviewer_profiles/EURE.md",
+  "size": 2452
+ },
+ {
+  "path": "skills/peer-review/references/reviewer_profiles/INSI.md",
+  "size": 1471
+ },
+ {
+  "path": "skills/peer-review/references/reviewer_profiles/KJR.md",
+  "size": 2477
+ },
+ {
+  "path": "skills/peer-review/references/reviewer_profiles/README.md",
+  "size": 2149
+ },
+ {
+  "path": "skills/peer-review/references/reviewer_profiles/RYAI.md",
+  "size": 3062
+ },
+ {
+  "path": "skills/peer-review/references/aczel_2021_reviewer2_patterns.md",
+  "size": 6582
+ },
+ {
+  "path": "skills/peer-review/SKILL.md",
+  "size": 10093
+ },
+ {
+  "path": "skills/peer-review/skill.yml",
+  "size": 922
+ },
+ {
+  "path": "skills/orchestrate/references/dialogue_nodes.md",
+  "size": 10975
+ },
+ {
+  "path": "skills/orchestrate/references/report_template.md",
+  "size": 4015
+ },
+ {
+  "path": "skills/orchestrate/SKILL.md",
+  "size": 33797
+ },
+ {
+  "path": "skills/orchestrate/skill.yml",
+  "size": 1051
+ },
+ {
+  "path": "skills/meta-analysis/scripts/screening_reconcile.py",
+  "size": 6044
+ },
+ {
+  "path": "skills/meta-analysis/references/checklists/JBI_Case_Series.md",
+  "size": 2108
+ },
+ {
+  "path": "skills/meta-analysis/references/checklists/NOS.md",
+  "size": 2725
+ },
+ {
+  "path": "skills/meta-analysis/references/checklists/PRISMA_DTA.md",
+  "size": 3705
+ },
+ {
+  "path": "skills/meta-analysis/references/checklists/PROBAST.md",
+  "size": 3184
+ },
+ {
+  "path": "skills/meta-analysis/references/checklists/QUADAS2.md",
+  "size": 2881
+ },
+ {
+  "path": "skills/meta-analysis/references/checklists/RoB2.md",
+  "size": 3871
+ },
+ {
+  "path": "skills/meta-analysis/references/checklists/ROBINS_I.md",
+  "size": 3349
+ },
+ {
+  "path": "skills/meta-analysis/references/ai_pre_screening_template.py",
+  "size": 10062
+ },
+ {
+  "path": "skills/meta-analysis/references/data_integrity_checklist.md",
+  "size": 5324
+ },
+ {
+  "path": "skills/meta-analysis/references/icmje_coi_guide.md",
+  "size": 6043
+ },
+ {
+  "path": "skills/meta-analysis/references/LICENSES.md",
+  "size": 1184
+ },
+ {
+  "path": "skills/meta-analysis/references/phase4_km_composite.md",
+  "size": 2663
+ },
+ {
+  "path": "skills/meta-analysis/references/phase6_statistical_synthesis.md",
+  "size": 5377
+ },
+ {
+  "path": "skills/meta-analysis/references/phase9_circulation.md",
+  "size": 3462
+ },
+ {
+  "path": "skills/meta-analysis/references/phase10_recovery.md",
+  "size": 6145
+ },
+ {
+  "path": "skills/meta-analysis/references/post_submission_release_ops.md",
+  "size": 2603
+ },
+ {
+  "path": "skills/meta-analysis/references/PROSPERO_template.md",
+  "size": 8274
+ },
+ {
+  "path": "skills/meta-analysis/references/r_templates.md",
+  "size": 3416
+ },
+ {
+  "path": "skills/meta-analysis/references/review_orchestration.md",
+  "size": 3643
+ },
+ {
+  "path": "skills/meta-analysis/references/submission_package_drift.md",
+  "size": 2923
+ },
+ {
+  "path": "skills/meta-analysis/SKILL.md",
+  "size": 33475
+ },
+ {
+  "path": "skills/meta-analysis/skill.yml",
+  "size": 1343
+ },
+ {
+  "path": "skills/manage-refs/citation_styles/american-journal-of-roentgenology.csl",
+  "size": 6944
+ },
+ {
+  "path": "skills/manage-refs/citation_styles/cardiovascular-and-interventional-radiology.csl",
+  "size": 1299
+ },
+ {
+  "path": "skills/manage-refs/citation_styles/european-radiology.csl",
+  "size": 1203
+ },
+ {
+  "path": "skills/manage-refs/citation_styles/journal-of-cachexia-sarcopenia-and-muscle.csl",
+  "size": 5377
+ },
+ {
+  "path": "skills/manage-refs/citation_styles/journal-of-korean-medical-science.csl",
+  "size": 891
+ },
+ {
+  "path": "skills/manage-refs/citation_styles/korean-journal-of-radiology.csl",
+  "size": 5849
+ },
+ {
+  "path": "skills/manage-refs/citation_styles/nature.csl",
+  "size": 6444
+ },
+ {
+  "path": "skills/manage-refs/citation_styles/nlm-citation-sequence.csl",
+  "size": 18126
+ },
+ {
+  "path": "skills/manage-refs/citation_styles/radiology.csl",
+  "size": 7266
+ },
+ {
+  "path": "skills/manage-refs/citation_styles/README.md",
+  "size": 2001
+ },
+ {
+  "path": "skills/manage-refs/citation_styles/springer-basic-brackets.csl",
+  "size": 8296
+ },
+ {
+  "path": "skills/manage-refs/citation_styles/springer-vancouver-brackets.csl",
+  "size": 9191
+ },
+ {
+  "path": "skills/manage-refs/citation_styles/vancouver.csl",
+  "size": 18126
+ },
+ {
+  "path": "skills/manage-refs/citation_styles/vancouver-superscript.csl",
+  "size": 18299
+ },
+ {
+  "path": "skills/manage-refs/references/check_xref_symptoms.md",
+  "size": 2426
+ },
+ {
+  "path": "skills/manage-refs/scripts/_vendor_citation_writer.py",
+  "size": 19353
+ },
+ {
+  "path": "skills/manage-refs/scripts/check_citation_keys.py",
+  "size": 2256
+ },
+ {
+  "path": "skills/manage-refs/scripts/check_xref.py",
+  "size": 17774
+ },
+ {
+  "path": "skills/manage-refs/scripts/inject_zotero_cwyw.py",
+  "size": 5359
+ },
+ {
+  "path": "skills/manage-refs/scripts/md_marker_convert.py",
+  "size": 6776
+ },
+ {
+  "path": "skills/manage-refs/scripts/pre_submission_gate.sh",
+  "size": 7867
+ },
+ {
+  "path": "skills/manage-refs/scripts/render_pandoc.sh",
+  "size": 2800
+ },
+ {
+  "path": "skills/manage-refs/tests/fixtures/pre_submission_gate/manuscript.md",
+  "size": 553
+ },
+ {
+  "path": "skills/manage-refs/tests/fixtures/pre_submission_gate/README.md",
+  "size": 1743
+ },
+ {
+  "path": "skills/manage-refs/tests/fixtures/pre_submission_gate/refs.bib",
+  "size": 1464
+ },
+ {
+  "path": "skills/manage-refs/tests/fixtures/pre_submission_gate/run.sh",
+  "size": 4695
+ },
+ {
+  "path": "skills/manage-refs/LICENSE.zotero-mcp",
+  "size": 1068
+ },
+ {
+  "path": "skills/manage-refs/NOTICE.md",
+  "size": 1617
+ },
+ {
+  "path": "skills/manage-refs/SKILL.md",
+  "size": 14435
+ },
+ {
+  "path": "skills/manage-refs/skill.yml",
+  "size": 2168
+ },
+ {
+  "path": "skills/manage-project/references/pre_submission_checklist.md",
+  "size": 2329
+ },
+ {
+  "path": "skills/manage-project/references/project_state_template.json",
+  "size": 818
+ },
+ {
+  "path": "skills/manage-project/references/scaffold_templates.md",
+  "size": 2069
+ },
+ {
+  "path": "skills/manage-project/references/status_output_format.md",
+  "size": 1261
+ },
+ {
+  "path": "skills/manage-project/references/timeline_example.md",
+  "size": 803
+ },
+ {
+  "path": "skills/manage-project/templates/SSOT.yaml.template",
+  "size": 1189
+ },
+ {
+  "path": "skills/manage-project/SKILL.md",
+  "size": 12313
+ },
+ {
+  "path": "skills/make-figures/scripts/build_jacc_template.py",
+  "size": 2941
+ },
+ {
+  "path": "skills/make-figures/scripts/build_prisma2020_template.py",
+  "size": 11498
+ },
+ {
+  "path": "skills/make-figures/scripts/critic_figure.py",
+  "size": 9555
+ },
+ {
+  "path": "skills/make-figures/scripts/extract_exemplar_from_pdf.py",
+  "size": 6306
+ },
+ {
+  "path": "skills/make-figures/scripts/fetch_official_templates.sh",
+  "size": 4293
+ },
+ {
+  "path": "skills/make-figures/scripts/fill_prisma_template.py",
+  "size": 4850
+ },
+ {
+  "path": "skills/make-figures/scripts/generate_flow_diagram.R",
+  "size": 5093
+ },
+ {
+  "path": "skills/make-figures/scripts/generate_image.py",
+  "size": 3481
+ },
+ {
+  "path": "skills/make-figures/scripts/generate_visual_abstract.py",
+  "size": 17167
+ },
+ {
+  "path": "skills/make-figures/scripts/validate_pptx_mac_compat.py",
+  "size": 8662
+ },
+ {
+  "path": "skills/make-figures/references/critic_rubrics/data_plot.md",
+  "size": 6884
+ },
+ {
+  "path": "skills/make-figures/references/critic_rubrics/flow_diagram.md",
+  "size": 7716
+ },
+ {
+  "path": "skills/make-figures/references/exemplar_diagrams/prisma/README.md",
+  "size": 381
+ },
+ {
+  "path": "skills/make-figures/references/exemplar_diagrams/prisma/template_input.yaml",
+  "size": 1916
+ },
+ {
+  "path": "skills/make-figures/references/exemplar_diagrams/prisma/template_output.pdf",
+  "size": 41448
+ },
+ {
+  "path": "skills/make-figures/references/exemplar_diagrams/prisma/template_output.png",
+  "size": 463465
+ },
+ {
+  "path": "skills/make-figures/references/exemplar_diagrams/prisma/template_output_600.png",
+  "size": 1023738
+ },
+ {
+  "path": "skills/make-figures/references/exemplar_diagrams/pipeline/pipeline_01.meta.yaml",
+  "size": 81
+ },
+ {
+  "path": "skills/make-figures/references/exemplar_diagrams/pipeline/pipeline_01.png",
+  "size": 548542
+ },
+ {
+  "path": "skills/make-figures/references/exemplar_diagrams/pipeline/pipeline_01_why.md",
+  "size": 1579
+ },
+ {
+  "path": "skills/make-figures/references/exemplar_diagrams/pipeline/pipeline_03.meta.yaml",
+  "size": 81
+ },
+ {
+  "path": "skills/make-figures/references/exemplar_diagrams/pipeline/pipeline_03.png",
+  "size": 616811
+ },
+ {
+  "path": "skills/make-figures/references/exemplar_diagrams/pipeline/pipeline_03_why.md",
+  "size": 1701
+ },
+ {
+  "path": "skills/make-figures/references/exemplar_diagrams/pipeline/pipeline_04.meta.yaml",
+  "size": 81
+ },
+ {
+  "path": "skills/make-figures/references/exemplar_diagrams/pipeline/pipeline_04.png",
+  "size": 592985
+ },
+ {
+  "path": "skills/make-figures/references/exemplar_diagrams/pipeline/pipeline_04_why.md",
+  "size": 1603
+ },
+ {
+  "path": "skills/make-figures/references/exemplar_diagrams/pipeline/pipeline_05.meta.yaml",
+  "size": 81
+ },
+ {
+  "path": "skills/make-figures/references/exemplar_diagrams/pipeline/pipeline_05.png",
+  "size": 1307025
+ },
+ {
+  "path": "skills/make-figures/references/exemplar_diagrams/pipeline/pipeline_05_why.md",
+  "size": 1702
+ },
+ {
+  "path": "skills/make-figures/references/exemplar_diagrams/pipeline/pipeline_06.meta.yaml",
+  "size": 81
+ },
+ {
+  "path": "skills/make-figures/references/exemplar_diagrams/pipeline/pipeline_06.png",
+  "size": 1347517
+ },
+ {
+  "path": "skills/make-figures/references/exemplar_diagrams/pipeline/pipeline_06_why.md",
+  "size": 1688
+ },
+ {
+  "path": "skills/make-figures/references/exemplar_diagrams/pipeline/pipeline_07.meta.yaml",
+  "size": 81
+ },
+ {
+  "path": "skills/make-figures/references/exemplar_diagrams/pipeline/pipeline_07.png",
+  "size": 578064
+ },
+ {
+  "path": "skills/make-figures/references/exemplar_diagrams/pipeline/pipeline_07_why.md",
+  "size": 1628
+ },
+ {
+  "path": "skills/make-figures/references/exemplar_diagrams/pipeline/pipeline_08.meta.yaml",
+  "size": 81
+ },
+ {
+  "path": "skills/make-figures/references/exemplar_diagrams/pipeline/pipeline_08.png",
+  "size": 1170765
+ },
+ {
+  "path": "skills/make-figures/references/exemplar_diagrams/pipeline/pipeline_08_why.md",
+  "size": 1713
+ },
+ {
+  "path": "skills/make-figures/references/exemplar_diagrams/pipeline/pipeline_09.meta.yaml",
+  "size": 81
+ },
+ {
+  "path": "skills/make-figures/references/exemplar_diagrams/pipeline/pipeline_09.png",
+  "size": 1272029
+ },
+ {
+  "path": "skills/make-figures/references/exemplar_diagrams/pipeline/pipeline_09_why.md",
+  "size": 1755
+ },
+ {
+  "path": "skills/make-figures/references/exemplar_diagrams/pipeline/pipeline_10.meta.yaml",
+  "size": 81
+ },
+ {
+  "path": "skills/make-figures/references/exemplar_diagrams/pipeline/pipeline_10.png",
+  "size": 941991
+ },
+ {
+  "path": "skills/make-figures/references/exemplar_diagrams/pipeline/pipeline_10_why.md",
+  "size": 1946
+ },
+ {
+  "path": "skills/make-figures/references/exemplar_diagrams/pipeline/README.md",
+  "size": 389
+ },
+ {
+  "path": "skills/make-figures/references/exemplar_diagrams/other/other_02.meta.yaml",
+  "size": 75
+ },
+ {
+  "path": "skills/make-figures/references/exemplar_diagrams/other/other_02.png",
+  "size": 616141
+ },
+ {
+  "path": "skills/make-figures/references/exemplar_diagrams/other/other_02_why.md",
+  "size": 1675
+ },
+ {
+  "path": "skills/make-figures/references/exemplar_diagrams/consort/README.md",
+  "size": 385
+ },
+ {
+  "path": "skills/make-figures/references/exemplar_diagrams/consort/template_input.yaml",
+  "size": 1479
+ },
+ {
+  "path": "skills/make-figures/references/exemplar_diagrams/consort/template_output.pdf",
+  "size": 38266
+ },
+ {
+  "path": "skills/make-figures/references/exemplar_diagrams/consort/template_output.png",
+  "size": 335645
+ },
+ {
+  "path": "skills/make-figures/references/exemplar_diagrams/consort/template_output_600.png",
+  "size": 732713
+ },
+ {
+  "path": "skills/make-figures/references/exemplar_diagrams/stard/README.md",
+  "size": 377
+ },
+ {
+  "path": "skills/make-figures/references/exemplar_diagrams/stard/template_input.yaml",
+  "size": 1266
+ },
+ {
+  "path": "skills/make-figures/references/exemplar_diagrams/stard/template_output.pdf",
+  "size": 34761
+ },
+ {
+  "path": "skills/make-figures/references/exemplar_diagrams/stard/template_output.png",
+  "size": 227701
+ },
+ {
+  "path": "skills/make-figures/references/exemplar_diagrams/stard/template_output_600.png",
+  "size": 499267
+ },
+ {
+  "path": "skills/make-figures/references/exemplar_diagrams/strobe/template_input.yaml",
+  "size": 1472
+ },
+ {
+  "path": "skills/make-figures/references/exemplar_diagrams/strobe/template_output.pdf",
+  "size": 48335
+ },
+ {
+  "path": "skills/make-figures/references/exemplar_diagrams/strobe/template_output.png",
+  "size": 365079
+ },
+ {
+  "path": "skills/make-figures/references/exemplar_diagrams/strobe/template_output_600.png",
+  "size": 806801
+ },
+ {
+  "path": "skills/make-figures/references/exemplar_diagrams/README.md",
+  "size": 2880
+ },
+ {
+  "path": "skills/make-figures/references/visual_abstract_templates/european_radiology.pptx",
+  "size": 281849
+ },
+ {
+  "path": "skills/make-figures/references/visual_abstract_templates/jacc_central_illustration.pptx",
+  "size": 28837
+ },
+ {
+  "path": "skills/make-figures/references/visual_abstract_templates/medsci_default.pptx",
+  "size": 28982
+ },
+ {
+  "path": "skills/make-figures/references/visual_abstract_templates/template_guide.md",
+  "size": 5640
+ },
+ {
+  "path": "skills/make-figures/references/design_principles.md",
+  "size": 8446
+ },
+ {
+  "path": "skills/make-figures/references/figure_specs.md",
+  "size": 11529
+ },
+ {
+  "path": "skills/make-figures/references/flow_diagram_lessons.md",
+  "size": 7718
+ },
+ {
+  "path": "skills/make-figures/references/jacc_central_illustration_principles.md",
+  "size": 5987
+ },
+ {
+  "path": "skills/make-figures/references/medical_illustration_sources.md",
+  "size": 4087
+ },
+ {
+  "path": "skills/make-figures/references/pipeline_concepts_medical_ai.md",
+  "size": 9295
+ },
+ {
+  "path": "skills/make-figures/references/reporting_guideline_figure_map.md",
+  "size": 6845
+ },
+ {
+  "path": "skills/make-figures/templates/official/consort2010/CONSORT_2025_editable_checklist.docx",
+  "size": 36934
+ },
+ {
+  "path": "skills/make-figures/templates/official/consort2010/CONSORT_2025_flow_diagram.docx",
+  "size": 68124
+ },
+ {
+  "path": "skills/make-figures/templates/official/prisma2020/PRISMA_2020_flow_new_v1.pptx",
+  "size": 29653
+ },
+ {
+  "path": "skills/make-figures/templates/official/prisma2020/PRISMA_2020_flow_new_v2.pptx",
+  "size": 29751
+ },
+ {
+  "path": "skills/make-figures/templates/official/prisma2020/PRISMA_2020_flow_updated_v2.pptx",
+  "size": 29754
+ },
+ {
+  "path": "skills/make-figures/templates/official/spirit2013/SPIRIT_2025_editable_checklist.docx",
+  "size": 33782
+ },
+ {
+  "path": "skills/make-figures/templates/official/spirit2013/SPIRIT_2025_participant_timeline.docx",
+  "size": 20037
+ },
+ {
+  "path": "skills/make-figures/templates/official/stard2015/STARD_2015_checklist.docx",
+  "size": 29775
+ },
+ {
+  "path": "skills/make-figures/templates/official/stard2015/STARD_2015_flow_diagram.pdf",
+  "size": 318892
+ },
+ {
+  "path": "skills/make-figures/templates/official/NOTES.md",
+  "size": 2853
+ },
+ {
+  "path": "skills/make-figures/SKILL.md",
+  "size": 46738
+ },
+ {
+  "path": "skills/make-figures/skill.yml",
+  "size": 1443
+ },
+ {
+  "path": "skills/ma-scout/references/project_readme_template.md",
+  "size": 3591
+ },
+ {
+  "path": "skills/ma-scout/SKILL.md",
+  "size": 27980
+ },
+ {
+  "path": "skills/lit-sync/tests/test_poll_logic.sh",
+  "size": 2584
+ },
+ {
+  "path": "skills/lit-sync/SKILL.md",
+  "size": 15449
+ },
+ {
+  "path": "skills/lit-sync/skill.yml",
+  "size": 1815
+ },
+ {
+  "path": "skills/intake-project/SKILL.md",
+  "size": 8531
+ },
+ {
+  "path": "skills/humanize/references/ai_patterns.md",
+  "size": 23752
+ },
+ {
+  "path": "skills/humanize/SKILL.md",
+  "size": 11404
+ },
+ {
+  "path": "skills/grant-builder/SKILL.md",
+  "size": 7420
+ },
+ {
+  "path": "skills/fulltext-retrieval/fetch_oa.py",
+  "size": 15882
+ },
+ {
+  "path": "skills/fulltext-retrieval/pdf_to_md.py",
+  "size": 5398
+ },
+ {
+  "path": "skills/fulltext-retrieval/SKILL.md",
+  "size": 5830
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/Abdominal_Radiology.md",
+  "size": 1668
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/Academic_Radiology.md",
+  "size": 1589
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/AJNR.md",
+  "size": 1451
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/AJR.md",
+  "size": 1417
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/Annals_of_Internal_Medicine.md",
+  "size": 1829
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/Artificial_Intelligence_in_Medicine.md",
+  "size": 1554
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/BMC_Medicine.md",
+  "size": 1609
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/British_Journal_of_Radiology.md",
+  "size": 1808
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/Chest.md",
+  "size": 3386
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/Clinical_and_Molecular_Hepatology.md",
+  "size": 2151
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/Clinical_Radiology.md",
+  "size": 1662
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/CVIR.md",
+  "size": 1849
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/Diabetes_Metabolism_Journal.md",
+  "size": 2575
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/Diagnostic_and_Interventional_Radiology.md",
+  "size": 2210
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/Endocrinology_and_Metabolism.md",
+  "size": 2672
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/European_Journal_of_Preventive_Cardiology.md",
+  "size": 3021
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/European_Radiology.md",
+  "size": 1640
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/Hepatology_Communications.md",
+  "size": 3131
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/Hepatology_International.md",
+  "size": 3294
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/IEEE_JBHI.md",
+  "size": 1673
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/IEEE_TMI.md",
+  "size": 2013
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/INSI.md",
+  "size": 1660
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/Investigative_Radiology.md",
+  "size": 1480
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/JACC_Advances.md",
+  "size": 3658
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/JACC_Asia.md",
+  "size": 2425
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/JACR.md",
+  "size": 1620
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/JAMA.md",
+  "size": 1938
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/JAMA_Network_Open.md",
+  "size": 1796
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/JCSM.md",
+  "size": 3969
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/JKMS.md",
+  "size": 2492
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/JMIR.md",
+  "size": 1479
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/JMIR_Medical_Education.md",
+  "size": 1465
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/JNIS.md",
+  "size": 2622
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/Journal_of_Biomedical_Informatics.md",
+  "size": 1759
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/Journal_of_Clinical_Endocrinology_and_Metabolism.md",
+  "size": 2832
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/Journal_of_Magnetic_Resonance_Imaging.md",
+  "size": 1576
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/Journal_of_Nuclear_Medicine.md",
+  "size": 1595
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/Journal_of_Stroke.md",
+  "size": 2008
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/JVIR.md",
+  "size": 1767
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/KJR.md",
+  "size": 2553
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/Korean_Circulation_Journal.md",
+  "size": 2567
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/Korean_Journal_of_Internal_Medicine.md",
+  "size": 1739
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/Lancet_Diabetes_and_Endocrinology.md",
+  "size": 2370
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/Lancet_Gastroenterology_and_Hepatology.md",
+  "size": 4905
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/Lancet_Infectious_Diseases.md",
+  "size": 1939
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/Lancet_Neurology.md",
+  "size": 2166
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/Lancet_Oncology.md",
+  "size": 2206
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/Lancet_Psychiatry.md",
+  "size": 2077
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/Lancet_Public_Health.md",
+  "size": 1725
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/Lancet_Respiratory_Medicine.md",
+  "size": 2235
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/Liver_International.md",
+  "size": 2114
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/Medical_Image_Analysis.md",
+  "size": 1768
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/Nature_Machine_Intelligence.md",
+  "size": 1723
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/Nature_Medicine.md",
+  "size": 1831
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/NEJM.md",
+  "size": 1641
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/Neuroradiology.md",
+  "size": 1699
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/npj_Digital_Medicine.md",
+  "size": 1511
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/Nutrition_Metabolism_and_Cardiovascular_Diseases.md",
+  "size": 2768
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/PLOS_Medicine.md",
+  "size": 1541
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/Radiology.md",
+  "size": 1548
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/RYAI.md",
+  "size": 1601
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/Skeletal_Radiology.md",
+  "size": 1660
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/Stroke.md",
+  "size": 3080
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/The_BMJ.md",
+  "size": 1551
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/The_Lancet.md",
+  "size": 1382
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/The_Lancet_Digital_Health.md",
+  "size": 1635
+ },
+ {
+  "path": "skills/find-journal/references/journal_profiles/World_Journal_of_Hepatology.md",
+  "size": 3707
+ },
+ {
+  "path": "skills/find-journal/POLICY.md",
+  "size": 4466
+ },
+ {
+  "path": "skills/find-journal/SKILL.md",
+  "size": 14455
+ },
+ {
+  "path": "skills/find-journal/TODO_neurointervention_profiles.md",
+  "size": 8499
+ },
+ {
+  "path": "skills/find-cohort-gap/references/cohort_profile_template.md",
+  "size": 3395
+ },
+ {
+  "path": "skills/find-cohort-gap/references/onepager_template.md",
+  "size": 2809
+ },
+ {
+  "path": "skills/find-cohort-gap/references/pattern_scoring_rubric.md",
+  "size": 6524
+ },
+ {
+  "path": "skills/find-cohort-gap/references/saturation_query_templates.md",
+  "size": 4354
+ },
+ {
+  "path": "skills/find-cohort-gap/SKILL.md",
+  "size": 14253
+ },
+ {
+  "path": "skills/fill-protocol/scripts/doc_to_docx.py",
+  "size": 3586
+ },
+ {
+  "path": "skills/fill-protocol/scripts/fill_form.py",
+  "size": 24311
+ },
+ {
+  "path": "skills/fill-protocol/scripts/inspect_template.py",
+  "size": 1853
+ },
+ {
+  "path": "skills/fill-protocol/references/best_practices.md",
+  "size": 4196
+ },
+ {
+  "path": "skills/fill-protocol/examples/example_irb_template.yaml",
+  "size": 2063
+ },
+ {
+  "path": "skills/fill-protocol/setup.sh",
+  "size": 4292
+ },
+ {
+  "path": "skills/fill-protocol/SKILL.md",
+  "size": 11570
+ },
+ {
+  "path": "skills/fill-icmje-coi/scripts/fill_icmje_coi.py",
+  "size": 5346
+ },
+ {
+  "path": "skills/fill-icmje-coi/templates/icmje_coi_seed_synthetic.docx",
+  "size": 30263
+ },
+ {
+  "path": "skills/fill-icmje-coi/SKILL.md",
+  "size": 9863
+ },
+ {
+  "path": "skills/design-study/SKILL.md",
+  "size": 6721
+ },
+ {
+  "path": "skills/deidentify/locales/_template.json",
+  "size": 963
+ },
+ {
+  "path": "skills/deidentify/locales/au.json",
+  "size": 1197
+ },
+ {
+  "path": "skills/deidentify/locales/ca.json",
+  "size": 1288
+ },
+ {
+  "path": "skills/deidentify/locales/cn.json",
+  "size": 1411
+ },
+ {
+  "path": "skills/deidentify/locales/de.json",
+  "size": 1506
+ },
+ {
+  "path": "skills/deidentify/locales/fr.json",
+  "size": 1561
+ },
+ {
+  "path": "skills/deidentify/locales/in.json",
+  "size": 1470
+ },
+ {
+  "path": "skills/deidentify/locales/jp.json",
+  "size": 1609
+ },
+ {
+  "path": "skills/deidentify/locales/kr.json",
+  "size": 1546
+ },
+ {
+  "path": "skills/deidentify/locales/uk.json",
+  "size": 1368
+ },
+ {
+  "path": "skills/deidentify/locales/us.json",
+  "size": 1278
+ },
+ {
+  "path": "skills/deidentify/references/date_shift_guide.md",
+  "size": 3235
+ },
+ {
+  "path": "skills/deidentify/references/hipaa_18_identifiers.md",
+  "size": 2343
+ },
+ {
+  "path": "skills/deidentify/references/korean_phi_patterns.md",
+  "size": 3535
+ },
+ {
+  "path": "skills/deidentify/tests/README.md",
+  "size": 1331
+ },
+ {
+  "path": "skills/deidentify/tests/test_clean.csv",
+  "size": 632
+ },
+ {
+  "path": "skills/deidentify/tests/test_edge_cases.csv",
+  "size": 477
+ },
+ {
+  "path": "skills/deidentify/tests/test_phi_korean.csv",
+  "size": 1573
+ },
+ {
+  "path": "skills/deidentify/deidentify.py",
+  "size": 46012
+ },
+ {
+  "path": "skills/deidentify/SKILL.md",
+  "size": 9347
+ },
+ {
+  "path": "skills/define-variables/references/common_definitions.md",
+  "size": 7335
+ },
+ {
+  "path": "skills/define-variables/templates/variable_operationalization.md",
+  "size": 3279
+ },
+ {
+  "path": "skills/define-variables/SKILL.md",
+  "size": 9901
+ },
+ {
+  "path": "skills/cross-national/SKILL.md",
+  "size": 14912
+ },
+ {
+  "path": "skills/clean-data/references/cleaning_patterns.md",
+  "size": 11453
+ },
+ {
+  "path": "skills/clean-data/references/profiling_template.py",
+  "size": 10805
+ },
+ {
+  "path": "skills/clean-data/SKILL.md",
+  "size": 8065
+ },
+ {
+  "path": "skills/check-reporting/scripts/check_prisma_figure.py",
+  "size": 7763
+ },
+ {
+  "path": "skills/check-reporting/references/checklists/AMSTAR2.md",
+  "size": 4566
+ },
+ {
+  "path": "skills/check-reporting/references/checklists/ARRIVE_2.md",
+  "size": 11181
+ },
+ {
+  "path": "skills/check-reporting/references/checklists/CLEAR.md",
+  "size": 9610
+ },
+ {
+  "path": "skills/check-reporting/references/checklists/COSMIN_RoB.md",
+  "size": 5535
+ },
+ {
+  "path": "skills/check-reporting/references/checklists/GRRAS.md",
+  "size": 5214
+ },
+ {
+  "path": "skills/check-reporting/references/checklists/MI_CLEAR_LLM.md",
+  "size": 10109
+ },
+ {
+  "path": "skills/check-reporting/references/checklists/MOOSE.md",
+  "size": 6191
+ },
+ {
+  "path": "skills/check-reporting/references/checklists/NOS.md",
+  "size": 2725
+ },
+ {
+  "path": "skills/check-reporting/references/checklists/PRISMA_2020.md",
+  "size": 9759
+ },
+ {
+  "path": "skills/check-reporting/references/checklists/PRISMA_DTA.md",
+  "size": 3705
+ },
+ {
+  "path": "skills/check-reporting/references/checklists/PRISMA_P.md",
+  "size": 4780
+ },
+ {
+  "path": "skills/check-reporting/references/checklists/PROBAST.md",
+  "size": 3184
+ },
+ {
+  "path": "skills/check-reporting/references/checklists/PROBAST_AI.md",
+  "size": 5644
+ },
+ {
+  "path": "skills/check-reporting/references/checklists/QUADAS_C.md",
+  "size": 7571
+ },
+ {
+  "path": "skills/check-reporting/references/checklists/QUADAS2.md",
+  "size": 2881
+ },
+ {
+  "path": "skills/check-reporting/references/checklists/ROB_ME.md",
+  "size": 6768
+ },
+ {
+  "path": "skills/check-reporting/references/checklists/RoB_NMA.md",
+  "size": 4678
+ },
+ {
+  "path": "skills/check-reporting/references/checklists/RoB2.md",
+  "size": 3871
+ },
+ {
+  "path": "skills/check-reporting/references/checklists/ROBINS_E.md",
+  "size": 8206
+ },
+ {
+  "path": "skills/check-reporting/references/checklists/ROBINS_I.md",
+  "size": 3349
+ },
+ {
+  "path": "skills/check-reporting/references/checklists/ROBIS.md",
+  "size": 5640
+ },
+ {
+  "path": "skills/check-reporting/references/checklists/SQUIRE_2.md",
+  "size": 5730
+ },
+ {
+  "path": "skills/check-reporting/references/checklists/STARD.md",
+  "size": 6440
+ },
+ {
+  "path": "skills/check-reporting/references/checklists/STARD_AI.md",
+  "size": 14508
+ },
+ {
+  "path": "skills/check-reporting/references/checklists/STROBE.md",
+  "size": 6185
+ },
+ {
+  "path": "skills/check-reporting/references/checklists/SWiM.md",
+  "size": 3516
+ },
+ {
+  "path": "skills/check-reporting/references/checklists/TRIPOD.md",
+  "size": 8625
+ },
+ {
+  "path": "skills/check-reporting/references/checklists/TRIPOD_AI.md",
+  "size": 9262
+ },
+ {
+  "path": "skills/check-reporting/references/LICENSES.md",
+  "size": 1420
+ },
+ {
+  "path": "skills/check-reporting/references/step4c_registration_timing.md",
+  "size": 4197
+ },
+ {
+  "path": "skills/check-reporting/references/step4d_prisma_figure_audit.md",
+  "size": 6815
+ },
+ {
+  "path": "skills/check-reporting/SKILL.md",
+  "size": 22622
+ },
+ {
+  "path": "skills/check-reporting/skill.yml",
+  "size": 1183
+ },
+ {
+  "path": "skills/calc-sample-size/references/formulas.md",
+  "size": 20436
+ },
+ {
+  "path": "skills/calc-sample-size/SKILL.md",
+  "size": 20297
+ },
+ {
+  "path": "skills/calc-sample-size/skill.yml",
+  "size": 2272
+ },
+ {
+  "path": "skills/batch-cohort/references/base_template_knhanes.R",
+  "size": 7872
+ },
+ {
+  "path": "skills/batch-cohort/references/batch_template_generator.R",
+  "size": 8740
+ },
+ {
+  "path": "skills/batch-cohort/references/variable_coding_registry.md",
+  "size": 5897
+ },
+ {
+  "path": "skills/batch-cohort/SKILL.md",
+  "size": 11198
+ },
+ {
+  "path": "skills/author-strategy/analyze_patterns.py",
+  "size": 12658
+ },
+ {
+  "path": "skills/author-strategy/fetch_pubmed.py",
+  "size": 13624
+ },
+ {
+  "path": "skills/author-strategy/SKILL.md",
+  "size": 4499
+ },
+ {
+  "path": "skills/analyze-stats/references/templates/agreement_analysis.py",
+  "size": 14681
+ },
+ {
+  "path": "skills/analyze-stats/references/templates/dca_plot.R",
+  "size": 10746
+ },
+ {
+  "path": "skills/analyze-stats/references/templates/diagnostic_accuracy.py",
+  "size": 14943
+ },
+ {
+  "path": "skills/analyze-stats/references/templates/dta_meta_analysis.R",
+  "size": 19619
+ },
+ {
+  "path": "skills/analyze-stats/references/templates/forest_plot.py",
+  "size": 18268
+ },
+ {
+  "path": "skills/analyze-stats/references/templates/likert_summary.py",
+  "size": 14632
+ },
+ {
+  "path": "skills/analyze-stats/references/templates/meta_analysis.R",
+  "size": 16699
+ },
+ {
+  "path": "skills/analyze-stats/references/templates/propensity_score.py",
+  "size": 17243
+ },
+ {
+  "path": "skills/analyze-stats/references/templates/regression.py",
+  "size": 14757
+ },
+ {
+  "path": "skills/analyze-stats/references/templates/repeated_measures.py",
+  "size": 15281
+ },
+ {
+  "path": "skills/analyze-stats/references/templates/sample_size.R",
+  "size": 17891
+ },
+ {
+  "path": "skills/analyze-stats/references/templates/survey_weighted_analysis.py",
+  "size": 13763
+ },
+ {
+  "path": "skills/analyze-stats/references/templates/survival_analysis.py",
+  "size": 10745
+ },
+ {
+  "path": "skills/analyze-stats/references/templates/table1_demographics.py",
+  "size": 10244
+ },
+ {
+  "path": "skills/analyze-stats/references/table-standards/journal-profiles/ajr.yaml",
+  "size": 1243
+ },
+ {
+  "path": "skills/analyze-stats/references/table-standards/journal-profiles/european_radiology.yaml",
+  "size": 1337
+ },
+ {
+  "path": "skills/analyze-stats/references/table-standards/journal-profiles/jama.yaml",
+  "size": 1638
+ },
+ {
+  "path": "skills/analyze-stats/references/table-standards/journal-profiles/lancet.yaml",
+  "size": 1355
+ },
+ {
+  "path": "skills/analyze-stats/references/table-standards/journal-profiles/nejm.yaml",
+  "size": 1145
+ },
+ {
+  "path": "skills/analyze-stats/references/table-standards/journal-profiles/radiology.yaml",
+  "size": 1546
+ },
+ {
+  "path": "skills/analyze-stats/references/table-standards/table-types/diagnostic_accuracy.md",
+  "size": 1575
+ },
+ {
+  "path": "skills/analyze-stats/references/table-standards/table-types/meta_analysis.md",
+  "size": 2370
+ },
+ {
+  "path": "skills/analyze-stats/references/table-standards/table-types/model_comparison.md",
+  "size": 1553
+ },
+ {
+  "path": "skills/analyze-stats/references/table-standards/table-types/regression_results.md",
+  "size": 1816
+ },
+ {
+  "path": "skills/analyze-stats/references/table-standards/table-types/table1_demographics.md",
+  "size": 1836
+ },
+ {
+  "path": "skills/analyze-stats/references/table-standards/table-standards.md",
+  "size": 10376
+ },
+ {
+  "path": "skills/analyze-stats/references/table-standards/tool-comparison.md",
+  "size": 2761
+ },
+ {
+  "path": "skills/analyze-stats/references/style/figure_style.mplstyle",
+  "size": 1438
+ },
+ {
+  "path": "skills/analyze-stats/references/style/theme_publication.R",
+  "size": 6090
+ },
+ {
+  "path": "skills/analyze-stats/references/analysis_guides/missing_data.md",
+  "size": 3762
+ },
+ {
+  "path": "skills/analyze-stats/references/analysis_guides/nhis_icd10_mapping.md",
+  "size": 9172
+ },
+ {
+  "path": "skills/analyze-stats/references/analysis_guides/propensity_score.md",
+  "size": 5499
+ },
+ {
+  "path": "skills/analyze-stats/references/analysis_guides/regression.md",
+  "size": 4880
+ },
+ {
+  "path": "skills/analyze-stats/references/analysis_guides/repeated_measures.md",
+  "size": 5553
+ },
+ {
+  "path": "skills/analyze-stats/references/analysis_guides/survey_weighted.md",
+  "size": 11024
+ },
+ {
+  "path": "skills/analyze-stats/references/analysis_guides/test_selection.md",
+  "size": 3439
+ },
+ {
+  "path": "skills/analyze-stats/SKILL.md",
+  "size": 26232
+ },
+ {
+  "path": "skills/add-journal/SKILL.md",
+  "size": 16337
+ },
+ {
+  "path": "skills/academic-aio/scripts/batch_metadata_audit.py",
+  "size": 6014
+ },
+ {
+  "path": "skills/academic-aio/scripts/validate_schema.py",
+  "size": 3924
+ },
+ {
+  "path": "skills/academic-aio/references/checklists/AIO_GENERAL.md",
+  "size": 13563
+ },
+ {
+  "path": "skills/academic-aio/references/case_studies/kjr_mllm_2025.md",
+  "size": 6411
+ },
+ {
+  "path": "skills/academic-aio/references/schema_markup_templates/CodeRepository.jsonld",
+  "size": 990
+ },
+ {
+  "path": "skills/academic-aio/references/schema_markup_templates/Dataset.jsonld",
+  "size": 1191
+ },
+ {
+  "path": "skills/academic-aio/references/schema_markup_templates/Person.jsonld",
+  "size": 885
+ },
+ {
+  "path": "skills/academic-aio/references/schema_markup_templates/README.md",
+  "size": 2098
+ },
+ {
+  "path": "skills/academic-aio/references/schema_markup_templates/ScholarlyArticle.jsonld",
+  "size": 1647
+ },
+ {
+  "path": "skills/academic-aio/references/journal_summarybox_templates.yaml",
+  "size": 4831
+ },
+ {
+  "path": "skills/academic-aio/references/oac_funding_checklist.yaml",
+  "size": 4977
+ },
+ {
+  "path": "skills/academic-aio/references/reporting_guideline_mapping.md",
+  "size": 3571
+ },
+ {
+  "path": "skills/academic-aio/templates/aio_audit_checklist.md.j2",
+  "size": 4113
+ },
+ {
+  "path": "skills/academic-aio/SKILL.md",
+  "size": 30948
+ },
+ {
+  "path": "tests/fixtures/legacy_project/manuscript/manuscript.md",
+  "size": 83
+ },
+ {
+  "path": "tests/fixtures/legacy_project/qc/status.json",
+  "size": 170
+ },
+ {
+  "path": "tests/fixtures/legacy_project/references/library.bib",
+  "size": 40
+ },
+ {
+  "path": "tests/fixtures/legacy_project/artifact_manifest.json",
+  "size": 171
+ },
+ {
+  "path": "tests/fixtures/legacy_project/project.yaml",
+  "size": 334
+ },
+ {
+  "path": "tests/fixtures/ssot_project/manuscript/_src/numbers.yaml",
+  "size": 30
+ },
+ {
+  "path": "tests/fixtures/ssot_project/manuscript/_src/refs.bib",
+  "size": 69
+ },
+ {
+  "path": "tests/fixtures/ssot_project/manuscript/_src/refs_seed_phase1b.bib",
+  "size": 667
+ },
+ {
+  "path": "tests/fixtures/ssot_project/manuscript/_metadata.yml",
+  "size": 98
+ },
+ {
+  "path": "tests/fixtures/ssot_project/manuscript/index.qmd",
+  "size": 229
+ },
+ {
+  "path": "tests/fixtures/ssot_project/qc/status.json",
+  "size": 170
+ },
+ {
+  "path": "tests/fixtures/ssot_project/artifact_manifest.json",
+  "size": 217
+ },
+ {
+  "path": "tests/fixtures/ssot_project/SSOT.yaml",
+  "size": 1026
+ },
+ {
+  "path": "tests/fixtures/README.md",
+  "size": 661
+ },
+ {
+  "path": "tests/test_phase1a_gates.sh",
+  "size": 2241
+ },
+ {
+  "path": "tests/test_phase1c_hooks.sh",
+  "size": 5289
+ },
+ {
+  "path": ".gitignore",
+  "size": 1569
+ },
+ {
+  "path": ".zenodo.json",
+  "size": 1817
+ },
+ {
+  "path": "capabilities.yml",
+  "size": 4072
+ },
+ {
+  "path": "CHANGELOG.md",
+  "size": 64007
+ },
+ {
+  "path": "CITATION.cff",
+  "size": 1660
+ },
+ {
+  "path": "demo.gif",
+  "size": 455704
+ },
+ {
+  "path": "demo.tape",
+  "size": 475
+ },
+ {
+  "path": "LICENSE",
+  "size": 2290
+ },
+ {
+  "path": "README.md",
+  "size": 40061
+ },
+ {
+  "path": "README_FIRST.md",
+  "size": 845
+ }
+]

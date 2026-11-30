@@ -1,0 +1,69 @@
+{
+ "author_n": 57,
+ "model_n": 57,
+ "human_n": 0,
+ "author_dist": {
+  "human": 37,
+  "probe": 14,
+  "gate": 6
+ },
+ "model_dist": {
+  "human": 35,
+  "gate": 6,
+  "probe": 16
+ },
+ "comparisons": {
+  "模型 vs 作者": {
+   "n": 57,
+   "agree": 34,
+   "po": 0.5965,
+   "pe": 0.4786,
+   "kappa": 0.2261,
+   "dist_a": {
+    "human": 35,
+    "gate": 6,
+    "probe": 16
+   },
+   "dist_b": {
+    "human": 37,
+    "probe": 14,
+    "gate": 6
+   },
+   "disagree_ids": [
+    "L03",
+    "L07",
+    "L09",
+    "L10",
+    "L12",
+    "L14",
+    "L16",
+    "L18",
+    "L19",
+    "L20",
+    "L22",
+    "L23",
+    "L28",
+    "L29",
+    "L42",
+    "L43",
+    "L44",
+    "L45",
+    "L46",
+    "L49",
+    "L50",
+    "L51",
+    "L54"
+   ]
+  }
+ },
+ "paper_claim": {
+  "n": 57,
+  "agree": 34,
+  "po": 0.5965,
+  "pe": 0.4786,
+  "kappa": 0.2261
+ },
+ "note": "模型 vs 作者 = 论文 §6 的跨族盲标；人 vs * 需先标完 人工标注表.csv",
+ "_source": "平台/审查/kappa复算.json（由 平台/bin/kappa_ci.py 生成）",
+ "_note": "复制到 out/final 以便 verify.py 的溯源池能看见它。原始文件仍保留在 平台/审查/，两者内容一致。"
+}

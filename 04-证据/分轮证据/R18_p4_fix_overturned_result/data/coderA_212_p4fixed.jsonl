@@ -1,0 +1,213 @@
+{"i": 1, "label": "L1", "why": "值 1.4K claims 单位明确"}
+{"i": 2, "label": "L1", "why": "68.5 F1 指标与分母明确"}
+{"i": 3, "label": "L1", "why": "46.5 F1 明确，无需算术"}
+{"i": 4, "label": "L1", "why": "79.9 与 79.6 均在句内"}
+{"i": 5, "label": "NOISE", "why": "示例引文，非本文数值主张"}
+{"i": 6, "label": "L1", "why": "70% 为 accuracy，总体明确"}
+{"i": 7, "label": "NOISE", "why": "主量被占位符替代，不可判"}
+{"i": 8, "label": "L1", "why": "分母为 interpretable examples，明确"}
+{"i": 9, "label": "NOISE", "why": "新闻文本摘录"}
+{"i": 10, "label": "L3", "why": "P1：'15 % of the time' 的总体是时间词，缺的分母名词短语是 time"}
+{"i": 11, "label": "L1", "why": "分母为 annotated examples"}
+{"i": 12, "label": "L1", "why": "6.5M/500K/5K 计数单位明确"}
+{"i": 13, "label": "L3", "why": "P2：'50 % of the ECAPs' 与 '14 claims' 两个名词短语皆可为分母，数值未指明用哪个"}
+{"i": 14, "label": "L1", "why": "less than 2 % 是量词界限"}
+{"i": 15, "label": "L1", "why": "计数与单位明确"}
+{"i": 16, "label": "L1", "why": "分母为 cases where…，明确"}
+{"i": 17, "label": "L1", "why": "15% 相对降幅，极性明确"}
+{"i": 18, "label": "L1", "why": "分母为 the HITs，明确"}
+{"i": 19, "label": "L3", "why": "P4：'compared to 0.5 % and 1.3 %' 为对比结构，基准须跨模型取"}
+{"i": 20, "label": "L1", "why": "分母为 errors，条件从句不含该值"}
+{"i": 21, "label": "L1", "why": "分母为 the cases（评估案例）"}
+{"i": 22, "label": "L2", "why": "需验 3/30=10%"}
+{"i": 23, "label": "L1", "why": "三值 7.41/66.20/73.61 明确"}
+{"i": 24, "label": "L3", "why": "P1：'only achieves 58 %' 缺分母，缺的名词短语是 ChatGPT 得分占什么的占比"}
+{"i": 25, "label": "NOISE", "why": "阈值被 ⟨math⟩ 替代"}
+{"i": 26, "label": "L3", "why": "P4：'is not the highest'/'not far below' 为否定结构，须全模型值"}
+{"i": 27, "label": "L1", "why": "分母为 our model's outputs"}
+{"i": 28, "label": "L3", "why": "P1：'93 % of the time' 的总体为时间词，缺的分母名词短语是 time"}
+{"i": 29, "label": "L1", "why": "分母为 outputs，明确"}
+{"i": 30, "label": "L1", "why": "Rouge2/RougeL 两值明确"}
+{"i": 31, "label": "L1", "why": "分母为 flagged claims"}
+{"i": 32, "label": "L1", "why": "分母为 true hallucinations"}
+{"i": 33, "label": "L1", "why": "两分母 cases / genuine errors 明确"}
+{"i": 34, "label": "L1", "why": "分母为 accepted claims"}
+{"i": 35, "label": "L1", "why": "1920 arm-runs 为总计数"}
+{"i": 36, "label": "L1", "why": "分母为 GRPO rollout budgets"}
+{"i": 37, "label": "L1", "why": "差值与基准 GRPO 明确"}
+{"i": 38, "label": "L3", "why": "P2：13.9/18.2/13.2/15.0 与 two splits、Webshop、supervisor 三组名词短语对应不明"}
+{"i": 39, "label": "L1", "why": "under 5 % 是量词界限"}
+{"i": 40, "label": "L2", "why": "需验 (608−592)/592≈2.7%"}
+{"i": 41, "label": "L2", "why": "需验 61s/10% 与 4s/1% 基数一致"}
+{"i": 42, "label": "L3", "why": "P4：'surpasses it by 2.2 %' 的对比基准 it 指代不明（this baseline 或 Qwen3.8-Max）"}
+{"i": 43, "label": "L3", "why": "P4：'57.4 % ... against 76.2 %' 为对比结构，两基准须分别解释"}
+{"i": 44, "label": "L1", "why": "分母为 TikHarm 样本"}
+{"i": 45, "label": "L3", "why": "P4：'66.8 % ... against 62.0 %' 为对比结构"}
+{"i": 46, "label": "NOISE", "why": "假设性说明，非实测数值主张"}
+{"i": 47, "label": "L3", "why": "P4：'does not survive Fisher's exact test' 为否定结构，须检验口径与显著性阈值"}
+{"i": 48, "label": "L2", "why": "需验 58/790≈7.3%"}
+{"i": 49, "label": "L3", "why": "P4：'only if the unknown subgroup's FPR is around 45--50 %' 为条件结构"}
+{"i": 50, "label": "L3", "why": "P4：'0.831 vs.' 为对比结构且第二值被截断"}
+{"i": 51, "label": "L3", "why": "P4：'1.09 against 1.17' 为对比结构，比较基准须从上下文取"}
+{"i": 52, "label": "L1", "why": "16–18%/10–14% 区间明确"}
+{"i": 53, "label": "NOISE", "why": "主变化量全被 ⟨math⟩ 替代"}
+{"i": 54, "label": "L1", "why": "0.95/0.91 实测值明确"}
+{"i": 55, "label": "L1", "why": "1.17 与 0.51–1.01 明确"}
+{"i": 56, "label": "L1", "why": "below/less than/beyond 皆量词界限"}
+{"i": 57, "label": "NOISE", "why": "AUROC 定义说明，非实测主张"}
+{"i": 58, "label": "L1", "why": "25%/92%/85% 分母各自明确"}
+{"i": 59, "label": "L3", "why": "P1：'56 % of the time' 缺分母名词短语，总体是 time"}
+{"i": 60, "label": "L3", "why": "P1：'0.28 and 0.33 of the time' 的总体是时间词 time，缺分母名词短语"}
+{"i": 61, "label": "L3", "why": "P4：'7 %, against 24 %' 为对比结构"}
+{"i": 62, "label": "L1", "why": "5% FPR 为设定值"}
+{"i": 63, "label": "NOISE", "why": "仅有设定值，结果以 how often 定性"}
+{"i": 64, "label": "L3", "why": "P1：'about 8 %' 缺分母名词短语，未说明是哪个总体的占比"}
+{"i": 65, "label": "L3", "why": "P4：'compared with 83.2 % and 65.4 %' 为对比结构，多组基准须对齐"}
+{"i": 66, "label": "NOISE", "why": "无数值，仅定性否定"}
+{"i": 67, "label": "L1", "why": "阈值 0.5 明确，at least 是界限"}
+{"i": 68, "label": "NOISE", "why": "无数值主张"}
+{"i": 69, "label": "L1", "why": "19 formats 明确"}
+{"i": 70, "label": "NOISE", "why": "表格摘录混入问句"}
+{"i": 71, "label": "NOISE", "why": "增益全被 ⟨math⟩ 替代"}
+{"i": 72, "label": "NOISE", "why": "无数值主张"}
+{"i": 73, "label": "L1", "why": "分母为 triplet 判断"}
+{"i": 74, "label": "L1", "why": "3.0/5.1 点差值与基准明确"}
+{"i": 75, "label": "L1", "why": "超参均为明确设定值"}
+{"i": 76, "label": "L1", "why": "0.15 概率明确"}
+{"i": 77, "label": "L1", "why": "超参明确"}
+{"i": 78, "label": "L1", "why": "3.91 为 per-video average"}
+{"i": 79, "label": "NOISE", "why": "无数值，仅定性排序"}
+{"i": 80, "label": "NOISE", "why": "无数值主张"}
+{"i": 81, "label": "NOISE", "why": "图形坐标数据摘录"}
+{"i": 82, "label": "NOISE", "why": "无数值主张"}
+{"i": 83, "label": "NOISE", "why": "图形坐标数据摘录"}
+{"i": 84, "label": "L1", "why": "0.6000→0.3000 明确"}
+{"i": 85, "label": "L1", "why": "68–83% 与 734/837 为直接计数"}
+{"i": 86, "label": "L1", "why": "0.54 points 明确"}
+{"i": 87, "label": "L1", "why": "64.12% 与 16.92 点差明确"}
+{"i": 88, "label": "L1", "why": "差值 16.92 与主值明确"}
+{"i": 89, "label": "L1", "why": "2.77 点差与界限明确"}
+{"i": 90, "label": "NOISE", "why": "图注摘录"}
+{"i": 91, "label": "L1", "why": "64.12% 与 16.92 点明确"}
+{"i": 92, "label": "NOISE", "why": "无数值主张"}
+{"i": 93, "label": "NOISE", "why": "增益被 ⟨math⟩ 替代"}
+{"i": 94, "label": "NOISE", "why": "无数值主张"}
+{"i": 95, "label": "NOISE", "why": "数值全被 ⟨math⟩ 替代"}
+{"i": 96, "label": "NOISE", "why": "无数值主张"}
+{"i": 97, "label": "L1", "why": "120 works 明确"}
+{"i": 98, "label": "L1", "why": "1.00 与 5/5 明确"}
+{"i": 99, "label": "L3", "why": "P4：'does not help' 为否定结构，须与 MC-Paced 基线对比"}
+{"i": 100, "label": "L1", "why": "分母为 the controlled phase"}
+{"i": 101, "label": "L1", "why": "2,001 与 10% 分母明确"}
+{"i": 102, "label": "NOISE", "why": "模型规格表摘录"}
+{"i": 103, "label": "NOISE", "why": "数值全被 ⟨math⟩ 替代"}
+{"i": 104, "label": "NOISE", "why": "数值全被 ⟨math⟩ 替代"}
+{"i": 105, "label": "NOISE", "why": "数值全被 ⟨math⟩ 替代"}
+{"i": 106, "label": "NOISE", "why": "公式定义与设定值，非主张"}
+{"i": 107, "label": "L1", "why": "0.24/0.12/0.06 对应规模明确"}
+{"i": 108, "label": "L3", "why": "P4：'higher loss than the 107M plain model' 为对比结构"}
+{"i": 109, "label": "NOISE", "why": "全为变量名，无可见数值"}
+{"i": 110, "label": "NOISE", "why": "数值被 ⟨math⟩ 替代"}
+{"i": 111, "label": "NOISE", "why": "变量名加 about half，不可判"}
+{"i": 112, "label": "NOISE", "why": "定义性说明"}
+{"i": 113, "label": "NOISE", "why": "表格数据摘录"}
+{"i": 114, "label": "L3", "why": "P4：'1.4 points higher' 未指明比较基准，基准名词短语缺失"}
+{"i": 115, "label": "L1", "why": "4.0/1.2/3.2 点差与基准明确"}
+{"i": 116, "label": "L1", "why": "0.2/3.4 点差明确"}
+{"i": 117, "label": "L1", "why": "fewer ... than 为量词界限"}
+{"i": 118, "label": "L1", "why": "3.6 点差与基准明确"}
+{"i": 119, "label": "L2", "why": "需验 57.6−57.3=0.3"}
+{"i": 120, "label": "L3", "why": "P4：'compared with 26.2 % and 9.3 %' 为对比结构，两组分母须分别对齐"}
+{"i": 121, "label": "NOISE", "why": "无数值主张，仅 three 计数"}
+{"i": 122, "label": "L1", "why": "分母为 the instructions"}
+{"i": 123, "label": "NOISE", "why": "无数值主张"}
+{"i": 124, "label": "L1", "why": "分母为 the rows"}
+{"i": 125, "label": "NOISE", "why": "数值全被 ⟨math⟩ 替代"}
+{"i": 126, "label": "L1", "why": "layers 8–31 of 32 明确"}
+{"i": 127, "label": "NOISE", "why": "阈值被 ⟨math⟩ 替代"}
+{"i": 128, "label": "NOISE", "why": "方法说明，95% 为 CI 定义"}
+{"i": 129, "label": "L3", "why": "P4：'Compared with base sampling' 为对比结构"}
+{"i": 130, "label": "NOISE", "why": "核心数值被 ⟨math⟩ 替代"}
+{"i": 131, "label": "NOISE", "why": "图注说明，无数值主张"}
+{"i": 132, "label": "NOISE", "why": "表格说明，无数值主张"}
+{"i": 133, "label": "L3", "why": "P4：'0.85, against 0.72 ... and 0.42' 为对比结构"}
+{"i": 134, "label": "L1", "why": "640 proposer calls 明确"}
+{"i": 135, "label": "L1", "why": "1.73 倍明确"}
+{"i": 136, "label": "NOISE", "why": "top-⟨math⟩ 被替代，不可判"}
+{"i": 137, "label": "L1", "why": "2–6%/6–18%/12–30% 明确"}
+{"i": 138, "label": "L1", "why": "分母为 samples，明确"}
+{"i": 139, "label": "L1", "why": "2.8%/1.6% 成本幅度明确"}
+{"i": 140, "label": "L1", "why": "above DSpark 为量词界限"}
+{"i": 141, "label": "NOISE", "why": "LaTeX 表格碎片"}
+{"i": 142, "label": "L1", "why": "2.1–6.0/1.3–2.6 点差明确"}
+{"i": 143, "label": "L1", "why": "365.9k turns 明确"}
+{"i": 144, "label": "L1", "why": "四点差与基准明确"}
+{"i": 145, "label": "L2", "why": "需验 (157.0−93.5)/93.5≈67.9%"}
+{"i": 146, "label": "L1", "why": "0.7–3.8 点差明确"}
+{"i": 147, "label": "L1", "why": "4.5/6.6 点差明确"}
+{"i": 148, "label": "NOISE", "why": "无数值主张"}
+{"i": 149, "label": "L1", "why": "3,200 rewrites 明确"}
+{"i": 150, "label": "L1", "why": "分母为 user turns"}
+{"i": 151, "label": "L1", "why": "49.7 与 50.1 两值明确"}
+{"i": 152, "label": "NOISE", "why": "无数值主张"}
+{"i": 153, "label": "L1", "why": "+5.0[2.1,7.6] 等增量明确"}
+{"i": 154, "label": "L1", "why": "分母为 turns"}
+{"i": 155, "label": "NOISE", "why": "无数值主张"}
+{"i": 156, "label": "L1", "why": "三值分别对应 C2/C3/C5"}
+{"i": 157, "label": "L1", "why": "分母为 1,354 queries"}
+{"i": 158, "label": "L1", "why": "63 blank responses 明确"}
+{"i": 159, "label": "L3", "why": "P4：'no model exceeds 85.3' 中的 no 为真否定结构，须全模型集合"}
+{"i": 160, "label": "L1", "why": "four judges 计数明确"}
+{"i": 161, "label": "L2", "why": "需验 F1=2PR/(P+R) 与 72.73/88.89"}
+{"i": 162, "label": "NOISE", "why": "无数值主张"}
+{"i": 163, "label": "L2", "why": "需验 52/97≈53.6% 等四个比例"}
+{"i": 164, "label": "NOISE", "why": "公式说明，无数值主张"}
+{"i": 165, "label": "L1", "why": "three judges 计数明确"}
+{"i": 166, "label": "NOISE", "why": "方法说明，无数值主张"}
+{"i": 167, "label": "L1", "why": "117B/5.1B 明确"}
+{"i": 168, "label": "L1", "why": "99%/10% 端点明确"}
+{"i": 169, "label": "L1", "why": "above 90 % 为量词界限"}
+{"i": 170, "label": "NOISE", "why": "最大增益被 ⟨math⟩ 替代"}
+{"i": 171, "label": "L1", "why": "up to 760M/1.2B 为量词界限"}
+{"i": 172, "label": "L1", "why": "1.5B teacher 明确"}
+{"i": 173, "label": "L1", "why": "200M/500M/1.2B/1.8B 明确"}
+{"i": 174, "label": "L1", "why": "up to 8 %/less than 1 % 皆界限"}
+{"i": 175, "label": "L1", "why": "分母为 proverbs"}
+{"i": 176, "label": "L3", "why": "P4：'73.8 % ... compared with 67.1 %' 为对比结构"}
+{"i": 177, "label": "L1", "why": "1,024 dimensions 明确"}
+{"i": 178, "label": "NOISE", "why": "无数值主张"}
+{"i": 179, "label": "L1", "why": "16 agents 与 57.04% 明确"}
+{"i": 180, "label": "L1", "why": "四参数设定值明确"}
+{"i": 181, "label": "L1", "why": "五个百分比值明确"}
+{"i": 182, "label": "L3", "why": "P4：'more of its Depth than Breadth score (92.4 % vs.' 为对比结构且被截断"}
+{"i": 183, "label": "L3", "why": "P4：'is not enough for 0.5' 为否定结构，0.5 为评分阈值"}
+{"i": 184, "label": "NOISE", "why": "表格行碎片"}
+{"i": 185, "label": "L1", "why": "分母为 sessions"}
+{"i": 186, "label": "L1", "why": "三值分别对应三指标"}
+{"i": 187, "label": "L1", "why": "176.400 s 偏移明确"}
+{"i": 188, "label": "L1", "why": "四值明确"}
+{"i": 189, "label": "L2", "why": "需验 5+8=13"}
+{"i": 190, "label": "L1", "why": "三值明确，below 20% 为界限"}
+{"i": 191, "label": "L3", "why": "P4：'52.5 % vs.' 为对比结构且第二值被截断"}
+{"i": 192, "label": "L1", "why": "2.6/2.5 points 明确"}
+{"i": 193, "label": "NOISE", "why": "无数值主张"}
+{"i": 194, "label": "L1", "why": "232.8B tokens 与 0.045 明确"}
+{"i": 195, "label": "L1", "why": "0.009–0.018 与 re-proj 基线明确"}
+{"i": 196, "label": "NOISE", "why": "表格行碎片"}
+{"i": 197, "label": "L1", "why": "3.276 CE 与 968 ms 明确"}
+{"i": 198, "label": "L1", "why": "模型规模明确，结论定性"}
+{"i": 199, "label": "NOISE", "why": "数值全被 ⟨math⟩ 替代"}
+{"i": 200, "label": "L1", "why": "22 problems 与 14.9% 明确"}
+{"i": 201, "label": "NOISE", "why": "许可声明，无数值主张"}
+{"i": 202, "label": "L1", "why": "more ... than 为量词界限"}
+{"i": 203, "label": "NOISE", "why": "数值全被 ⟨math⟩ 替代"}
+{"i": 204, "label": "NOISE", "why": "方法说明，无数值主张"}
+{"i": 205, "label": "L3", "why": "P4：'30 % lower' 未指明比较基准，基准名词短语缺失"}
+{"i": 206, "label": "NOISE", "why": "许可信息，无数值主张"}
+{"i": 207, "label": "L1", "why": "0.97 points 明确"}
+{"i": 208, "label": "L1", "why": "三组前后值明确"}
+{"i": 209, "label": "L1", "why": "3.8–31.3 与 21.0 明确"}
+{"i": 210, "label": "L1", "why": "81.6/44.3/70.1 明确，below 为界限"}
+{"i": 211, "label": "L1", "why": "5,906 与 9.52/9.40 明确"}
+{"i": 212, "label": "L1", "why": "62.83%/52.88% 明确"}
+{"L1": 112, "L2": 9, "L3": 31, "NOISE": 60}

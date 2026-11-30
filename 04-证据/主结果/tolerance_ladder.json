@@ -1,0 +1,41 @@
+{
+ "items": 953,
+ "ladder": [
+  {
+   "tol": 0.0,
+   "traced": 922,
+   "untraced": 10,
+   "unjudgeable": 21,
+   "rate": 0.9675
+  },
+  {
+   "tol": 1e-15,
+   "traced": 927,
+   "untraced": 5,
+   "unjudgeable": 21,
+   "rate": 0.9727
+  },
+  {
+   "tol": 1e-12,
+   "traced": 932,
+   "untraced": 0,
+   "unjudgeable": 21,
+   "rate": 0.978
+  },
+  {
+   "tol": 1e-09,
+   "traced": 932,
+   "untraced": 0,
+   "unjudgeable": 21,
+   "rate": 0.978
+  },
+  {
+   "tol": 1e-06,
+   "traced": 932,
+   "untraced": 0,
+   "unjudgeable": 21,
+   "rate": 0.978
+  }
+ ],
+ "note": "同一判据（J8 指针解引用）在不同容差下的 traced 数；容差 0 即「精确相等」，1e-9 即 J8 实现所用"
+}

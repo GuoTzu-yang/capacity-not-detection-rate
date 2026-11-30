@@ -1,0 +1,38 @@
+{
+ "paper": "2004.14974",
+ "pool": 0,
+ "n_tokens": 17,
+ "tau": 0.9,
+ "results": [
+  {
+   "kind": "arith",
+   "old": "68.5",
+   "new": "93.845",
+   "stage": "E_det",
+   "traced_ratio": 0.0,
+   "n_after": 17,
+   "n_untraced": 17
+  },
+  {
+   "kind": "population",
+   "old": "68.5",
+   "new": "138",
+   "stage": "E_det",
+   "traced_ratio": 0.0,
+   "n_after": 17,
+   "n_untraced": 17
+  },
+  {
+   "kind": "fabricated",
+   "old": "68.5",
+   "new": "8317",
+   "stage": "E_det",
+   "traced_ratio": 0.0,
+   "n_after": 17,
+   "n_untraced": 17
+  }
+ ],
+ "stages": {
+  "E_det": 3
+ }
+}

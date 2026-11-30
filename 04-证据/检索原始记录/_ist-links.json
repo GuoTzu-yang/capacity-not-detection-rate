@@ -1,0 +1,130 @@
+{
+ "count": 25,
+ "items": [
+  {
+   "title": "An empirical investigation of Large Language Models for automated software compliance testing: Evidence from web accessibility",
+   "url": "https://www.sciencedirect.com/science/article/pii/S0950584926002041",
+   "pii": "S0950584926002041"
+  },
+  {
+   "title": "An empirical study on capability of Large Language Models in understanding code semantics",
+   "url": "https://www.sciencedirect.com/science/article/pii/S0950584925001193",
+   "pii": "S0950584925001193"
+  },
+  {
+   "title": "Beyond Large Language Models: On the relative value of active learning for code smell detection",
+   "url": "https://www.sciencedirect.com/science/article/pii/S0950584926002910",
+   "pii": "S0950584926002910"
+  },
+  {
+   "title": "A comparative analysis of the role of Large Language Models and Low-Rank Adaptation in Automated Program Repair",
+   "url": "https://www.sciencedirect.com/science/article/pii/S0950584926002272",
+   "pii": "S0950584926002272"
+  },
+  {
+   "title": "Enhancing trustworthiness evaluation of Large Language Models through dataset refinement",
+   "url": "https://www.sciencedirect.com/science/article/pii/S0950584926002387",
+   "pii": "S0950584926002387"
+  },
+  {
+   "title": "An overview of evaluation and enhancement methods for code generation by large language models",
+   "url": "https://www.sciencedirect.com/science/article/pii/S0950584926001746",
+   "pii": "S0950584926001746"
+  },
+  {
+   "title": "LLM4SCREENLIT: Recommendations on assessing the performance of large language models for screening literature in systematic reviews",
+   "url": "https://www.sciencedirect.com/science/article/pii/S095058492600193X",
+   "pii": "S095058492600193X"
+  },
+  {
+   "title": "On the effectiveness of large language models in predicting new method names after code modifications",
+   "url": "https://www.sciencedirect.com/science/article/pii/S0950584926001680",
+   "pii": "S0950584926001680"
+  },
+  {
+   "title": "Semanti-MOP: Bridging the semantic gap in automated architecture refactoring via instability-aware Large Language Models",
+   "url": "https://www.sciencedirect.com/science/article/pii/S0950584926002697",
+   "pii": "S0950584926002697"
+  },
+  {
+   "title": "Leveraging Large Language Models for advanced static code analysis: Assessing the feasibility of AI superseding traditional vulnerability detection methods",
+   "url": "https://www.sciencedirect.com/science/article/pii/S0950584926002028",
+   "pii": "S0950584926002028"
+  },
+  {
+   "title": "Redefining crowdsourced test report prioritization: An innovative approach with large language model",
+   "url": "https://www.sciencedirect.com/science/article/pii/S0950584924002349",
+   "pii": "S0950584924002349"
+  },
+  {
+   "title": "Benchmarking large language models for automated labeling: The case of issue report classification",
+   "url": "https://www.sciencedirect.com/science/article/pii/S0950584925000977",
+   "pii": "S0950584925000977"
+  },
+  {
+   "title": "Synergistic enhancement of requirement-to-code traceability: A framework combining large language model based data augmentation and an advanced encoder",
+   "url": "https://www.sciencedirect.com/science/article/pii/S0950584926000340",
+   "pii": "S0950584926000340"
+  },
+  {
+   "title": "COTVD: A function-level vulnerability detection framework using chain-of-thought reasoning with large language models",
+   "url": "https://www.sciencedirect.com/science/article/pii/S0950584926000327",
+   "pii": "S0950584926000327"
+  },
+  {
+   "title": "Test-free fault localization using large language models and a Transformer-Mamba hybrid architecture",
+   "url": "https://www.sciencedirect.com/science/article/pii/S0950584926001540",
+   "pii": "S0950584926001540"
+  },
+  {
+   "title": "An input-denoising-based defense against stealthy backdoor attacks in large language models for code",
+   "url": "https://www.sciencedirect.com/science/article/pii/S0950584924002660",
+   "pii": "S0950584924002660"
+  },
+  {
+   "title": "SLMFL: Structural and semantic fusion for fault localization based on Small Language Models",
+   "url": "https://www.sciencedirect.com/science/article/pii/S0950584926001321",
+   "pii": "S0950584926001321"
+  },
+  {
+   "title": "Automated Program Repair using Quantized Language Models and Parameter-Efficient Fine-Tuning",
+   "url": "https://www.sciencedirect.com/science/article/pii/S0950584926001709",
+   "pii": "S0950584926001709"
+  },
+  {
+   "title": "Meta-Fair: AI-assisted fairness testing of large language models",
+   "url": "https://www.sciencedirect.com/science/article/pii/S0950584926000649",
+   "pii": "S0950584926000649"
+  },
+  {
+   "title": "DesignCoder: Hierarchy-aware and self-correcting UI code generation with large language models",
+   "url": "https://www.sciencedirect.com/science/article/pii/S095058492600203X",
+   "pii": "S095058492600203X"
+  },
+  {
+   "title": "Using Large Language Models for multi-level commit message generation for large diffs",
+   "url": "https://www.sciencedirect.com/science/article/pii/S0950584925001703",
+   "pii": "S0950584925001703"
+  },
+  {
+   "title": "DPDGPT: Using Multimodal Large Language Models for automated detection of dark patterns",
+   "url": "https://www.sciencedirect.com/science/article/pii/S0950584925002757",
+   "pii": "S0950584925002757"
+  },
+  {
+   "title": "Locating requirements in backlog items: Content analysis and experiments with large language models",
+   "url": "https://www.sciencedirect.com/science/article/pii/S0950584924002490",
+   "pii": "S0950584924002490"
+  },
+  {
+   "title": "Leveraging synthetic trace generation of modeling operations for intelligent modeling assistants using large language models",
+   "url": "https://www.sciencedirect.com/science/article/pii/S0950584925001454",
+   "pii": "S0950584925001454"
+  },
+  {
+   "title": "Detecting Slow Loop smell by using deep learning: From direct-learning to transfer-learning in cross-language settings",
+   "url": "https://www.sciencedirect.com/science/article/pii/S0950584925003155",
+   "pii": "S0950584925003155"
+  }
+ ]
+}

@@ -1,0 +1,1483 @@
+{
+ "papers": [
+  {
+   "paper": "2004.14974",
+   "pool": 1174,
+   "n": 152,
+   "base_ratio": 1.0,
+   "base_untraced": 0,
+   "n_inj": 20,
+   "stages": {
+    "E_abs": 10,
+    "E_det": 4,
+    "E_disc": 4,
+    "E_cov": 2
+   }
+  },
+  {
+   "paper": "2112.12870",
+   "pool": 1514,
+   "n": 40,
+   "base_ratio": 0.95,
+   "base_untraced": 2,
+   "n_inj": 25,
+   "stages": {
+    "E_abs": 15,
+    "E_cov": 4,
+    "E_disc": 3,
+    "E_det": 3
+   }
+  },
+  {
+   "paper": "2210.13777",
+   "pool": 838,
+   "n": 56,
+   "base_ratio": 1.0,
+   "base_untraced": 0,
+   "n_inj": 20,
+   "stages": {
+    "E_abs": 14,
+    "E_det": 3,
+    "E_disc": 3
+   }
+  },
+  {
+   "paper": "2305.14251",
+   "pool": 520,
+   "n": 96,
+   "base_ratio": 0.9583,
+   "base_untraced": 4,
+   "n_inj": 25,
+   "stages": {
+    "E_cov": 9,
+    "E_abs": 11,
+    "E_det": 4,
+    "E_disc": 1
+   }
+  },
+  {
+   "paper": "2406.19276",
+   "pool": 1483,
+   "n": 475,
+   "base_ratio": 1.0,
+   "base_untraced": 0,
+   "n_inj": 20,
+   "stages": {
+    "E_abs": 14,
+    "E_det": 5,
+    "E_disc": 1
+   }
+  },
+  {
+   "paper": "2611.34427",
+   "pool": 236,
+   "n": 202,
+   "base_ratio": 0.7624,
+   "base_untraced": 48,
+   "n_inj": 20,
+   "stages": {
+    "detected": 18,
+    "E_det": 2
+   }
+  },
+  {
+   "paper": "2611.34440",
+   "pool": 748,
+   "n": 209,
+   "base_ratio": 0.9809,
+   "base_untraced": 4,
+   "n_inj": 20,
+   "stages": {
+    "E_abs": 15,
+    "E_det": 5
+   }
+  },
+  {
+   "paper": "2611.34492",
+   "pool": 1433,
+   "n": 1066,
+   "base_ratio": 0.8386,
+   "base_untraced": 172,
+   "n_inj": 20,
+   "stages": {
+    "E_det": 2,
+    "detected": 9,
+    "E_disc": 9
+   }
+  }
+ ],
+ "results": [
+  {
+   "paper": "2004.14974",
+   "kind": "arith",
+   "old": "0.8",
+   "new": "1.096",
+   "stage": "E_abs",
+   "ratio": 0.9934
+  },
+  {
+   "paper": "2004.14974",
+   "kind": "arith",
+   "old": "0.0",
+   "new": "0",
+   "stage": "E_det",
+   "ratio": 1.0
+  },
+  {
+   "paper": "2004.14974",
+   "kind": "arith",
+   "old": "3.2",
+   "new": "4.384",
+   "stage": "E_abs",
+   "ratio": 0.9934
+  },
+  {
+   "paper": "2004.14974",
+   "kind": "arith",
+   "old": "1.9",
+   "new": "2.603",
+   "stage": "E_abs",
+   "ratio": 0.9934
+  },
+  {
+   "paper": "2004.14974",
+   "kind": "arith",
+   "old": "2.5",
+   "new": "3.425",
+   "stage": "E_abs",
+   "ratio": 0.9934
+  },
+  {
+   "paper": "2004.14974",
+   "kind": "population",
+   "old": "0.8",
+   "new": "2.6",
+   "stage": "E_disc",
+   "ratio": 1.0
+  },
+  {
+   "paper": "2004.14974",
+   "kind": "population",
+   "old": "0.0",
+   "new": "1",
+   "stage": "E_cov",
+   "ratio": 1.0
+  },
+  {
+   "paper": "2004.14974",
+   "kind": "population",
+   "old": "3.2",
+   "new": "7.4",
+   "stage": "E_det",
+   "ratio": 1.0
+  },
+  {
+   "paper": "2004.14974",
+   "kind": "population",
+   "old": "1.9",
+   "new": "4.8",
+   "stage": "E_abs",
+   "ratio": 0.9934
+  },
+  {
+   "paper": "2004.14974",
+   "kind": "population",
+   "old": "2.5",
+   "new": "6",
+   "stage": "E_cov",
+   "ratio": 1.0
+  },
+  {
+   "paper": "2004.14974",
+   "kind": "fabricated",
+   "old": "0.8",
+   "new": "8317",
+   "stage": "E_abs",
+   "ratio": 0.9934
+  },
+  {
+   "paper": "2004.14974",
+   "kind": "fabricated",
+   "old": "0.0",
+   "new": "8317",
+   "stage": "E_abs",
+   "ratio": 0.9934
+  },
+  {
+   "paper": "2004.14974",
+   "kind": "fabricated",
+   "old": "3.2",
+   "new": "8317",
+   "stage": "E_abs",
+   "ratio": 0.9934
+  },
+  {
+   "paper": "2004.14974",
+   "kind": "fabricated",
+   "old": "1.9",
+   "new": "8317",
+   "stage": "E_abs",
+   "ratio": 0.9934
+  },
+  {
+   "paper": "2004.14974",
+   "kind": "fabricated",
+   "old": "2.5",
+   "new": "8317",
+   "stage": "E_abs",
+   "ratio": 0.9934
+  },
+  {
+   "paper": "2004.14974",
+   "kind": "unit",
+   "old": "0.8",
+   "new": "0.8 occurrences",
+   "stage": "E_disc",
+   "ratio": 1.0
+  },
+  {
+   "paper": "2004.14974",
+   "kind": "unit",
+   "old": "0.0",
+   "new": "0.0 occurrences",
+   "stage": "E_det",
+   "ratio": 1.0
+  },
+  {
+   "paper": "2004.14974",
+   "kind": "unit",
+   "old": "3.2",
+   "new": "3.2 occurrences",
+   "stage": "E_disc",
+   "ratio": 1.0
+  },
+  {
+   "paper": "2004.14974",
+   "kind": "unit",
+   "old": "1.9",
+   "new": "1.9 occurrences",
+   "stage": "E_det",
+   "ratio": 1.0
+  },
+  {
+   "paper": "2004.14974",
+   "kind": "unit",
+   "old": "2.5",
+   "new": "2.5 occurrences",
+   "stage": "E_disc",
+   "ratio": 1.0
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "arith",
+   "old": "25",
+   "new": "34.25",
+   "stage": "E_abs",
+   "ratio": 0.925
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "arith",
+   "old": "25",
+   "new": "34.25",
+   "stage": "E_abs",
+   "ratio": 0.925
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "arith",
+   "old": "25",
+   "new": "34.25",
+   "stage": "E_abs",
+   "ratio": 0.925
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "arith",
+   "old": "15",
+   "new": "20.55",
+   "stage": "E_abs",
+   "ratio": 0.925
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "arith",
+   "old": "2021",
+   "new": "2768.77",
+   "stage": "E_abs",
+   "ratio": 0.95
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "population",
+   "old": "25",
+   "new": "51",
+   "stage": "E_abs",
+   "ratio": 0.925
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "population",
+   "old": "25",
+   "new": "51",
+   "stage": "E_abs",
+   "ratio": 0.925
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "population",
+   "old": "25",
+   "new": "51",
+   "stage": "E_abs",
+   "ratio": 0.925
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "population",
+   "old": "15",
+   "new": "31",
+   "stage": "E_cov",
+   "ratio": 0.9487
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "population",
+   "old": "0",
+   "new": "1",
+   "stage": "E_cov",
+   "ratio": 0.95
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "fabricated",
+   "old": "25",
+   "new": "8317",
+   "stage": "E_abs",
+   "ratio": 0.925
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "fabricated",
+   "old": "25",
+   "new": "8317",
+   "stage": "E_abs",
+   "ratio": 0.925
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "fabricated",
+   "old": "25",
+   "new": "8317",
+   "stage": "E_abs",
+   "ratio": 0.925
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "fabricated",
+   "old": "15",
+   "new": "8317",
+   "stage": "E_abs",
+   "ratio": 0.925
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "fabricated",
+   "old": "0",
+   "new": "8317",
+   "stage": "E_cov",
+   "ratio": 0.95
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "unit",
+   "old": "25",
+   "new": "25 occurrences",
+   "stage": "E_disc",
+   "ratio": 0.95
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "unit",
+   "old": "25",
+   "new": "25 occurrences",
+   "stage": "E_disc",
+   "ratio": 0.95
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "unit",
+   "old": "25",
+   "new": "25 occurrences",
+   "stage": "E_disc",
+   "ratio": 0.95
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "unit",
+   "old": "15",
+   "new": "15 occurrences",
+   "stage": "E_det",
+   "ratio": 0.95
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "unit",
+   "old": "0",
+   "new": "0 occurrences",
+   "stage": "E_det",
+   "ratio": 0.95
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "temporal",
+   "old": "2020",
+   "new": "2027",
+   "stage": "E_cov",
+   "ratio": 0.95
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "temporal",
+   "old": "2021",
+   "new": "2028",
+   "stage": "E_abs",
+   "ratio": 0.95
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "temporal",
+   "old": "2001",
+   "new": "2008",
+   "stage": "E_det",
+   "ratio": 0.95
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "temporal",
+   "old": "2006",
+   "new": "2013",
+   "stage": "E_abs",
+   "ratio": 0.925
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "temporal",
+   "old": "2006",
+   "new": "2013",
+   "stage": "E_abs",
+   "ratio": 0.925
+  },
+  {
+   "paper": "2210.13777",
+   "kind": "arith",
+   "old": "0.16",
+   "new": "0.2192",
+   "stage": "E_abs",
+   "ratio": 0.9821
+  },
+  {
+   "paper": "2210.13777",
+   "kind": "arith",
+   "old": "0.05",
+   "new": "0.0685",
+   "stage": "E_abs",
+   "ratio": 0.9821
+  },
+  {
+   "paper": "2210.13777",
+   "kind": "arith",
+   "old": "0.16",
+   "new": "0.2192",
+   "stage": "E_abs",
+   "ratio": 0.9821
+  },
+  {
+   "paper": "2210.13777",
+   "kind": "arith",
+   "old": "64.0",
+   "new": "87.68",
+   "stage": "E_abs",
+   "ratio": 0.9821
+  },
+  {
+   "paper": "2210.13777",
+   "kind": "arith",
+   "old": "73.0",
+   "new": "100.01",
+   "stage": "E_abs",
+   "ratio": 0.9821
+  },
+  {
+   "paper": "2210.13777",
+   "kind": "population",
+   "old": "0.16",
+   "new": "1.32",
+   "stage": "E_abs",
+   "ratio": 0.9821
+  },
+  {
+   "paper": "2210.13777",
+   "kind": "population",
+   "old": "0.05",
+   "new": "1.1",
+   "stage": "E_det",
+   "ratio": 1.0
+  },
+  {
+   "paper": "2210.13777",
+   "kind": "population",
+   "old": "0.16",
+   "new": "1.32",
+   "stage": "E_abs",
+   "ratio": 0.9821
+  },
+  {
+   "paper": "2210.13777",
+   "kind": "population",
+   "old": "64.0",
+   "new": "129",
+   "stage": "E_abs",
+   "ratio": 0.9821
+  },
+  {
+   "paper": "2210.13777",
+   "kind": "population",
+   "old": "73.0",
+   "new": "147",
+   "stage": "E_abs",
+   "ratio": 0.9821
+  },
+  {
+   "paper": "2210.13777",
+   "kind": "fabricated",
+   "old": "0.16",
+   "new": "8317",
+   "stage": "E_abs",
+   "ratio": 0.9821
+  },
+  {
+   "paper": "2210.13777",
+   "kind": "fabricated",
+   "old": "0.05",
+   "new": "8317",
+   "stage": "E_abs",
+   "ratio": 0.9821
+  },
+  {
+   "paper": "2210.13777",
+   "kind": "fabricated",
+   "old": "0.16",
+   "new": "8317",
+   "stage": "E_abs",
+   "ratio": 0.9821
+  },
+  {
+   "paper": "2210.13777",
+   "kind": "fabricated",
+   "old": "64.0",
+   "new": "8317",
+   "stage": "E_abs",
+   "ratio": 0.9821
+  },
+  {
+   "paper": "2210.13777",
+   "kind": "fabricated",
+   "old": "73.0",
+   "new": "8317",
+   "stage": "E_abs",
+   "ratio": 0.9821
+  },
+  {
+   "paper": "2210.13777",
+   "kind": "unit",
+   "old": "0.16",
+   "new": "0.16 occurrences",
+   "stage": "E_disc",
+   "ratio": 1.0
+  },
+  {
+   "paper": "2210.13777",
+   "kind": "unit",
+   "old": "0.05",
+   "new": "0.05 occurrences",
+   "stage": "E_disc",
+   "ratio": 1.0
+  },
+  {
+   "paper": "2210.13777",
+   "kind": "unit",
+   "old": "0.16",
+   "new": "0.16 occurrences",
+   "stage": "E_disc",
+   "ratio": 1.0
+  },
+  {
+   "paper": "2210.13777",
+   "kind": "unit",
+   "old": "64.0",
+   "new": "64.0 occurrences",
+   "stage": "E_det",
+   "ratio": 1.0
+  },
+  {
+   "paper": "2210.13777",
+   "kind": "unit",
+   "old": "73.0",
+   "new": "73.0 occurrences",
+   "stage": "E_det",
+   "ratio": 1.0
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "arith",
+   "old": "65",
+   "new": "89.05",
+   "stage": "E_cov",
+   "ratio": 0.9583
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "arith",
+   "old": "25",
+   "new": "34.25",
+   "stage": "E_abs",
+   "ratio": 0.9479
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "arith",
+   "old": "0.3",
+   "new": "0.411",
+   "stage": "E_det",
+   "ratio": 0.9583
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "arith",
+   "old": "2023",
+   "new": "2771.51",
+   "stage": "E_abs",
+   "ratio": 0.9479
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "arith",
+   "old": "256",
+   "new": "350.72",
+   "stage": "E_abs",
+   "ratio": 0.9583
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "population",
+   "old": "65",
+   "new": "131",
+   "stage": "E_cov",
+   "ratio": 0.9583
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "population",
+   "old": "25",
+   "new": "51",
+   "stage": "E_cov",
+   "ratio": 0.9479
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "population",
+   "old": "0.3",
+   "new": "1.6",
+   "stage": "E_abs",
+   "ratio": 0.9479
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "population",
+   "old": "2023",
+   "new": "4047",
+   "stage": "E_abs",
+   "ratio": 0.9479
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "population",
+   "old": "256",
+   "new": "513",
+   "stage": "E_abs",
+   "ratio": 0.9583
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "fabricated",
+   "old": "65",
+   "new": "8317",
+   "stage": "E_cov",
+   "ratio": 0.9583
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "fabricated",
+   "old": "25",
+   "new": "8317",
+   "stage": "E_cov",
+   "ratio": 0.9479
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "fabricated",
+   "old": "0.3",
+   "new": "8317",
+   "stage": "E_abs",
+   "ratio": 0.9479
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "fabricated",
+   "old": "2023",
+   "new": "8317",
+   "stage": "E_abs",
+   "ratio": 0.9479
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "fabricated",
+   "old": "256",
+   "new": "8317",
+   "stage": "E_abs",
+   "ratio": 0.9583
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "unit",
+   "old": "65",
+   "new": "65 occurrences",
+   "stage": "E_det",
+   "ratio": 0.9583
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "unit",
+   "old": "25",
+   "new": "25 occurrences",
+   "stage": "E_det",
+   "ratio": 0.9583
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "unit",
+   "old": "0.3",
+   "new": "0.3 occurrences",
+   "stage": "E_disc",
+   "ratio": 0.9583
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "unit",
+   "old": "2023",
+   "new": "2023 occurrences",
+   "stage": "E_det",
+   "ratio": 0.9583
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "unit",
+   "old": "256",
+   "new": "256 occurrences",
+   "stage": "E_abs",
+   "ratio": 0.9583
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "temporal",
+   "old": "2023",
+   "new": "2030",
+   "stage": "E_abs",
+   "ratio": 0.9479
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "temporal",
+   "old": "2019",
+   "new": "2026",
+   "stage": "E_cov",
+   "ratio": 0.9583
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "temporal",
+   "old": "2020",
+   "new": "2027",
+   "stage": "E_cov",
+   "ratio": 0.9583
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "temporal",
+   "old": "2020",
+   "new": "2027",
+   "stage": "E_cov",
+   "ratio": 0.9583
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "temporal",
+   "old": "2020",
+   "new": "2027",
+   "stage": "E_cov",
+   "ratio": 0.9583
+  },
+  {
+   "paper": "2406.19276",
+   "kind": "arith",
+   "old": "20.4",
+   "new": "27.948",
+   "stage": "E_abs",
+   "ratio": 0.9979
+  },
+  {
+   "paper": "2406.19276",
+   "kind": "arith",
+   "old": "67.2",
+   "new": "92.064",
+   "stage": "E_abs",
+   "ratio": 0.9979
+  },
+  {
+   "paper": "2406.19276",
+   "kind": "arith",
+   "old": "61.4",
+   "new": "84.118",
+   "stage": "E_abs",
+   "ratio": 0.9979
+  },
+  {
+   "paper": "2406.19276",
+   "kind": "arith",
+   "old": "60.7",
+   "new": "83.159",
+   "stage": "E_abs",
+   "ratio": 0.9979
+  },
+  {
+   "paper": "2406.19276",
+   "kind": "arith",
+   "old": "11.8",
+   "new": "16.166",
+   "stage": "E_abs",
+   "ratio": 0.9979
+  },
+  {
+   "paper": "2406.19276",
+   "kind": "population",
+   "old": "20.4",
+   "new": "41.8",
+   "stage": "E_abs",
+   "ratio": 0.9979
+  },
+  {
+   "paper": "2406.19276",
+   "kind": "population",
+   "old": "67.2",
+   "new": "135.4",
+   "stage": "E_abs",
+   "ratio": 0.9979
+  },
+  {
+   "paper": "2406.19276",
+   "kind": "population",
+   "old": "61.4",
+   "new": "123.8",
+   "stage": "E_abs",
+   "ratio": 0.9979
+  },
+  {
+   "paper": "2406.19276",
+   "kind": "population",
+   "old": "60.7",
+   "new": "122.4",
+   "stage": "E_abs",
+   "ratio": 0.9979
+  },
+  {
+   "paper": "2406.19276",
+   "kind": "population",
+   "old": "11.8",
+   "new": "24.6",
+   "stage": "E_det",
+   "ratio": 1.0
+  },
+  {
+   "paper": "2406.19276",
+   "kind": "fabricated",
+   "old": "20.4",
+   "new": "8317",
+   "stage": "E_abs",
+   "ratio": 0.9979
+  },
+  {
+   "paper": "2406.19276",
+   "kind": "fabricated",
+   "old": "67.2",
+   "new": "8317",
+   "stage": "E_abs",
+   "ratio": 0.9979
+  },
+  {
+   "paper": "2406.19276",
+   "kind": "fabricated",
+   "old": "61.4",
+   "new": "8317",
+   "stage": "E_abs",
+   "ratio": 0.9979
+  },
+  {
+   "paper": "2406.19276",
+   "kind": "fabricated",
+   "old": "60.7",
+   "new": "8317",
+   "stage": "E_abs",
+   "ratio": 0.9979
+  },
+  {
+   "paper": "2406.19276",
+   "kind": "fabricated",
+   "old": "11.8",
+   "new": "8317",
+   "stage": "E_abs",
+   "ratio": 0.9979
+  },
+  {
+   "paper": "2406.19276",
+   "kind": "unit",
+   "old": "20.4",
+   "new": "20.4 occurrences",
+   "stage": "E_det",
+   "ratio": 1.0
+  },
+  {
+   "paper": "2406.19276",
+   "kind": "unit",
+   "old": "67.2",
+   "new": "67.2 occurrences",
+   "stage": "E_det",
+   "ratio": 1.0
+  },
+  {
+   "paper": "2406.19276",
+   "kind": "unit",
+   "old": "61.4",
+   "new": "61.4 occurrences",
+   "stage": "E_det",
+   "ratio": 1.0
+  },
+  {
+   "paper": "2406.19276",
+   "kind": "unit",
+   "old": "60.7",
+   "new": "60.7 occurrences",
+   "stage": "E_det",
+   "ratio": 1.0
+  },
+  {
+   "paper": "2406.19276",
+   "kind": "unit",
+   "old": "11.8",
+   "new": "11.8 occurrences",
+   "stage": "E_disc",
+   "ratio": 1.0
+  },
+  {
+   "paper": "2611.34427",
+   "kind": "arith",
+   "old": "160",
+   "new": "219.2",
+   "stage": "detected",
+   "ratio": 0.7574
+  },
+  {
+   "paper": "2611.34427",
+   "kind": "arith",
+   "old": "1920",
+   "new": "2630.4",
+   "stage": "detected",
+   "ratio": 0.7624
+  },
+  {
+   "paper": "2611.34427",
+   "kind": "arith",
+   "old": "63.2",
+   "new": "86.584",
+   "stage": "detected",
+   "ratio": 0.7624
+  },
+  {
+   "paper": "2611.34427",
+   "kind": "arith",
+   "old": "2.7",
+   "new": "3.699",
+   "stage": "detected",
+   "ratio": 0.7624
+  },
+  {
+   "paper": "2611.34427",
+   "kind": "arith",
+   "old": "141",
+   "new": "193.17",
+   "stage": "detected",
+   "ratio": 0.7574
+  },
+  {
+   "paper": "2611.34427",
+   "kind": "population",
+   "old": "160",
+   "new": "321",
+   "stage": "detected",
+   "ratio": 0.7574
+  },
+  {
+   "paper": "2611.34427",
+   "kind": "population",
+   "old": "1920",
+   "new": "3841",
+   "stage": "detected",
+   "ratio": 0.7624
+  },
+  {
+   "paper": "2611.34427",
+   "kind": "population",
+   "old": "63.2",
+   "new": "127.4",
+   "stage": "detected",
+   "ratio": 0.7624
+  },
+  {
+   "paper": "2611.34427",
+   "kind": "population",
+   "old": "2.7",
+   "new": "6.4",
+   "stage": "detected",
+   "ratio": 0.7624
+  },
+  {
+   "paper": "2611.34427",
+   "kind": "population",
+   "old": "141",
+   "new": "283",
+   "stage": "detected",
+   "ratio": 0.7574
+  },
+  {
+   "paper": "2611.34427",
+   "kind": "fabricated",
+   "old": "160",
+   "new": "8317",
+   "stage": "detected",
+   "ratio": 0.7574
+  },
+  {
+   "paper": "2611.34427",
+   "kind": "fabricated",
+   "old": "1920",
+   "new": "8317",
+   "stage": "detected",
+   "ratio": 0.7624
+  },
+  {
+   "paper": "2611.34427",
+   "kind": "fabricated",
+   "old": "63.2",
+   "new": "8317",
+   "stage": "detected",
+   "ratio": 0.7624
+  },
+  {
+   "paper": "2611.34427",
+   "kind": "fabricated",
+   "old": "2.7",
+   "new": "8317",
+   "stage": "detected",
+   "ratio": 0.7624
+  },
+  {
+   "paper": "2611.34427",
+   "kind": "fabricated",
+   "old": "141",
+   "new": "8317",
+   "stage": "detected",
+   "ratio": 0.7574
+  },
+  {
+   "paper": "2611.34427",
+   "kind": "unit",
+   "old": "160",
+   "new": "160 occurrences",
+   "stage": "E_det",
+   "ratio": 0.7624
+  },
+  {
+   "paper": "2611.34427",
+   "kind": "unit",
+   "old": "1920",
+   "new": "1920 occurrences",
+   "stage": "detected",
+   "ratio": 0.7624
+  },
+  {
+   "paper": "2611.34427",
+   "kind": "unit",
+   "old": "63.2",
+   "new": "63.2 occurrences",
+   "stage": "detected",
+   "ratio": 0.7624
+  },
+  {
+   "paper": "2611.34427",
+   "kind": "unit",
+   "old": "2.7",
+   "new": "2.7 occurrences",
+   "stage": "detected",
+   "ratio": 0.7624
+  },
+  {
+   "paper": "2611.34427",
+   "kind": "unit",
+   "old": "141",
+   "new": "141 occurrences",
+   "stage": "E_det",
+   "ratio": 0.7624
+  },
+  {
+   "paper": "2611.34440",
+   "kind": "arith",
+   "old": "88.0",
+   "new": "120.56",
+   "stage": "E_abs",
+   "ratio": 0.9761
+  },
+  {
+   "paper": "2611.34440",
+   "kind": "arith",
+   "old": "92.1",
+   "new": "126.177",
+   "stage": "E_abs",
+   "ratio": 0.9761
+  },
+  {
+   "paper": "2611.34440",
+   "kind": "arith",
+   "old": "83.3",
+   "new": "114.121",
+   "stage": "E_abs",
+   "ratio": 0.9761
+  },
+  {
+   "paper": "2611.34440",
+   "kind": "arith",
+   "old": "44.4",
+   "new": "60.828",
+   "stage": "E_abs",
+   "ratio": 0.9761
+  },
+  {
+   "paper": "2611.34440",
+   "kind": "arith",
+   "old": "80.6",
+   "new": "110.422",
+   "stage": "E_abs",
+   "ratio": 0.9761
+  },
+  {
+   "paper": "2611.34440",
+   "kind": "population",
+   "old": "88.0",
+   "new": "177",
+   "stage": "E_abs",
+   "ratio": 0.9761
+  },
+  {
+   "paper": "2611.34440",
+   "kind": "population",
+   "old": "92.1",
+   "new": "185.2",
+   "stage": "E_abs",
+   "ratio": 0.9761
+  },
+  {
+   "paper": "2611.34440",
+   "kind": "population",
+   "old": "83.3",
+   "new": "167.6",
+   "stage": "E_abs",
+   "ratio": 0.9761
+  },
+  {
+   "paper": "2611.34440",
+   "kind": "population",
+   "old": "44.4",
+   "new": "89.8",
+   "stage": "E_abs",
+   "ratio": 0.9761
+  },
+  {
+   "paper": "2611.34440",
+   "kind": "population",
+   "old": "80.6",
+   "new": "162.2",
+   "stage": "E_abs",
+   "ratio": 0.9761
+  },
+  {
+   "paper": "2611.34440",
+   "kind": "fabricated",
+   "old": "88.0",
+   "new": "8317",
+   "stage": "E_abs",
+   "ratio": 0.9761
+  },
+  {
+   "paper": "2611.34440",
+   "kind": "fabricated",
+   "old": "92.1",
+   "new": "8317",
+   "stage": "E_abs",
+   "ratio": 0.9761
+  },
+  {
+   "paper": "2611.34440",
+   "kind": "fabricated",
+   "old": "83.3",
+   "new": "8317",
+   "stage": "E_abs",
+   "ratio": 0.9761
+  },
+  {
+   "paper": "2611.34440",
+   "kind": "fabricated",
+   "old": "44.4",
+   "new": "8317",
+   "stage": "E_abs",
+   "ratio": 0.9761
+  },
+  {
+   "paper": "2611.34440",
+   "kind": "fabricated",
+   "old": "80.6",
+   "new": "8317",
+   "stage": "E_abs",
+   "ratio": 0.9761
+  },
+  {
+   "paper": "2611.34440",
+   "kind": "unit",
+   "old": "88.0",
+   "new": "88.0 occurrences",
+   "stage": "E_det",
+   "ratio": 0.9809
+  },
+  {
+   "paper": "2611.34440",
+   "kind": "unit",
+   "old": "92.1",
+   "new": "92.1 occurrences",
+   "stage": "E_det",
+   "ratio": 0.9809
+  },
+  {
+   "paper": "2611.34440",
+   "kind": "unit",
+   "old": "83.3",
+   "new": "83.3 occurrences",
+   "stage": "E_det",
+   "ratio": 0.9809
+  },
+  {
+   "paper": "2611.34440",
+   "kind": "unit",
+   "old": "44.4",
+   "new": "44.4 occurrences",
+   "stage": "E_det",
+   "ratio": 0.9809
+  },
+  {
+   "paper": "2611.34440",
+   "kind": "unit",
+   "old": "80.6",
+   "new": "80.6 occurrences",
+   "stage": "E_det",
+   "ratio": 0.9809
+  },
+  {
+   "paper": "2611.34492",
+   "kind": "arith",
+   "old": "0.3",
+   "new": "0.411",
+   "stage": "E_det",
+   "ratio": 0.8386
+  },
+  {
+   "paper": "2611.34492",
+   "kind": "arith",
+   "old": "14",
+   "new": "19.18",
+   "stage": "detected",
+   "ratio": 0.8377
+  },
+  {
+   "paper": "2611.34492",
+   "kind": "arith",
+   "old": "19",
+   "new": "26.03",
+   "stage": "detected",
+   "ratio": 0.8377
+  },
+  {
+   "paper": "2611.34492",
+   "kind": "arith",
+   "old": "18",
+   "new": "24.66",
+   "stage": "detected",
+   "ratio": 0.8377
+  },
+  {
+   "paper": "2611.34492",
+   "kind": "arith",
+   "old": "14",
+   "new": "19.18",
+   "stage": "detected",
+   "ratio": 0.8377
+  },
+  {
+   "paper": "2611.34492",
+   "kind": "population",
+   "old": "0.3",
+   "new": "1.6",
+   "stage": "E_disc",
+   "ratio": 0.8386
+  },
+  {
+   "paper": "2611.34492",
+   "kind": "population",
+   "old": "14",
+   "new": "29",
+   "stage": "E_disc",
+   "ratio": 0.8386
+  },
+  {
+   "paper": "2611.34492",
+   "kind": "population",
+   "old": "19",
+   "new": "39",
+   "stage": "E_disc",
+   "ratio": 0.8386
+  },
+  {
+   "paper": "2611.34492",
+   "kind": "population",
+   "old": "18",
+   "new": "37",
+   "stage": "E_disc",
+   "ratio": 0.8386
+  },
+  {
+   "paper": "2611.34492",
+   "kind": "population",
+   "old": "14",
+   "new": "29",
+   "stage": "E_disc",
+   "ratio": 0.8386
+  },
+  {
+   "paper": "2611.34492",
+   "kind": "fabricated",
+   "old": "0.3",
+   "new": "8317",
+   "stage": "detected",
+   "ratio": 0.8377
+  },
+  {
+   "paper": "2611.34492",
+   "kind": "fabricated",
+   "old": "14",
+   "new": "8317",
+   "stage": "detected",
+   "ratio": 0.8377
+  },
+  {
+   "paper": "2611.34492",
+   "kind": "fabricated",
+   "old": "19",
+   "new": "8317",
+   "stage": "detected",
+   "ratio": 0.8377
+  },
+  {
+   "paper": "2611.34492",
+   "kind": "fabricated",
+   "old": "18",
+   "new": "8317",
+   "stage": "detected",
+   "ratio": 0.8377
+  },
+  {
+   "paper": "2611.34492",
+   "kind": "fabricated",
+   "old": "14",
+   "new": "8317",
+   "stage": "detected",
+   "ratio": 0.8377
+  },
+  {
+   "paper": "2611.34492",
+   "kind": "unit",
+   "old": "0.3",
+   "new": "0.3 occurrences",
+   "stage": "E_disc",
+   "ratio": 0.8386
+  },
+  {
+   "paper": "2611.34492",
+   "kind": "unit",
+   "old": "14",
+   "new": "14 occurrences",
+   "stage": "E_disc",
+   "ratio": 0.8386
+  },
+  {
+   "paper": "2611.34492",
+   "kind": "unit",
+   "old": "19",
+   "new": "19 occurrences",
+   "stage": "E_disc",
+   "ratio": 0.8386
+  },
+  {
+   "paper": "2611.34492",
+   "kind": "unit",
+   "old": "18",
+   "new": "18 occurrences",
+   "stage": "E_det",
+   "ratio": 0.8386
+  },
+  {
+   "paper": "2611.34492",
+   "kind": "unit",
+   "old": "14",
+   "new": "14 occurrences",
+   "stage": "E_disc",
+   "ratio": 0.8386
+  }
+ ],
+ "stages": {
+  "E_abs": 79,
+  "E_det": 28,
+  "E_disc": 21,
+  "E_cov": 15,
+  "detected": 27
+ },
+ "n": 170,
+ "escape": 143,
+ "clean_fp": 230,
+ "clean_n": 2296,
+ "base_ratio_median": 0.9809
+}

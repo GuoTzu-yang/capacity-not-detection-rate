@@ -1,0 +1,1077 @@
+{
+ "internal": {
+  "precision_upper_bound": 1.0,
+  "flagged": 0,
+  "n": 232,
+  "by_why": {}
+ },
+ "external": {
+  "precision_upper_bound": 0.9871,
+  "flagged": 604,
+  "n": 46847,
+  "by_why": {
+   "后缀单位": 177,
+   "赋值参数": 426,
+   "结构区间内": 1
+  },
+  "per_paper": [
+   {
+    "paper": "2004.14974",
+    "N": 152,
+    "flagged": 0,
+    "by_why": {},
+    "ratio": 0.0
+   },
+   {
+    "paper": "2112.12870",
+    "N": 40,
+    "flagged": 0,
+    "by_why": {},
+    "ratio": 0.0
+   },
+   {
+    "paper": "2210.13777",
+    "N": 56,
+    "flagged": 3,
+    "by_why": {
+     "后缀单位": 3
+    },
+    "ratio": 0.0536
+   },
+   {
+    "paper": "2305.14251",
+    "N": 96,
+    "flagged": 2,
+    "by_why": {
+     "后缀单位": 2
+    },
+    "ratio": 0.0208
+   },
+   {
+    "paper": "2406.19276",
+    "N": 475,
+    "flagged": 0,
+    "by_why": {},
+    "ratio": 0.0
+   },
+   {
+    "paper": "2611.34427",
+    "N": 202,
+    "flagged": 0,
+    "by_why": {},
+    "ratio": 0.0
+   },
+   {
+    "paper": "2611.34440",
+    "N": 209,
+    "flagged": 11,
+    "by_why": {
+     "后缀单位": 11
+    },
+    "ratio": 0.0526
+   },
+   {
+    "paper": "2611.34491",
+    "N": 126,
+    "flagged": 0,
+    "by_why": {},
+    "ratio": 0.0
+   },
+   {
+    "paper": "2611.34492",
+    "N": 1066,
+    "flagged": 33,
+    "by_why": {
+     "赋值参数": 33
+    },
+    "ratio": 0.031
+   },
+   {
+    "paper": "2611.34505",
+    "N": 78,
+    "flagged": 14,
+    "by_why": {
+     "赋值参数": 5,
+     "后缀单位": 9
+    },
+    "ratio": 0.1795
+   },
+   {
+    "paper": "2611.34529",
+    "N": 663,
+    "flagged": 0,
+    "by_why": {},
+    "ratio": 0.0
+   },
+   {
+    "paper": "2611.34539",
+    "N": 387,
+    "flagged": 0,
+    "by_why": {},
+    "ratio": 0.0
+   },
+   {
+    "paper": "2611.34680",
+    "N": 606,
+    "flagged": 13,
+    "by_why": {
+     "后缀单位": 7,
+     "赋值参数": 6
+    },
+    "ratio": 0.0215
+   },
+   {
+    "paper": "2611.34686",
+    "N": 287,
+    "flagged": 0,
+    "by_why": {},
+    "ratio": 0.0
+   },
+   {
+    "paper": "2611.34690",
+    "N": 356,
+    "flagged": 14,
+    "by_why": {
+     "后缀单位": 7,
+     "赋值参数": 7
+    },
+    "ratio": 0.0393
+   },
+   {
+    "paper": "2611.34707",
+    "N": 829,
+    "flagged": 19,
+    "by_why": {
+     "后缀单位": 13,
+     "赋值参数": 5,
+     "结构区间内": 1
+    },
+    "ratio": 0.0229
+   },
+   {
+    "paper": "2611.34708",
+    "N": 285,
+    "flagged": 0,
+    "by_why": {},
+    "ratio": 0.0
+   },
+   {
+    "paper": "2611.34725",
+    "N": 1352,
+    "flagged": 0,
+    "by_why": {},
+    "ratio": 0.0
+   },
+   {
+    "paper": "2611.34756",
+    "N": 214,
+    "flagged": 1,
+    "by_why": {
+     "赋值参数": 1
+    },
+    "ratio": 0.0047
+   },
+   {
+    "paper": "2611.34758",
+    "N": 29521,
+    "flagged": 0,
+    "by_why": {},
+    "ratio": 0.0
+   },
+   {
+    "paper": "2611.34760",
+    "N": 1075,
+    "flagged": 3,
+    "by_why": {
+     "后缀单位": 3
+    },
+    "ratio": 0.0028
+   },
+   {
+    "paper": "2611.34776",
+    "N": 1899,
+    "flagged": 51,
+    "by_why": {
+     "后缀单位": 51
+    },
+    "ratio": 0.0269
+   },
+   {
+    "paper": "2611.34777",
+    "N": 313,
+    "flagged": 0,
+    "by_why": {},
+    "ratio": 0.0
+   },
+   {
+    "paper": "2611.34785",
+    "N": 821,
+    "flagged": 0,
+    "by_why": {},
+    "ratio": 0.0
+   },
+   {
+    "paper": "2611.34819",
+    "N": 106,
+    "flagged": 0,
+    "by_why": {},
+    "ratio": 0.0
+   },
+   {
+    "paper": "2611.34823",
+    "N": 863,
+    "flagged": 0,
+    "by_why": {},
+    "ratio": 0.0
+   },
+   {
+    "paper": "2611.34831",
+    "N": 346,
+    "flagged": 0,
+    "by_why": {},
+    "ratio": 0.0
+   },
+   {
+    "paper": "2611.34832",
+    "N": 45,
+    "flagged": 0,
+    "by_why": {},
+    "ratio": 0.0
+   },
+   {
+    "paper": "2611.34852",
+    "N": 1684,
+    "flagged": 326,
+    "by_why": {
+     "赋值参数": 326
+    },
+    "ratio": 0.1936
+   },
+   {
+    "paper": "2611.34920",
+    "N": 692,
+    "flagged": 0,
+    "by_why": {},
+    "ratio": 0.0
+   },
+   {
+    "paper": "2611.34923",
+    "N": 1005,
+    "flagged": 11,
+    "by_why": {
+     "后缀单位": 11
+    },
+    "ratio": 0.0109
+   },
+   {
+    "paper": "2611.34928",
+    "N": 114,
+    "flagged": 0,
+    "by_why": {},
+    "ratio": 0.0
+   },
+   {
+    "paper": "2611.34935",
+    "N": 208,
+    "flagged": 3,
+    "by_why": {
+     "后缀单位": 3
+    },
+    "ratio": 0.0144
+   },
+   {
+    "paper": "2611.34938",
+    "N": 676,
+    "flagged": 100,
+    "by_why": {
+     "后缀单位": 57,
+     "赋值参数": 43
+    },
+    "ratio": 0.1479
+   }
+  ]
+ },
+ "samples": [
+  {
+   "paper": "2210.13777",
+   "tok": "0.16",
+   "why": "后缀单位",
+   "window": "L{0.16\\linewidth}"
+  },
+  {
+   "paper": "2210.13777",
+   "tok": "0.05",
+   "why": "后缀单位",
+   "window": "*{6}{P{0.05\\linewidth}}"
+  },
+  {
+   "paper": "2210.13777",
+   "tok": "0.16",
+   "why": "后缀单位",
+   "window": "P{0.16\\linewidth}"
+  },
+  {
+   "paper": "2305.14251",
+   "tok": "0.7",
+   "why": "后缀单位",
+   "window": "R{0.7cm}"
+  },
+  {
+   "paper": "2305.14251",
+   "tok": "0.7",
+   "why": "后缀单位",
+   "window": "R{0.7cm}"
+  },
+  {
+   "paper": "2611.34440",
+   "tok": "0.15",
+   "why": "后缀单位",
+   "window": "\\addlinespace[0.15em]"
+  },
+  {
+   "paper": "2611.34440",
+   "tok": "0.3",
+   "why": "后缀单位",
+   "window": "\\addlinespace[0.3em]"
+  },
+  {
+   "paper": "2611.34440",
+   "tok": "0.15",
+   "why": "后缀单位",
+   "window": "\\addlinespace[0.15em]"
+  },
+  {
+   "paper": "2611.34440",
+   "tok": "0.3",
+   "why": "后缀单位",
+   "window": "\\addlinespace[0.3em]"
+  },
+  {
+   "paper": "2611.34440",
+   "tok": "0.15",
+   "why": "后缀单位",
+   "window": "\\addlinespace[0.15em]"
+  },
+  {
+   "paper": "2611.34440",
+   "tok": "0.3",
+   "why": "后缀单位",
+   "window": "\\addlinespace[0.3em]"
+  },
+  {
+   "paper": "2611.34440",
+   "tok": "0.15",
+   "why": "后缀单位",
+   "window": "\\addlinespace[0.15em]"
+  },
+  {
+   "paper": "2611.34440",
+   "tok": "0.3",
+   "why": "后缀单位",
+   "window": "\\addlinespace[0.3em]"
+  },
+  {
+   "paper": "2611.34440",
+   "tok": "0.15",
+   "why": "后缀单位",
+   "window": "\\addlinespace[0.15em]"
+  },
+  {
+   "paper": "2611.34440",
+   "tok": "0.1",
+   "why": "后缀单位",
+   "window": "\\addlinespace[0.1em]"
+  },
+  {
+   "paper": "2611.34440",
+   "tok": "0.2",
+   "why": "后缀单位",
+   "window": "\\addlinespace[0.2em]"
+  },
+  {
+   "paper": "2611.34492",
+   "tok": "7.61",
+   "why": "赋值参数",
+   "window": "\\%, 3.3 points above the baseline ($z = 7.61$) and 2.7 points above a fixed depth of"
+  },
+  {
+   "paper": "2611.34492",
+   "tok": "6.29",
+   "why": "赋值参数",
+   "window": "yingStart gains 3.2 points on Llama ($z=6.29$) and 2.1 on OLMo ($z=4.31$), and at th"
+  },
+  {
+   "paper": "2611.34492",
+   "tok": "4.31",
+   "why": "赋值参数",
+   "window": "on Llama ($z=6.29$) and 2.1 on OLMo ($z=4.31$), and at the smallest budgets it uses"
+  },
+  {
+   "paper": "2611.34492",
+   "tok": "6.60",
+   "why": "赋值参数",
+   "window": "ps, gains 3.5 points at two loops ($z = 6.60$) and is within 0.3 points at five and"
+  },
+  {
+   "paper": "2611.34492",
+   "tok": "3.29",
+   "why": "赋值参数",
+   "window": "dds 1.8 points at 8 prefill loops ($z = 3.29$) and is within noise of the random sta"
+  },
+  {
+   "paper": "2611.34492",
+   "tok": "-1.33",
+   "why": "赋值参数",
+   "window": "full-depth prefill ($-0.4$ points, $z = -1.33$), and end-to-end layers per uncached 8"
+  },
+  {
+   "paper": "2611.34492",
+   "tok": "-3.41",
+   "why": "赋值参数",
+   "window": "($-1.28$ points at 10 fixed loops, $z = -3.41$)."
+  },
+  {
+   "paper": "2611.34492",
+   "tok": "2.39",
+   "why": "赋值参数",
+   "window": "layers ($+0.87$ points at 40 layers, $z=2.39$)."
+  },
+  {
+   "paper": "2611.34492",
+   "tok": "-2.20",
+   "why": "赋值参数",
+   "window": "d is significantly below full depth ($z=-2.20$ and $-3.02$)."
+  },
+  {
+   "paper": "2611.34492",
+   "tok": "-2.66",
+   "why": "赋值参数",
+   "window": "ly below full depth ($-0.85$ points, $z=-2.66$) and FlyingStart does not ($-0.56$, $z"
+  },
+  {
+   "paper": "2611.34492",
+   "tok": "-1.51",
+   "why": "赋值参数",
+   "window": ") and FlyingStart does not ($-0.56$, $z=-1.51$)."
+  },
+  {
+   "paper": "2611.34492",
+   "tok": "7.61",
+   "why": "赋值参数",
+   "window": "against 56.37\\% for the baseline ($z = 7.61$) and 57.00\\% for a fixed depth of 8."
+  },
+  {
+   "paper": "2611.34505",
+   "tok": "4.4",
+   "why": "赋值参数",
+   "window": "width=\\linewidth, height=4.4cm, scale only axis=false,"
+  },
+  {
+   "paper": "2611.34505",
+   "tok": "0",
+   "why": "赋值参数",
+   "window": "xmin=0, xmax=102, ymin=0, ymax=100,"
+  },
+  {
+   "paper": "2611.34505",
+   "tok": "102",
+   "why": "赋值参数",
+   "window": "xmin=0, xmax=102, ymin=0, ymax=100,"
+  },
+  {
+   "paper": "2611.34505",
+   "tok": "0",
+   "why": "赋值参数",
+   "window": "xmin=0, xmax=102, ymin=0, ymax=100,"
+  },
+  {
+   "paper": "2611.34505",
+   "tok": "100",
+   "why": "赋值参数",
+   "window": "xmin=0, xmax=102, ymin=0, ymax=100,"
+  },
+  {
+   "paper": "2611.34505",
+   "tok": "-4",
+   "why": "后缀单位",
+   "window": "tyle={yshift=3pt}, ylabel style={yshift=-4pt},"
+  },
+  {
+   "paper": "2611.34505",
+   "tok": "0.7",
+   "why": "后缀单位",
+   "window": "\\addplot[black!45, line width=0.7pt, mark=none]"
+  },
+  {
+   "paper": "2611.34505",
+   "tok": "1.8",
+   "why": "后缀单位",
+   "window": "\\addplot[only marks, mark=*, mark size=1.8pt, mark options={fill=vizOut, draw=blac"
+  },
+  {
+   "paper": "2611.34505",
+   "tok": "1.8",
+   "why": "后缀单位",
+   "window": "\\addplot[only marks, mark=*, mark size=1.8pt, mark options={fill=vizOut, draw=blac"
+  },
+  {
+   "paper": "2611.34505",
+   "tok": "2.6",
+   "why": "后缀单位",
+   "window": "\\addplot[only marks, mark=*, mark size=2.6pt, mark options={fill=vizKL, draw=vizKL"
+  },
+  {
+   "paper": "2611.34505",
+   "tok": "0",
+   "why": "后缀单位",
+   "window": "append style={anchor=south east, xshift=0pt, yshift=1pt, font=\\tiny, black!85}]"
+  },
+  {
+   "paper": "2611.34505",
+   "tok": "0",
+   "why": "后缀单位",
+   "window": "append style={anchor=south east, xshift=0pt, yshift=1pt, font=\\tiny, black!85}]"
+  },
+  {
+   "paper": "2611.34680",
+   "tok": "15",
+   "why": "后缀单位",
+   "window": ">{\\raggedright\\arraybackslash}p{.15\\textwidth}"
+  },
+  {
+   "paper": "2611.34680",
+   "tok": "25",
+   "why": "后缀单位",
+   "window": ">{\\raggedright\\arraybackslash}p{.25\\textwidth}"
+  },
+  {
+   "paper": "2611.34680",
+   "tok": "14",
+   "why": "后缀单位",
+   "window": ">{\\raggedright\\arraybackslash}p{.14\\textwidth}"
+  },
+  {
+   "paper": "2611.34680",
+   "tok": "0",
+   "why": "赋值参数",
+   "window": "\\node[inner sep=0,outer sep=0]"
+  },
+  {
+   "paper": "2611.34680",
+   "tok": "0",
+   "why": "赋值参数",
+   "window": "\\node[inner sep=0,outer sep=0]"
+  },
+  {
+   "paper": "2611.34680",
+   "tok": "18",
+   "why": "后缀单位",
+   "window": "\\parbox[t][18pt][t]{\\linewidth}{\\textbf{#1}}\\par\\vspa"
+  },
+  {
+   "paper": "2611.34680",
+   "tok": "90",
+   "why": "后缀单位",
+   "window": "\\parbox[t][90pt][t]{\\linewidth}{\\textbf{Input.} #2}\\p"
+  },
+  {
+   "paper": "2611.34680",
+   "tok": "45",
+   "why": "后缀单位",
+   "window": "\\parbox[t][45pt][t]{\\linewidth}{\\textbf{Scored requir"
+  },
+  {
+   "paper": "2611.34680",
+   "tok": "23",
+   "why": "后缀单位",
+   "window": "\\parbox[t][23pt][t]{\\linewidth}{#5 #6}"
+  },
+  {
+   "paper": "2611.34680",
+   "tok": "1.5",
+   "why": "赋值参数",
+   "window": "left=1.5mm, right=1.5mm, top=1.2mm, bottom=1.2mm"
+  },
+  {
+   "paper": "2611.34680",
+   "tok": "1.5",
+   "why": "赋值参数",
+   "window": "left=1.5mm, right=1.5mm, top=1.2mm, bottom=1.2mm"
+  },
+  {
+   "paper": "2611.34680",
+   "tok": "1.2",
+   "why": "赋值参数",
+   "window": "left=1.5mm, right=1.5mm, top=1.2mm, bottom=1.2mm,"
+  },
+  {
+   "paper": "2611.34690",
+   "tok": "0.45",
+   "why": "后缀单位",
+   "window": "boxrule=0.45pt,"
+  },
+  {
+   "paper": "2611.34690",
+   "tok": "0.8",
+   "why": "后缀单位",
+   "window": "arc=0.8mm,"
+  },
+  {
+   "paper": "2611.34690",
+   "tok": "1.8",
+   "why": "赋值参数",
+   "window": "left=1.8mm,"
+  },
+  {
+   "paper": "2611.34690",
+   "tok": "1.8",
+   "why": "赋值参数",
+   "window": "right=1.8mm,"
+  },
+  {
+   "paper": "2611.34690",
+   "tok": "1.4",
+   "why": "赋值参数",
+   "window": "top=1.4mm,"
+  },
+  {
+   "paper": "2611.34690",
+   "tok": "1.4",
+   "why": "赋值参数",
+   "window": "bottom=1.4mm,"
+  },
+  {
+   "paper": "2611.34690",
+   "tok": "0.35",
+   "why": "后缀单位",
+   "window": "titlerule=0.35pt,"
+  },
+  {
+   "paper": "2611.34690",
+   "tok": "1.8",
+   "why": "后缀单位",
+   "window": "borderline west={1.8pt}{0pt}{orange!65!black},"
+  },
+  {
+   "paper": "2611.34690",
+   "tok": "0",
+   "why": "后缀单位",
+   "window": "borderline west={1.8pt}{0pt}{orange!65!black},"
+  },
+  {
+   "paper": "2611.34690",
+   "tok": "0",
+   "why": "赋值参数",
+   "window": "inner sep=0,"
+  },
+  {
+   "paper": "2611.34690",
+   "tok": "0",
+   "why": "赋值参数",
+   "window": "outer sep=0"
+  },
+  {
+   "paper": "2611.34690",
+   "tok": "-2",
+   "why": "后缀单位",
+   "window": "xshift=-2pt,"
+  },
+  {
+   "paper": "2611.34707",
+   "tok": "3.5",
+   "why": "后缀单位",
+   "window": "font=\\scriptsize, >={Stealth[length=3.5pt]},"
+  },
+  {
+   "paper": "2611.34707",
+   "tok": "3.25",
+   "why": "赋值参数",
+   "window": "!40, rounded corners=3pt, minimum width=3.25cm, minimum height=3.05cm, fill=black!2}"
+  },
+  {
+   "paper": "2611.34707",
+   "tok": "3.05",
+   "why": "赋值参数",
+   "window": "t, minimum width=3.25cm, minimum height=3.05cm, fill=black!2},"
+  },
+  {
+   "paper": "2611.34707",
+   "tok": "5.5",
+   "why": "赋值参数",
+   "window": "!18, rounded corners=1pt, minimum width=5.5mm, minimum height=4mm, inner sep=0pt, f"
+  },
+  {
+   "paper": "2611.34707",
+   "tok": "4.6",
+   "why": "后缀单位",
+   "window": "w=#1!70!black, fill=#1!18, minimum size=4.6mm, inner sep=0pt, font=\\scriptsize},"
+  },
+  {
+   "paper": "2611.34707",
+   "tok": "0.8",
+   "why": "后缀单位",
+   "window": "model/.style={draw=#1, line width=0.8pt, rounded corners=2pt, fill=white, min"
+  },
+  {
+   "paper": "2611.34707",
+   "tok": "0.8",
+   "why": "后缀单位",
+   "window": "\\draw[->, smallc, line width=0.8pt] (6.05,0.55) -- (6.75,0.55);"
+  },
+  {
+   "paper": "2611.34707",
+   "tok": "0.8",
+   "why": "后缀单位",
+   "window": "\\draw[->, largec, line width=0.8pt, dashed] (6.05,-0.2) -- (6.75,-0.2);"
+  },
+  {
+   "paper": "2611.34707",
+   "tok": "1.5",
+   "why": "后缀单位",
+   "window": "\\node[draw=black!50, rounded corners=1.5pt, fill=white, align=center, font=\\tiny"
+  },
+  {
+   "paper": "2611.34707",
+   "tok": "2.8",
+   "why": "后缀单位",
+   "window": "e, align=center, font=\\tiny, text width=2.8cm] at (7.2,-1.0)"
+  },
+  {
+   "paper": "2611.34707",
+   "tok": "1.5",
+   "why": "后缀单位",
+   "window": "\\node[draw=black!50, rounded corners=1.5pt, fill=white, align=center, font=\\tiny"
+  },
+  {
+   "paper": "2611.34707",
+   "tok": "2.9",
+   "why": "后缀单位",
+   "window": "e, align=center, font=\\tiny, text width=2.9cm] at (10.8,-0.85)"
+  },
+  {
+   "paper": "2611.34756",
+   "tok": "0.4",
+   "why": "赋值参数",
+   "window": "are $\\alpha=0.1$, $\\gamma=0.1$, and $r=0.4$. We do not tune the maximum student ro"
+  },
+  {
+   "paper": "2611.34760",
+   "tok": "0.16",
+   "why": "后缀单位",
+   "window": ">{\\raggedright\\arraybackslash}p{0.16\\linewidth}"
+  },
+  {
+   "paper": "2611.34760",
+   "tok": "0.38",
+   "why": "后缀单位",
+   "window": ">{\\raggedright\\arraybackslash}p{0.38\\linewidth}"
+  },
+  {
+   "paper": "2611.34760",
+   "tok": "0.38",
+   "why": "后缀单位",
+   "window": ">{\\raggedright\\arraybackslash}p{0.38\\linewidth}"
+  },
+  {
+   "paper": "2611.34776",
+   "tok": "49",
+   "why": "后缀单位",
+   "window": "itten as 0.00x / 0.00x the cell reaches 49pt, past the 41pt that fills \\textwidth"
+  },
+  {
+   "paper": "2611.34776",
+   "tok": "41",
+   "why": "后缀单位",
+   "window": "/ 0.00x the cell reaches 49pt, past the 41pt that fills \\textwidth in the"
+  },
+  {
+   "paper": "2611.34776",
+   "tok": "44",
+   "why": "后缀单位",
+   "window": "gives 9pt of that back: 0.00x/0.00x is 44pt, which leaves the"
+  },
+  {
+   "paper": "2611.34776",
+   "tok": "0",
+   "why": "后缀单位",
+   "window": "% \\cmidrule(l{0pt}r{0pt}){1-22}"
+  },
+  {
+   "paper": "2611.34776",
+   "tok": "0",
+   "why": "后缀单位",
+   "window": "% \\cmidrule(l{0pt}r{0pt}){1-22}"
+  },
+  {
+   "paper": "2611.34776",
+   "tok": "0",
+   "why": "后缀单位",
+   "window": "% \\cmidrule(l{0pt}r{0pt}){1-22}"
+  },
+  {
+   "paper": "2611.34776",
+   "tok": "0",
+   "why": "后缀单位",
+   "window": "% \\cmidrule(l{0pt}r{0pt}){1-22}"
+  },
+  {
+   "paper": "2611.34776",
+   "tok": "0",
+   "why": "后缀单位",
+   "window": "% \\cmidrule(l{0pt}r{0pt}){1-22}"
+  },
+  {
+   "paper": "2611.34776",
+   "tok": "0",
+   "why": "后缀单位",
+   "window": "% \\cmidrule(l{0pt}r{0pt}){1-22}"
+  },
+  {
+   "paper": "2611.34776",
+   "tok": "0",
+   "why": "后缀单位",
+   "window": "% \\cmidrule(l{0pt}r{0pt}){1-22}"
+  },
+  {
+   "paper": "2611.34776",
+   "tok": "0",
+   "why": "后缀单位",
+   "window": "% \\cmidrule(l{0pt}r{0pt}){1-22}"
+  },
+  {
+   "paper": "2611.34776",
+   "tok": "0",
+   "why": "后缀单位",
+   "window": "\\cmidrule(l{0pt}r{0pt}){1-18}"
+  },
+  {
+   "paper": "2611.34852",
+   "tok": "0",
+   "why": "赋值参数",
+   "window": "\\node[anchor=north west,inner sep=0,outer sep=0] at (0,0){\\includegraphics["
+  },
+  {
+   "paper": "2611.34852",
+   "tok": "0",
+   "why": "赋值参数",
+   "window": "\\node[anchor=north west,inner sep=0,outer sep=0] at (0,0){\\includegraphics["
+  },
+  {
+   "paper": "2611.34852",
+   "tok": "0",
+   "why": "赋值参数",
+   "window": "\\node[anchor=north west,inner sep=0,outer sep=0] at (0,0){\\includegraphics["
+  },
+  {
+   "paper": "2611.34852",
+   "tok": "0",
+   "why": "赋值参数",
+   "window": "\\node[anchor=north west,inner sep=0,outer sep=0] at (0,0){\\includegraphics["
+  },
+  {
+   "paper": "2611.34852",
+   "tok": "0",
+   "why": "赋值参数",
+   "window": "\\node[inner sep=0,outer sep=0] at (12.0000,470.8273){\\hyp"
+  },
+  {
+   "paper": "2611.34852",
+   "tok": "0",
+   "why": "赋值参数",
+   "window": "\\node[inner sep=0,outer sep=0] at (12.0000,470.8273){\\hyp"
+  },
+  {
+   "paper": "2611.34852",
+   "tok": "0",
+   "why": "赋值参数",
+   "window": "\\node[anchor=north west,inner sep=0,outer sep=0] at (0,0){\\includegraphics["
+  },
+  {
+   "paper": "2611.34852",
+   "tok": "0",
+   "why": "赋值参数",
+   "window": "\\node[anchor=north west,inner sep=0,outer sep=0] at (0,0){\\includegraphics["
+  },
+  {
+   "paper": "2611.34852",
+   "tok": "0",
+   "why": "赋值参数",
+   "window": "\\node[anchor=north west,inner sep=0,outer sep=0] at (0,0){\\includegraphics["
+  },
+  {
+   "paper": "2611.34852",
+   "tok": "0",
+   "why": "赋值参数",
+   "window": "\\node[anchor=north west,inner sep=0,outer sep=0] at (0,0){\\includegraphics["
+  },
+  {
+   "paper": "2611.34852",
+   "tok": "0",
+   "why": "赋值参数",
+   "window": "\\node[anchor=north west,inner sep=0,outer sep=0] at (0,0){\\includegraphics["
+  },
+  {
+   "paper": "2611.34852",
+   "tok": "0",
+   "why": "赋值参数",
+   "window": "\\node[anchor=north west,inner sep=0,outer sep=0] at (0,0){\\includegraphics["
+  },
+  {
+   "paper": "2611.34923",
+   "tok": "0.215",
+   "why": "后缀单位",
+   "window": ">{\\raggedright\\arraybackslash}p{0.215\\linewidth}"
+  },
+  {
+   "paper": "2611.34923",
+   "tok": "0.145",
+   "why": "后缀单位",
+   "window": ">{\\raggedright\\arraybackslash}p{0.145\\linewidth}"
+  },
+  {
+   "paper": "2611.34923",
+   "tok": "0.188",
+   "why": "后缀单位",
+   "window": ">{\\raggedright\\arraybackslash}p{0.188\\linewidth}"
+  },
+  {
+   "paper": "2611.34923",
+   "tok": "0.132",
+   "why": "后缀单位",
+   "window": ">{\\raggedright\\arraybackslash}p{0.132\\linewidth}"
+  },
+  {
+   "paper": "2611.34923",
+   "tok": "0.12",
+   "why": "后缀单位",
+   "window": ">{\\raggedright\\arraybackslash}p{0.12\\linewidth}"
+  },
+  {
+   "paper": "2611.34923",
+   "tok": "2.5",
+   "why": "后缀单位",
+   "window": "\\addlinespace[2.5pt]"
+  },
+  {
+   "paper": "2611.34923",
+   "tok": "2.5",
+   "why": "后缀单位",
+   "window": "\\addlinespace[2.5pt]"
+  },
+  {
+   "paper": "2611.34923",
+   "tok": "0.098",
+   "why": "后缀单位",
+   "window": ">{\\raggedright\\arraybackslash}p{0.098\\linewidth}"
+  },
+  {
+   "paper": "2611.34923",
+   "tok": "0.148",
+   "why": "后缀单位",
+   "window": ">{\\raggedright\\arraybackslash}p{0.148\\linewidth}"
+  },
+  {
+   "paper": "2611.34923",
+   "tok": "0.232",
+   "why": "后缀单位",
+   "window": ">{\\raggedright\\arraybackslash}p{0.232\\linewidth}"
+  },
+  {
+   "paper": "2611.34923",
+   "tok": "0.200",
+   "why": "后缀单位",
+   "window": ">{\\raggedright\\arraybackslash}p{0.200\\linewidth}"
+  },
+  {
+   "paper": "2611.34935",
+   "tok": "1.6",
+   "why": "后缀单位",
+   "window": "\\parbox[c][1.6em][c]{\\linewidth}{\\centering\\normalsize"
+  },
+  {
+   "paper": "2611.34935",
+   "tok": "1.6",
+   "why": "后缀单位",
+   "window": "\\parbox[c][1.6em][c]{\\linewidth}{\\centering\\normalsize"
+  },
+  {
+   "paper": "2611.34935",
+   "tok": "1.7",
+   "why": "后缀单位",
+   "window": "\\hyperref[#2]{\\makebox[1.7em][l]{\\textbf{#1}}\\textbf{#3}}\\nobreak\\"
+  },
+  {
+   "paper": "2611.34938",
+   "tok": "0.3",
+   "why": "后缀单位",
+   "window": "{draw=black!60,fill=black!25,line width=0.3pt},"
+  },
+  {
+   "paper": "2611.34938",
+   "tok": "0.3",
+   "why": "后缀单位",
+   "window": "agenta,fill=blind_magenta!45,line width=0.3pt},"
+  },
+  {
+   "paper": "2611.34938",
+   "tok": "0.3",
+   "why": "后缀单位",
+   "window": ".style={draw=black!60,dashed,line width=0.3pt}]"
+  },
+  {
+   "paper": "2611.34938",
+   "tok": "23",
+   "why": "后缀单位",
+   "window": "\\ifdim\\g mm>23mm \\draw[rob] (23,\\y-1.7) rectangle (\\g,"
+  },
+  {
+   "paper": "2611.34938",
+   "tok": "23",
+   "why": "后缀单位",
+   "window": "\\ifdim\\g mm>23mm \\draw[rob] (23,\\y-1.7) rectangle (\\g,"
+  },
+  {
+   "paper": "2611.34938",
+   "tok": "5.2",
+   "why": "赋值参数",
+   "window": "cell/.style={draw,minimum height=5.2mm,minimum width=14mm,inner xsep=1pt,inn"
+  },
+  {
+   "paper": "2611.34938",
+   "tok": "14",
+   "why": "赋值参数",
+   "window": "draw,minimum height=5.2mm,minimum width=14mm,inner xsep=1pt,inner ysep=0pt,outer s"
+  },
+  {
+   "paper": "2611.34938",
+   "tok": "0",
+   "why": "后缀单位",
+   "window": "um width=14mm,inner xsep=1pt,inner ysep=0pt,outer sep=0pt,font=\\footnotesize,anch"
+  },
+  {
+   "paper": "2611.34938",
+   "tok": "0",
+   "why": "后缀单位",
+   "window": "um width=14mm,inner xsep=1pt,inner ysep=0pt,outer sep=0pt,font=\\footnotesize,anch"
+  },
+  {
+   "paper": "2611.34938",
+   "tok": "6.2",
+   "why": "赋值参数",
+   "window": "bit/.style={cell,minimum width=6.2mm},"
+  },
+  {
+   "paper": "2611.34938",
+   "tok": "1.5",
+   "why": "后缀单位",
+   "window": "e,decoration={brace,amplitude=3pt,raise=1.5pt}}]"
+  },
+  {
+   "paper": "2611.34938",
+   "tok": "0",
+   "why": "赋值参数",
+   "window": "\\node[bit,right=0pt of z1] (z2) {$\\symbolone$};"
+  }
+ ],
+ "method": "span/adjacency based; window matching removed (v1 false positives)"
+}

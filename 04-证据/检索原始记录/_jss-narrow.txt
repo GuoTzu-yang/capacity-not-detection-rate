@@ -1,0 +1,333 @@
+TITLE: Keywords(automated verification consistency checking empirical) Journal or book title(Journal of Systems and Software) Year(2024-2026) - Search | ScienceDirect.com
+URL: https://www.sciencedirect.com/search?pub=Journal%20of%20Systems%20and%20Software&qs=automated%20verification%20consistency%20checking%20empirical&date=2024-2026
+LEN: 9617
+
+Skip to main content
+Skip to results
+LeapSpace
+Journals & Books
+Quick search form field
+Find articles with these terms
+When autosuggest results are available use up and down arrows to review and enter to select.
+Search form fields
+In this journal or book title
+When autosuggest results are available use up and down arrows to review and enter to select.
+Year(s)
+Author(s)
+Author affiliation
+Volume(s)
+Issue(s)
+Page(s)
+Title, abstract or author-specified keywords
+Title
+References
+ISSN or ISBN
+Journal or book title: Journal of Systems and Software
+Year: 2024-2026
+Advanced search
+Skip to results
+217 results
+Set search alert
+Refine by:
+Subscribed journals
+Years
+Range
+Individual
+Start Year
+-
+End Year
+Article type
+Review articles (18)
+Research articles (199)
+Access type
+Open access & Open archive (105)
+Try our AI features
+New
+LeapSpace
+
+Get responses and research reports about "automated verification consistency checking empirical" from relevant research across ScienceDirect and Scopus.
+
+Ask LeapSpace
+Download selected articles
+Export
+sorted by relevance | date
+1
+Research articleFull text access
+An empirical study of the evolution of GitHub actions workflows
+Journal of Systems and SoftwareJune 2026
+Pooya Rostami MazraeAlexandre DecanMairieli Wessel
+View PDF
+Abstract
+Extracts
+Figures
+Export
+2
+Research articleOpen access
+Modeling the composition of analysis components and automatic constraint checking for semantic soundness
+Journal of Systems and SoftwareJanuary 2026
+Bahareh TaghaviSebastian WeberRobert Heinrich
+View PDF
+Abstract
+Extracts
+Figures
+Export
+3
+Research articleFull text access
+An empirical study of CGO usage in Go projects — Distribution, purposes, patterns and critical issues
+Journal of Systems and SoftwareJanuary 2026
+Jinbao ChenBoyao DingFugen Tang
+View PDF
+Abstract
+Graphical Abstract
+Extracts
+Figures
+Export
+4
+Research articleOpen access
+AI-assisted assessment of software engineering coursework: Tool-support and an empirical study
+Journal of Systems and SoftwareDecember 2026
+Vəhid GərusluZafar JafarovHüseyn Mirzayev
+View PDF
+Abstract
+Extracts
+Figures
+Export
+5
+Research articleOpen access
+An empirical study of Policy-as-Code adoption in open-source software projects
+Journal of Systems and SoftwareDecember 2026
+Patrick Loic FoalemLeuson Da SilvaEttore Merlo
+View PDF
+Abstract
+Extracts
+Figures
+Export
+6
+Research articleOpen access
+Change-aware round-trip benchmarking of LLMs for reliable and efficient artifact co-evolution
+Journal of Systems and SoftwareNovember 2026
+Duy DaoAlessio BucaioniAntonio Cicchetti
+View PDF
+Abstract
+Extracts
+Figures
+Export
+In this study, we ask whether large language models can preserve cross-artifact consistency under change
+controlled edit to one artifact, translate it to its coupled counterpart, and translate it back, then check
+benchmark and evaluation framework for assessing LLM reliability under artifact co-evolution, together with empirical
+7
+Research articleOpen access
+Automatic translation of natural language requirements into CTL specifications using Large Language Models: A multi-approach evaluation
+Journal of Systems and SoftwareOctober 2026
+Rim ZrelliHenrique Amaral MissonGabriela Nicolescu
+View PDF
+Abstract
+Extracts
+Figures
+Export
+as Computation Tree Logic (CTL) is essential for improving the efficiency and scalability of formal verification
+This study evaluates the ability of Large Language Models (LLMs) to automate this process.
+checks before use in high-assurance settings. • Benchmarks three LLM-based methods for NL-to-CTL translation
+8
+Research articleFull text access
+Understanding the issues, their causes and solutions in microservices systems: An empirical study
+Journal of Systems and SoftwareJuly 2026
+Muhammad WaseemPeng LiangPekka Abrahamsson
+View PDF
+Abstract
+Extracts
+Figures
+Export
+9
+Research articleFull text access
+What developers ask about openai APIs: An empirical study on stack overflow
+Journal of Systems and SoftwareAugust 2026
+Xiang ChenJibin WangZhanqi Cui
+View PDF
+Abstract
+Extracts
+Figures
+Export
+10
+Review articleOpen access
+Empirical pathways to developer experience: A facet-based synthesis of empirical designs and guidelines
+Journal of Systems and SoftwareMarch 2026
+Abdul RazzaqGoetz BotterweckJim Buckley
+View PDF
+Abstract
+Graphical Abstract
+Extracts
+Figures
+Export
+11
+Research articleOpen access
+IoT systems testing: Taxonomy, empirical findings, and recommendations
+Journal of Systems and SoftwareAugust 2025
+Jean Baptiste MinaniYahia El FellahTomoaki Masuda
+View PDF
+Abstract
+Extracts
+Figures
+Export
+12
+Research articleOpen access
+Experiences and challenges from a software ecosystem for cyber–physical systems development: An empirical study on industry-academia collaboration
+Journal of Systems and SoftwareJanuary 2026
+Vittoriano MuttilloRomina EramoAdnan Ashraf
+View PDF
+Abstract
+Extracts
+Figures
+Export
+13
+Research articleFull text access
+An empirical study of web visual flakiness: Characterisation and fix strategies
+Journal of Systems and SoftwareJuly 2026
+Yu PeiJeongju SohnMike Papadakis
+View PDF
+Abstract
+Extracts
+Figures
+Export
+14
+Research articleOpen access
+Understanding Machine Learning testing in practice
+Journal of Systems and SoftwareOctober 2026
+Alfonso CannavaleValeria PontilloFabio Palomba
+View PDF
+Abstract
+Extracts
+Figures
+Export
+research community has proposed several techniques for testing ML-enabled systems, there is limited empirical
+This paper presents a two-step empirical investigation aimed at characterizing the current landscape
+findings reveal that developers rely heavily on foundational strategies like Smoke Testing and Rule-Based Checking
+15
+Research articleFull text access
+LAQUAL: An automated framework for LLM app quality evaluation
+Journal of Systems and SoftwareNovember 2026
+Yan WangXinyi HouHaoyu Wang
+View PDF
+Abstract
+Graphical Abstract
+Extracts
+Figures
+Export
+16
+Research articleFull text access
+Automated and configurable undo for CRDT-based distributed systems via metaprogramming
+Journal of Systems and SoftwareNovember 2026
+Provakar MondalEli Tilevich
+View PDF
+Abstract
+Extracts
+Figures
+Export
+17
+Research articleFull text access
+An empirical study of attention mechanisms in wide and deep neural networks for smart contract vulnerability detection
+Journal of Systems and SoftwareSeptember 2026
+Samuel Banning OseiRubing HuangZhongchen Ma
+View PDF
+Abstract
+Extracts
+Figures
+Export
+18
+Research articleFull text access
+An empirical assessment of go linters on real-world issues
+Journal of Systems and SoftwareJune 2026
+Jianwei WuJames Clause
+View PDF
+Abstract
+Figures
+Export
+19
+Research articleOpen access
+MLOps pipeline generation for reinforcement learning: A low-code approach using large language models
+Journal of Systems and SoftwareMay 2026
+Stephen John WarnettEvangelos NtentosUwe Zdun
+View PDF
+Abstract
+Extracts
+Figures
+Export
+• A low-code, template-based approach automating MLOps pipeline creation. • Modular Pipes and Filters
+architecture facilitates validation and error correction. • Built-in quality checks with retry logic
+To empirically evaluate our solution, we assess the correctness of pipelines generated with seven LLMs
+20
+Research articleFull text access
+Sóley: Automated detection of logic vulnerabilities in Ethereum smart contracts using large language models
+Journal of Systems and SoftwareAugust 2025
+Majd SoudWaltteri NuutinenGrischa Liebel
+View PDF
+Abstract
+Extracts
+Figures
+Export
+21
+Research articleFull text access
+An empirical study on low-code programming using traditional vs large language model support
+Journal of Systems and SoftwareApril 2026
+Yongkun LiuJiachi ChenZibin Zheng
+View PDF
+Abstract
+Extracts
+Figures
+Export
+22
+Research articleOpen access
+Steel does not Sprint (or does it?): Enabling agility for cyber–physical systems through consistency preservation
+Journal of Systems and SoftwareDecember 2026
+Albert AlbersAnne KoziolekTobias Düser
+View PDF
+Abstract
+Graphical Abstract
+Extracts
+Figures
+Export
+23
+Research articleFull text access
+Early analysis of requirements using NLP and Petri-nets
+Journal of Systems and SoftwareFebruary 2024
+Edgar Sarmiento-CalisayaJulio Cesar Sampaio do Prado Leite
+View PDF
+Abstract
+Extracts
+Figures
+Export
+Requirements quality is challenging since it is hard to achieve consistency in requirements products.
+To do so, we introduce an automated requirements analysis approach to check both structural and behavioral
+supports the common sections of existing templates. • The quality properties of scenarios and their verification
+24
+Research articleFull text access
+SemuFuzz: An efficient fuzzing approach for deep learning libraries based on semantic representation
+Journal of Systems and SoftwareNovember 2026
+Zhuoyi ChenJinfu ChenWenjie Gu
+View PDF
+Abstract
+Extracts
+Figures
+Export
+Empirical evaluations on TensorFlow and PyTorch demonstrate that SemuFuzz achieves higher API coverage
+This verifies the effectiveness and practical value of our method. • Proposes SemuFuzz for semantic-aware
+25
+Research articleFull text access
+CSAML: A language for aerospace control software architecture synthesis — Modeling, refinement, and verification
+Journal of Systems and SoftwareNovember 2026
+Bingxu XiaoYunwei DongXiao Wang
+View PDF
+Abstract
+Figures
+Export
+2550100
+Page 1 of 9
+next
+About ScienceDirect
+Remote access
+Contact and support
+Terms and conditions
+Privacy policy
+Cookie settings
+
+All content on this site: Copyright © 2026 Elsevier B.V., its licensors, and contributors. All rights are reserved, including those for text and data mining, AI training, and similar technologies. For all open access content, the relevant licensing terms apply.

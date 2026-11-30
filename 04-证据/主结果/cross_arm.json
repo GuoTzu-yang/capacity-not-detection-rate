@@ -1,0 +1,43 @@
+{
+ "tau": 0.9,
+ "B": 2000,
+ "seed": 20261130,
+ "n_papers": 27,
+ "n_injection": 453,
+ "n_real": 9770,
+ "factors": {
+  "F1": {
+   "label": "形态",
+   "tv": 0.2253,
+   "ci95": [
+    0.1372,
+    0.344
+   ],
+   "covers_zero": false,
+   "share": 0.3422
+  },
+  "F2": {
+   "label": "池距离",
+   "tv": 0.3371,
+   "ci95": [
+    0.1168,
+    0.4691
+   ],
+   "covers_zero": false,
+   "share": 0.512
+  },
+  "F3": {
+   "label": "表格位置",
+   "tv": 0.096,
+   "ci95": [
+    0.0035,
+    0.1936
+   ],
+   "covers_zero": false,
+   "share": 0.1458
+  }
+ },
+ "sum_tv": 0.6583,
+ "k3_all_cover_zero": false,
+ "note": "不可区分 ≠ 等价；等价需 TOST，未做"
+}

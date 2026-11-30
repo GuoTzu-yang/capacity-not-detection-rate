@@ -1,0 +1,36 @@
+{
+ "total": 299,
+ "per_file": {
+  "heat_sink": 15,
+  "evaluation": 15,
+  "prediction": 15,
+  "network": 15,
+  "queueing": 15,
+  "population": 15,
+  "clustering": 16,
+  "multiobjective": 16,
+  "simulation": 15,
+  "chemical": 17,
+  "real_c2023": 12,
+  "real_c2024": 14,
+  "icm2006c": 11,
+  "mcm2020c": 12,
+  "pop_panel": 12,
+  "age_struct": 12,
+  "life_exp": 12,
+  "birth_rate": 12,
+  "fertility": 12,
+  "nflis": 12,
+  "review_microwave": 12,
+  "review_pacifier": 12,
+  "dwts2026c": 0
+ },
+ "by_noun": {
+  "designs": 97,
+  "predictors": 44,
+  "observations": 110,
+  "samples": 22,
+  "factor": 22,
+  "variable": 4
+ }
+}

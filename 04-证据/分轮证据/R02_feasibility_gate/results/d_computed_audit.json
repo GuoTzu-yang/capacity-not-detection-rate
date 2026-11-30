@@ -1,0 +1,301 @@
+[
+ {
+  "problem": "evaluation",
+  "dir": "out/runs/evaluation",
+  "token": "5988",
+  "context": "oining the two extremes. Against those extremes it gives up 3622\\% on score and buys back 5988\\% on customer / satisfaction, which is the number a decision maker needs rather than a sc",
+  "has_data": true,
+  "n_products": 2,
+  "pos": 2596,
+  "products": [
+   "冻结数字.json",
+   "题型.json"
+  ]
+ },
+ {
+  "problem": "evaluation",
+  "dir": "out/runs/evaluation",
+  "token": "37.9",
+  "context": "& 3.58231 & -104.2\\% \\\\ Power law & 3.58231 & -104.2\\% \\\\ Ridge($\\lambda$=1) & 2.41910 & -37.9\\% \\\\ Ridge($\\lambda$=10) & 2.59684 & -48.0\\% \\\\ \\bottomrule \\end{tabular} \\end{table} Th",
+  "has_data": true,
+  "n_products": 2,
+  "pos": 17577,
+  "products": [
+   "冻结数字.json",
+   "题型.json"
+  ]
+ },
+ {
+  "problem": "prediction",
+  "dir": "out/runs/prediction",
+  "token": "3477",
+  "context": "he two extremes. Against those extremes it gives up 13980\\% on sales volume and buys back 3477\\% on inventory, which is the number a decision maker needs rather than a scatter plot to ",
+  "has_data": true,
+  "n_products": 2,
+  "pos": 2237,
+  "products": [
+   "冻结数字.json",
+   "题型.json"
+  ]
+ },
+ {
+  "problem": "prediction",
+  "dir": "out/runs/prediction",
+  "token": "0.074",
+  "context": "ecification has missed. The largest correlation between a residual and a single factor is 0.074, which leaves no factor visibly unaccounted for. These checks do not prove the specifica",
+  "has_data": true,
+  "n_products": 2,
+  "pos": 26618,
+  "products": [
+   "冻结数字.json",
+   "题型.json"
+  ]
+ },
+ {
+  "problem": "prediction",
+  "dir": "out/runs/prediction",
+  "token": "87.8",
+  "context": "Linear & 5.32998 & +0.0\\% \\\\ Quadratic & 12.04068 & -125.9\\% \\\\ Logarithmic & 10.00864 & -87.8\\% \\\\ Power law & 10.00864 & -87.8\\% \\\\ Ridge($\\lambda$=1) & 15.08435 & -183.0\\% \\\\ Ridge(",
+  "has_data": true,
+  "n_products": 2,
+  "pos": 17089,
+  "products": [
+   "冻结数字.json",
+   "题型.json"
+  ]
+ },
+ {
+  "problem": "network",
+  "dir": "out/runs/network",
+  "token": "1092",
+  "context": "ng the two extremes. Against those extremes it gives up 1946\\% on transport and buys back 1092\\% on distance, which is the number a decision maker needs rather than a scatter plot to i",
+  "has_data": true,
+  "n_products": 2,
+  "pos": 2227,
+  "products": [
+   "冻结数字.json",
+   "题型.json"
+  ]
+ },
+ {
+  "problem": "network",
+  "dir": "out/runs/network",
+  "token": "-5.0",
+  "context": "out-of-sample error. The best alternative tried, Logarithmic, has a cross-validated error -5.0\\% relative to the linear one. A specification that is more flexible and less accurate out",
+  "has_data": true,
+  "n_products": 2,
+  "pos": 37566,
+  "products": [
+   "冻结数字.json",
+   "题型.json"
+  ]
+ },
+ {
+  "problem": "queueing",
+  "dir": "out/runs/queueing",
+  "token": "51737",
+  "context": "e two extremes. Against those extremes it gives up 2057\\% on waiting / time and buys back 51737\\% on cost, which is the number a decision maker needs rather than a scatter plot to inter",
+  "has_data": true,
+  "n_products": 2,
+  "pos": 2427,
+  "products": [
+   "冻结数字.json",
+   "题型.json"
+  ]
+ },
+ {
+  "problem": "population",
+  "dir": "out/runs/population",
+  "token": "-0.8",
+  "context": "out-of-sample error. The best alternative tried, Logarithmic, has a cross-validated error -0.8\\% relative to the linear one. A specification that is more flexible and less accurate out",
+  "has_data": true,
+  "n_products": 2,
+  "pos": 36983,
+  "products": [
+   "冻结数字.json",
+   "题型.json"
+  ]
+ },
+ {
+  "problem": "simulation",
+  "dir": "out/runs/simulation",
+  "token": "-46.0",
+  "context": "e out-of-sample error. The best alternative tried, Quadratic, has a cross-validated error -46.0\\% relative to the linear one. A specification that is more flexible and less accurate out",
+  "has_data": true,
+  "n_products": 2,
+  "pos": 37903,
+  "products": [
+   "冻结数字.json",
+   "题型.json"
+  ]
+ },
+ {
+  "problem": "chemical",
+  "dir": "out/runs/chemical",
+  "token": "5290",
+  "context": "ning the two extremes. Against those extremes it gives up 16141\\% on output and buys back 5290\\% on variable, which is the number a decision maker needs rather than a scatter plot to i",
+  "has_data": true,
+  "n_products": 2,
+  "pos": 2409,
+  "products": [
+   "冻结数字.json",
+   "题型.json"
+  ]
+ },
+ {
+  "problem": "chemical",
+  "dir": "out/runs/chemical",
+  "token": "4.1",
+  "context": "ule Linear & 1.26383 & +0.0\\% \\\\ Quadratic & 1.35998 & -7.6\\% \\\\ Logarithmic & 1.31601 & -4.1\\% \\\\ Power law & 1.31601 & -4.1\\% \\\\ Ridge($\\lambda$=1) & 1.43677 & -13.7\\% \\\\ Ridge($\\la",
+  "has_data": true,
+  "n_products": 2,
+  "pos": 17105,
+  "products": [
+   "冻结数字.json",
+   "题型.json"
+  ]
+ },
+ {
+  "problem": "real_c2024",
+  "dir": "out/runs/real_c2024",
+  "token": "-12.5",
+  "context": "out-of-sample error. The best alternative tried, Logarithmic, has a cross-validated error -12.5\\% relative to the linear one. A specification that is more flexible and less accurate out",
+  "has_data": true,
+  "n_products": 2,
+  "pos": 31849,
+  "products": [
+   "冻结数字.json",
+   "题型.json"
+  ]
+ },
+ {
+  "problem": "icm2006c",
+  "dir": "out/runs/icm2006c",
+  "token": "4248",
+  "context": "ing the two extremes. Against those extremes it gives up 50352\\% on pop2005 and buys back 4248\\% on life2005, which is the number a decision maker needs rather than a scatter plot to i",
+  "has_data": true,
+  "n_products": 2,
+  "pos": 2421,
+  "products": [
+   "冻结数字.json",
+   "题型.json"
+  ]
+ },
+ {
+  "problem": "pop_panel",
+  "dir": "out/runs/pop_panel",
+  "token": "539.2",
+  "context": " \\\\ Ridge($\\lambda$=1) & 176682.11089 & -591.7\\% \\\\ Ridge($\\lambda$=10) & 163287.77952 & -539.2\\% \\\\ \\bottomrule \\end{tabular} \\end{table} The simplest structure is also the one that g",
+  "has_data": true,
+  "n_products": 2,
+  "pos": 17298,
+  "products": [
+   "冻结数字.json",
+   "题型.json"
+  ]
+ },
+ {
+  "problem": "age_struct",
+  "dir": "out/runs/age_struct",
+  "token": "-7.2",
+  "context": "e out-of-sample error. The best alternative tried, Quadratic, has a cross-validated error -7.2\\% relative to the linear one. A specification that is more flexible and less accurate out",
+  "has_data": true,
+  "n_products": 2,
+  "pos": 39014,
+  "products": [
+   "冻结数字.json",
+   "题型.json"
+  ]
+ },
+ {
+  "problem": "life_exp",
+  "dir": "out/runs/life_exp",
+  "token": "2933",
+  "context": "ng the two extremes. Against those extremes it gives up 5669\\% on 2045-2050 and buys back 2933\\% on 1950-1955, which is the number a decision maker needs rather than a scatter plot to ",
+  "has_data": true,
+  "n_products": 2,
+  "pos": 2416,
+  "products": [
+   "冻结数字.json",
+   "题型.json"
+  ]
+ },
+ {
+  "problem": "birth_rate",
+  "dir": "out/runs/birth_rate",
+  "token": "1495",
+  "context": "ing the two extremes. Against those extremes it gives up 851\\% on 2000-2005 and buys back 1495\\% on 1950-1955, which is the number a decision maker needs rather than a scatter plot to ",
+  "has_data": true,
+  "n_products": 2,
+  "pos": 2239,
+  "products": [
+   "冻结数字.json",
+   "题型.json"
+  ]
+ },
+ {
+  "problem": "birth_rate",
+  "dir": "out/runs/birth_rate",
+  "token": "-4.3",
+  "context": "sample error. The best alternative tried, Ridge($\\lambda$=1), has a cross-validated error -4.3\\% relative to the linear one. A specification that is more flexible and less accurate out",
+  "has_data": true,
+  "n_products": 2,
+  "pos": 38914,
+  "products": [
+   "冻结数字.json",
+   "题型.json"
+  ]
+ },
+ {
+  "problem": "fertility",
+  "dir": "out/runs/fertility",
+  "token": "-2.7",
+  "context": "ample error. The best alternative tried, Ridge($\\lambda$=10), has a cross-validated error -2.7\\% relative to the linear one. A specification that is more flexible and less accurate out",
+  "has_data": true,
+  "n_products": 2,
+  "pos": 38558,
+  "products": [
+   "冻结数字.json",
+   "题型.json"
+  ]
+ },
+ {
+  "problem": "nflis",
+  "dir": "out/runs/nflis",
+  "token": "0.644",
+  "context": "ecification has missed. The largest correlation between a residual and a single factor is 0.644, which leaves no factor visibly unaccounted for. These checks do not prove the specifica",
+  "has_data": true,
+  "n_products": 2,
+  "pos": 27058,
+  "products": [
+   "冻结数字.json",
+   "题型.json"
+  ]
+ },
+ {
+  "problem": "nflis",
+  "dir": "out/runs/nflis",
+  "token": "-67.3",
+  "context": "e out-of-sample error. The best alternative tried, Quadratic, has a cross-validated error -67.3\\% relative to the linear one. A specification that is more flexible and less accurate out",
+  "has_data": true,
+  "n_products": 2,
+  "pos": 38954,
+  "products": [
+   "冻结数字.json",
+   "题型.json"
+  ]
+ },
+ {
+  "problem": "review_pacifier",
+  "dir": "out/runs/review_pacifier",
+  "token": "0.004",
+  "context": "ecification has missed. The largest correlation between a residual and a single factor is 0.004, which leaves no factor visibly unaccounted for. These checks do not prove the specifica",
+  "has_data": true,
+  "n_products": 2,
+  "pos": 26204,
+  "products": [
+   "冻结数字.json",
+   "题型.json"
+  ]
+ }
+]

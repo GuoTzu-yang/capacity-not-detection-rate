@@ -1,0 +1,333 @@
+{
+ "tau": 0.9,
+ "summary": [
+  {
+   "paper": "2112.12870",
+   "N": 40,
+   "base_unt": 2,
+   "acap": 3,
+   "kstar": 2,
+   "n_spots": 31,
+   "curve": [
+    {
+     "k": 1,
+     "unt": 3,
+     "over": false,
+     "fail": false
+    },
+    {
+     "k": 3,
+     "unt": 5,
+     "over": true,
+     "fail": true
+    },
+    {
+     "k": 5,
+     "unt": 6,
+     "over": true,
+     "fail": true
+    },
+    {
+     "k": 8,
+     "unt": 9,
+     "over": true,
+     "fail": true
+    },
+    {
+     "k": 12,
+     "unt": 13,
+     "over": true,
+     "fail": true
+    },
+    {
+     "k": 16,
+     "unt": 16,
+     "over": true,
+     "fail": true
+    },
+    {
+     "k": 20,
+     "unt": 20,
+     "over": true,
+     "fail": true
+    },
+    {
+     "k": 30,
+     "unt": 30,
+     "over": true,
+     "fail": true
+    },
+    {
+     "k": 45,
+     "unt": null,
+     "over": false,
+     "fail": false
+    },
+    {
+     "k": 60,
+     "unt": null,
+     "over": false,
+     "fail": false
+    },
+    {
+     "k": 90,
+     "unt": null,
+     "over": false,
+     "fail": false
+    },
+    {
+     "k": 120,
+     "unt": null,
+     "over": false,
+     "fail": false
+    }
+   ]
+  },
+  {
+   "paper": "2210.13777",
+   "N": 56,
+   "base_unt": 0,
+   "acap": 5,
+   "kstar": 6,
+   "n_spots": 37,
+   "curve": [
+    {
+     "k": 1,
+     "unt": 1,
+     "over": false,
+     "fail": false
+    },
+    {
+     "k": 3,
+     "unt": 3,
+     "over": false,
+     "fail": false
+    },
+    {
+     "k": 5,
+     "unt": 5,
+     "over": false,
+     "fail": false
+    },
+    {
+     "k": 8,
+     "unt": 8,
+     "over": true,
+     "fail": true
+    },
+    {
+     "k": 12,
+     "unt": 12,
+     "over": true,
+     "fail": true
+    },
+    {
+     "k": 16,
+     "unt": 16,
+     "over": true,
+     "fail": true
+    },
+    {
+     "k": 20,
+     "unt": 20,
+     "over": true,
+     "fail": true
+    },
+    {
+     "k": 30,
+     "unt": 30,
+     "over": true,
+     "fail": true
+    },
+    {
+     "k": 45,
+     "unt": null,
+     "over": false,
+     "fail": false
+    },
+    {
+     "k": 60,
+     "unt": null,
+     "over": false,
+     "fail": false
+    },
+    {
+     "k": 90,
+     "unt": null,
+     "over": false,
+     "fail": false
+    },
+    {
+     "k": 120,
+     "unt": null,
+     "over": false,
+     "fail": false
+    }
+   ]
+  },
+  {
+   "paper": "2611.34760",
+   "N": 1075,
+   "base_unt": 42,
+   "acap": 107,
+   "kstar": 66,
+   "n_spots": 924,
+   "curve": [
+    {
+     "k": 1,
+     "unt": 43,
+     "over": false,
+     "fail": false
+    },
+    {
+     "k": 3,
+     "unt": 44,
+     "over": false,
+     "fail": false
+    },
+    {
+     "k": 5,
+     "unt": 45,
+     "over": false,
+     "fail": false
+    },
+    {
+     "k": 8,
+     "unt": 47,
+     "over": false,
+     "fail": false
+    },
+    {
+     "k": 12,
+     "unt": 50,
+     "over": false,
+     "fail": false
+    },
+    {
+     "k": 16,
+     "unt": 51,
+     "over": false,
+     "fail": false
+    },
+    {
+     "k": 20,
+     "unt": 53,
+     "over": false,
+     "fail": false
+    },
+    {
+     "k": 30,
+     "unt": 62,
+     "over": false,
+     "fail": false
+    },
+    {
+     "k": 45,
+     "unt": 75,
+     "over": false,
+     "fail": false
+    },
+    {
+     "k": 60,
+     "unt": 90,
+     "over": false,
+     "fail": false
+    },
+    {
+     "k": 90,
+     "unt": 119,
+     "over": true,
+     "fail": true
+    },
+    {
+     "k": 120,
+     "unt": 149,
+     "over": true,
+     "fail": true
+    }
+   ]
+  },
+  {
+   "paper": "2611.34725",
+   "N": 1352,
+   "base_unt": 24,
+   "acap": 135,
+   "kstar": 112,
+   "n_spots": 18,
+   "curve": [
+    {
+     "k": 1,
+     "unt": 24,
+     "over": false,
+     "fail": false
+    },
+    {
+     "k": 3,
+     "unt": 24,
+     "over": false,
+     "fail": false
+    },
+    {
+     "k": 5,
+     "unt": 24,
+     "over": false,
+     "fail": false
+    },
+    {
+     "k": 8,
+     "unt": 24,
+     "over": false,
+     "fail": false
+    },
+    {
+     "k": 12,
+     "unt": 24,
+     "over": false,
+     "fail": false
+    },
+    {
+     "k": 16,
+     "unt": 24,
+     "over": false,
+     "fail": false
+    },
+    {
+     "k": 20,
+     "unt": null,
+     "over": false,
+     "fail": false
+    },
+    {
+     "k": 30,
+     "unt": null,
+     "over": false,
+     "fail": false
+    },
+    {
+     "k": 45,
+     "unt": null,
+     "over": false,
+     "fail": false
+    },
+    {
+     "k": 60,
+     "unt": null,
+     "over": false,
+     "fail": false
+    },
+    {
+     "k": 90,
+     "unt": null,
+     "over": false,
+     "fail": false
+    },
+    {
+     "k": 120,
+     "unt": null,
+     "over": false,
+     "fail": false
+    }
+   ]
+  }
+ ]
+}

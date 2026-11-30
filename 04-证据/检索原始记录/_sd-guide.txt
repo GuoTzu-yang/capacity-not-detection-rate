@@ -1,0 +1,405 @@
+TITLE: Guide for authors - Journal of Systems and Software - ISSN 0164-1212 | ScienceDirect.com by Elsevier
+URL: https://www.sciencedirect.com/journal/journal-of-systems-and-software/publish/guide-for-authors
+LEN: 58982
+
+Skip to main content
+LeapSpace
+Journals & Books
+Journal of Systems and Software
+Supports open access
+10.1
+CiteScore
+3.8
+Impact Factor
+Menu
+Submit your article
+Guide for authors
+New
+
+Identify evidence gaps in your manuscript
+
+Double-check your claims with LeapSpace's Writing Coach.
+
+Try Writing Coach
+Guide for authors
+Contents
+About the journal
+Aims and scope
+
+For JSS's full CfP including information on Special Issues, Industry, Trends, and Journal First tracks please continue to read for further details.
+
+The Journal of Systems and Software publishes papers covering all aspects of software engineering. All articles should provide evidence to support their claims, e.g. through empirical studies, simulation, formal proofs or other types of validation. Submissions should contribute new knowledge for software engineering research and practice, independently of specific application domains. Topics of interest include, but are not limited to:
+
+
+Methods and tools for software requirements, design, architecture, verification and validation, testing, maintenance and evolution
+
+Agile, model-driven, service-oriented, open source and global software development
+
+Human/social aspects in software engineering and developer
+experience
+
+Artificial Intelligence, data analytics and big data applied in software engineering
+
+Metrics and evaluation of software development resources
+
+DevOps, continuous integration, build and test automation
+
+Software Engineering education
+
+Ethical/societal aspects of Software Engineering
+
+Software Engineering for AI systems
+
+Software Engineering for Sustainability
+
+Methods and tools for empirical software engineering research
+
+
+The journal welcomes reports of practical experience for all of these topics, as well as replication studies and studies with negative results. The journal appreciates the submission of systematic literature reviews, mapping studies and meta-analyses. However, these should report interesting and important results, rather than merely providing statistics on publication year, venue etc.
+
+Open Science:
+JSS supports Open Science and reproducible research through the JSS Open Science Initiative. For papers where authors indicate participation, the manuscript is automatically forwarded to the JSS Open Science Board, chaired by Christoph Treude, after acceptance. Following successful review of availability and usability (which does not affect acceptance of the paper), the publisher will add a statement acknowledging validation of the Open Science material and include the paper in JSS’s Open Science collection. If material cannot be shared (e.g., due to NDAs), authors should state this explicitly. Depending on the study, Open Science material may include study protocols, (anonymized) data, analysis scripts, source code, tools, or codebooks.
+
+In addition to regular papers, JSS features two special tracks (In Practice, New Ideas and Trends Papers), as well as special issues.
+
+In Practice is exclusively focused on work that increases knowledge transfer from industry to research. It accepts: (1) Applied Research Reports where we invite submissions that report results (positive or negative) concerning the experience of applying/evaluating systems and software technologies (methods, techniques and tools) in real industrial settings. These comprise empirical studies conducted in industry (e.g., action research, case studies) or experience reports that may help understanding situations in which technologies really work and their impact. Submissions should include information on the industrial setting, provide motivation, explain the events leading to the outcomes, including the challenges faced, summarize the outcomes, and conclude with lessons learned, take-away messages, and practical advice based on the described experience. Contributing authors from industry are encouraged but not mandatory. (2) Practitioner Insights where we invite experience reports showing what actually happens in practical settings, illustrating the challenges (and pain) that practitioners face, and presenting lessons learned. Problem descriptions with significant details on the context, underlying causes and symptoms, and technical and organizational impact are also welcome. Practitioner insights papers may also comprise invited opinionated views on the evolution of chosen topic areas in practice. In contrast to applied research reports, practitioner insights are limited to four pages and the first author must be from industry. Finally, submissions to this track should be within scope of the journal's above topics of interest and they will be evaluated through industry-appropriate criteria for their merit in reporting useful industrial experience rather than in terms of academic novelty of research results.
+
+New Ideas and Trends Papers
+New ideas, especially those related to new research trends, emerge quickly. To accommodate timely dissemination thereof, JSS introduces the New Ideas and Trends Paper (NITP). NITPs should focus on the systems/software engineering aspects of new emerging areas, including: the internet of things, big data, cloud computing, software ecosystems, cyber-physical systems, green/sustainable systems, continuous software engineering, crowdsourcing, and the like. We distinguish two types of NITPs:
+
+A short paper that discusses a single contribution to a specific new trend or a new idea.
+
+A long paper that provides a survey of a specific trend, as well as a (possibly speculative) outline of a solution.
+
+NITPs are not required to be fully validated, but preliminary results that endorse the merit of the proposed ideas are welcomed.
+
+We anticipate revisiting specific new trends periodically, for instance through reflection or progress reports.
+New Ideas and Trend Papers warrant speedy publication.
+
+Special Issue proposals
+To submit a proposal for a special issue please submit your proposal here to Special Issues Editors Prof. Raffaela Mirandola and Prof. Laurence Duchien. Please visit the special issue guidelines page first to review the proposal guidelines and to download the proposal template required when submitting a proposal.
+
+Journal First Initiative
+Authors of JSS accepted papers have the opportunity to present their work in those conferences that offer a Journal First track. Using this track, researchers may take the best from two worlds: ensuring high quality in the JSS publication (thorough, multi-phase review process of a long manuscript), while getting feedback from a community of experts and fostering possible collaborations during a scientific event.
+
+Details may vary from conference to conference, but generally speaking, JSS papers to be presented in a Journal First track must report completely new research results or present novel contributions that significantly extend previous work. The ultimate decision to include a paper in the conference program is up to the conference chairs, not JSS. A JSS paper may be presented only once through a Journal First track.
+
+As of today, the list of conferences with which JSS is collaborating, or has collaborated, through a Journal First track, is: ASE, ICSME, SANER, RE, ESEM, PROFES, and APSEC.
+
+Peer review
+
+This journal follows a single anonymized review process. Your submission will initially be assessed by our editors. If your submission is deemed suitable, it will typically be sent to be reviewed by a minimum of two reviewers for an independent expert assessment of the scientific quality. Our editors decide whether to accept or reject your article.
+
+Read more about peer review.
+
+Our editors are not involved in making decisions about papers that:
+
+they have written themselves.
+
+have been written by family members or colleagues.
+
+relate to products or services in which they have an interest.
+
+Any such submissions will be subject to the journal's usual procedures. Peer review will be handled independently of the editor involved and their research group. Read more about editor duties.
+
+Authors may formally appeal the editorial decision, provided the appeal meets all the requirements and follows the procedure in Elsevier’s Appeal Policy. Only one appeal per submission will be considered and the decision will be final.
+
+Special issues and article collections
+
+Special issues and article collections follow the same peer review process as regular submissions, except that a guest editor may send the submissions out to the reviewers and may recommend a decision to the journal editor. The journal editor oversees the peer review process of all special issues and article collections to ensure the journal's standards of publishing ethics and responsiveness, and is responsible for the final decision on acceptance or rejection of articles.
+
+Open access
+
+See our open access information page to learn about open access options for this journal.
+
+Ethics and policies
+Publishing ethics
+
+Authors must follow ethical guidelines stated in Elsevier's publishing ethics policies.
+
+Submission declaration
+
+When authors submit an article to an Elsevier journal it is implied that:
+
+The work described has not been published previously except in the form of a preprint, abstract, published lecture, academic thesis, or registered report. See our policy on multiple, redundant, or concurrent publication.
+
+The article is not under consideration for publication elsewhere.
+
+The article's publication is approved by all authors and tacitly or explicitly by the responsible authorities where the work was carried out.
+
+If accepted, the article will not be published elsewhere in the same form, in English or in any other language, including electronically, without the written consent of the copyright holder.
+
+To verify compliance with our journal publishing policies, we may check your manuscript with our screening tools.
+
+Authorship
+
+All authors should have made substantial contributions to all of the following:
+
+The conception and design of the study, or acquisition of data, or analysis and interpretation of data.
+
+Drafting the article or revising it critically for important intellectual content.
+
+Final approval of the version to be submitted.
+
+All authors are accountable for all aspects of the work, to ensure that questions related to the accuracy or integrity of any part of the work are appropriately investigated and resolved.
+
+Corresponding author
+
+Authors must appoint a single corresponding author to communicate with the journal during the editorial process. This individual submits the manuscript and all required documentation to the journal, and serves as the primary contact between the journal and the co-authors. It is important that all contact details of the corresponding author are kept up to date throughout the submission and publication process.
+
+Only the corresponding author’s affiliation will be used to determine eligibility for a publishing agreement and possible discounts related to it. Affiliations of other co-authors are not relevant for eligibility.
+
+Group authorship
+
+Group authorship refers to the attribution of an article to a defined and named group of authors whose members have contributed to the work. Examples include research consortia, clinical trial groups, collaborative networks, task forces or working groups, expert panels or consensus groups, and participatory research groups.
+
+Group authorship must be declared on the title page at submission. When available, the submitting author should include the group under “Collaborative Author Groups” in the submission system.
+
+A corresponding author who agrees to coordinate all communications on behalf of the group must be designated.
+
+The group name will be included in the author list in the published article (e.g., “on behalf of the [Consortium Name]”).
+
+All group members associated with the work should be listed in a dedicated section, preferably an appendix.
+
+All listed authors must follow the journal’s authorship and authorship change policies.
+
+The group must maintain a transparent internal process for determining authorship and resolving disputes. All authorship disputes must be resolved within the group.
+
+Changes to authorship
+
+The editors of this journal generally will not consider changes to authorship once a manuscript has been submitted. It is important that authors carefully consider the authorship list and order of authors and provide a definitive author list at submission.  
+
+This journal’s policy on authorship changes:
+
+All authors must be listed in the manuscript and their details entered into the submission system. Changes can only be made prior to acceptance, and only if approved by the journal editor. This includes addition, deletion, or rearrangement of author names.
+
+Requests to change authorship must be made by the corresponding author using the Authorship Change Request form. The corresponding author must provide the reason for the request to the journal editor with written confirmation from all authors, including any authors being added or removed, that they agree with the changes. Requests that do not comply with the instructions outlined in the form will not be considered.
+
+This journal does not allow authorship changes after acceptance. This includes addition, deletion, or rearrangement of author names, and changes to the corresponding author.
+
+The review process may be paused while an authorship change request is being considered.
+
+Change requests made by the authors without the Authorship Change Request form or editor approval may result in the rejection of the manuscript, or retraction if the article has already been published.
+
+
+Declaration of competing interests
+
+All authors must disclose any financial and personal relationships with other people or organizations that could inappropriately influence or bias their work. Examples of potential competing interests include:
+
+Employment
+
+Consultancies
+
+Stock ownership
+
+Honoraria
+
+Paid expert testimony
+
+Patent applications or registrations
+
+Grants or any other funding
+
+Affiliation with the journal as an editor or advisory board member
+
+The declarations tool should always be completed.
+
+Authors with a journal affiliation to declare should enter the following text under “Other Activities” within the  declarations tool and should inform the journal and publisher prior to completing the submission process:
+
+Given their role as [AUTHOR JOURNAL ROLE TITLE], [AUTHOR NAME] had no involvement in the peer review of this article and has no access to information regarding its peer review. Full responsibility for the editorial process for this article was delegated to another journal editor.
+
+Editorial disclosure statements will be included as a footnote and/or in the declaration of competing interests section of the article.
+
+Authors with no competing interests to declare should select the option "I have nothing to declare."
+
+The resulting Word document containing your declaration should be uploaded at the "attach/upload files" step in the submission process. Save the document in .doc/.docx format. Author signatures are not required.
+
+Funding sources
+
+Authors must disclose any funding sources that provided financial support for the conduct of the research and/or preparation of the article. The role of sponsors, if any, should be declared in relation to the study design, collection, analysis, and interpretation of data, writing of the report, and decision to submit the article for publication. If funding sources had no such involvement, this should be stated in your submission.
+
+List funding sources in this standard way to facilitate compliance with funder's requirements:
+
+Funding: This work was supported by the National Institutes of Health [grant numbers xxxx, yyyy]; the Bill & Melinda Gates Foundation, Seattle, WA [grant number zzzz]; and the United States Institutes of Peace [grant number aaaa].
+
+It is not necessary to include detailed descriptions of the program or type of grants, scholarships and awards. When funding is from a block grant or other resources available to a university, college, or other research institution, submit the name of the institute or organization that provided the funding.
+
+If no funding has been provided for the research, please include the following sentence:
+
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+Declaration of generative AI use
+
+Authors must declare the use of generative AI tools in the manuscript preparation process upon submission of the paper.
+
+Generative AI (GenAI) and AI-assisted technologies (AI tools) have been rapidly adopted in research and scholarly publishing, offering significant benefits while requiring clear standards for responsible and transparent use.
+
+Authors preparing a manuscript for this journal may use AI tools to support them. However, these tools must never be used as a substitute for human critical thinking, expertise, and evaluation. AI tools may only be applied with human oversight and control.
+
+Please read Elsevier’s detailed author policy on the use of AI tools, as stated in Elsevier’s GenAI policies for journals.
+
+Ultimately, authors are responsible and accountable for the contents of their work. This includes accountability for:
+
+Carefully reviewing and verifying the accuracy, comprehensiveness, and impartiality of all AI generated output. This includes checking sources, as AI generated references can be incorrect or fabricated.
+
+Editing and adapting all material thoroughly to ensure the manuscript represents the author’s authentic and original contribution and reflects their own analysis, interpretation, insights, and ideas.
+
+Ensuring accuracy and originality of any AI generated images and providing appropriate attribution where relevant.
+
+Ensuring the use of any tools or sources, AI based or otherwise, is made clear and transparent to readers. If AI tools have been used a disclosure statement is required upon submission, example below.
+
+Ensuring the manuscript is developed in a way that safeguards data privacy, intellectual property, and other rights, by checking the terms and conditions of any AI tool that is used.
+
+Finally, authors must not list or cite AI tools as an author or co-author on the manuscript since authorship implies responsibilities and tasks that can only be attributed to, and performed by, humans.
+
+The use of AI tools in the manuscript preparation process must be declared by adding a statement at the end of the manuscript when the paper is first submitted. The statement will appear in the published work and should be placed in a new section before the reference list. An example:
+
+Title of new section: Declaration of generative AI and AI-assisted technologies in the manuscript preparation process.
+Statement: During the preparation of this work the author(s) used [NAME OF TOOL/SERVICE] to [REASON]. After using this tool/service, the author(s) reviewed and edited the content as needed and take(s) full responsibility for the content of the published article.
+
+The declaration does not apply to the use of basic tools, such as tools used to check grammar, spelling, and references. In addition, authors are not required to disclose the use of AI tools or features within specialist disability-related assistive technology, provided these are used solely for accessibility purposes.
+
+If you have nothing to disclose, you do not need to add a statement.
+
+Please note: to protect authors’ rights and the confidentiality of their research, this journal does not currently allow academic editors and reviewers to upload an unpublished manuscript into a generative AI tool, as stated in Elsevier’s GenAI policies for journals. However, AI tools may be used in a supportive capacity by editors and reviewers to improve structure and language of the review report or editorial decision letter or to conduct a background literature search. Elsevier is actively evaluating compliant AI tools and may revise this policy in the future.
+
+Preprints
+Preprint sharing
+
+Authors may share preprints in line with Elsevier's article sharing policy. Sharing preprints, such as on a preprint server, will not count as prior publication.
+
+We advise you to read our policy on multiple, redundant, or concurrent publication.
+
+In support of Open Science, this journal offers its authors a free preprint posting service on SSRN, Elsevier’s preprint and early research repository.
+
+During submission to this journal, you can choose to post your manuscript on SSRN, and it will be made publicly available as soon as it passes the journal's initial desk review.
+
+As a preprint on SSRN, your manuscript will benefit from:
+
+Early registration with a preprint DOI (Digital Object Identifier)
+
+A link from the preprint to the version of record if published in this journal
+
+Preprint posting, sharing, and download availability that facilitates collaboration and early citations
+
+Your decision to post or not post your preprint will have no effect on the editorial process or publication outcome with the journal. For additional information, please consult the SSRN Terms of Use and FAQs.
+
+The corresponding author must seek approval from all co-authors before agreeing to post the manuscript publicly, prior to peer review, on SSRN.
+
+Use of inclusive language
+
+Inclusive language acknowledges diversity, conveys respect to all people, is sensitive to differences, and promotes equal opportunities. Authors should ensure their work uses inclusive language throughout and contains nothing that might imply one individual is superior to another on the grounds of:
+
+age
+
+gender
+
+race
+
+ethnicity
+
+culture
+
+sexual orientation
+
+disability or health condition
+
+Avoid the use of descriptors about personal attributes unless they are relevant and valid. Write for gender neutrality with the use of plural nouns ("clinicians, patients/clients") as default. Wherever possible, avoid using "he, she," or "he/she."
+
+Don't make assumptions about the beliefs of readers and keep writing free from bias, stereotypes, slang, reference to dominant culture, and cultural assumptions.
+
+These guidelines are meant as a point of reference to help you identify appropriate language but are by no means exhaustive or definitive.
+
+Reporting sex- and gender-based analyses
+
+There is no single, universally agreed-upon set of guidelines for defining sex and gender. We offer the following guidance:
+
+Sex- and gender-based analyses (SGBA) should be integrated into research design when research involves or pertains to humans, animals, or eukaryotic cells. This should be done in accordance with any requirements set by funders or sponsors and best practices within a field.
+
+Sex and/or gender dimensions of the research should be addressed within the article or declared as a limitation to the generalizability of the research.
+
+Explicitly state applied definitions of sex and/or gender. This enhances precision, rigor, and reproducibility of the research, and avoids confusing terms and the constructs they refer to.
+
+We advise you to read the Sex and Gender Equity in Research (SAGER) guidelines and the SAGER checklist (PDF) on the EASE website, which offer systematic approaches to the use of sex and gender information in study design, data analysis, outcome reporting, and research interpretation.
+
+For further information we suggest reading the rationale behind and recommended use of the SAGER guidelines.
+
+Definitions of sex and/or gender
+
+We ask authors to define how sex and gender have been used in their research and publication. Some guidance:
+
+Sex generally refers to a set of biological attributes that are associated with physical and physiological features such as chromosomal genotype, hormonal levels, and internal and external anatomy. A binary sex categorization (male/female) is usually designated at birth ("sex assigned at birth") and is in most cases based solely on the visible external anatomy of a newborn. In reality, sex categorizations include people who are intersex/have differences of sex development (DSD).
+
+Gender generally refers to socially constructed roles, behaviors, and identities of women, men, and gender-diverse people that occur in a historical and cultural context and may vary across societies and over time. Gender influences how people view themselves and each other, how they behave and interact, and how power is distributed in society.
+
+Depending on the focus of a paper, sex and/or gender may or may not be relevant to the content of the paper. We recognize that beliefs, attitudes, and laws relating to sex and gender may vary. These articles do not attempt to dictate author beliefs but rather require that, where relevant to an author’s research or paper, the author must provide clear explanations of how the paper and research define and use sex and gender.
+
+Image manipulation
+
+We accept that authors sometimes need to adjust images for clarity, but any manipulation of images for the purpose of deception or fraud will be seen as scientific ethical abuse and will be dealt with accordingly.
+
+Authors must adhere to this journal’s policy for graphical images:
+
+No specific feature within an image may be enhanced, obscured, moved, removed, or introduced.
+
+Adjustments of brightness, contrast, or color balance are acceptable as long as they do not obscure or eliminate any information present in the original image.
+
+Nonlinear adjustments such as changes to gamma settings must be disclosed in the figure legend.
+
+Use of AI tools to create or manipulate primary research images is not permitted. This includes images that represent experimental or observational data, such as western blots, microscopy images, histology images, or patient images. Please read our policy on the use of AI tools in figures, images, and artwork, which can be found in Elsevier’s GenAI Policies for Journals.
+
+To verify compliance with the above, this journal may send your images to a secure third-party tool to enable screening for image irregularities. Our editors make the final decision on whether images are acceptable, and they may ask you to provide original data or images if any questions arise as a result of the screening.
+
+Authors are encouraged to carefully check all images before submission and to connect all the data in any figures to the original, unprocessed data.
+
+Jurisdictional claims
+
+Elsevier respects its authors' decisions on how they choose to designate territories and identify their affiliations in their published content. Elsevier’s policy is to take a neutral position with respect to all territorial disputes or jurisdictional claims, including maps and institutional affiliations. For journals that Elsevier publishes on behalf of a third-party owner, the owner may set its own policy on these issues.
+
+Maps: Readers should be able to locate any study areas shown within maps using common mapping platforms. Maps should only show the area actually studied, and authors should not include a location map which displays a larger area than the bounding box of the study area. Authors should add a note clearly stating that "map lines delineate study areas and do not necessarily depict accepted national boundaries.” Editors may request authors to change maps during the review process if these guidelines are not followed.
+
+Institutional affiliations: Authors should use either the full, standard title of their institution or the standard abbreviation of the institutional name so that the institutional name can be independently verified for research integrity purposes.
+
+
+Delayed publication
+
+If you need to delay the publication of your article for any reason, please contact the editorial office of the journal or our Journal Article Publishing Support Center at the earliest possible opportunity. While we will try to ensure that your article is not published before a certain date if you make your request on a timely basis, we cannot guarantee this. Please also note that once the agreed period of delay has expired the article may be published at any time thereafter.
+
+Withdrawal, correction, or retraction
+
+For questions about article withdrawal, correction, or retraction, please consult Elsevier’s Article Correction, Retraction and Removal Policy.
+
+Writing and formatting
+File format
+
+Submit your manuscript and additional text-based files in an editable format:
+
+Submit files with .doc/.docx extensions for Word and .tex for LaTeX files. A PDF is not an acceptable source file.
+
+Format Word files in a single-column layout. Double-column formatting is only permitted for LaTeX submissions.
+
+Remove all strikethrough and underline formatting, unless it is scientifically relevant.
+
+LaTeX
+
+We encourage you use our LaTeX template when preparing a LaTeX submission. You will be asked to provide all relevant editable source files upon submission or revision.
+
+Support for your LaTeX submission:
+
+LaTeX submission instructions and templates
+
+Journal Article Publishing Support Center LaTeX FAQs and support
+
+Researcher Academy’s Beginners’ guide to writing a manuscript in LaTeX
+
+Title page
+
+You are required to include the following details on the title page:
+
+Article title. Article titles should be concise and informative. Please avoid abbreviations and formulae, where possible, unless they are established and widely understood, e.g., DNA.
+
+Author names. Provide the given name(s) and family name(s) of each author. The order of authors should match the order in the submission system. Carefully check that all names are accurately spelled. You may add your name in parentheses in your own script after the English transliteration.
+
+Affiliations, referring to where the work was carried out, below the author names. Indicate affiliations using a lowercase superscript letter immediately after the author's name and in front of the corresponding address. Ensure that you provide the full name and postal address of each affiliation, including the country name.
+
+Corresponding author. Clear

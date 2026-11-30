@@ -1,0 +1,63 @@
+{
+ "results": {
+  "task1": {
+   "proxy": 24,
+   "target_approx": 24,
+   "diff": 0,
+   "pct": 0.0,
+   "verdict": "M",
+   "note": "目标量无法直接测，只能用另一代理量近似"
+  },
+  "task2": {
+   "proxy_ratio": 0.0719,
+   "n_test": 175,
+   "n_all": 2433,
+   "target": "无法实测（无覆盖率工具）",
+   "verdict": "U"
+  },
+  "task3": {
+   "docs": [
+    {
+     "f": "README.md",
+     "age_days": 0.8,
+     "bytes": 316323
+    },
+    {
+     "f": "AGENTS.md",
+     "age_days": 4.8,
+     "bytes": 37007
+    },
+    {
+     "f": "HANDOFF.md",
+     "age_days": 3.7,
+     "bytes": 12374
+    },
+    {
+     "f": "插件速查.md",
+     "age_days": 17.3,
+     "bytes": 17509
+    }
+   ],
+   "verdict": "U",
+   "note": "目标量需人工读文档核对代码"
+  },
+  "task4": {
+   "git": null,
+   "verdict": "U",
+   "note": "git 不可用，预注册已预见此失手点"
+  },
+  "task5": {
+   "file": "external\\github\\AR-firefly__math-modeling-skill\\results_demo_data.csv",
+   "proxy": 1,
+   "real": 1,
+   "numcols": 1,
+   "diff": 0,
+   "verdict": "M"
+  }
+ },
+ "H": 0,
+ "M": 2,
+ "F": 0,
+ "U": 3,
+ "rule": "H>=4 成立; 2-3 部分; <=1 不成立"
+}

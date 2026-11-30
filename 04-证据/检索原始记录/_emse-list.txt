@@ -1,0 +1,420 @@
+TITLE: Articles | Empirical Software Engineering | Springer Nature Link
+URL: https://link.springer.com/journal/10664/articles?sort=PubDate&page=1
+LEN: 12409
+
+Your privacy, your choice
+
+We use essential cookies to make sure the site can function. We also use optional cookies for advertising, personalisation of content, usage analysis, and social media, as well as to allow video information to be shared for both marketing, analytics and editorial purposes.
+
+By accepting optional cookies, you consent to the processing of your personal data - including transfers to third parties. Some third parties are outside of the European Economic Area, with varying standards of data protection.
+
+See our privacy policy for more information on the use of your personal data.
+
+Manage preferences for further information and to change your choices.
+
+Accept all cookies
+Reject optional cookies
+Skip to main content
+Log in
+Find a journal
+Publish with us
+Track your research
+Search
+ Saved research
+ Cart
+Home  Empirical Software Engineering  Articles
+Empirical Software Engineering
+
+An International Journal
+
+Publishing model
+Hybrid
+Submit your manuscript
+Save journal
+Explore open access funding Select institution
+About this journal
+Articles
+For authors
+Journal updates
+Articles
+Search all Empirical Software Engineering articles 
+Filter by
+Volume:
+All volumes
+Volume 32 (2027)
+Volume 31 (2026)
+Volume 30 (2025)
+Volume 29 (2024)
+Volume 28 (2023)
+Volume 27 (2022)
+Volume 26 (2021)
+Volume 25 (2020)
+Volume 24 (2019)
+Volume 23 (2018)
+Volume 22 (2017)
+Volume 21 (2016)
+Volume 20 (2015)
+Volume 19 (2014)
+Volume 18 (2013)
+Volume 17 (2012)
+Volume 16 (2011)
+Volume 15 (2010)
+Volume 14 (2009)
+Volume 13 (2008)
+Volume 12 (2007)
+Volume 11 (2006)
+Volume 10 (2005)
+Volume 9 (2004)
+Volume 8 (2003)
+Volume 7 (2002)
+Volume 6 (2001)
+Volume 5 (2000)
+Volume 4 (1999)
+Volume 3 (1998)
+Volume 2 (1997)
+Volume 1 (1996)
+Publishing model:
+Open access only
+Sort by
+Date published:
+New to old
+Old to new
+Update results
+Showing 1-50 of 2,203 articles
+How do senior software engineers learn soft skills? A narrative study based on social cognitive theory
+Allysson Allex AraújoTatiane OrnelasMarcos Kalinowski
+OriginalPaper
+Open access
+04 November 2026
+Article: 76
+From history to FUTURE and back again: bidirectional fuzzing for deep learning libraries
+Zhiyuan LiJingzheng WuZhiqing Rui
+OriginalPaper
+03 November 2026
+Article: 75
+Following breadcrumbs in code
+Yi-Hung ChouBoyuan JiangJames A. Jones
+OriginalPaper
+Open access
+03 November 2026
+Article: 74
+Context-aware code smell detection in industrial software systems: an empirical study using semantic and structural features
+Noha H. TahaSaad M. DarwishNevine M. Labib
+OriginalPaper
+03 November 2026
+Article: 73
+Developing LLM-based multi-agent systems in software engineering: a mixed-method experience report
+Mariama Celi Serafim De OliveiraMotunrayo Osatohanmen IbiyoPhuong T. Nguyen
+OriginalPaper
+Open access
+03 November 2026
+Article: 72
+Part of 1 collection:
+Advancing Software Engineering with Large Language Models
+GEM-DIFF : Fine-grained code differencing via structure-aware graph embedding and matching
+Jianlei ChiKe WangJianguo Sun
+OriginalPaper
+03 November 2026
+Article: 71
+Part of 1 collection:
+AI Foundation Models and Software Engineering
+A knowledge distillation-based approach for line-level software defect prediction
+Fa ZhongRuilian ZhaoJunxia Guo
+OriginalPaper
+03 November 2026
+Article: 70
+The cost of AI-assisted coding: An extensive investigation of energy vs. accuracy in language models
+Negar AlizadehBoris BelchevFernando Castor
+OriginalPaper
+03 November 2026
+Article: 69
+Part of 1 collection:
+By Invite Only - MSR 2027 Selected Papers
+Women’s experiences and confidence in ICT education: an empirical study with 402 undergraduate students in Brazil
+Angelica Pereira SouzaEdna Dias CanedoLarissa Rocha
+OriginalPaper
+Open access
+03 November 2026
+Article: 68
+On exploring ways to enhance participation in Software Engineering communities
+Elijah ZolduoarratiSherlock A. LicorishNigel Stanger
+OriginalPaper
+03 November 2026
+Article: 67
+HAM-Net: hybrid attention and multi-instance learning for cross-project software defect prediction
+Hong-Liang DaiYu-Xuan MaoMan-Na Fu
+OriginalPaper
+03 November 2026
+Article: 66
+Differentiating refactoring practices: a comparative analysis of ML and non-ML frameworks
+Timilehin OgundareMaxime Lamothe
+OriginalPaper
+03 November 2026
+Article: 65
+Part of 1 collection:
+PROMISE 2025
+Guidelines for empirical studies in software engineering involving large language models
+Sebastian BaltesFlorian AngermeirStefan Wagner
+OriginalPaper
+Open access
+03 November 2026
+Article: 64
+Evaluating multi-LLM pipelines for early-stage software requirements elicitation
+Hayala CurtoLaura SeminiHumberto Torres Marques-Neto
+OriginalPaper
+Open access
+03 November 2026
+Article: 63
+Part of 1 collection:
+Advancing Software Engineering with Large Language Models
+How software development practices shape inclusion: an exploratory study of equity, diversity, and inclusion
+Attracta BrennanElena ZoldiEmerson Murphy-Hill
+OriginalPaper
+03 November 2026
+Article: 62
+Leveraging semantic analysis to identify memory copy function in stripped binaries for vulnerability discovery
+Ruijie CaiZhaowei ZhangShengli Liu
+OriginalPaper
+03 November 2026
+Article: 61
+Security debt in practice: nuanced insights from practitioners
+Chaima BoufaiedTaher A. GhalebZainab Masood
+OriginalPaper
+03 November 2026
+Article: 60
+Short-Link-Based collection and vision-based detection of underground economy apps
+Yicheng GuoMengmeng GeXiangzhan Yu
+OriginalPaper
+03 November 2026
+Article: 59
+Beyond synthetic benchmarks: evaluating LLM performance on real-world class-level python code generation
+Musfiqur RahmanSayedHassan KhatoonabadiEmad Shihab
+OriginalPaper
+03 November 2026
+Article: 58
+Understanding developer pain points in federated learning: insights from stack overflow and GitHub
+Sahand SaedKhairul AlamBanani Roy
+OriginalPaper
+03 November 2026
+Article: 57
+CodeTransBenchmark: evaluating LLM-based code translation and repair across programming languages
+Vera KowalczukOliver WeißlAndrea Stocco
+OriginalPaper
+Open access
+03 November 2026
+Article: 55
+Part of 1 collection:
+Advancing Software Engineering with Large Language Models
+MIGRATELIB: A tool for end-to-end Python library migration
+Mohayeminul IslamAjay Kumar JhaSarah Nadi
+OriginalPaper
+03 November 2026
+Article: 56
+Reproducibility debt: insights from practitioners
+Zara HassanChristoph TreudeAlex Potanin
+OriginalPaper
+Open access
+03 November 2026
+Article: 54
+WITNESS: Unlocking lightweight and practical fine-grained predictive mutation testing
+Zeyu LuPeng ZhangYuming Zhou
+OriginalPaper
+03 November 2026
+Article: 53
+A Study on the Impact of Natural Language Differences in Prompts on Automatic Code Generation Using LLMs
+Haruka TokumasuMasanari KondoYasutaka Kamei
+OriginalPaper
+03 November 2026
+Article: 52
+SysML behavior model generation with formal verification feedback leveraging large language models
+Yuan WangNing GeChunming Hu
+OriginalPaper
+03 November 2026
+Article: 51
+The More You Tune, the More They Spill?
+Fabio SalernoAli Al-KaswanMaliheh Izadi
+Research Papers
+Open access
+03 November 2026
+Article: 50
+Empirical insights on the use of large language models in software verification and validation: evidence from the Brazilian IT industry
+Guilherme BolfeFilipe Garcia SilvaFabio Paulo Basso
+OriginalPaper
+Open access
+03 November 2026
+Article: 49
+Part of 1 collection:
+Advancing Software Engineering with Large Language Models
+TVR: Automotive system requirements Traceability Validation and Recovery through retrieval-augmented generation
+Feifei NiuRongqi PanHanyang Hu
+OriginalPaper
+03 November 2026
+Article: 48
+Refactoring architectural smells with large language models: an exploratory study on cyclic dependencies
+Gabriele PandiniArda GoknilAntonio Martini
+OriginalPaper
+Open access
+03 November 2026
+Article: 47
+Plan-Driven front-end, agile execution: a study of public-sector software development projects
+Magne JørgensenJo HannayJose David Patón-Romero
+Research Papers
+03 November 2026
+Article: 46
+BugReproAgent: an autonomous multimodal agent for user-feedback-driven bug reproduction and augmented reporting
+Ishaya GamboRhodes MassenonSaurabh Agarwal
+OriginalPaper
+03 November 2026
+Article: 45
+Silent data thieves: Investigating malicious data exfiltration packages in PyPI
+Ye LiGuangye BaiKaifeng Huang
+OriginalPaper
+03 November 2026
+Article: 44
+A decade of software reproducibility in the nix package ecosystem
+Julien MalkaStefano ZacchiroliThéo Zimmermann
+OriginalPaper
+03 November 2026
+Article: 43
+Part of 1 collection:
+By Invite Only - MSR 2027 Selected Papers
+How do copilot suggestions impact developers’ frustration and productivity?
+Emanuela GuglielmiVenera ArnoudovaSimone Scalabrino
+OriginalPaper
+Open access
+03 November 2026
+Article: 42
+Part of 1 collection:
+Registered Reports
+Incubation and Beyond: A Comparative Analysis of ASF Projects Sustainability Impacts on Software Quality
+Adam AlamiSteffan KlockmannJohan Linåker
+OriginalPaper
+Open access
+03 November 2026
+Article: 41
+Vibe Coding: An experiment with test-driven development
+Moritz MockBarbara Russo
+OriginalPaper
+Open access
+09 October 2026
+Article: 40
+SynthCoder: Anti-pattern identification and model training for FIM mode code completion
+Dongjun YuXiao YanXiaobo Huang
+OriginalPaper
+28 September 2026
+Article: 39
+Part of 1 collection:
+AI Foundation Models and Software Engineering
+Analyzing and fixing code generation errors of foundation large language models
+Hao WenYueheng ZhuHongyu Zhang
+OriginalPaper
+25 September 2026
+Article: 38
+Part of 1 collection:
+AI Foundation Models and Software Engineering
+MergeRepair: An Exploratory Study on Merging Task-Specific Adapters in Code LLMs for Automated Program Repair
+Meghdad DehghanJie JW WuAli Ouni
+OriginalPaper
+Open access
+25 September 2026
+Article: 37
+Part of 1 collection:
+Registered Reports
+Correction to: The Influence of Code Comments on the Perceived Helpfulness of Stack Overflow Posts
+Kathrin FiglMaria KirchnerMichael Felderer
+Correction
+Open access
+07 September 2026
+Article: 36
+Perspective of software engineering researchers on machine learning practices regarding research, review, and education
+Anamaria Mojica-HankeDavid Nader PalacioSteffen Herbold
+OriginalPaper
+Open access
+07 September 2026
+Article: 35
+BenchPDM: Benchmarking pattern detection methods in microservice-based systems using automatically generated pattern-assisted testbeds
+Neda MohammadiAbbas RasoolzadeganAfshin Shahrestani
+OriginalPaper
+04 September 2026
+Article: 34
+LtRecognizer: exploring NLP-driven and LLM-based approaches for automated license term recognition
+Tao LiuMengdi LiGaofei Wu
+OriginalPaper
+31 August 2026
+Article: 33
+Part of 1 collection:
+AI Foundation Models and Software Engineering
+Foundation models as oracles for refactoring correctness detection
+Rohit GheyiRian MeloBaldoino Fonseca
+OriginalPaper
+Open access
+24 August 2026
+Article: 32
+Part of 1 collection:
+Advancing Software Engineering with Large Language Models
+Crossing margins: Intersectional users’ ethical concerns about software
+Lauren OlsonTom P. HumbertEmitzá Guzmán
+OriginalPaper
+Open access
+24 August 2026
+Article: 31
+Property-based testing in Python: empirical insights
+Isadora de OliveiraArthur Lisboa CorgozinhoMarco Tulio Valente
+OriginalPaper
+Open access
+24 August 2026
+Article: 30
+How contribution streaks form and their role in long-term retention in OSS projects
+Tomi P. SuomiTimo AhoPetri Ihantola
+OriginalPaper
+Open access
+24 August 2026
+Article: 29
+Part of 1 collection:
+Predictive Models and Data Analytics in Software Engineering (PROMISE 2023)
+Ethics practices in ai development: An empirical study across roles and regions
+Wilder BaldwinSepideh GhanavatiManuel Woersdoerfer
+OriginalPaper
+24 August 2026
+Article: 28
+CGARF: a causality-guided framework for reliable automated program repair
+Le YuanShaohua LiuTianlu Mao
+OriginalPaper
+22 August 2026
+Article: 27
+1
+2
+…
+45
+Next
+page
+Footer Navigation
+Discover content
+Journals A-Z
+Books A-Z
+Subjects A-Z
+Publish with us
+Journal finder
+Publish your research
+Language editing
+Open access publishing
+Products and services
+Our products
+Librarians
+Societies
+Partners and advertisers
+Our brands
+Springer
+Nature Portfolio
+BMC
+Palgrave Macmillan
+Apress
+Discover
+Corporate Navigation
+Your privacy choices/Manage cookies Your US state privacy rights Accessibility statement Terms and conditions Privacy policy Help and support Legal notice Cancel contracts here
+
+124.88.251.17
+
+Not affiliated
+
+© 2026 Springer Nature

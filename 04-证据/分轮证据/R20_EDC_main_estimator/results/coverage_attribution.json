@@ -1,0 +1,14 @@
+{
+ "file": "out/final/paper.tex",
+ "chars": 111919,
+ "raw_all": 598,
+ "raw_body": 592,
+ "extract_numbers": 232,
+ "diff_body_to_claim": 360,
+ "n_int": 162,
+ "n_3dp": 3,
+ "invented_729_not_reproducible": true,
+ "locked_denominator": 232,
+ "reason": "extract_numbers 排除 11 类非主张数字（见 checks 表）",
+ "note": "729 在当前 paper.tex 的三种口径下都复现不出；它是 R04 当时另一个 draft 的数"
+}

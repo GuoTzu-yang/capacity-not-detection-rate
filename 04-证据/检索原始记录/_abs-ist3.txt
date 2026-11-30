@@ -1,0 +1,254 @@
+TITLE: LLM4SCREENLIT: Recommendations on assessing the performance of large language models for screening literature in systematic reviews - ScienceDirect
+URL: https://www.sciencedirect.com/science/article/pii/S095058492600193X
+LEN: 100982
+
+Skip to main content
+Skip to article
+LeapSpace
+Journals & Books
+View PDF
+Download full issue
+Outline
+Highlights
+Abstract
+Graphical abstract
+Keywords
+1. Introduction
+2. Issue with confusion matrix metrics
+3. Current LLM literature screening evaluation practices
+4. Discussion and conclusions
+CRediT authorship contribution statement
+Declaration of competing interest
+Acknowledgements
+Appendix A.
+Appendix B. Supplementary data
+Data availability
+References
+Show full outline
+Cited by (2)
+Figures (12)
+Show 6 more figures
+Tables (9)
+Table 1
+Table 2
+Table 3
+Table 4
+Table 5
+Table 6
+Show all tables
+Extras (1)
+MMC S1
+Information and Software Technology
+Volume 198, October 2026, 108204
+LLM4SCREENLIT: Recommendations on assessing the performance of large language models for screening literature in systematic reviews
+Author links open overlay panel
+Lech Madeyski a
+, Barbara Kitchenham b, Martin Shepperd c
+Show more
+Add to Mendeley
+Share
+Cite
+https://doi.org/10.1016/j.infsof.2026.108204
+Get rights and content
+View accessibility information
+Under a Creative Commons license
+Open access
+Highlights
+•
+Use distilled good practices & recommendations for evaluating LLMs in SR screening.
+•
+Report confusion matrices enabling (meta-)analyses & alternative metric computation.
+•
+Prioritise lost evidence/recall in SR screening evaluations and Weighted MCC (WMCC).
+•
+Use cost–benefit analysis where lost evidence is a critical issue.
+Abstract
+Context:
+Large language models (LLMs) are increasingly used to screen literature for systematic reviews (SRs), but the standard confusion-matrix metrics used to evaluate them can mislead under the imbalanced, cost-asymmetric conditions of screening.
+Objective:
+We develop and justify LLM4SCREENLIT — practical recommendations for researchers conducting LLM-screening evaluations and for editors and reviewers assessing such studies — differentiated by study type (retrospective benchmarking vs. deployment for a specific SR).
+Method:
+Using Delgado-Chaves et al. (2025), an 18-LLM benchmark across three biomedical SRs, as a motivating example, we reviewed 28 additional papers and extracted their reported metrics. We propose a Weighted Matthews Correlation Coefficient (WMCC) that integrates MCC’s chance-correction with asymmetric misclassification costs, and validated it on three software-engineering (SE) reanalyses (Felizardo et al. 2024; Syriani et al. 2024; Huotala et al. 2025), the largest covering 9 LLMs ×
+ 24 SE secondary studies (34,528 articles).
+Results:
+Across the 29 papers, only 10% reported MCC, only 24% reported full confusion matrices, and none of the five papers claiming workload savings priced false-negative cost. In the largest SE reanalysis, MCC and WMCC disagree on the best LLM in 55% of evaluable studies; in the most striking 9695-article SE study, the Accuracy-best LLM loses 63.3% of relevant evidence (Lost Evidence), the MCC-best 43.9%, but the WMCC-best only 5.8%. Sensitivity analysis (median crossover at 𝑤≈2.7
+, all <7
+) supports 𝑤=10
+ as a conservative default.
+Conclusions:
+SR-screening evaluations should prioritise Lost Evidence and use cost-sensitive WMCC alongside MCC for ranking. Reporting must include the full confusion matrix and treat unclassifiable outputs as positives requiring human review. Designs should be leakage-aware, with non-LLM baselines when the study aims to inform SR practice and labels are available. Editors and reviewers should require these elements as routine. Extension to full-text screening and data extraction is principled but pending empirical validation.
+Graphical abstract
+Download: Download high-res image (214KB)
+Download: Download full-size image
+Previous article
+Next article
+Keywords
+Large language modelsLLMClassification metricsClass imbalanceSystematic reviewsLost evidenceCost-sensitive
+1. Introduction
+Large language models (LLMs) are increasingly employed to automate the challenging task of paper screening in systematic reviews (SRs),1 promising substantial reductions in human workload and faster evidence synthesis in software engineering [1], [2], [3], [4], [5], [6] and beyond [7], [8], [9], [10], [11], [12], [13], [14]. To quantify their effectiveness, standard confusion-matrix metrics, e.g., accuracy, precision, recall, specificity, and F1-score, are adopted by comparing model decisions (include/exclude) against human reference labels. Although these metrics offer a familiar evaluation framework, their uncritical application can yield misleading conclusions. In particular, we argue it is essential to consider the features of the problem domain and which metrics best address them. This contrasts with an evaluation using all the ‘usual’ metrics in the hope that somehow useful insights might emerge.
+We argue that there are four key features relating to screening papers for SRs. First, the data will tend to be extremely imbalanced so that the negative class (i.e, papers that are irrelevant to the SR) will considerably outnumber the positive class (i.e., relevant papers). Second, the costs of misclassifications are unequal. A relevant paper wrongly excluded, i.e., a false negative (FN), will likely have a far greater impact upon the quality of the SR than an irrelevant paper that passes the screening, i.e., a false positive (FP), and then wastes human effort subsequently rectifying the situation. Third, resources are limited, so we are concerned about the overall costs and benefits of deploying different screening tools. Fourth, we would like to be reassured that sophisticated, yet essentially black-box methods such as LLM screening tools are actually doing better than guessing.
+While the studies we review span multiple domains, including biomedicine, the methodological challenges we address — class imbalance, asymmetric misclassification costs, and the need for chance-anchored metrics — are fundamentally mathematical rather than domain-specific. These recommendations are directly relevant to the growing adoption of LLMs for SR screening in SE [1], [3], [4], [5], [6].
+Delgado-Chaves et al. [7] (hereafter referred to as DC+) recently evaluated 18 LLMs for screening studies in three SRs covering physiotherapy, neurology, and digital health topics (hereafter referred to as SR-I, SR-II, and SR-III), comparing selections with human reviewers and using confusion matrix metrics. They also emphasise comparing LLMs with more traditional machine learning methods, specifically the random forest method. While DC+ represents a valuable and ambitious contribution to assessing LLMs for SR screening, we use it as an illustrative example to highlight methodological issues that are common across the fields — such as reporting Accuracy as a primary metric under class imbalance — because DC+ provides complete confusion matrices that enable detailed reanalysis. Note that despite being drawn from the biomedical domain, we have used DC+ as our motivating example because it, in some regards, represents good practice, is published in a prestigious and influential venue, and because many pioneering and important methodological advances have come originally from this domain and then have subsequently been adopted by fields such as software engineering.
+We also report the results of reviewing 28 other papers that studied the use of LLMs to screen literature for SRs. The papers were obtained from the primary studies included in two systematic reviews [15], [16], together with papers we found from informal searches at the beginning of our investigation. We investigated these papers for three purposes: (i) to confirm that the problems we observed in the DC+ paper are not unique to that paper, (ii) to assess whether any other problems exist, and (iii) to investigate whether there are additional good practices to recommend.
+The remainder of the paper is organised as follows. First, in Section 2 we describe our motivating study DC+ and frame it in the context of confusion matrices and how these provide a useful abstraction. From here we proceed (in Section 3) to the current, wider literature on LLM-based screening of studies for SRs, including SE-specific worked examples that illustrate the impact of metric choice on SE evaluations (Section 3.4). From these two sources, we then (Section 4) derive the LLM4SCREENLIT recommendations and implications, structured by study type (benchmarking vs. deployment), and conclude with some limitations of the study and suggestions for further work.
+2. Issue with confusion matrix metrics
+This section explains why correctness inadequately measures LLM performance in SRs, highlighting Recall and Lost Evidence as critical metrics for literature screening. Throughout this paper, we refer to the counts from confusion matrices as True Positives (TPs), True Negatives (TNs), False Positives (FPs), and False Negatives (FNs). The formulas used to construct the confusion matrix metrics discussed in this section can be found in Appendix A.
+2.1. The fallacy of correctness
+The DC+ study abstract indicates their results favour using LLMs, summarising their findings as follows:
+“on average, the 18 LLMs classified 4294 (min 4130; max 4329), 1539 (min 1449; max 1574), and 27 (min 22; max 37) of the titles and abstracts correctly as either included or excluded for the three SRs, respectively”.
+This statement is misleading because the reviews SR-I and SR-II are highly imbalanced (many irrelevant vs. few relevant studies), meaning rejecting all studies would still achieve high scores for correctness and percentage correctness. For example, gemma:7b in Table 1 scores 96.17% for Accuracy but found none of the relevant studies (TP =
+ 0). Similarly, mistral-nemo:12b scored 96.11% for Accuracy, found none of the relevant studies, and identified 3 FPs (i.e., irrelevant studies) as relevant. In contrast, two models that at least identified some of the relevant papers (TP >
+ 0) had lower Accuracy values. This means that if we optimise on the Accuracy metric, we would select worse, or in some cases, completely ineffectual LLMs that failed to detect any relevant primary studies.
+In addition, Specificity, which is the proportion of all negatives correctly identified, is also misleading for imbalanced data dominated by negatives. As can be seen in Table 1, the two LLMs that did not classify any of the positives correctly had perfect Specificity values.
+
+Table 1. Performance metrics for four of the LLMs used in SR-I, revealing problems with using Accuracy and other non-chance adjusted metrics, and ignoring relative costs.
+
+Metrics:	Models:
+
+Empty Cell
+	gemma:7b	llama3-Athene:70b	llama3.1:8b	mistral-nemo:12b
+True Negatives (TNs)	4324	4242	4048	4326
+False Negatives (FNs)	172	125	90	172
+True Positives (TPs)	0	47	82	0
+False Positives (FPs)	0	82	281	3
+Total Articles (N⁎)	4496	4496	4501	4501
+Evidence Lost	100%	73%	52%⁎	100%
+Accuracy	96.17%⁎	95.40%	91.80%	96.11%
+MCC	NaN	0.29⁎	0.29⁎	−0.005
+Weighted MCC (WMCC)⁎⁎	NaN	0.40	0.48⁎	−0.014
+Precision	NaN	0.36⁎	0.23	0.00
+Recall	0.00	0.27	0.48⁎	0.00
+Specificity	1.00⁎	0.98	0.94	1.00⁎
+F1	NaN	0.31⁎	0.31⁎	NaN
+Cost	1720	1332	1181⁎	1723
+NB:
+*
+Denote the ‘best’ LLM by metric, i.e., row-wise.
+**
+Denotes that we used a weight 𝑤=10
+ to calculate WMCC.
+2.2. The critical importance of lost evidence
+In SRs, falsely rejecting relevant studies (FNs) loses evidence, potentially irretrievably. Recall, also referred to as Sensitivity (the proportion of relevant studies identified), and Lost Evidence (1-Recall) are therefore fundamental performance metrics. DC+ Fig. 1 reveals all reviews — even the balanced SR-III — had problematic Lost Evidence scores. Fig. 1 shows that Lost Evidence was problematic across all models, ranging from 14% (best-case in SR-II) to 100% (worst case in SR-I), with 46 out of 54 LLM classifications missing more than 50% of positive papers. No model performed well on all datasets. The only consistency was llama3.2:3b delivered extremely poor predictions on all three data sets, likely because it had the fewest parameters.
+Unlike FNs, FPs (irrelevant studies incorrectly included) only waste effort in subsequent screening. The dominant risk to SR validity comes from missing papers that should be included. However, allowing an extremely large number of FPs, in order to minimise FNs, would mean that there was little value in using the LLM classification. This can be modelled as the FN/FP cost ratio, requiring a subjective assessment of the cost of missing evidence versus the cost saving involved in not processing irrelevant studies. The cost ratio will vary by domain and review type (e.g., systematic scoping reviews may tolerate missing studies better than formal SRs), and should be determined by stakeholders based on the specific context and consequences of missed evidence.
+Download: Download high-res image (471KB)
+Download: Download full-size image
+
+Fig. 1. Lost Evidence per Model for three SRs (the median of Lost Evidence is presented as a point and the min/max show the extremes).
+
+Table 1 uses a plausible 10:1 cost ratio, which indicates that Llama3.1:8b provides better classifications than Llama3-Athene:70b, because although it delivers substantially more FPs, it also delivers more TPs and fewer FNs. In addition, Llama3-Athene:70b fails to classify 5 items.
+2.3. Reporting biased and unsuitable performance metrics
+DC+ reported analysis using six performance metrics (Precision, Recall, Specificity, F1, MCC, and PABAK) calculated from the confusion matrices, stating that “multiple evaluation metrics offers a comprehensive perspective on their performance and robustness”. However, Precision, Recall, Specificity, and F1 are all biased for imbalanced data. While Recall directly relates to Lost Evidence assessment, the value of the other metrics can all be significantly impacted by imbalanced data [17]. PABAK, Prevalence Adjusted Bias Adjusted Kappa, [18], [19] is equivalent to the centred version of the Accuracy metric, so it is not unbiased in any meaningful way.
+Of the metrics DC+ deploy, only the Matthews Correlation Coefficient (MCC) [20] is unbiased because it considers all four elements of the confusion matrix without any bias towards TPs or TNs. MCC is an application of the Pearson correlation coefficient, ranging from −1 to 1, with values near zero indicating chance-level performance. Like any correlation coefficient, MCC remains reasonably robust to imbalanced datasets [20], [21]. The problem is that MCC does not address the differential costs of FPs and FNs. However, it is possible to construct an appropriate weighted measure of MCC (WMCC), which we discuss in Section 3.3.
+In addition, reporting multiple performance metrics without adequate interpretive framing can be problematic because all these metrics are derived from the same four confusion matrix elements, and the elements of the confusion matrix are not themselves independent. Multiple metrics can be useful if properly contextualised, but the functional correlations between them are often more difficult to understand than the basic confusion matrix elements. This is clear because we only require limited information about the overall classification process in order to generate all four elements. For example, if we know the number of negative papers (N), the number of positive papers (P) as defined by the baseline (gold standard) classification process, together with the number of papers classified as negative by the LLM (n) and the number of those n papers that were TNs, then we can construct the remaining three elements of the confusion matrix because:
+(1)
+𝐹⁡𝑃=𝑁−𝑇⁢𝑁
+and
+(2)
+𝐹⁡𝑁=𝑛−𝑇⁢𝑁
+and
+(3)
+𝑇⁢𝑃=𝑃−𝐹⁡𝑁
+2.4. Dropping unclassified papers
+DC+ chose to exclude papers that could not be classified from confusion matrices. In real SRs, difficult-to-classify papers typically undergo further screening [22], [23]. To align with standard SR practices, LLMs should identify unclassifiable papers as referred-back to a human reviewer for further assessment [24]. For the purposes of assessing LLM performance, referred-back papers are a mixture of FPs and TPs (as any referred-back paper will be included in the next screening round, i.e., it will be treated as a positive) and should be classified appropriately in confusion matrices, rather than reducing the total number of classified papers to ignore referred-back papers.
+2.5. Good evaluation practices
+While DC+ illustrates the metric selection challenges discussed above, the paper also adopts two extremely useful good evaluation practices:
+(P1) Reporting full confusion matrices: DC+ provides the full confusion matrices for each LLM and SR in publicly accessible supplementary materials. Access to the full confusion matrices means that other researchers and meta-analysts can easily construct any performance metric of interest in their own context, in particular, the unbiased MCC metric or the weighted MCC metric (see Section 3.3).
+(P2) Comparing with non-LLM baselines: Non-LLM baselines complement LLM evaluation when the study goals and study design support them (typically SR updates with prior screening labels, or retrospective benchmarks that include labelled datasets). In particular, non-LLM baselines are often informative when the study aims to assess whether LLMs can support or integrate with existing SR practice. In contrast, for studies whose sole aim is to compare LLMs’ performance against each other, or to evaluate different prompting strategies, non-LLM baseline comparisons are unnecessary and P2 can be ignored.
+3. Current LLM literature screening evaluation practices
+To assess whether the performance metric problems in the DC+ paper were representative of current research practice, we also reviewed 28 additional papers on literature screening, including any supplementary materials (see Table 2).
+The papers were assembled from three different sources, which are shown in the columns labelled Origin. Papers were obtained from two systematic reviews of papers reporting empirical studies of LLM support for literature selection: Kim et al. [15] and Sandner et al. [16]. Kim et al. undertook a meta-analysis of the performance metrics F1, Precision, and Recall/Sensitivity based on 14 relevant papers (including one SE paper [2]) that together reported 33 separate results. Sandner et al. undertook an SR using the performance metrics Recall/Sensitivity and workload reduction. They identified 11 relevant papers (none being SE related) reporting 13 separate results. Five papers were included in both SRs (labelled as Both in the Origin column). In addition, we identified 14 relevant papers (including DC+) from our own informal searches. These papers are labelled A (for Authors) in the Origin column of Table 2. Five of the papers we found were also identified by Kim et al. [15] or Sandner et al. [16]. In addition to [1], we initially identified another five SE-related papers (i.e., [2], [3], [4], [5], [6]), bringing the total number of papers assessed to 29.
+Table 2 reports details about the papers included in this review:
+
+Table 2. Summary of the screening papers.
+
+ID	Performance metrics	CM	Origin	Type	Other
+
+Empty Cell
+	
+Empty Cell
+	
+Empty Cell
+	
+Empty Cell
+	
+Empty Cell
+	baselines
+Akinseloyin-2024 [25]	L-Rel; MAP; RecAT%; WS	No	Sandner	J	No
+Attri-2024 [26]	Acc; %Pos; Rec; Spec	No	Kim	A	No
+Cai-2023 [27]	F1; Prec; Rec; WS	No	Both	J	No
+Cao-2024 [28]	Acc; Rec; Spec	No	Sandner; A	GL	No
+Castillo-2023 [29]	Acc; F1; NegPred; Nulls; Prec; Rec; Spec	Yes	A	C	No
+Datta-2024 [30]	Acc; F1; Prec; Rec	No	Kim	A	No
+DC+ [7]	Corr; F1; MCC; PABAK; Prec; Rec; Spec	Yes	A	A	Yes
+Dennstadt-2024 [8]	Acc; F1; Prec; Sens; Spec	Yes	Kim	J	Yes
+Du-2024 [31]	Acc; F1; Prec; Rec	No	Kim	J	Yes
+Felizado-2024 [4]	Acc	Yes	A	J	No
+Gargari-2024 [32]	Acc; F1; Rec; Spec	No	Sandner	L	No
+Guo-2024 [33]	Acc; F1; Kappa; PABAK; RecExc; RecInc	Yes	Both;A	J	No
+Huotala-2024 [1]	%Exc; %Inc; Prec; Rec	No	Kim; A	J	No
+Huotala-2025 [2]	Acc; F1; Prec; Rec	Yes	A	C	No
+Issaiy-2024 [34]	BalAcc; Jaccard; Kappa; NegPred;	No	Both	J	No
+	Pos&Neg Likelihood; Prec; PropMissed; Rec; Spec; WS				
+Kaur-2024 [35]	Acc; Rec; Spec	No	Kim	A	No
+Khraisha-2024 [9]	Acc; Kappa; PABAK; Rec; Spec; Weighted Kappa	No	Both;A	J	No
+Li-2024 [36]	Acc; Rec; Spec	No	Sandner	J	No
+Lin-2023 [37]	Acc; F1; Prec; Rec; ROC; Spec	No	Kim	J	Yes
+Rai-2024 [38]	Acc; Prec	No	Kim	A	Yes
+Robinson-2024 [39]	Acc; Prec; Rec	No	A	GL	Yes
+Royer-2023 [40]	Rec; Spec	No	Kim	A	Yes
+Spillias-2024 [41]	Kappa	Yes	Sandner	J	No
+Syriani-2023 [5]	BalAcc; F2; Fleiss’ Kappa; MCC; NegPred; Prec; Rec; Spec	No	A	GL	Yes
+Syriani-2024 [6]	BalAcc; MCC; NegPred; Prec; Rec; Spec	No	A	J	Yes
+Thode-2025 [3]	Prec; Rec	No	A	J	No
+Tran-2023 [42]	Rec; Spec; WS	No	Sandner	GL	No
+Wang-2024 [13]	BalAcc; F3; Prec; Rec;	No	Both;A	C	No
+	Success Rate; WS				
+Wilkins-2023 [43]	Acc; Kappa; Weighted Kappa;	No	A	GL	No
+	Weighted Rec; Weighted Spec				
+1.
+The column labelled Performance Metrics, identifies the metrics reported in each paper, excluding simple confusion metric counts. The performance metrics referred to by shortened labels are Acc (Accuracy or Correctness), BalAcc (Balanced Accuracy), Rec (Recall or Sensitivity), Spec (specificity), Prec (Precision), NegPred (Negative Prediction), RecInc (Sensitivity Included), RecExc (Sensitivity Excluded, Pos (Positive), RecAT% (Recall at % checked from an ordered list), Neg (Negative), Null (Number of null or otherwise invalid outcomes), PropMissed (Proportion Missed). The term WS was used to refer to some form of work saved metric irrespective of the specific term used by the authors. In addition, Akinseloyin et al. [25] investigated prioritising papers in terms of relevance, rather than classifying them. They used metrics appropriate to that task, but did not fully define them. Their Recall statistics and Work saved statistics were calculated relative to the percentage of prioritised papers evaluated.
+2.
+The seven papers that reported confusion metric counts or percentages (in the paper itself or in supplementary material from which counts can be reconstructed) are identified in the column labelled CM.
+3.
+The column labelled Type identifies whether the paper was published in a journal (J), conference proceedings (C), was only available as an Abstract (A), was a letter to the editor (L), or was grey literature (GL).
+4.
+The column labelled Other Baselines identifies the papers that compared LLM performance with other types of machine learning algorithms, such as logistic regression.
+Based on the Performance Metrics column, Fig. 2 reports a summary of the performance metric usage.
+Download: Download high-res image (333KB)
+Download: Download full-size image
+
+Fig. 2. Distribution of evaluation metrics used across 29 papers analysing Gen-AI tools for systematic review screening.
+
+Download: Download high-res image (733KB)
+Download: Download full-size image
+
+Fig. 3. Adoption of good practices.
+
+3.1. Review results
+The 29 papers (28 other papers and DC+) reveal significant methodological gaps in evaluating Gen-AI tools for systematic review screening, with an underutilisation of appropriate unbiased performance metrics such as MCC (see Fig. 2) and limited approaches to cost–benefit considerations:
+1.
+Limited MCC adoption: Only 3 papers (10% of the sample) employed MCC, including DC+ and the two papers by Syriani et al. [5], [6], despite MCC’s advantages for handling imbalanced datasets common in systematic review screening. However, Syriani et al. rescaled MCC from its standard [−1,1]
+ range to [0,1]
+, which may complicate cross-study comparisons. Failure to use MCC is a missed opportunity for robust performance evaluation, particularly given the inherent class imbalance in screening tasks.
+2.
+Insufficient confusion matrix reporting: After searching not only the papers but also any reported supplementary material, we found only 7 papers reported complete confusion matrices, though 4 additional papers provided sufficient information (in terms of total positives, total negatives, sensitivity, and specificity) to enable reconstruction. This deficiency hampers meta-analysis by preventing the construction of MCC, which is well-suited for meta-analysis (see [44]) and prevents readers from computing alternative metrics or conducting independent cost–benefit assessments tailored to their specific screening contexts. It should also be noted that reporting the proportions or percentages in each confusion metric element without reporting the total number of items also limits analysis, because without the raw counts, although MCC and WMCC can be calculated, a full cost–benefit analysis is impossible. As a further example of its importance, we also note that two of the 24 secondary studies in the SESR-Eval dataset [2] contain only included papers (zero excluded), meaning TN =
+ 0 and FP =
+ 0 by construction. For these studies, Precision is trivially 1.0 whenever any paper is correctly included, which inflates F1 and biases aggregate performance statistics — further illustrating why reporting complete confusion matrices is essential, as it makes such degenerate cases immediately visible.
+3.
+Sensitivity/Recall and Accuracy as dominant metrics:
+•
+22 papers used standard Recall/Sensitivity, while the additional 3 papers reported some form of recall-related metric, including weighted variants and partial metrics such as RecAT%, RecInc/RecExc, or Weighted Recall. While this prevalence is encouraging and reflects the field’s appropriate concern with minimising FNs, the use of recall often occurred without complementary chance-anchored metrics (such as MCC) to assess the trade-offs with overall efficiency, and none of the five papers reporting workload savings incorporated FN costs into their calculations.
+•
+The widespread use of accuracy (17 papers) alongside high sensitivity reporting suggests many researchers may not fully appreciate accuracy’s limitations for imbalanced datasets.
+•
+The very modest adoption of balanced accuracy (only 4 papers, 14%) and extremely low MCC usage indicates insufficient awareness of metrics specifically designed for class imbalance scenarios or the need for chance-anchoring.
+•
+Seven papers used Kappa variants (some employing multiple versions), which is appropriate when there is no well-defined baseline. However, it is inappropriate to use standard performance metrics and kappa variants on the same confusion matrix because (with the exception of MCC) standard confusion matrix metrics assume that a gold standard exists, while kappa assumes that no gold standard exists. Kappa is appropriate when comparing two potentially fallible classifications (e.g., classifications made by a single human and/or one or more LLMs). In addition, the PABAK variant does not seem to be a useful metric in any circumstances.
+4.
+Failure to address costs as well as benefits: None of the five papers that explicitly claimed to measure workload savings, nor the Sandner SR [16] that explicitly investigated workload savings, considered the cost of False Negatives when specifying their WS metric.
+3.2. Additional good practices
+In addition to two good practices (P1 and P2) already found in DC+ [7] and reported in Section 2.5, we also observed several other good (evaluation) practices which are shown in Fig. 3:
+(P3) Reporting performance metric variability: When conducting a new SR, current SR standards (both medical [45] and SE [22]) mandate that any GenAI tool is validated and the validation is reported. Validation would need to be based on a sample of the papers to be screened. Researchers can then compare the performance of different LLMs with that obtained from human researchers. Confidence limits attached to the performance metrics are necessary to identify which LLMs (singly, or in combination with other LLMs or a single human, or also any other more deterministic tools) are most likely both to meet agreed performance levels and to introduce work load reductions of sufficient magnitude to balance potential loss of evidence.2 Seven papers reported performance metric confidence intervals, standard errors, or standard deviations, and five of the papers were undertaking studies based on samples. However, there was little consistency in the methods used to calculate confidence intervals. Two papers used properties of the binomial distribution, one used bootstrapping, and the others (apart from the paper by [2], which reported standard errors obtained from logarithmic regression) did not specify any particular method.
+(P4) Reporting LLM prompt output consistency (optional) & (P5) Reporting null outcomes: Two papers considered the internal consistency of LLMs, and three other papers reported the rate of null outcomes. While detailed consistency analysis (varying temperature, top-k, etc.) may warrant separate investigation, basic reporting of output consistency is valuable for reproducibility. Null outcomes affect performance assessment regardless of whether they originate from the LLM itself or from infrastructure issues (e.g., network problems, API downtimes); both their rate and suspected cause should be reported, as they directly affect confusion matrix computation.
+(P6) Investigating the reason for LLM misclassifications (optional, but recommended for iterative studies): Three papers assessed the reason for LLM classifications and found systematic problems with their prompts. This practice is particularly valuable for iterative studies where findings can inform prompt refinement. We acknowledge that it represents a shift from pure evaluation towards LLM improvement, and is therefore optional.
+(P7) Performing prospective studies & this way addressing data leakage: Nine studies were prospective studies (as opposed to retrospective studies, which re-analyse previously published studies). Generally, prospective studies are preferable because there is less chance that researchers have oriented the study goals to suit the available data. In addition, prospective studies do not suffer from the ris

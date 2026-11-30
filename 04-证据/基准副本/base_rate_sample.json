@@ -1,0 +1,142 @@
+[
+ {
+  "id": "2406.19276",
+  "topic": "VeriScore",
+  "sentence": "We also randomly dropped 50 % data whose output is ``No verifiable claim.'' In total, we got 99592 input-output pairs, among which 902 pairs have a short marked sentence, and 31819 pairs have ``No verifiable claim.'' as the output."
+ },
+ {
+  "id": "2406.19276",
+  "topic": "VeriScore",
+  "sentence": "It requires a model to generate at least K supported fact to achieve perfect recall, penalizing models that generate less factual content, such as gpt-3.5-turbo-1106 (see fig:model_resp_heatmap and fn."
+ },
+ {
+  "id": "2406.19276",
+  "topic": "VeriScore",
+  "sentence": "# # # <Other search results omitted for the sake of space>   <nine such examples>   Your task: Claim: claim to be verified   search results  Your decision:  1 c 1.1 Prompt for verifying claims with two labels    Everything being the same but the definitions of the labels are changed as below."
+ },
+ {
+  "id": "2406.19276",
+  "topic": "VeriScore",
+  "sentence": "For search results six to nine, their usefulness percentages range from 26.99 % to 29.16 %."
+ },
+ {
+  "id": "2406.19276",
+  "topic": "VeriScore",
+  "sentence": "It turns out that 11 % of 211 claims were removed, of which 58 % were actually relevant."
+ },
+ {
+  "id": "2406.19276",
+  "topic": "VeriScore",
+  "sentence": "We took 95 % , 4 % , and 1 % of the dataset as the training, validation, and test splits."
+ },
+ {
+  "id": "2305.14251",
+  "topic": "FActScore",
+  "sentence": "Scores from two metrics have a Pearson's r of 0.99."
+ },
+ {
+  "id": "2305.14251",
+  "topic": "FActScore",
+  "sentence": "(lr) 1-1   Page-level contradiction (23.3 %)   Gen Some of [Julia Faye's] notable films include ..."
+ },
+ {
+  "id": "2305.14251",
+  "topic": "FActScore",
+  "sentence": "tab:longform-data-statistics table   figure[t]   1.7!"
+ },
+ {
+  "id": "2305.14251",
+  "topic": "FActScore",
+  "sentence": "PerplexityAI, which uses a commercial search engine and thus should have a perfect if directly copying  the text from the correct Wikipedia page, attains a of 71.5 %."
+ },
+ {
+  "id": "2305.14251",
+  "topic": "FActScore",
+  "sentence": "itemize Nonetheless, since our agreement rate is fairly high (91 %), we think such cases are rare in our particular domain of people biographies."
+ },
+ {
+  "id": "2305.14251",
+  "topic": "FActScore",
+  "sentence": "Since human evaluation is costly,   we also introduce an automated model that estimates using retrieval and a strong language model, with less than a 2 % error rate."
+ },
+ {
+  "id": "2112.12870",
+  "topic": "AIS",
+  "sentence": "(CNN/DM)   Summary (Pointer-Generator Network)   ivan carlos , 22 , and eighteen-year-old brenda avilez , 18 , were sleeping in a trailer at the lone oak mobile home in palmetto at 2.30am wednesday ."
+ },
+ {
+  "id": "2112.12870",
+  "topic": "AIS",
+  "sentence": "As expected, the AIS is drastically lower in the model that does not use the document as input at generation time (the no evidence model) which is both interpretable and AIS only 15 % of the time."
+ },
+ {
+  "id": "2112.12870",
+  "topic": "AIS",
+  "sentence": "tabularx l|l|ll     Model & Approach & Int & AIS     MatchSum matchsum & Extractive &90.0 & 99.4   Pointer-Gen pointernetwork & Hybrid & 90.0 & 97.8   BigBird bigbird & Abstractive & 90.0 & 87.2 ^*     Reference &-& 86.0 & 54.1 ^*     tabularx   * Indicates that the result is significantly lower than the highest score in the column (with p<0.01 )."
+ },
+ {
+  "id": "2112.12870",
+  "topic": "AIS",
+  "sentence": "This is also reflected in the CNN/DM AIS scores --- summaries in CNN/DM are only attributable to the documents in 54 % of the interpretable examples."
+ },
+ {
+  "id": "2210.13777",
+  "topic": "SciFact-Open",
+  "sentence": "Overlap is relatively high ( 0.5 ) for predictions involving abstracts that were found in , and is much lower ( 0.2 ) on abstracts added in ."
+ },
+ {
+  "id": "2210.13777",
+  "topic": "SciFact-Open",
+  "sentence": "claim length (tokens) & 14.1 & 10.5   (lr) 1-3   Avg."
+ },
+ {
+  "id": "2210.13777",
+  "topic": "SciFact-Open",
+  "sentence": "tbl:conflicting_evidence table* subtable   tabular   L 0.12   L 0.12   L 0.28   L 0.13   L 0.11       & & 3 c ECAPs   (lr) 3-5   Claims & Corpus & & Pooling & Total     279 & 500K & 209 & 251 & 460     tabular                            Summary of the dataset, including the number of claims, abstracts, and ECAPs (evidentiary claim / evidence pairs)."
+ },
+ {
+  "id": "2210.13777",
+  "topic": "SciFact-Open",
+  "sentence": "tbl:partial_evidence_full table* table[t]      tabular   L 0.60 | R 0.30       Relation & Label y(c, a)     a a special case of c &   (lr) 1-2   a a generalization of c &   (lr) 1-2   a a special case of c &   (lr) 1-2   a a generalization of c &     tabular  Rules for labeling ambiguous relationships between claim c and abstract a ."
+ },
+ {
+  "id": "2210.13777",
+  "topic": "SciFact-Open",
+  "sentence": "From the roughly 6.5 million articles that pass these filters, we randomly sample 500K articles to form the corpus for , making sure to include the 5K abstracts from ."
+ },
+ {
+  "id": "2210.13777",
+  "topic": "SciFact-Open",
+  "sentence": "Mismatches are common, occurring in 44 % of cases where the abstract contains evidence relevant to claim."
+ },
+ {
+  "id": "2004.14974",
+  "topic": "FactOrFiction",
+  "sentence": "&  Addition of CRP at the optimal cut off of > 30 mg/L increased the ROC area to 0.77 (0.73 to 0.81) &      Low saturated fat diets do not have adverse effects on growth or development of infants."
+ },
+ {
+  "id": "2004.14974",
+  "topic": "FactOrFiction",
+  "sentence": "Finally, the system should   interpret lightgreen p < 0.001 as an indication that the reported finding is statistically significant."
+ },
+ {
+  "id": "2004.14974",
+  "topic": "FactOrFiction",
+  "sentence": "While the dataset was annotated by domain experts, the average inter-annotator agreement rate on annotated spans was only 21.7 % Cohan2015MatchingCT."
+ },
+ {
+  "id": "2004.14974",
+  "topic": "FactOrFiction",
+  "sentence": "This represents a substantial improvement over the BioMedSumm citation contextualization dataset, for which the inter-annotator agreement in selection rationale sentences is 0.27 Fleiss' BioMedSumm rationales are annotated at the span level; we convert to sentence-level  figure*[t]    figures/claim-interface-fig.pdf  The claim-writing interface."
+ },
+ {
+  "id": "2004.14974",
+  "topic": "FactOrFiction",
+  "sentence": "To study this task, we construct , a dataset of 1.4K expert-written scientific claims paired with evidence-containing abstracts annotated with labels and rationales."
+ },
+ {
+  "id": "2004.14974",
+  "topic": "FactOrFiction",
+  "sentence": "& Evidence: & Strong associations were found between bariatric surgery and the resolution of T2DM,   & & with a HR of 9.29 (95 % CI 6.84-12.62)..."
+ }
+]

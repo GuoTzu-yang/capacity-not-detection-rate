@@ -1,0 +1,7 @@
+Highlights
+
+- Aggregate audit gates cannot be flipped by a single defect when headroom exceeds one
+- The escape coordinate is identically zero; a bootstrap interval never moves off [0,0]
+- Per-item binding proves visibility, not correctness; four defects all pass
+- Three of twelve text-only criteria fail on 100% of 34 external papers
+- All eight proof files regenerate to identical judgement fields

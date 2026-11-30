@@ -1,0 +1,1 @@
+Fixing that and registering what the generator prints leaves 5690 tokens with 143 untraced (2.51 %), of which 23 (16.1 %) are computed values with no source. The dangerous direction occurs 0 times in 138 cases.

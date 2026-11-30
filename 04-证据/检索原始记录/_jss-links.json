@@ -1,0 +1,130 @@
+{
+ "count": 25,
+ "items": [
+  {
+   "title": "Assessing small language models for code generation: An empirical study with benchmarks",
+   "url": "https://www.sciencedirect.com/science/article/pii/S016412122600049X",
+   "pii": "S016412122600049X"
+  },
+  {
+   "title": "An empirical study on low-code programming using traditional vs large language model support",
+   "url": "https://www.sciencedirect.com/science/article/pii/S0164121225003966",
+   "pii": "S0164121225003966"
+  },
+  {
+   "title": "Can large language models identify and refactor code clones? An empirical study",
+   "url": "https://www.sciencedirect.com/science/article/pii/S0164121225003863",
+   "pii": "S0164121225003863"
+  },
+  {
+   "title": "A metamorphic testing perspective on knowledge distillation for language models of code: Does the student deeply mimic the teacher?",
+   "url": "https://www.sciencedirect.com/science/article/pii/S0164121226001858",
+   "pii": "S0164121226001858"
+  },
+  {
+   "title": "Automatic translation of natural language requirements into CTL specifications using Large Language Models: A multi-approach evaluation",
+   "url": "https://www.sciencedirect.com/science/article/pii/S0164121226001743",
+   "pii": "S0164121226001743"
+  },
+  {
+   "title": "Exploring the potential and limitations of large language models for novice program fault localization",
+   "url": "https://www.sciencedirect.com/science/article/pii/S0164121225004005",
+   "pii": "S0164121225004005"
+  },
+  {
+   "title": "MLOps pipeline generation for reinforcement learning: A low-code approach using large language models",
+   "url": "https://www.sciencedirect.com/science/article/pii/S0164121225004297",
+   "pii": "S0164121225004297"
+  },
+  {
+   "title": "Specification-driven code translation powered by Large Language Models: How far are we?",
+   "url": "https://www.sciencedirect.com/science/article/pii/S0164121226001974",
+   "pii": "S0164121226001974"
+  },
+  {
+   "title": "An empirical study on bugs in TypeScript programming language",
+   "url": "https://www.sciencedirect.com/science/article/pii/S016412122500113X",
+   "pii": "S016412122500113X"
+  },
+  {
+   "title": "From reactive to predictive: A pattern-Aware framework for kubernetes autoscaling with large language model integration",
+   "url": "https://www.sciencedirect.com/science/article/pii/S0164121226000944",
+   "pii": "S0164121226000944"
+  },
+  {
+   "title": "Exploring the integration of large language models in industrial test maintenance processes",
+   "url": "https://www.sciencedirect.com/science/article/pii/S0164121226002827",
+   "pii": "S0164121226002827"
+  },
+  {
+   "title": "Analyzing the dependability of Large Language Models for code clone generation",
+   "url": "https://www.sciencedirect.com/science/article/pii/S0164121225002171",
+   "pii": "S0164121225002171"
+  },
+  {
+   "title": "Impact of code context and prompting strategies on automated unit test generation with modern general-purpose large language models",
+   "url": "https://www.sciencedirect.com/science/article/pii/S0164121226000683",
+   "pii": "S0164121226000683"
+  },
+  {
+   "title": "On the effectiveness of large language models for query expansion in code search",
+   "url": "https://www.sciencedirect.com/science/article/pii/S0164121225002511",
+   "pii": "S0164121225002511"
+  },
+  {
+   "title": "SysLLMatic: Large language models are software system optimizers",
+   "url": "https://www.sciencedirect.com/science/article/pii/S0164121226001627",
+   "pii": "S0164121226001627"
+  },
+  {
+   "title": "The fire tries gold: Evaluating pre-trained language models for multi-label vulnerability detection in ethereum smart contracts",
+   "url": "https://www.sciencedirect.com/science/article/pii/S0164121225003115",
+   "pii": "S0164121225003115"
+  },
+  {
+   "title": "Sóley: Automated detection of logic vulnerabilities in Ethereum smart contracts using large language models",
+   "url": "https://www.sciencedirect.com/science/article/pii/S0164121225000743",
+   "pii": "S0164121225000743"
+  },
+  {
+   "title": "BPHM: A large language model-enabled bio-inspired prognostics and health management framework for autonomous reliability assurance in cloud-edge systems",
+   "url": "https://www.sciencedirect.com/science/article/pii/S0164121226002530",
+   "pii": "S0164121226002530"
+  },
+  {
+   "title": "What developers ask about openai APIs: An empirical study on stack overflow",
+   "url": "https://www.sciencedirect.com/science/article/pii/S0164121226001007",
+   "pii": "S0164121226001007"
+  },
+  {
+   "title": "Can federated fine-tuning improve LLM-based code summarization? An empirical investigation on open-source repositories",
+   "url": "https://www.sciencedirect.com/science/article/pii/S0164121226002438",
+   "pii": "S0164121226002438"
+  },
+  {
+   "title": "Enhancing large language models for text-to-testcase generation",
+   "url": "https://www.sciencedirect.com/science/article/pii/S0164121225001992",
+   "pii": "S0164121225001992"
+  },
+  {
+   "title": "LMAT: An adaptive tracing approach based on efficient system behavior analysis using language models",
+   "url": "https://www.sciencedirect.com/science/article/pii/S0164121226001238",
+   "pii": "S0164121226001238"
+  },
+  {
+   "title": "Improving the ability of pre-trained language model by imparting large language model’s experience",
+   "url": "https://www.sciencedirect.com/science/article/pii/S0164121225004133",
+   "pii": "S0164121225004133"
+  },
+  {
+   "title": "Correctness assessment of code generated by Large Language Models using internal representations",
+   "url": "https://www.sciencedirect.com/science/article/pii/S0164121225002390",
+   "pii": "S0164121225002390"
+  },
+  {
+   "title": "Software refactoring research with large language models: A systematic literature review",
+   "url": "https://www.sciencedirect.com/science/article/pii/S0164121225004315",
+   "pii": "S0164121225004315"
+  }
+ ]
+}

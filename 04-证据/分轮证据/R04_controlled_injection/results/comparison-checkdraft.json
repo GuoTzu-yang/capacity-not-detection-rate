@@ -1,0 +1,26 @@
+{
+ "base": {
+  "found": 29,
+  "not_found": 159,
+  "total": 188,
+  "ratio": 84.6,
+  "rc": 2,
+  "json_path": "C:\\Users\\21246\\Documents\\deepseek-harness\\default-workspace\\model1-arch\\out\\draft_base.json"
+ },
+ "m1": {
+  "found": 29,
+  "not_found": 159,
+  "total": 188,
+  "ratio": 84.6,
+  "rc": 2,
+  "json_path": "C:\\Users\\21246\\Documents\\deepseek-harness\\default-workspace\\model1-arch\\out\\draft_m1.json"
+ },
+ "negative": {
+  "found": 29,
+  "not_found": 160,
+  "total": 189,
+  "ratio": 84.7,
+  "rc": 2,
+  "json_path": "C:\\Users\\21246\\Documents\\deepseek-harness\\default-workspace\\model1-arch\\out\\draft_neg.json"
+ }
+}

@@ -1,0 +1,77 @@
+[
+  {
+    "number": 1,
+    "sentence": "We found 143 untraced values.",
+    "status": "found",
+    "items": [
+      {
+        "kind": "figure",
+        "text": "143",
+        "status": "found",
+        "source": "source_min.txt",
+        "page": null,
+        "source_sentence": "derived.untraced_tokens = 5690 derived.untraced_count = 143 derived.untraced_pct = 2.51 derived.computed_values = 23 derived.computed_pct = 16.1",
+        "matched_terms": [
+          "untrac",
+          "values"
+        ],
+        "figure_only": false,
+        "message": ""
+      }
+    ]
+  },
+  {
+    "number": 2,
+    "sentence": "A further 8317 tokens were untraced.",
+    "status": "not_found",
+    "items": [
+      {
+        "kind": "figure",
+        "text": "8317",
+        "status": "not_found",
+        "source": null,
+        "page": null,
+        "source_sentence": null,
+        "matched_terms": [],
+        "figure_only": false,
+        "message": "8317 is not stated beside these words in any source; source_min.txt states 5690 there"
+      }
+    ]
+  },
+  {
+    "number": 3,
+    "sentence": "A further 8317 tokens were untraced.",
+    "status": "not_found",
+    "items": [
+      {
+        "kind": "figure",
+        "text": "8317",
+        "status": "not_found",
+        "source": null,
+        "page": null,
+        "source_sentence": null,
+        "matched_terms": [],
+        "figure_only": false,
+        "message": "8317 is not stated beside these words in any source; source_min.txt states 5690 there"
+      }
+    ]
+  },
+  {
+    "number": 4,
+    "sentence": "A further 8317 tokens were untraced.",
+    "status": "not_found",
+    "items": [
+      {
+        "kind": "figure",
+        "text": "8317",
+        "status": "not_found",
+        "source": null,
+        "page": null,
+        "source_sentence": null,
+        "matched_terms": [],
+        "figure_only": false,
+        "message": "8317 is not stated beside these words in any source; source_min.txt states 5690 there"
+      }
+    ]
+  }
+]

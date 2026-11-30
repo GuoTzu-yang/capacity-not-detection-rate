@@ -1,0 +1,20 @@
+[
+  {
+    "number": 1,
+    "sentence": "A further 8317 tokens were untraced.",
+    "status": "not_found",
+    "items": [
+      {
+        "kind": "figure",
+        "text": "8317",
+        "status": "not_found",
+        "source": null,
+        "page": null,
+        "source_sentence": null,
+        "matched_terms": [],
+        "figure_only": false,
+        "message": "8317 is not stated beside these words in any source; source_min.txt states 5690 there"
+      }
+    ]
+  }
+]

@@ -1,0 +1,193 @@
+{
+ "n": 19,
+ "po": 0.4737,
+ "pe": 0.3213,
+ "kappa": 0.2245,
+ "verdict": "轻微一致（κ 0.2-0.4）⇒ **base rate 不可信**",
+ "mine_dist": {
+  "L3": 4,
+  "L1": 13,
+  "L2": 2
+ },
+ "coder2_dist": {
+  "L3": 9,
+  "L1": 6,
+  "L2": 1,
+  "NOISE": 3
+ },
+ "mine_rate": 0.2105,
+ "coder2_rate": 0.4737,
+ "pairs": [
+  {
+   "coder2_i": 1,
+   "orig_i": 1,
+   "mine": "L3",
+   "coder2": "L3",
+   "agree": true,
+   "c2_why": "50%丢弃与99592的计数口径、902/31819的分母均不明",
+   "sent": "We also randomly dropped 50 % data whose output is ``No verifiable claim.'' In total, we got 99592 input-outpu"
+  },
+  {
+   "coder2_i": 2,
+   "orig_i": 4,
+   "mine": "L1",
+   "coder2": "L1",
+   "agree": true,
+   "c2_why": "区间两端点直接给出，查存在即可",
+   "sent": "For search results six to nine, their usefulness percentages range from 26.99 % to 29.16 %."
+  },
+  {
+   "coder2_i": 3,
+   "orig_i": 5,
+   "mine": "L3",
+   "coder2": "L3",
+   "agree": true,
+   "c2_why": "58%的分母是211还是被移除的那批不明",
+   "sent": "It turns out that 11 % of 211 claims were removed, of which 58 % were actually relevant."
+  },
+  {
+   "coder2_i": 4,
+   "orig_i": 6,
+   "mine": "L2",
+   "coder2": "L2",
+   "agree": true,
+   "c2_why": "95+4+1=100，需三者与总量算术一致",
+   "sent": "We took 95 % , 4 % , and 1 % of the dataset as the training, validation, and test splits."
+  },
+  {
+   "coder2_i": 5,
+   "orig_i": 7,
+   "mine": "L1",
+   "coder2": "L1",
+   "agree": true,
+   "c2_why": "r值直接给出，查该指标值即可",
+   "sent": "Scores from two metrics have a Pearson's r of 0.99."
+  },
+  {
+   "coder2_i": 6,
+   "orig_i": 10,
+   "mine": "L1",
+   "coder2": "L3",
+   "agree": false,
+   "c2_why": "指标名缺失，71.5%的分母与所指不明",
+   "sent": "PerplexityAI, which uses a commercial search engine and thus should have a perfect if directly copying  the te"
+  },
+  {
+   "coder2_i": 7,
+   "orig_i": 11,
+   "mine": "L1",
+   "coder2": "L3",
+   "agree": false,
+   "c2_why": "一致率分母与计算基础不明，口径判不出",
+   "sent": "itemize Nonetheless, since our agreement rate is fairly high (91 %), we think such cases are rare in our parti"
+  },
+  {
+   "coder2_i": 8,
+   "orig_i": 12,
+   "mine": "L1",
+   "coder2": "L3",
+   "agree": false,
+   "c2_why": "误差率上限的分母集与错误定义不明",
+   "sent": "Since human evaluation is costly,   we also introduce an automated model that estimates using retrieval and a "
+  },
+  {
+   "coder2_i": 9,
+   "orig_i": 14,
+   "mine": "L3",
+   "coder2": "L3",
+   "agree": true,
+   "c2_why": "15%的总体是生成次数还是样本不明",
+   "sent": "As expected, the AIS is drastically lower in the model that does not use the document as input at generation t"
+  },
+  {
+   "coder2_i": 10,
+   "orig_i": 16,
+   "mine": "L1",
+   "coder2": "L3",
+   "agree": false,
+   "c2_why": "interpretable的判定口径在数值之外",
+   "sent": "This is also reflected in the CNN/DM AIS scores --- summaries in CNN/DM are only attributable to the documents"
+  },
+  {
+   "coder2_i": 11,
+   "orig_i": 17,
+   "mine": "L1",
+   "coder2": "L1",
+   "agree": true,
+   "c2_why": "两值直接给出，查存在即可",
+   "sent": "Overlap is relatively high ( 0.5 ) for predictions involving abstracts that were found in , and is much lower "
+  },
+  {
+   "coder2_i": 12,
+   "orig_i": 21,
+   "mine": "L3",
+   "coder2": "L1",
+   "agree": false,
+   "c2_why": "样本量与包含关系直接给出，查数目即可",
+   "sent": "From the roughly 6.5 million articles that pass these filters, we randomly sample 500K articles to form the co"
+  },
+  {
+   "coder2_i": 13,
+   "orig_i": 22,
+   "mine": "L1",
+   "coder2": "L3",
+   "agree": false,
+   "c2_why": "44%的分母口径与mismatch判定需数值外信息",
+   "sent": "Mismatches are common, occurring in 44 % of cases where the abstract contains evidence relevant to claim."
+  },
+  {
+   "coder2_i": 14,
+   "orig_i": 23,
+   "mine": "L2",
+   "coder2": "NOISE",
+   "agree": false,
+   "c2_why": "证据句摘录，数字非本文陈述的可核量",
+   "sent": "&  Addition of CRP at the optimal cut off of > 30 mg/L increased the ROC area to 0.77 (0.73 to 0.81) &      Lo"
+  },
+  {
+   "coder2_i": 15,
+   "orig_i": 24,
+   "mine": "L1",
+   "coder2": "NOISE",
+   "agree": false,
+   "c2_why": "p<0.001是判定阈值规则，非可核量",
+   "sent": "Finally, the system should   interpret lightgreen p < 0.001 as an indication that the reported finding is stat"
+  },
+  {
+   "coder2_i": 16,
+   "orig_i": 25,
+   "mine": "L1",
+   "coder2": "L3",
+   "agree": false,
+   "c2_why": "一致率算法与spans总体不明",
+   "sent": "While the dataset was annotated by domain experts, the average inter-annotator agreement rate on annotated spa"
+  },
+  {
+   "coder2_i": 17,
+   "orig_i": 26,
+   "mine": "L1",
+   "coder2": "L1",
+   "agree": true,
+   "c2_why": "Fleiss kappa值直接给出，查存在即可",
+   "sent": "This represents a substantial improvement over the BioMedSumm citation contextualization dataset, for which th"
+  },
+  {
+   "coder2_i": 18,
+   "orig_i": 27,
+   "mine": "L1",
+   "coder2": "L1",
+   "agree": true,
+   "c2_why": "1.4K为计数约数，直接查claims数",
+   "sent": "To study this task, we construct , a dataset of 1.4K expert-written scientific claims paired with evidence-con"
+  },
+  {
+   "coder2_i": 19,
+   "orig_i": 28,
+   "mine": "L1",
+   "coder2": "NOISE",
+   "agree": false,
+   "c2_why": "证据句摘录，HR与CI非本文陈述量",
+   "sent": "& Evidence: & Strong associations were found between bariatric surgery and the resolution of T2DM,   & & with "
+  }
+ ]
+}

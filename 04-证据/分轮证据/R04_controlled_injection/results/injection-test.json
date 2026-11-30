@@ -1,0 +1,48 @@
+{
+ "results": [
+  {
+   "name": "C0_original",
+   "status": "PASS",
+   "detail": "46/46 可溯源（无出处 0.0%，阈值 10%）；另有 259 个整数 token 未纳入判定"
+  },
+  {
+   "name": "M1_arithmetic",
+   "status": "PASS",
+   "detail": "45/46 可溯源（无出处 2.2%，阈值 10%），1 个；另有 259 个整数 token 未纳入判定"
+  },
+  {
+   "name": "M2_unit",
+   "status": "PASS",
+   "detail": "46/46 可溯源（无出处 0.0%，阈值 10%）；另有 259 个整数 token 未纳入判定"
+  },
+  {
+   "name": "M3_population",
+   "status": "PASS",
+   "detail": "46/46 可溯源（无出处 0.0%，阈值 10%）；另有 260 个整数 token 未纳入判定"
+  },
+  {
+   "name": "M4_stale",
+   "status": "PASS",
+   "detail": "46/46 可溯源（无出处 0.0%，阈值 10%）；另有 261 个整数 token 未纳入判定"
+  },
+  {
+   "name": "M5_fabricated",
+   "status": "PASS",
+   "detail": "46/46 可溯源（无出处 0.0%，阈值 10%）；另有 260 个整数 token 未纳入判定"
+  },
+  {
+   "name": "C1_not_in_products",
+   "status": "PASS",
+   "detail": "46/46 可溯源（无出处 0.0%，阈值 10%）；另有 260 个整数 token 未纳入判定"
+  }
+ ],
+ "detected": [],
+ "missed": [
+  "M1_arithmetic",
+  "M2_unit",
+  "M3_population",
+  "M4_stale",
+  "M5_fabricated"
+ ],
+ "detection_rate": "0/5"
+}

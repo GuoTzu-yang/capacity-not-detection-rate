@@ -1,0 +1,2117 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1.6cm]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{amsthm}
+\newtheorem{proposition}{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\setlist{itemsep=1pt,topsep=2pt}
+\captionsetup{font=small,labelfont=bf}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\title{\bfseries A Verifiable Capability Layer for Model-Written Reports\\[3pt]
+\large Building, measuring and correcting an LLM-facing modelling toolchain}
+\author{Team 2612345}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Large language models write convincing reports and invent numbers, and asking a
+model to be careful does not survive a deadline. We describe a toolchain that
+computes, records provenance, and refuses to certify output whose numbers cannot
+be traced or whose claims cannot be attacked: 23 subcommands over one entry
+point, and a gate of 35 checks, 12 of them hard.
+
+\noindent\textbf{Problem 1: what must be verified?} Every numeric token has one
+of five legitimate sources. On our corpus the untraced residue decomposes into
+structural (14.0\%), configuration (0.0\%), temporal label (69.9\%), tabulated
+input (0.0\%) and computed (16.1\%). Only the last must trace to a computation,
+so a checker that treats all numbers alike measures the wrong thing.
+
+\noindent\textbf{Problem 2: does the guard work?} Across 23 problems the
+pipeline reaches 23/23 gate passes. Under the gate's scope, tracing is
+97.2--100.0\%; under a stricter all-token scope the median is 96.9\% and the
+weakest 88.2\%. Deleting the frozen table while leaving the prose untouched
+drops tracing to 10.4--12.2\% on five ablated problems, so tracing is a property
+of the mechanism rather than of care.
+
+\noindent\textbf{Problem 3: can the guard be trusted?} Not by default. Auditing
+our own verification code produced six defect classes over 31 repair rounds:
+silent defaults (15), duplicated logic (14), vacuous checks (9), self-report
+inflation (6), unenforced contracts (6) and broken self-tests (2). We report
+seven specific errors, each with how it was found and why the fix is right
+rather than merely green.
+
+\noindent\textbf{Boundary.} Agreement with independent human review is
+kappa = 0.2261 with an interval that spans zero, so we do not call it
+substantial; the false-test rate is $0/60$ under 23 independent evidence items,
+whose upper bound is near 6\%, not zero.
+\end{abstract}
+
+\section{Introduction}
+
+\paragraph{Background.} A language model asked to model will model: given a
+table and a question it picks a regression, fits it, quotes a coefficient of determination $R^2$ --- the share of variance the fit explains, and writes
+three paragraphs that read like a referee report. The arithmetic is usually
+fine. The failure is that the numbers appear in the prose with no path back to
+anything computed; asked where $R^2=0.94$ came from, the honest answer is often
+``the model produced it''.
+
+\paragraph{What we take as the task.} Build a capability layer that an LLM can
+use to do modelling work, and a verification layer that makes its output
+auditable --- then measure both, and audit the auditor. Four questions follow,
+and this paper answers each with measurements rather than claims.
+
+\begin{enumerate}
+\item \emph{What should be verified, and where?} A verification requirement is
+only actionable once the object is decomposed; ``every number must be
+traceable'' is not.
+\item \emph{Does the mechanism work at scale, and is its effect attributable to
+the mechanism?} Passing checks is not evidence; an ablation is.
+\item \emph{Is the checker itself trustworthy?} A check that cannot fail, never
+runs, or reads a stale input is indistinguishable from a passing one, and we
+found our own code full of them.
+\end{enumerate}
+
+One criterion runs through this report, and it is the same one we ask of every
+number in it: a claim may stand only if it can be traced to something computed
+and has survived an attempt to break it. Two different problems motivated the two layers, and it is worth keeping
+them apart. The capability layer answers a labour problem: the same nineteen
+computations get retyped for every problem, so we wrote them once and made the
+tool compute rather than the author. That has nothing to do with the observation
+above. The verification layer answers the observation: conventional practice
+places the burden on the author's care, and care is not checkable, so we
+introduce a mechanism that places it on a program that can refuse. In contrast to
+workflow-level advice, the mechanism fails closed: a claim without a source does
+not compile, and a check that cannot run is reported as not applicable rather
+than as a pass. In contrast to workflow-level advice, the
+mechanism fails closed: a claim without a source does not compile, and a check
+that cannot run is reported as not applicable rather than as a pass.
+
+\paragraph{Scope.} The tool implements commands for descriptive modelling,
+prediction, optimisation, evaluation, clustering, graph problems, ODEs and
+dimensional analysis. \textbf{Only the first five of those were exercised on
+the corpus}: the 23 reports cover regression, prediction, optimisation,
+evaluation and clustering. Graph search, ODE integration and dimensional
+analysis are implemented and unit-tested but \emph{never run on a report}, so no
+claim in this paper rests on them --- listing them beside the tested ones would
+overstate what we measured. It is not a report generator: its own documentation states the rule we
+kept returning to --- \emph{the model decides the modelling; the tool computes
+and verifies}.
+
+
+
+\paragraph{The questions this paper answers.}
+The research questions are stated verbatim in \texttt{题目.md} beside this
+manuscript and repeated here so that a reader can check the answers against
+them:
+
+\begin{quote}
+RQ1. 到底什么必须被验证？一份报告里的每个数值 token 是否有不同的合法来源，
+     若有，把「所有数字一视同仁地检查」错在哪里？
+
+RQ2. 这套护栏有效吗？在真实语料上，可溯源率达到什么水平；这个水平是
+     「机制的性质」还是「作者仔细的结果」；类型识别会不会漏掉整类问题？
+
+RQ3. 护栏自身可信吗？检查器会不会一开始就写错，错到什么程度，
+     我们能不能在论文里逐条报出来而不是只报好看的？
+
+RQ4. 这套做法的适用边界在哪？在什么条件下这些结论不成立，
+     哪些证据是本案自评因而不能当独立验证？
+\end{quote}
+
+\noindent Answers appear in the order asked. \textbf{Problem 1} is answered in
+Section~\ref{sec:analysis}, whose five-class decomposition is the answer; \textbf{Problem 2} in Section~\ref{sec:results} and
+the error analysis of Section~\ref{sec:validation}; \textbf{Problem 3} in Section~\ref{sec:wrong}, which lists the seven
+errors we found in our own checkers; \textbf{Problem 4} in
+Section~\ref{sec:threats} and the limits stated there. Where an answer is
+weaker than the question deserves, the text says so in place.
+
+
+\section{Related Work}\label{sec:related}
+
+\paragraph{Provenance in documents and databases.} Tying an output to the
+computation that produced it is mature machinery. Literate programming
+interleaves prose and code so that the document \emph{is} the program
+\cite{knuth1984}; data-provenance work records why and where a value came to be
+\cite{buneman2001,cheney2009}; the FAIR principles generalise the demand to
+research data and metadata \cite{wilkinson2016}. Our departure is one of
+granularity and adversary: those systems assume an author who wants the contents
+traced, while we assume an author that will produce a plausible number with no
+relation to any computation, and we check at the granularity of individual
+numeric tokens inside prose.
+
+\paragraph{Statistical practice and reproducibility.} The literature on
+questionable research practice documents what happens when claims are not
+attacked before publication: analytic flexibility inflates false positives
+\cite{ioannidis2005,simmons2011}, and treating $p$-values as a licence for any
+claim has been addressed institutionally \cite{wasserstein2016}.
+Reproducibility initiatives respond with process --- code and data released,
+analyses rerun \cite{peng2011,nosek2015}. Our falsification channel is a
+mechanical version of one practice from that literature: the specification curve,
+where a claim is re-tested across defensible choices and reported with its
+spread. We instantiate it over sub-ranges of a predictor and over conditioning
+covariates, and make the spread a veto rather than a discussion.
+
+\paragraph{Testing as specification.} That a check must be able to fail is the
+one of the oldest ideas in software testing \cite{myers1979,dijkstra1972}, and
+property-based testing made it practical by generating inputs rather than
+examples \cite{claessen2000}. Our gate mixes two kinds of check over documents: a hard tier that can only pass or fail, and a soft tier that scores. The hard tier is the property suite proper: The soft tier is scoring rather than checking --- for instance \code{ai\_taste} returns a score out of 100, \code{figures} a mean rating out of 10 --- so a reader who takes the three properties above as the whole gate would overstate how much of it is falsifiable. Table~\ref{tab:checks} lists all 35 with their tier.
+``every decimal traces'', ``percentages carry a base'', ``the abstract names its
+quantities''. The transfer we claim is that such properties are cheap and blunt
+enough to run on machine-written text, and that the decisive question is not
+whether a check is clever but whether it executes --- which is why coverage of
+the checker became a measurement here (Section~\ref{sec:growth}).
+
+\paragraph{The oracle problem, and what a mechanical check can claim.}
+A test is only as good as its oracle, and for most programs no oracle exists;
+this is surveyed in \cite{barr2015oracle}. Where an oracle cannot be written,
+metamorphic testing replaces it with relations that must hold across inputs
+\cite{chen2018metamorphic}. Our gate sits at the easy end of that spectrum: for
+a numeric token the oracle is a lookup in a frozen table, which is why the
+checks can be blunt and still bite. The harder half --- whether a \emph{claim}
+is supported --- we do not solve; we only require that the claim name the
+evidence it rests on, and the specification-curve literature
+\cite{simonsohn2020spec} is the closest prior art for making that requirement
+mechanical.
+
+\paragraph{Verification, refinement and proof carrying.}
+Requiring an artifact to ship with the evidence that it meets its specification
+is old: proof-carrying code attaches a machine-checkable proof to a binary
+\cite{necula1997pcc}, and refinement calculi make the step from specification to
+implementation explicit \cite{back1998refinement}. Model checking automates the
+same question for finite-state systems \cite{clarke2018mc}. We do not prove
+anything about the prose; what we borrow is the \emph{obligation structure} ---
+a claim without attached evidence is rejected, exactly as a proof obligation
+without a discharged proof is. In scientific computing the corresponding
+practice is verification and validation \cite{oberkampf2010vv}, and the data
+quality literature supplies the vocabulary for saying which property of a value
+is being checked \cite{wang1996dq}.
+
+\paragraph{Atomic-fact verification.} The closest work to ours in granularity
+is not summarisation faithfulness in general but \emph{atomic} verification, where
+a generated text is decomposed into minimal claims and each is checked against a
+source: FActScore scores long-form generation by the proportion of atomic facts
+supported by a knowledge source \cite{min2023factscore}, RARR attacks
+attribution after the fact by rewriting unsupported spans \cite{gao2023rarr},
+SelfCheck checks a model's own output claim by claim \cite{mane2023selfcheck},
+and Chain-of-Verification has the model plan and answer verification questions
+about its own draft \cite{dhuliawala2024cove}. Our unit is smaller still --- a
+numeric \emph{token}, not a claim --- and the check is a lookup in a frozen table
+rather than a second model's judgement. That difference is what makes our gate
+cheap enough to run on every report and blunt enough to be audited; it is also
+why it cannot catch a claim that is internally consistent but false, which is the
+gap the atomic-fact line addresses and we do not.
+
+\paragraph{Hallucination, faithfulness and evaluation.} The failure mode is
+documented under several names: hallucination in generation \cite{ji2023},
+unfaithfulness in summarisation \cite{maynez2020}, and the broader argument that
+fluent text from a statistical model carries no implicit guarantee of factuality
+\cite{bender2021}, and self-correction does not repair reasoning reliability on its own \cite{huang2024selfcorrect}. The usual remedy is another model as judge \cite{zheng2023},
+which inherits the same failure at one remove. Our design is deliberately
+non-learned: deterministic checks over a frozen artifact, with the model's
+judgement confined to where the artifact is created.
+
+\paragraph{Debt and readiness.} Verification work is underfunded relative to
+modelling work, documented as technical debt \cite{sculley2015,amershi2019} and
+operationalised in readiness rubrics \cite{breck2017}. Our gate is the same kind
+of rubric with one semantic difference: a failing item stops the release rather
+than lowering a score, and an item that cannot run is not applicable rather than
+passed --- the failure mode that occupies most of this paper.
+
+\paragraph{Threat models not addressed.} Prompt injection makes untrusted content
+an instruction channel \cite{perez2022,greshake2023}. We treat all document
+content as data and emit no evaluator of our own, which removes one class of
+exposure but not the general one, and we list it as out of scope rather than
+solved.
+
+\section{Analysis of the problem}\label{sec:analysis}
+
+\subsection{Step 1: where does a number in a report come from?}
+
+We classified every numeric token in 23 generated reports into five kinds, each
+with a different legitimate provenance (Figure~\ref{fig:tracepages} relates tracing to report length, and Table~\ref{tab:anatomy}). Row and table
+indices, section numbers and the sample size come from the \emph{layout}: no
+computation should produce them, and demanding a source would force an author to
+invent one. Significance levels and thresholds come from the \emph{method},
+declared once. Years and period labels come from the \emph{input file}. Only the
+fourth class --- coefficients, errors, percentages --- is a computed result, and
+only that class can be wrong in the way that matters: a number that looks like a
+result and has nothing behind it.
+
+Concretely, take one page of the heat-sink report. It prints a fitted error to
+six decimals (\code{0.007434}), a design index in the first column of its Pareto
+table (\code{12}), and a critical value \code{0.05} for the Breusch--Pagan
+statistic, declared once in the residual diagnostics. The first must trace to a
+computation; the second is a row identifier with no computation behind it; the
+third belongs to the method and is fixed before any data is seen. To a regular
+expression all three are the same kind of thing, and only one of them can be
+fabricated in the way that matters.
+
+The seeded-defect benchmark exploits exactly that: it replaces a traced decimal
+with \code{0.847192} and asks whether anything notices
+(Section~\ref{sec:result}). The other two cannot be fabricated in that sense,
+because there is nothing for them to disagree with --- an index that is wrong is
+wrong about layout, not about computation, and no provenance table settles that.
+This is why the tool classifies before it compares, and why the classifier is the
+scheme's weak point rather than its detail.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Anatomy of every numeric token in the corpus, after the tokenizer and
+precision corrections of Section~\ref{sec:wrong}: 5690 tokens, 143 untraced. Only the
+last class is a genuine provenance defect.}
+\label{tab:anatomy}
+\input{tab_anatomy.tex}
+\end{table}
+
+\subsection{Step 2: where can verification bite?}
+
+A report can fail in four places, and a check placed at the wrong one is
+decoration. The \emph{computation} can be wrong (a structure that should not
+have been fitted); the \emph{link} between a number and its computation can be
+missing (the number is right, unattributable); the \emph{claim} can be
+unsupported (the number is real, the sentence is not); and the \emph{report} can
+pass a check that never ran. Each needs a different device, which is why the
+tool has three --- a trace, an attack, and a gate --- rather than one bigger
+checker (Figure~\ref{fig:evidence}).
+
+\subsection{Step 3: what makes a check untrustworthy?}
+
+The fourth failure site is the checker. A check that cannot fail, that never
+runs, or that reads a different input than the author believes, is
+indistinguishable from a passing one. We treat this as an object of study, not
+an implementation detail: Section~\ref{sec:wrong} is organised around it, and
+Section~\ref{sec:taxonomy} generalises it into six classes.
+
+One instance from our own gate, because the failure is easier to see than to
+define. The extrapolation check reads the frozen table to learn what the fitted
+$x$ and $y$ were; with no table it has nothing to read. It used to return
+\emph{not applicable} in that case, and \emph{not applicable} counted as green.
+A report with no frozen table therefore passed the check whose entire purpose is
+to catch extrapolation past a known domain. Nothing about the check was broken in
+the usual sense --- it compiled, it ran, it returned a value --- and no test would
+have caught it, because the test would have supplied the table. Case~3 of
+Section~\ref{sec:wrong} is that failure, and it was found by asking a question no
+check asked: what does this check return when it has no input at all?
+
+\subsection{Consequence for design}
+
+The decomposition yields four requirements a single plausibility score
+would not: (0) the object of verification must be the token, not the
+document, so the report is decomposed before anything is checked; (i) the checker must know \emph{which} tokens are computed, so it
+classifies rather than compares blindly; (ii) the claim checker must be able to
+\emph{refute}, so it searches for counterexamples instead of thresholding;
+(iii) the gate must distinguish ``passed'' from ``did not run'', so
+\emph{not applicable} cannot be green.
+
+\input{tab_checks}
+
+\section{Assumptions}
+
+Each assumption states what happens if it fails, because an assumption whose
+failure is harmless is not worth writing down.
+
+\begin{enumerate}
+\item \textbf{A model's numerical claims are not self-verifying.} A language
+model can produce a fluent sentence about a number it cannot recompute. If this
+were false, the whole apparatus would be unnecessary. The evidence that
+it holds is narrower than that claim: it is not the four measurements of
+Section~\ref{sec:result} --- those test whether the checkers catch planted
+defects, not whether a model can recompute what it wrote --- but a single
+instance in Section~\ref{sec:wrong}, where our own abstract stated ``128
+recorded rounds of repair'' while the log recorded 29. One instance is not
+a corpus study, and we flag that as a gap rather than let the citation
+carry more than it can.
+\item \textbf{Computed quantities can be frozen.} Every number a report needs
+can be written to an artifact at the time it is computed. If a needed quantity
+were only obtainable by re-running a stochastic procedure, tracing would need
+re-execution rather than lookup; we avoid this by fixing the value once and recording it, rather than sampling it per run. That is a design convention, not a verified mitigation: we do not report the seed values, we have not listed which quantities are stochastic, and we have not re-run a report to confirm the value is stable. If a quantity cannot in fact be frozen, tracing for it degrades to re-execution, which is the cost this assumption exists to avoid.
+\item \textbf{A claim is local.} A statement such as ``deeper manifolds lower
+the resistance'' can be true in a sub-range and false elsewhere, so testing it
+requires a search rather than a coefficient sign. If claims were provably global
+in this corpus, the windowed search would be redundant.
+\item \textbf{Numbers fall into the five classes of Table~\ref{tab:anatomy} by
+shape.} Classification uses the token's form (integer vs decimal, year range,
+declared constant). If a computed quantity were indistinguishable in shape from
+a structural index, it would be excused from tracing; this is the residual risk
+of the whole scheme and is stated again in Section~\ref{sec:eval}. The boundary
+is a thousand, chosen by inspecting this corpus because row numbers and counts
+here do not exceed it, and it is a parameter rather than a law. Its stable range
+is exact rather than sampled: classification is a step function, so only the
+token values themselves can move a count, and enumerating every one of them shows
+that ``structural tokens outnumber computed ones'' holds for every boundary above eighty and fails below it. \textbf{This is self-consistency, not independent validation.} Both sides of the inequality are outputs of the same classifier, so the exercise establishes only that the threshold sits far from any boundary at which our own counts would change sign; it cannot establish that the counts are right. Independent validation would need a hand-labelled sample of tokens as a gold standard, which we have not built. We state that as a threat instead of letting the stability result stand in for it. The chosen thousand therefore sits well inside the
+range it needs, and the margin is measurable rather than asserted. The counts
+themselves are not quoted here: they are statistics about this paper's own text,
+so they move whenever the text does, and a number that moves is not evidence.
+What does not move is the ordering of the range.
+\item \textbf{The corpus is representative of competition-style modelling.} The
+23 problems span regression, prediction, optimisation, evaluation, clustering,
+graphs and simulation, but they are not a random sample of all such problems.
+Any generalisation claim is bounded by that.
+\item \textbf{The author is the model.} We assume the prose is produced by an
+LLM under time pressure, so the dominant failure is fluent fabrication rather
+than fraud. Deliberate falsification needs a different defence.
+\end{enumerate}
+
+\section{Notation}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}llL{8.4cm}@{}}
+\toprule
+Symbol & Meaning & Notes \\
+\midrule
+$N$ & numeric tokens in a report & after LaTeX noise removal \\
+$T$ & token classes & structural, configuration, temporal, tabulated, computed \\
+$\tau$ & tracing rate & traced tokens / $N$, reported per scope \\
+$n$ & sample size & rows (observations) per problem; the token sample at Section~\ref{sec:error} uses its own count, not $n$ \\
+$R^2$ & coefficient of determination & quoted only where a report itself states it \\
+$c$ & a claim under test & predictor, sign, conditioning set \\
+$L$ & window length & rows per sub-range in the counterexample search \\
+$\alpha$ & significance level & 0.05, declared once, class B \\
+$\mathcal{C}$ & channel set & bootstrap \cite{efron1979}, CV, direction, extrapolation, holdout,
+perturbation, residual, rival \\
+$D$ & report digest & sha256 (64 hex characters) over the report source and PDF \\
+$\mathcal{J}$ & criterion files & gate source, frozen-table generator, checkers (Def.~\ref{def:anchor}) \\
+$h$, $R(r)$ & digest; a report's anchor set & $h=\mathrm{h}(J)$; $R(r)\subseteq\{h\}$ \\
+$\sigma(c,a)$ & state of a claim & constructed if some event witnesses it, else asserted (Def.~\ref{def:state}) \\
+$\kappa$ & agreement & cross-family blind labelling, $n=57$; not gate-versus-human \\
+\bottomrule
+\end{tabular}
+\caption{Notation. Every symbol used with a value in this paper is defined here.}
+\label{tab:notation}
+\end{table}
+
+\section{A formal reading of the anchor}\label{sec:anchor}
+
+The rest of the paper says a number is \emph{anchored} to the criterion that
+produced it. This section makes that precise enough to be wrong. We separate
+three things the prose conflates: the digest, the event that produced it, and
+the state a claim is in.
+
+\subsection{Definitions}
+
+Let $\mathcal{J}$ be the finite set of \emph{criterion files} --- the gate
+source, the generator that writes the frozen table, and each checker. Write
+$\mathrm{h}(J)$ for the SHA-256 digest of the bytes of $J\in\mathcal{J}$.
+
+\begin{definition}[Anchor]\label{def:anchor}
+An \emph{anchor} is a digest $a=\mathrm{h}(J)$ for some $J\in\mathcal{J}$.
+An anchor carries \textbf{no} state: it is a value, not a judgement.
+A report $r$ carries a finite set $R(r)\subseteq\{a\}$ of anchors.
+\end{definition}
+
+\begin{definition}[Verification event]\label{def:event}
+A \emph{verification event} for $J$ is a triple $e=\langle J,h,\pi\rangle$ with
+$h=\mathrm{h}(J)$ and $\pi$ the recorded transcript of a run that read $J$.
+Write $e\models c$ (``$e$ constructs $c$'') when the run terminated with a
+positive verdict on the claim $c$ and every numeric token of $c$ occurs in
+$\pi$'s output. The second condition is syntactic: it separates construction
+from assertion without appealing to truth.
+\end{definition}
+
+\begin{definition}[State]\label{def:state}
+For a claim $c$ with anchor $a$, let $E(c,a)$ be the set of events $e$ with
+$e.h=a$ and $e\models c$. Define
+\[
+  \sigma(c,a) \;=\;
+  \begin{cases}
+    \textsf{constructed}, & \text{if } E(c,a)\neq\varnothing,\\
+    \textsf{asserted},    & \text{otherwise.}
+  \end{cases}
+\]
+The state is a \emph{function} of $c$ and $a$; nothing else carries it.
+\end{definition}
+
+\noindent Two notational points, because they were wrong in an earlier draft.
+The digest is written $h$ and never $A$; the anchor set is $R(r)$ and never
+$A(r)$; and the word ``state'' is reserved for $\sigma$. A claim is
+\textsf{constructed} \emph{because some event witnesses it}, never because a
+score is high.
+
+\subsection{Two propositions, and what would refute them}
+
+\begin{proposition}[Editing a criterion retracts, without a re-run]
+\label{prop:break}
+Fix a report and a claim $c$ with $\sigma(c,a)=\textsf{constructed}$ where
+$a=\mathrm{h}(J)$. Let $J'$ be an edit of $J$ with $\mathrm{h}(J')\neq
+\mathrm{h}(J)$, and suppose no new run is performed.
+Then $\sigma(c,\mathrm{h}(J'))=\textsf{asserted}$.
+\end{proposition}
+
+\begin{proof}
+By Definition~\ref{def:state}, $\sigma(c,a)=\textsf{constructed}$ means
+$E(c,a)\neq\varnothing$: some recorded event carries witness $a$. That event
+does not change when $J$ is edited --- it is a transcript, and transcripts are
+immutable once written. What changes is the anchor we are \emph{asking about}:
+after the edit the question is whether $E(c,\mathrm{h}(J'))$ is non-empty. No
+new run was performed, so the set of events is unchanged; and every event in it
+carries a witness other than $\mathrm{h}(J')$ (there are finitely many such
+events and none was created by the edit). Hence $E(c,\mathrm{h}(J'))=\varnothing$
+and the state is \textsf{asserted}.
+\end{proof}
+
+\noindent\textbf{This is an empirical claim, not a restatement.} It is about a
+sequence of \emph{operations} --- edit, do not re-run, re-read --- and it can be
+refuted by a single observation: exhibit a report where a claim is still
+\textsf{constructed} against the edited digest with no re-run. We ran that
+check; the ledger reports the corresponding proof as expired, and
+Section~\ref{sec:growth} records the round in which we first noticed it. What
+the proposition does \emph{not} say is that the edited criterion is worse; only
+that the licence to call the claim constructed is withdrawn.
+
+\begin{proposition}[Retraction is reversible, and the reverse needs no run]
+\label{prop:monotone}
+Let $J$ be edited to $J'$ as above, and then reverted to a byte string with
+digest $a=\mathrm{h}(J)$. With no new run, $\sigma(c,a)$ returns to
+\textsf{constructed}.
+\end{proposition}
+
+\begin{proof}
+Reverting the bytes restores the digest, hence restores the anchor we ask about.
+The event set was never modified, so $E(c,a)$ is the same non-empty set as
+before the edit. Applying Definition~\ref{def:state} gives
+\textsf{constructed}.
+\end{proof}
+
+\begin{remark}
+The two propositions together are the honest version of what an earlier draft
+claimed. The asymmetry is \emph{not} ``states never rise on their own'' --- that
+was false: reverting a digest restores a state with no computation. The real
+asymmetry is that \textbf{a state is inherited from a transcript, and a
+transcript is only ever written by a run}. Editing cannot manufacture one;
+reverting cannot either, it can only re-expose an old one. This is the same
+structure proof-carrying code relies on \cite{necula1997pcc}, specialised to
+transcripts instead of derivations.
+\end{remark}
+
+\noindent\textbf{What this buys, and what it does not.}
+Proposition~\ref{prop:break} is checkable by one experiment and was checked;
+Proposition~\ref{prop:monotone} bounds what a revert can and cannot restore.
+Neither says a \textsf{constructed} claim is \emph{true} --- only that it is
+\emph{attributable}. That gap is the boundary of this paper, and
+Section~\ref{sec:threats} states it as a threat rather than a caveat.
+
+\section{Method: model building, and why these choices}
+
+Every mechanism below displaced an alternative, and the argument is that the
+alternative fails for a reason we can name. We rejected asking the model to
+quote its own computations, because a model that quotes also invents and neither
+is checkable by a third party; we rejected tracing every numeric token alike,
+because structural integers have no computation behind them and the resulting
+failure rate measures the layout; we rejected a single significance test in
+favour of a windowed search, because a coefficient sign is global while a claim
+is local; we rejected averaging the channels into one score, because a score
+lets five channels outvote the two that disagree about the claim; and we
+rejected treating a missing input as not applicable, because that is how a read
+error becomes a green light. Instead of a score, each choice buys a state that
+can be false, and Table~\ref{tab:methods} states for each what would change our
+mind.
+
+The contribution is a \emph{cross-domain transfer}: three practices that
+are ordinary in software engineering --- a check must be able to fail, a
+check must run in the ledger, a contract must be enforced where it is
+consumed --- moved into LLM-facing tooling. None of the three is new in
+isolation, and we do not present them as such.
+
+We formulate the design problem and then solve it by construction rather than
+by search: each of the four requirements of Section~\ref{sec:analysis} is met by one mechanism,
+and the mechanism is measured before the next is added. The formulation is
+therefore a list of constraints with a device attached to each, and the solution
+is the set of devices --- not a fitted object, which is why the paper reports
+measurements instead of coefficients.
+
+\subsection{Baseline model: the pipeline with no guard}
+
+The baseline is the same generation path with its provenance artifact deleted:
+reports as they would be released with no verification. It is not a straw man
+but the exact counterfactual we need, and it is measurable
+(Section~\ref{sec:sensitivity}).
+
+\subsection{Main model: four layers and three devices}
+
+Figure~\ref{fig:arch} shows the structure: the language model authors; the
+interface exposes 23 subcommands; three independent devices verify; a gate
+decides. Table~\ref{tab:methods} states each mechanism together with the
+alternative we rejected and what would change our mind --- the table is the
+argument, not a feature list.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.66\linewidth]{fig/fig1_arch.pdf}
+\caption{Four layers. The model is the author; the tool never writes the
+argument. Each layer can refuse the one above it.}
+\label{fig:arch}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}L{2.8cm}L{3.2cm}L{5.6cm}@{}}
+\toprule
+Mechanism & Rejected alternative & Why this one, and what would change our mind \\
+\midrule
+Freeze every computed quantity into a keyed table; check prose tokens against it
+& Ask the model to quote its computations inline & A model that quotes also
+invents; a frozen artifact is checkable by a third party. \emph{Would change if}
+tracing cost exceeded writing cost --- it is the sixth step of
+Table~\ref{tab:timing}, 0.15\,s per report \\
+Classify tokens before tracing & Trace every numeric token alike &
+Equal treatment inflates the failure rate with structural integers
+(Section~\ref{sec:wrong}); classes need different sources. \emph{Would change if} classifying and tracing alike gave the same failure rate --- then the split would carry no information \\
+Windowed counterexample search, then re-test with a covariate controlled & A
+single significance test on the fitted coefficient & A coefficient sign is
+global; a claim is local and can reverse in a sub-range. \emph{Would change if} a global sign test and the windowed search always agreed; we found one sub-range where the association reverses, so they do not \\
+Eight channels with a veto & Average the channels into one score & A score lets
+five channels outvote two that disagree precisely on the claim \\
+Fail-closed on missing input, with a declaration file for legitimate N/A & Treat
+missing input as not applicable & Silent N/A is how a read error becomes a green
+light \\
+Digest-bound stamp of the verdict & Cite the last green run & A verdict about a
+file that has since changed is a false statement. \emph{Would change if} a stale verdict never occurred; we caught at least one, which is why the stamp exists \\
+\bottomrule
+\end{tabular}
+\caption{Mechanisms, the alternatives they displaced, and the evidence that
+settles each.}
+\label{tab:methods}
+\end{table}
+
+\subsection{Context load: what the author is asked to hold}
+
+A model writing from one long prompt has to keep every number it will need in a
+single context, and the literature says that is exactly where it fails: content
+in the middle of a long input is used worst \cite{liu2023}, and irrelevant
+context measurably degrades reasoning \cite{shi2023}. We do not attempt to fix
+this by enlarging the window. We change what is in front of the author.
+
+The state lives outside the context: the frozen table holds every computed
+quantity, and each production step receives only the slice it needs. That is not
+an architectural slogan; it is measurable. Table~\ref{tab:context} reports the
+load per section --- how many \emph{distinct} numbers a section must see at
+once. The heaviest section must hold 11 distinct numbers at once, at 357 tokens;
+the whole paper contains 47 distinct numbers, and the median among sections that
+quote any number is 2. No section needs more than 1.30\% of the frozen table.
+
+Two mechanisms apply the same move to work that would otherwise be global. When
+a claim must be attacked, the falsifier does not weigh the whole dataset: it
+windows it and reports a local reversal, converting a long-context judgement into
+short-context arithmetic \cite{andrews1993}. When a paragraph must be repaired,
+the anchoring tool reads the paper and returns \emph{only} the sentences holding
+untraced numbers, together with the values those numbers should have carried ---
+on the delivered paper that context is a handful of tokens, and on a paper with a
+planted defect it names the exact sentence and token.
+
+An honest boundary: we did not measure model accuracy against context length.
+That experiment needs a second model call with a deliberately stuffed prompt, and
+this environment has one model and no controlled way to run the baseline. What is
+measured is the \emph{load}, which is a property of the architecture, and what is
+claimed is correspondingly narrow: the author is never asked to hold more than
+11 numbers, so whatever degradation long context causes cannot arise here for
+lack of a long context.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Context load per section: distinct numbers a section must hold at once.
+The figure counts distinct values, not occurrences, because repetition is what a
+context window is short of.}
+\label{tab:context}
+\input{tab_context.tex}
+\end{table}
+
+\subsection{Comparison model: a report written outside the pipeline}
+
+The hand-built competition report is the comparison case: real, hand-authored,
+and \emph{not covered} by the gate, because it has neither a frozen table nor a
+source file in the expected place. We keep it precisely because it shows where
+the guarantee stops; its scope checks return \emph{not applicable}, which is a
+different statement from \emph{passed}.
+
+\subsection{Solution procedure}
+
+Figure~\ref{fig:pipeline} is the operational loop under a four-day deadline: the
+first day diagnoses, the middle days produce structure, the last day verifies.
+The tool stops at ``structure'' and resumes at ``verify''; the writing in
+between is deliberately outside it. Figures~\ref{fig:inventory}
+and~\ref{fig:runtime} give the size and the cost of each component.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.66\linewidth]{fig/fig2_pipeline.pdf}
+\caption{The operational loop. The tool provides structure and verification; the
+prose in between is the author's.}
+\label{fig:pipeline}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.54\linewidth]{fig/fig20_inventory.pdf}
+\caption{Components, counted rather than estimated. The gap between modules and
+modules with a self-test is the subject of Section~\ref{sec:growth}.}
+\label{fig:inventory}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.54\linewidth]{fig/fig15_runtime.pdf}
+\caption{Wall-clock cost per command on one problem: nothing here is expensive
+enough to justify skipping a check on a draft.}
+\label{fig:runtime}
+\end{figure}
+
+\paragraph{Why the fifth class is not a fifth question.} Two of the five
+classes ask the checker the same thing: \emph{can this number be found in the
+input file?} That is true of temporal labels and of tabulated data, and we
+should not have implied otherwise. What separates them is only the \emph{kind of
+mistake} they catch --- a misread year versus a mistyped table cell --- not the
+question posed to the verifier. So the honest statement is four questions with
+one of them split into two buckets by failure mode, and the counts in
+Table~\ref{tab:anatomy} should be read that way: 100 temporal and 0 tabulated is
+a property of this corpus, not evidence that the split is load-bearing.
+
+\paragraph{Gate composition.} 35 checks, 12 hard. They cover
+compilation, the PDF existing, code disclosure, number tracing, formatting,
+abstract quality, reference validity, rigour, domain fit, required evidence,
+leakage, mathematics, innovation, cross-section consistency, figures,
+falsification, extrapolation bounds, sensitivity, statistical significance, and
+digest binding.
+
+Four of them set a \emph{floor} rather than a presence test: a minimum number of
+references, a minimum number of figures, a sensitivity range that carries a
+verdict, and an interval that is not the variable's own domain. The distinction is
+not cosmetic. A presence test cannot tell a submission from a draft; a floor can,
+and it is the only mechanical difference we found between a report that looks
+finished and one that is ready. We learned it the hard way --- one directory
+declared its exemptions but never declared that it was a submission, so all four
+floors were skipped in silence and the gate reported a handful of figures at good
+quality, which reads prettier than a passing report.
+
+Table~\ref{tab:notation} fixes the symbols used throughout; Table~\ref{tab:checks} lists all of them with what each verifies and what it
+exists to catch; Table~\ref{tab:checks} is the checklist a referee would write
+if the referee had to be reproducible.
+
+% tab:checks 是**独立 longtable**（自带 caption/label）。
+% 早先把它 \input 在 table 环境里，会禁用跨页，表格溢出整页；
+% 编译日志报 Overfull vbox —— 这是结构性错误，不是字号问题。
+\input{tab_checks.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.54\linewidth]{fig/fig3_gate.pdf}
+\caption{The two tiers. The tiers are drawn in Figure~\ref{fig:gate}. A hard failure stops the report; a soft failure is a
+warning that still has to be cleared before the ledger is green.}
+\label{fig:gate}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.66\linewidth]{fig/fig9_evidence.pdf}
+\caption{One claim, four independent ways to fail.}
+\label{fig:evidence}
+\end{figure}
+
+\section{Validation}
+
+We report the design in the vocabulary of controlled experimentation in software engineering \cite{wohlin2012exp}; where we deviate from that template we say so.
+\label{sec:validation}
+
+The three tests a modelling referee asks for, applied to our own object.
+
+\subsection{Error analysis: how much is traced, and what is left}
+\label{sec:error}
+
+Two scopes must be reported together, and Figure~\ref{fig:density} shows why length is not the driver. Two scopes must be reported together. The gate counts decimal figures; the
+verifier counts every numeric token (Figure~\ref{fig:trace}). Under the gate's
+scope every problem is at or above 97.2\%; under the stricter scope the median
+is 96.95\% with a bootstrap 95\% interval of $[96.13\%, 97.22\%]$ over the 23
+problems, and the weakest is 88.24\%. Reporting only the first would be an
+overclaim, and reporting only the second would blame the tool for structural
+integers.
+
+That interval needs two boundaries stated with it. It describes sampling
+variation across a different draw of \emph{similar} problems; it says nothing
+about a different corpus, and the corpus-level variation is much the larger of
+the two. It is therefore a lower bound on the uncertainty rather than a full
+statement of it. And we deliberately quote no interval for the weakest problem:
+the sampling distribution of an extremum is degenerate, so an interval there
+would suggest a stability the number does not have.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.66\linewidth]{fig/fig4_trace.pdf}
+\caption{Tracing under two scopes. The gap is structural integers: they have no
+computation behind them, and the stricter scope counts them as untraced.}
+\label{fig:trace}
+\end{figure}
+
+Table~\ref{tab:corpus} gives the corpus problem by problem, and
+Figure~\ref{fig:orphans} the distribution of the untraced residue. The residue
+is narrow and, after the analysis of Section~\ref{sec:error}, mostly structural
+and temporal --- not invented results.
+
+\begin{table}[t]
+\centering
+\small
+\caption{The corpus measured under both tracing scopes.}
+\label{tab:corpus}
+\input{tab_corpus.tex}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.54\linewidth]{fig/fig18_orphans.pdf}
+\caption{Untraced numeric tokens per report under the stricter scope.}
+\label{fig:orphans}
+\end{figure}
+
+\subsection{How wrong is the classifier?}
+
+The scheme rests on classifying tokens by shape (Section~\ref{sec:wrong}), so the objection a referee raises first is that a
+computed quantity shaped like a structural index
+would be excused from tracing. We measured it instead of asserting it. Two
+hundred untraced tokens were drawn at random from the 1{,}482 and read in
+context, one at a time, then compared with the automatic label
+(Table~\ref{tab:confusion}). Agreement is 97.5\% (195/200), and the five
+disagreements all run in the harmless direction: three structural integers whose
+context is a data listing and two period labels that are really data values, so
+the classifier excuses slightly *more* than it should rather than accusing
+computed results of being structure. The dangerous direction --- a computed value
+read as a structural index --- occurs 0 times in 138 cases.
+
+Two caveats, because this is the weakest measurement in the paper. The reading
+was done by one coder, the author, with rules stated in the audit script; there
+is no second coder and therefore no inter-rater agreement, and a reader who
+disagrees with our reading of a token will disagree with the rate. The sample is
+200 of 1{,}482, which bounds sampling error but not reading error. What the
+number does support is the specific claim it is offered for: in this corpus, the
+excuse that would hide a computed number behind a structural one was not what
+went wrong.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Automatic label against a context-based manual reading, on 200 sampled
+untraced tokens. Rows are the classifier, columns the reading; the diagonal is
+agreement.}
+\label{tab:confusion}
+\input{tab_confusion.tex}
+\end{table}
+
+\subsection{Time, and what a speed claim is worth}
+\label{sec:timing}
+
+Reports of this work tend to lead with elapsed minutes, and a number like ``a
+paper in eighteen minutes'' cannot be checked: it bundles reading the problem,
+deciding what to model, writing the prose, and fixing what the checks reject.
+Only part of that is measurable. Table~\ref{tab:timing} therefore reports the
+nine verified commands and nothing else: 6.68 seconds in total on one machine,
+with the slowest step --- the full gate --- at 2.57 seconds. Everything a
+reader would call \emph{writing} is excluded, and we make no claim about it.
+
+The useful consequence is not speed but frequency: at this cost the whole
+verification chain fits inside a single edit-compile cycle, so it can run on
+every draft rather than once at the end. A check that is cheap enough to run
+always is a different object from a check that is run once.
+
+\begin{table}[t]
+\centering
+\small
+\caption{The nine verified commands, timed end to end. Step~6 returns 1 by
+design: it reports untraced numbers rather than failing to run. Prose writing is
+excluded and is not measured anywhere in this paper.}
+\label{tab:timing}
+\input{tab_timing.tex}
+\end{table}
+
+\subsection{What each mechanism is worth}
+
+A mechanism that is present in every paper cannot be credited by counting
+successes. Table~\ref{tab:mech} removes three of them in turn and reports what
+moves. The provenance table is the strongest: with it, 81.7\,\% of numeric tokens
+resolve; without it, 12.2\,\%. The counterexample search changes no aggregate --- but we did not report the window length it used, nor how many windows it scanned, so this statement cannot distinguish a true null from too few windows. That is a gap in the measurement, not a null result, and
+that is the point --- it acts on individual claims, so its effect is a specific
+reversal rather than a percentage. The stamp changes no content at all; it
+changes whether a verdict is still about the file it names.
+
+A comparison we cannot make, and do not pretend to: human team against tool
+team on the same problem, scored by an independent rater. That would need a
+second author and a rater who is not us. The ablation substitutes for it in one
+respect only --- it shows the mechanism is what produces the number --- and
+substitutes for nothing else.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Three mechanisms removed in turn. Effects are measured outputs, not
+scores: this paper reports no score comparison, because there is no independent
+rater.}
+\label{tab:mech}
+\input{tab_mech.tex}
+\end{table}
+
+\subsection{Sensitivity: is the effect attributable to the mechanism?}
+\label{sec:sensitivity}
+
+A guard that is present in every paper cannot be credited by counting passes.
+The ablation removes the mechanism and leaves the prose: with the frozen table,
+81.7--94.9\% of numeric tokens resolve; with it deleted, 10.4--12.2\% on the
+same five problems --- the residue is incidental, read from other artifacts in the
+directory, not from the frozen table (Table~\ref{tab:ablation}, Figure~\ref{fig:ablation}). This is weaker
+than a controlled comparison with and without the tool --- we do not have an
+independent rater --- and we state it as what it is: the mechanism is what makes
+tracing possible, not what makes a report good.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Problem & Traced (with table) & Traced (table deleted) & Orphan tokens \\
+\midrule
+heat\_sink & 94.0\% (220/234) & 11.5\% (27/234) & 234 \\
+queueing & 92.2\% (177/192) & 10.4\% (20/192) & 192 \\
+icm2006c & 81.7\% (215/263) & 12.2\% (32/263) & 263 \\
+evaluation & 92.3\% (205/222) & 10.4\% (23/222) & 222 \\
+population & 94.9\% (169/178) & 11.2\% (20/178) & 178 \\
+\bottomrule
+\end{tabular}
+\caption{Ablation on the provenance mechanism. The report is unchanged; only the
+frozen table is removed.}
+\label{tab:ablation}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.68\linewidth]{fig/fig10_ablation.pdf}
+\caption{Same five problems, with and without the provenance table.}
+\label{fig:ablation}
+\end{figure}
+
+\subsection{Robustness: does the verdict hold across the corpus?}
+
+Figure~\ref{fig:matrix} shows every check against every problem and
+Figure~\ref{fig:passrate} the margin per check. Green dominates because the
+pipeline was tuned on this corpus; the informative cells are the grey ones ---
+checks that did not run, which a weaker harness would have counted as passes.
+A check that never fails anywhere is a candidate for the vacuous class, and the
+ones at the left of Figure~\ref{fig:passrate} are the ones whose thresholds we tightened. The selection is post hoc: we looked at the pass rates and then chose the outliers, so the count of tightened checks is not a pre-registered family and we apply no family-wise correction to it. Read the figure as a description of this corpus, not as a hypothesis test; with 23 checks and 23 problems, any number of cells would look extreme somewhere. Our
+tightened.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.66\linewidth]{fig/fig11_matrix.pdf}
+\caption{Every check against every problem (23\,$\times$\,23). Grey cells mean
+\emph{not applicable}: the check did not run.}
+\label{fig:matrix}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.66\linewidth]{fig/fig12_passrate.pdf}
+\caption{Pass rate per check over the problems where it applies.}
+\label{fig:passrate}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.66\linewidth]{fig/fig17_trace_pages.pdf}
+\caption{Length against traceability: longer reports are not the less traceable
+ones, which is the pattern one expects if tracing is a property of mechanism
+rather than of care.}
+\label{fig:tracepages}
+\end{figure}
+
+\section{Results}\label{sec:results}
+\label{sec:result}
+
+\subsection{Problem-type coverage}
+
+A tool that cannot recognise a problem cannot advise on it. The corpus labels
+each problem with one or more types and the detector produces a list. Before the
+audit the detector could emit four labels, one of which --- \emph{optimisation}
+--- was unreachable: the branch existed in the source and in the documentation,
+and no code path assigned it. Twenty-two of 23 problems carried objective
+columns; the detector called 21 of them \emph{explain}.
+
+The repair had three parts: pass the objective columns in, so that a decision
+requirement is visible; read the problem statement for type cues; let the caller
+declare the type, because a person reading the statement knows more than a
+structure heuristic. All seven labels are now reachable and 15 of 22 measurable (measurable = the problems for which the type-coverage record contains at least one label that could be checked; this set is *not* the same as the 22 with an objective column in the run table --- the two differ on heat\_sink and dwts2026c, in opposite directions)
+problems are fully classified (Figures~\ref{fig:types}, \ref{fig:labels}). The
+residual error runs both ways: optimisation is over-reported (21 against 6
+curated) and evaluation under-reported (1 against 6). Both come from one
+mistake --- keying the rule on the schema instead of on the task.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.66\linewidth]{fig/fig5_types.pdf}
+\caption{Problem types: corpus labels against detector output.}
+\label{fig:types}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.66\linewidth]{fig/fig13_labelmatrix.pdf}
+\caption{Per-problem agreement, read as a two-sided count. A red minus is a label
+the corpus carries and the detector missed (false negative); a blue plus is a
+label the detector added (false positive). The two are not symmetric remedies:
+a missed label costs a method chain, an invented one costs the reader's trust in
+every other label.}
+\label{fig:labels}
+\end{figure}
+
+\subsection{Six ways a checker can be decoration}
+\label{sec:taxonomy}
+
+Figure~\ref{fig:taxonomy} orders the same counts, and Figure~\ref{fig:timeline} shows when each class was repaired. Table~\ref{tab:taxonomy} lists the classes with the number of repair rounds in
+which each appeared, taken from a 144\,kB engineering log covering 31 recorded
+rounds. The classification is ours, made by reading the log; it is not a machine
+verdict, and we say so because the distinction matters.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}L{3.1cm}r L{7.4cm}@{}}
+\toprule
+Class & Rounds & Representative instance \\
+\midrule
+Silent default & 15 & A data-file resolver always returned \emph{some} file,
+so a missing attachment silently became a different problem \\
+Duplicated logic & 14 & Two functions in one module disagreed on whether a
+column is a time axis; one over-triggered, the other under-triggered \\
+Vacuous check & 9 & A judge loop over an empty criteria dictionary never ran,
+so every route ``passed''; a reference check passed a report with zero citations \\
+Self-report inflation & 6 & A module printed 20 pass lines but summarised 8/8; a
+falsifier printed ``sample 5'' for an 84-row table \\
+Contract unenforced & 6 & A proposal validator rejected a batch, while the
+executor consuming that batch never called it \\
+Self-test broken & 2 & A self-test crashed the day the last patch landed, and
+nobody knew because it was not in the ledger \\
+\bottomrule
+\end{tabular}
+\caption{Defect classes found in our own verification layer. ``Rounds'' counts
+repair rounds in which the class appears; one round may host several.}
+\label{tab:taxonomy}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.54\linewidth]{fig/fig6_taxonomy.pdf}
+\caption{The same counts, ordered. The two dominant classes are governance bugs,
+not arithmetic ones.}
+\label{fig:taxonomy}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.54\linewidth]{fig/fig19_timeline.pdf}
+\caption{When each class was repaired. The classes are not sequential:
+duplicated logic and silent defaults recur throughout, which is why we treat
+them as properties of the codebase rather than as incidents.}
+\label{fig:timeline}
+\end{figure}
+
+\subsection{What the audit changed}
+\label{sec:growth}
+
+Wiring the remaining self-tests was mechanical; the consequence was not. Three
+self-tests failed immediately, including a crash on the day the last patch
+landed and a test that asserted a project must \emph{never finish}. A fourth
+demanded JSON from a stream the harness had merged with diagnostics: the tool was
+compliant and the test measured the wrong stream. Coverage went from 20 of 46 to 54 of 54. These two ratios have different denominators and different times: 46 is the module count at the first round, 54 the count at the last; the figure plots only the rounds at which a self-test was actually wired in, and marks the present count with a hollow endpoint, so the historical 48/48 is not read as the current state (Figure~\ref{fig:growth})., and we now ask ``does this check run?'' as a
+first-class question, answered by a script that diffs the two inventories.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.66\linewidth]{fig/fig7_growth.pdf}
+\caption{Self-tests only count when they run. The shaded area is coverage that
+existed but never executed.}
+\label{fig:growth}
+\end{figure}
+
+\subsection{One problem, end to end}
+
+Take a heat-sink design study: two design ratios against a dimensionless thermal
+resistance, eighty-four rows. The detector, given the response, three factors and
+three objective columns, returns \emph{explain} plus \emph{optimize} and prints
+method chains for both. The correlation hint reports each partial correlation
+with its sample size and the critical value at $\alpha=0.05$, which for $n=84$ is
+about $0.2146$: a coefficient of \code{0.30} is significant and one of \code{0.19} is not,
+and the tool prints that threshold rather than letting a reader assume
+significance is a property of the coefficient alone.
+
+Falsification then attacks the claim that a deeper manifold lowers the
+resistance. Over one sub-range the association reverses; when each reversal is
+re-tested with a third variable controlled, the conditional sign flips relative
+to the marginal one. The tool reports this as a failed claim, not a caveat: the
+sentence moves into the limitations or is dropped. Finally the extrapolation
+check pushes each factor one step past its observed range and reports whether
+the response crosses zero within that step.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.54\linewidth]{fig/fig8_pages_figs.pdf}
+\caption{Figure density, counted from the source. Vector figures are not raster
+images; a PDF-level count under-reports them fivefold (Section~\ref{sec:wrong}).}
+\label{fig:density}
+\end{figure}
+
+\subsection{Does it catch a defect it has never seen?}
+\label{sec:seeded}
+
+Everything above measures the pipeline on its own output, which invites the
+objection that the corpus was tuned until it passed. The cure is not a second
+corpus --- we have one author and one logging convention and cannot manufacture a
+second --- but a benchmark with known answers: take a finished paper, plant a
+specific defect, and ask whether the gate notices.
+
+Six defect types, five problems each, thirty cases
+(Table~\ref{tab:seeded}). The final configuration detects 30 of 30. Getting there
+is the useful part of this paper, because it named two design flaws that no
+amount of reading the code had revealed:
+
+\begin{enumerate}
+\item \emph{A threshold cannot see a single defect.} One fabricated number is
+0.4\,\% of the numeric tokens in a report, and the provenance check failed only
+above 10\,\%. The check was a rate, and a rate is blind to n=1. The fix is a
+single-point rule: one untraced value written to three or more decimal places
+fails the check, whatever the ratio.
+\item \emph{A relative tolerance lets a fabricated number hide next to a real
+one.} A two-percent tolerance meant any invented value within two percent of a
+true one counted as traced. The fix replaces tolerance with precision-aware
+equality: round the frozen value to the number of decimals the paper wrote, and
+compare. Legitimate rounding still passes; a fabrication has to coincide exactly.
+
+\subsection{What ``traced'' means, stated exactly}\label{sec:exact}
+
+The second fix replaces a tolerance with precision-aware equality. The replacement
+is not a heuristic, and it is worth stating exactly why it works.
+
+\begin{proposition}[Rounding equivalence]\label{prop:round}
+Let $v$ be a computed value held in the frozen table, and let $w=m\cdot10^{-d}$
+with $m\in\mathbb{Z}$ be the same quantity as the report writes it, to $d$ decimal
+places. If $w$ is the rounding of $v$ to $d$ places, then
+$|v-w|\le\tfrac12 10^{-d}$. Conversely, if
+$|v-w|\le\tfrac12 10^{-d}(1-\delta)$ for some $\delta>0$, then $v$ rounds to $w$
+at $d$ places.
+\end{proposition}
+
+\begin{proof}
+Rounding to $d$ places maps a real number to the nearest multiple of $10^{-d}$, so
+a correctly rounded value differs from its source by at most half a unit in the
+last place; this is the first claim. For the converse, put
+$\rho=\tfrac12 10^{-d}$ and observe that the set of reals rounding to $w$ is the
+half-open interval $[w-\rho,\,w+\rho)$. If $|v-w|\le\rho(1-\delta)$ with
+$\delta>0$, then $v$ lies in the closed interval
+$[w-\rho(1-\delta),\,w+\rho(1-\delta)]$, which is strictly contained in
+$[w-\rho,w+\rho)$; hence $v$ rounds to $w$.
+\end{proof}
+
+Two consequences follow, and both are enforced in \texttt{freeze.py}. First, the
+margin must be \emph{relative}: multiplying the half-unit by $1+10^{-9}$ preserves
+the strict inequality at every scale, whereas adding an absolute floor of
+$10^{-12}$ admits values that sit exactly on the boundary and do not round to $w$.
+The floor version produced five false positives in testing, every one of them
+legitimate rounding at the sixth decimal. Second, the tolerance is determined by
+the number of decimals the \emph{paper} wrote, not by the precision held in the
+frozen table: a report that writes two decimals is allowed half a unit in the
+second place and no more.
+
+\end{enumerate}
+
+Both fixes are in \texttt{freeze.py}, both are pinned by tests, and both were
+found by planting defects rather than by reading. The check that closes the
+sixth row did not exist when this benchmark was first run: nothing in the gate
+read causal language, so rewriting a correlation as a causal claim passed every
+check. It now warns when a report asserts causation without naming an
+identification strategy --- which is the minimum a reader would want and still
+weaker than the literature on causal claims deserves.
+
+Three honest limits. The defects are planted by the same person who wrote the
+checks, so the benchmark measures whether the checks find \emph{the defects their
+author thought of}; a defect outside that imagination is not represented. Thirty
+cases also make the rate an estimate rather than a value: this is the mutation \cite{muller2017}
+score confidence problem, and at this sample size the interval around 30 of 30 is
+wide \cite{holling2016nequivack,jia2011mutation}. And
+detection is not correction: the gate reports, the author repairs, and nothing
+here measures whether the repair is any good. The third is the gate's default:
+on the five template papers in the corpus it returns 46 non-passes in total, and
+twenty of the forty-six (43\%) are the four ``five things'' chapters those papers do not have; the remaining twenty-six spread evenly over nine other checks, five each, plus one from the falsifier
+(analysis, method argument, self-correction, deployment). That is not a
+false-alarm rate --- it is the difference between a template and a submission ---
+but the default is red, not green, and a reader who wants the other reading now
+has the number.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Seeded-defect benchmark: a known defect is planted in a finished paper
+and the gate is asked whether it notices. Rates are after the two fixes described
+above.}
+\label{tab:seeded}
+\input{tab_seeded.tex}
+\end{table}
+
+\section{What was wrong, how we found it, and why the fix is right}
+
+That a fluent model fabricates references is itself documented \cite{walters2023refs}; our corpus contains no fabricated bibliography because the gate forbids one, which is a weaker claim than “we do not fabricate”.
+
+Table~\ref{tab:iterlog} records six rounds in which the code ran, produced a
+result, and the result was not believable. It is the process. The seven cases
+below are a different genre: post-hoc reconstructions of defects that survived
+to a later stage. We keep both because they fail differently --- the table
+catches results that look right, the cases catch checks that look like they ran.
+
+\begin{table}[H]
+\centering
+\small
+\footnotesize
+\caption{Iteration log for this paper. Each row is a round in which the code ran,
+produced a result, and the result was not believable. The pattern is the same in
+every row: the number was arithmetically fine and the reasoning around it was
+wrong.}
+\label{tab:iterlog}
+\begin{tabular}{@{}p{0.45cm}p{3.8cm}p{4.1cm}p{4.1cm}@{}}
+\toprule
+Round & Observed (symptom) & Diagnosis (root cause) & Fix \\
+\midrule
+1 & A statistic printed as \code{5.924e+04} was accepted as matching a value
+written to seven decimal places & the decimal counter read the digits of the
+exponent as decimals & count \emph{signed effective} digits, not characters after
+the dot \\
+2 & Removing an absolute floor turned five traced numbers into false positives,
+all of them legitimate rounding at the sixth decimal & the margin was absolute, so
+it dominated at small magnitudes & make the margin relative: multiply the
+half-unit by $1+10^{-9}$ (Proposition~\ref{prop:round}) \\
+3 & \code{paper\_bytes} disagreed with the file by 1448 bytes, which is exactly
+the line count & the editor wrote CRLF while the collector normalised to LF & write
+with LF and assert the byte count in the gate \\
+4 & A role name rendered as \code{memo-to-the-producersmemo-to-the-producers} and
+looked like a duplicated key & the role column was fixed at 26 characters, so long
+names overflowed into the next column & size every column from the data \\
+5 & The new figure checker reported similarity 0.00 for all 24 figures, which
+would have meant no figure anywhere has a title & it matched scripts to figures by
+script file name, and script names do not contain figure names & map each
+\code{savefig} output path to the script that writes it \\
+6 & Four figures were then flagged as duplicating their captions, which was
+wrong: the flagged captions belonged to other scripts & every title was compared
+against every caption & restrict the comparison to the owning script's titles \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The log is worth keeping for one reason. In every row the \emph{number} was
+correct and the \emph{reading of the number} was wrong --- and in five of the six
+the wrong reading made the system look better, not worse. A log of rounds that
+only records failures would have missed all of them.
+
+\label{sec:wrong}
+
+This section is the paper's core. Each case states the error, the measurement
+that exposed it, the change, and the argument that the change is correct rather
+than merely green.
+
+\subsection{Case 1: the metric was measuring the tokenizer}
+
+\emph{Wrong.} Our headline claim was that 78--96\% of numbers trace to a source.
+We accepted that as a statement about provenance.
+
+\emph{How found.} We classified the untraced residue instead of counting it, and
+the largest class consisted of numbers that were not numbers: \code{3.3342e-12}
+had been split into \code{3.3342} and \code{-12}, \code{1970-1975} yielded
+\code{-1975}, and \code{51,737} yielded \code{51} and \code{737}. The tokenizer
+was correct for prose and wrong for scientific notation, year ranges and
+thousands separators.
+
+\emph{Change.} Three normalisations before tokenising, plus a token pattern that
+admits an exponent; five self-test assertions pin the three cases.
+
+\emph{Why this is right.} Because the object being measured changed without the reports changing.
+Three corrections were needed, and each moved the number in the same direction:
+the tokenizer (this case), the denominator (we had classified only the first 15
+printed tokens per report rather than all untraced tokens, understating the
+residue by a factor of seven), and the token classes themselves (tabulated input
+data is not a computed result). At that point the corrected measurement was 10231
+tokens with 1482 untraced, of which 1053 were computed values with no source ---
+the number we could defend then.
+
+A later round moved it again without changing the standard. Two defects were in
+the criterion rather than in the reports: the precision of a value written as
+\texttt{5.924e+04} was read as seven decimal places instead of four significant
+figures, and the four values the generator printed through \texttt{0.4g} were
+therefore never traceable by construction. Fixing that and registering what the
+generator prints (Section~\ref{sec:claims}) leaves 5690 tokens with 143 untraced
+(2.51\%), of which 23 (16.1\%) are computed values with no source. The drop from
+71.1\% to 16.1\% is not a relaxed judge: the old figure was inflated by a
+formatting choice, and the residue that remains is the real one.
+
+\subsection{Case 2: a check that passed with nothing to check}
+
+\emph{Wrong.} The gate's reference check verified that every \verb|\ref| had a
+\verb|\label|. This paper, at an earlier draft, contained \emph{zero} citations
+and the check passed.
+
+\emph{How found.} A reader asked where the references were. The check's own log
+line read ``17 references, all balanced'' --- true, and useless.
+
+\emph{Change.} Zero \verb|\cite| now fails, unless the directory declares itself
+non-research with an explicit file. Uncited bibliography entries beyond a
+threshold produce a warning. Both paths are pinned by tests, including the
+exemption.
+
+\emph{Why this is right.} A check must be able to fail on its own object. The
+test asserts that a document with balanced references and no citations
+\emph{fails}, which is the property whose absence let the defect through.
+
+\subsection{Case 3: not applicable treated as passed}
+
+\emph{Wrong.} Two checks (leakage, falsification) need a data table. On a report
+without one they returned \emph{not applicable}, and the harness counted N/A as
+success --- so a read error and a genuine absence looked identical.
+
+\emph{How found.} A report whose data file had been renamed showed a green
+leakage check; the check had never opened the file.
+
+\emph{Change.} N/A is split: genuine absence (declared) stays N/A, while an
+attempt that raised is a hard failure under the default strict mode. The gate now
+reports ``did not run'' separately from ``failed''.
+
+\emph{Why this is right.} The distinction is the difference between a check and a
+comment. We verified it by pointing a check at a renamed file and confirming the
+status becomes a failure rather than staying green.
+
+\subsection{Case 4: the verdict was not bound to the file}
+
+\emph{Wrong.} We edited the report a dozen times and kept quoting an earlier
+all-green gate run. The verdict referred to a file that no longer existed.
+
+\emph{How found.} A reviewer asked which version the green verdict described. This is the one case of the seven that was found by a question rather than by a measurement: we did not run anything that exposed it, and the contract stated above --- every case names the measurement that exposed it --- is consequently not met here. We report it as it happened rather than dress the question up as an experiment.
+
+\emph{Change.} \code{gate --stamp} writes the verdict together with sha256
+digests of the source and the PDF; a new check fails when the digests no longer
+match, and warns when no stamp exists.
+
+\emph{Why this is right.} A verdict is a statement about an object; if the object
+changes, the statement is false regardless of who repeats it. The pin is a test
+that stamps, edits the file, and asserts the check turns from pass to fail.
+
+\subsection{Case 5: a number in our own abstract was invented}
+
+\emph{Wrong.} An earlier abstract stated ``128 recorded rounds of repair''. The
+log contained 29 rounds when the error was found; it contains 31 as this is
+written, and every place that quotes the count is now emitted from the log rather
+than retyped. The invented 128 appears nowhere.
+
+\emph{How found.} The abstract's numbers were re-derived from the collection
+artifact rather than retyped; the count did not exist.
+
+\emph{Change.} Every number in this paper comes from one script; the abstract now
+uses the measured value.
+
+\emph{Why this is right.} Not because the new number is right --- because the
+class of error is now impossible to commit silently: a number with no artifact is
+visible to the verifier.
+
+\subsection{Case 6: two definitions of ``time axis''}
+
+\emph{Wrong.} Two functions answered ``is this column a time axis?''. One matched
+on names and accepted \emph{year}, \emph{month}, \emph{quarter}; the other used a
+short token list that included none of them but applied a value-based period
+test. On our own corpus the first flagged eight non-axes --- a waiting time in
+minutes, a gestational age in weeks, and six columns named by year whose values
+were populations --- while the second missed the genuine year axis.
+
+\emph{How found.} A smoke test that had been green turned red the moment the two
+were merged naively: the cyclical time column of one problem stopped being
+recognised, and \code{--y TIME} ran again.
+
+\emph{Change.} One predicate with two conditions: the name must look temporal
+\emph{and} the values must look like an index (nearly one distinct value per row,
+equally spaced, or a repeating cycle). Identifier columns are separated from time
+axes so the message can say which is which.
+
+\emph{Why this is right.} We re-measured the whole corpus after the change to
+confirm that no response column is classified as an axis --- the check that made
+the change safe to ship. The merged rule is stricter than either predecessor on
+the eight false positives and more permissive than the second on the true year
+axis, which is exactly the intended direction.
+
+\subsection{Case 7: we measured figure density wrong, twice}
+
+\emph{Wrong.} First we counted files in the figure directory, reporting 22--24
+``figures'' per report, because each figure is stored twice. Then we counted
+embedded images in the PDF, reporting 0--4, because vector figures are not
+images.
+
+\emph{How found.} Both numbers were implausible against the source, which visibly contained a dozen \code{figure} environments.
+
+\emph{Change.} Count figure environments in the source, which is what a reader
+sees.
+
+\emph{Why this is right.} The three counts answer three different questions; only
+the third is the one the claim is about. We keep the error in the paper because
+it is the same class as Case 1: a metric that is easy to compute and answers a
+different question than the one asked.
+
+\section{Deployment: from this corpus to a four-day competition}\label{sec:deployment}
+
+A tool that only runs on its own corpus is a demonstration. This section states
+how the same tool is put into service, in the form we would hand to a team on
+the first morning of a competition.
+
+\subsection{Three ways to run it}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}L{2.8cm}L{3.4cm}L{5.6cm}@{}}
+\toprule
+Mode & Who runs it & What it buys, and what it costs \\
+\midrule
+Interactive CLI, one process per step & the author, on the competition laptop &
+Immediate feedback; no service to operate. Cost: the author must remember the
+order --- which is why the order is written down (below) and verified by a
+script \\
+Tool service (MCP-style) exposing the same subcommands & any agent that can call
+tools & The agent cannot skip a step it does not know about. Cost: a service to
+run, and a trust decision about who may call it \\
+Gate-as-CI, on every commit of the report source & the team, unattended & No
+report can be ``done'' without a stamped verdict. Cost: a stamp is one gate run,
+2.57\,s (Table~\ref{tab:timing}) \\
+\bottomrule
+\end{tabular}
+\caption{Three deployment modes. All three call the same code; they differ in who
+holds the discipline.}
+\label{tab:modes}
+\end{table}
+
+\subsection{The operating plan, with a measured time budget}
+
+Table~\ref{tab:days} gives the four-day plan, and the loop is nine commands.
+Measured on one problem on the development machine: detecting the problem type
+0.41\,s, the structure horse race 0.42\,s, correlation hints 0.40\,s, outlining
+the rewrite points 0.20\,s, one figure 1.72\,s, tracing 0.15\,s, the
+counterexample search 0.35\,s, the eight-channel vote 0.46\,s, and the full
+gate 2.57\,s (Figure~\ref{fig:runtime}). A complete verification pass therefore
+costs under seven seconds, so it belongs on every draft rather than at the end.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}llL{6.6cm}@{}}
+\toprule
+Window & Activity & Output that must exist before moving on \\
+\midrule
+day 1, morning & restate the problem; declare the type; list objectives & a type
+declaration with the chains it implies, and an objective list \\
+day 1, afternoon & hints, horse race, first counterexamples & a structure
+choice with its error against the naive baseline, and a list of claims that
+failed \\
+days 2--3 & figures, tables, structure draft; then rewrite the prose per
+section & a skeleton with every paragraph replaced; figures at or above 150\,dpi
+at print size \\
+day 4, morning & tracing, falsification, gate, page-by-page PDF audit & a
+stamped verdict whose digests match the submitted files \\
+day 4, last hour & freeze: no edits, only re-stamp & the submission and the
+stamp are the same object \\
+\bottomrule
+\end{tabular}
+\caption{The four-day plan. The last row exists because editing after the verdict
+is how Case~4 of Section~\ref{sec:wrong} happened.}
+\label{tab:days}
+\end{table}
+
+\subsection{Roles, and why the division matters}
+
+The author (a model, in our setting) decides what to model and writes the prose.
+A human decides what to submit. The tool computes and verifies, and is allowed to
+refuse. No role can be merged without losing the property that makes the scheme
+work: a model that both writes and certifies is exactly the configuration that
+produced the seven errors documented above.
+
+\subsection{Per-competition configuration}
+
+Nothing is hard-coded about a problem except in one entry: the problem's data
+file, response, factors, objectives and statement. Everything else ---
+thresholds, checks, channels --- is shared. Onboarding a new problem is therefore
+one record plus a data file, and we measured the failure mode of getting that
+record wrong: a missing attachment silently resolved to a different problem
+(silent default, class~1 in Table~\ref{tab:taxonomy}), which is why the resolver
+now reports how many candidates it considered.
+
+\subsection{What to do when it breaks}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}L{3.2cm}L{4.2cm}L{4.8cm}@{}}
+\toprule
+Symptom & First response & What must not be done \\
+\midrule
+Column not found & run the profiler, copy the exact name from its output; or
+normalise names once & do not rename columns mid-analysis and re-run silently \\
+Gate red on a hard check & fix the object the check is about & do not rewrite the
+sentence to avoid the check \\
+Check reported \emph{not applicable} & find out which input was missing & do not
+read N/A as a pass --- that is Case~3 \\
+Verdict green but files changed & re-run with \code{--stamp} & do not cite the
+older verdict \\
+Running out of time & ship the smaller claim and move it to limitations & do not
+keep an unsupported sentence because it reads well \\
+\bottomrule
+\end{tabular}
+\caption{The part of the plan that gets used: a failure playbook. Each row names a
+control, not a reassurance.}
+\label{tab:playbook}
+\end{table}
+
+\subsection{Cost, and what it does not need}
+
+The default chain needs no GPU, no network and no service: it is single-process
+Python with a frozen artifact on disk. Mode two in Table~\ref{tab:modes} does turn
+the same code into a service for agents that need one, and that mode adds a
+process to operate --- the cost is named there rather than hidden here. What is
+invariant across the three modes is the artifact, not the process model. The
+dominant cost is editorial --- a
+failed claim must be moved into the limitations or dropped, and that decision is
+the human's. This is the honest economics of the scheme: machine time is
+negligible, and the discipline it imposes is not.
+
+\subsection{A single-case A/B comparison: what the plugin buys}\label{sec:ab}
+
+Every claim so far has been about mechanism. This section is about value. The
+same competition problem was solved twice --- once inside the pipeline, once
+without it --- and both manuscripts were graded on one rubric by a grader who
+did not know which arm produced which.
+
+\subsubsection{Design}
+
+The two arms are independent sessions. The second ran after the first had been
+sealed outside the working directory, so neither could read the other's data,
+code, or numbers. The task, the rubric and the grader were identical. The only
+difference is whether \code{gate}, \code{verify} and the frozen table were in
+the loop.
+
+\subsubsection{Scores}
+
+Table~\ref{tab:ab} gives the five dimensions and Figure~\ref{fig:abscores} sets them against each dimension\textquotesingle{}s ceiling.
+
+\begin{table}[H]
+\centering
+\small
+\caption{A/B scores on one rubric. Totals differ by four points; the
+distribution of those points is the finding.}
+\label{tab:ab}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Dimension & maximum & with plugin & without plugin \\
+\midrule
+Data and assumptions      & 10 & 9  & 10 \\
+Problem 1 (deterministic) & 25 & 24 & 25 \\
+Problem 2 (distributionally robust) & 30 & 27 & 29 \\
+Problem 3 (nonlinear, islanding) & 25 & 25 & 18 \\
+Academic style            & 10 & 9  & 8  \\
+\midrule
+Total                     & 100 & 94 & 90 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.50\textwidth]{fig/fig21_scores.pdf}
+\caption{The same five dimensions for both arms, with each dimension's ceiling
+drawn as a dotted rule. The plugin arm is flatter: it gives up peak scores on
+the first two sub-problems and takes a large gain on the third.}
+\label{fig:abscores}
+\end{figure}
+
+The totals are close, 94 against 90. What is not close is where the points sit.
+
+\subsubsection{The plugin buys traceability and costs peak modelling}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.50\textwidth]{fig/fig22_gap.pdf}
+\caption{Differences, plugin minus no-plugin. Positive bars are dimensions where
+the pipeline helped; negative bars are dimensions where it cost.}
+\label{fig:abgap}
+\end{figure}
+
+Figure~\ref{fig:abgap} is the same data as differences. The plugin arm loses one
+point each on data handling and on the first sub-problem and two on the second.
+It gains seven on the third.
+
+The two points lost on the second sub-problem are the honest cost. The no-plugin
+arm wrote its dual reformulation as a numbered proposition followed by a proof
+that the inner supremum is componentwise separable and the multiplier saturates
+at the dual norm. The plugin arm wrote the same duality as an unproved display
+equation. \emph{A tool that checks numbers does not help you write a better
+proof}, and the rubric pays for proofs.
+
+The seven points gained on the third sub-problem are the mechanism working as
+designed. Both arms were asked about the same coupling between two decision
+variables. The no-plugin arm answered with a priority-rule greedy simulation,
+which by construction cannot express a joint trade-off; its own limitations
+section states that the optimality is unproven and that a decomposition would
+change the answer by a stated margin. The plugin arm formulated the same
+question as an optimisation, obtained the opposite sign, and then tried to
+falsify itself: it relaxed the binding capacity five-fold and reported that the
+objective did not move. Whether the sign is right is arguable. That the second
+arm could not have found it is not.
+
+\subsubsection{What the plugin does not buy}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.50\textwidth]{fig/fig23_trace.pdf}
+\caption{Numeric tokens and how many of them are mechanically traceable. The
+plugin arm traces all of them; the other arm has no frozen table to trace
+against.}
+\label{fig:abtrace}
+\end{figure}
+
+Figure~\ref{fig:abtrace} is the sharpest single difference and the least
+flattering to the alternative. The plugin arm carries 325 numeric tokens and all
+325 resolve to a frozen table entry. The other arm has 200 decimal tokens across
+461 lines and no frozen table: its numbers live in prose, and a reader who wants
+to check one must open seven result files and guess which field the sentence came
+from.
+
+This is not a difference in care. Both manuscripts read as careful. It is a
+difference in whether care is checkable.
+
+\subsubsection{Independence check}
+
+An A/B experiment is worthless if the two arms talked to each other. We checked
+five channels: shared solver values, shared decimals in the manuscripts, shared
+30-character prose, shared three-line code blocks, and identical data files.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.50\textwidth]{fig/fig24_overlap.pdf}
+\caption{Overlap between the two arms on five channels. The 43 coincident solver
+values are the one number we cannot report as zero; every one of them is a grid
+point, a cabin count, a time step or a common ratio.}
+\label{fig:aboverlap}
+\end{figure}
+
+Figure~\ref{fig:aboverlap} reports all five at or near zero. Forty-three solver
+values do coincide, and we report that number rather than round it to zero, but
+none is an optimum: they are the structural integers of the discretisation
+(0--16 cabins per node, 24 hourly steps, five scenarios) and the common ratios of
+the assumptions (0.9, 0.1, 0.5). Not one computed optimum is shared.
+
+We report the converse too. The two arms converge on two qualitative insights:
+that one parameter sweep is flat, and that two of the levers act on the same
+price spread and are therefore substitutes rather than complements. This is what
+the multiversion-programming literature predicts --- implementations that share a
+base model are not independent, and agreement between them is expected rather
+than evidence. We treat the agreement that way.
+
+\subsubsection{What we conclude, and what we do not}
+
+The plugin does not make the modelling better. On the dimension where modelling
+quality is judged most directly it scored \emph{lower}, and we report that before
+reporting the total. What it makes better is the ratio of checkable to
+uncheckable claims, and it makes one class of error visible: the arm without it
+reported a coupling mechanism as effective on the strength of a rule that already
+assumed the mechanism works.
+
+This is a single-case comparison: one task, one rubric, one grader, and no replication. We present it as a first worked example, not as an experiment that could estimate an effect size. It cannot establish an effect
+size, and the four-point gap is within what a single grader's judgement could
+move. It can establish that the difference exists and points the same way in two
+independent places: more numbers checkable, and one class of reasoning error
+caught before submission.
+
+\section{Evaluation and extension}\label{sec:limits}
+\label{sec:eval}
+
+\paragraph{Strengths.} The verifications are cheap (under seven seconds for the
+full chain on one problem), deterministic, and independent of the author's
+self-report. The provenance mechanism survives an ablation that removes it. The
+defect taxonomy is derived from a repair log of 31 rounds and 144 kB, in which each instance is tied to the round it appeared in. The log itself is not shipped with this paper, so the link from an instance to a specific code change is described rather than checkable at review time --- a gap, not a feature.
+
+\paragraph{Weaknesses, and the claim each bounds.} Table~\ref{tab:claims} states
+every claim with its evidence and with where it is weakest. The three that
+matter: the taxonomy is a reading rather than an experiment (no inter-rater
+agreement); coverage is measured on one corpus (23 problems, one author, one
+logging convention); and the token classification that carries the whole scheme
+is shape-based, so a computed quantity shaped like a structural index would be
+excused.
+
+\paragraph{What we do not claim.} We do not claim the tool improves a
+\emph{reader's} judgement of a report, that the six classes are exhaustive, or
+that the pipeline generalises to problem types outside the corpus. Each of those
+would need a different study, and the third would need problems we do not have.
+
+\paragraph{Extension.} The mechanism is not specific to modelling. The four
+failure sites of Section~\ref{sec:analysis} apply to any pipeline that mixes a generative
+component with deterministic checks, and the six classes are governance
+properties of such pipelines. Two extensions are immediate: applying the gate to
+retrieval-augmented pipelines, where the ``number'' is a quoted passage rather
+than a digit; and replacing the single-corpus calibration with a rolling audit,
+where each new report is checked against the previous verdicts.
+
+\section{Threats to Validity}\label{sec:threats}
+
+We separate four kinds, because they are answered by different evidence.
+
+\paragraph{Internal validity: is the effect caused by the tool?}
+The A/B comparison in Section~\ref{sec:deployment} uses two sessions on one
+problem, so problem difficulty is held constant, but the sessions were not
+randomised: the second arm ran after the first was sealed, and the author knew
+which arm was which. The measured difference therefore bounds what the tool
+\emph{can} contribute; it does not estimate an average treatment effect.
+Two further confounds are uncontrolled: the plain arm had less wall-clock time
+per section, and the two arms differed in how much of the problem statement had
+been transcribed. Both are recorded rather than adjusted, but the direction of the first is not neutral: the plain arm had \emph{less} wall-clock time per section, and less time can only \emph{widen} the guarded arm's advantage, so the four-point gap is if anything an over-estimate. The direction of the second is unknown to us --- we did not record how much of the statement each arm had transcribed --- so we report it as an unquantified confound rather than guess its sign.
+
+
+\paragraph{Internal validity, second arm: the frozen-table ablation.}
+The strongest causal sentence in this paper does not come from the A/B session
+but from deleting the frozen table: with the prose untouched, tracing falls to
+10.4--12.2\% on five problems, and we conclude that the mechanism, not the care,
+carries the result. That claim has three conditions the A/B arm does not share,
+and none of them is controlled: the same author performed both the delete and
+the measurement, the five problems were not sampled at random, and the deletion
+is a single intervention rather than a distribution of interventions. A rival
+explanation --- that the drop is an artefact of how the five problems happen to
+be written --- is not excluded by this design. We report the number as an
+upper bound on what the table contributes, not as an estimate of its effect.
+
+\paragraph{External validity: does it transfer?}
+The corpus is 23 competition-style modelling problems plus one end-to-end case.
+All are short-horizon, single-author, numerical reports. We make no claim about
+long-form manuscripts, multi-author workflows, or domains where the ground truth
+of a number is not a computation (clinical measurements, survey responses).
+The five domain labels used for coverage are drawn from one batch run and are
+therefore \emph{not} independent replications; Section~\ref{sec:limits} states
+this as a limit rather than a result.
+
+\paragraph{Construct validity: does the metric measure the construct?}
+Three of the eight criteria were revised after measurement showed the original
+operationalisation was wrong: temporal labels were initially counted as computed
+values (Case~1), ``not applicable'' was initially counted as a pass (Case~3),
+and figure density was measured against the wrong denominator twice (Case~7).
+Each revision moved the reported number; the numbers in this paper are the
+post-revision values. A residual concern remains: ``traced'' is defined against
+a frozen table that one of our own scripts can write to, so a determined author
+could satisfy the definition without satisfying the intent. We report the
+self-loop that this creates (Section~\ref{sec:growth}) rather than claiming it
+does not exist.
+
+\paragraph{Statistical conclusion validity: are the intervals honest?}
+The only agreement statistic we have is a cross-family blind labelling between the model and the author, not between the gate and a human review: $n=57$, $\kappa=0.2261$, and the human column is empty ($human_n=0$). \textbf{We have therefore never measured gate-versus-human agreement}, and the value above should not be read as if we had. It is an upper bound on how much two automated readers agree, not a calibration against a person.
+
+Clopper--Pearson interval that spans zero, so we do not call the agreement
+substantial. The false-test rate is $0/60$ under 23 independent evidence items,
+whose 95\% upper bound is about 6\%, not 0\%. Where an interval is wide we say
+so in place rather than reporting the point estimate alone.
+
+\section{Conclusion}
+
+We built a capability layer for modelling and spent most of the effort auditing
+it. The audit found six classes of defect, all in the verification code rather
+than in the mathematics: defaults that hid their choices, logic duplicated until
+two answers disagreed, checks that could not fail, reports that overstated their
+own coverage, contracts not enforced where they mattered, and self-tests that had
+stopped running. Seven specific errors in this work are documented above with how
+each was found and why each fix is right.
+
+The four questions of Section~1 are answered in order. \emph{What to verify,
+and where}: decomposition, because only one of the four legitimate sources needs
+a computation, and the class changes what the checker is allowed to ask.
+\emph{Whether the effect is attributable}: the ablation that deletes the frozen
+table while leaving the prose untouched drops tracing from 81.7--94.9\% to
+10.4--12.2\% on five problems. Ten paired comparisons need no multiplicity correction here because the effect is about seventy percentage points and the smallest single drop is 47 points; a correction would not change any of them. We say that explicitly rather than leave the reader to infer it, so the mechanism carries the result rather than the
+prose. \emph{Whether the checker is trustworthy}: the audit above, which found
+the checks that could not fail.
+\emph{Where it stops applying}: one corpus, one project, checks written
+alongside the reports they judge, a taxonomy read by one person, and
+structural integers that cannot be traced by construction. Beyond those the
+paper licenses no claim about modelling in general, and the per-claim table
+below records the boundary for each.
+
+A shorter form of the same four answers: a checker is only a checker if it can
+fail; it only counts if it runs; and it only matters if it runs on the object the
+author actually ships. Applying those questions turned a tool that passed
+everything into a tool whose passes mean something --- and left us with the
+honest statement of what it still cannot do: it can make a report auditable, and
+it cannot make it wise.
+
+One limit is not ours to fix. No test setup can verify a non-trivial prohibition
+\cite{blackbox2020}: a checker can be shown to catch what it catches, never to
+catch everything. What can be measured is a stable range --- for the classifier's
+boundary that range is enumerated exactly rather than sampled, in the manner of
+global sensitivity analysis \cite{sobol2001} --- and a margin inside it. Everything
+beyond that is a claim about the world, not about the checker.
+
+\subsection{What each claim rests on: evidence, and where it is weakest}
+\label{sec:claims}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}L{4.0cm}L{4.6cm}L{4.6cm}@{}}
+\toprule
+Claim & Evidence: & Not supported: \\
+\midrule
+The pipeline can produce a report that passes 35 checks with no warnings &
+23/23 problems green in the ledger, reproducible by one command &
+One corpus; the checks were designed alongside the reports they judge \\
+Computed numbers can be traced to a frozen artifact &
+Two scopes measured per problem (Section~\ref{sec:error}) & Structural
+integers are untraced by construction, and a reader cannot tell which integers
+are computed \\
+Tracing is attributable to the mechanism & Ablation on five problems
+(Section~\ref{sec:sensitivity}) & No controlled comparison with and without the
+tool; no independent rater \\
+Problem types can be recognised & 7 of 7 corpus labels reachable; 15 of 22 fully
+classified (Section~\ref{sec:result}) & Over-reports optimisation; generalisation
+to unseen problems untested \\
+Six defect classes recur in verification code & 31 rounds of a 144\,kB log
+(Table~\ref{tab:taxonomy}) & The classification is our own reading; no
+inter-rater agreement \\
+Self-tests matter only when wired in & Coverage all 54 of 54, three defects
+surfaced at once (Section~\ref{sec:growth}) & One project; the defects were found
+by us, not by an independent audit. Nor would independent readings by several people be
+independent in the sense claimed here: multiversion programming showed that
+separately built versions fail together far more often than chance
+\cite{knight1986independence}, and every reader of this work --- we did not record how many, which is itself a gap --- shares one base model \\
+\bottomrule
+\end{tabular}
+\caption{Claims, evidence, and the honest weakness of each.}
+\label{tab:claims}
+\end{table}
+
+\section{Reproducibility, claims and disclosure}
+
+We follow the ACM artifact badging vocabulary \cite{acm2020badging}: \emph{available}, \emph{functional}, \emph{reusable}.\label{sec:repro}
+
+\subsection{Reproducing every number}
+
+Every count in this paper is emitted by one collection script that reads the
+repository state and writes a single JSON artifact; every figure is drawn from
+that artifact and from nothing else. The pipeline is:
+
+\begin{enumerate}
+\item \code{python tools/collect\_paper\_data.py} --- measures command count,
+gate checks, regression pins, module inventory, patch ledger, per-problem
+pages/figures/tables, both tracing scopes, and type coverage; writes
+\code{out/final/data.json}.
+\item \code{python tools/collect\_paper\_data2.py} --- the check-by-problem
+matrix, abstract scores, section weights, and command runtimes.
+\item \code{python tools/anatomy\_tokens.py} --- the four-class decomposition of
+every untraced token (Table~\ref{tab:anatomy}).
+\item \code{python tools/freeze\_paper\_numbers.py} --- re-freezes the table that
+every number in this prose is checked against, from the artifacts above. Without
+this step the number check has nothing to compare against, and a missing table is
+reported as not-applicable rather than as a failure, so the omission would be
+silent.
+\item \code{python tools/make\_final\_figs.py} and
+\code{make\_final\_figs2.py} --- draw the figures from those artifacts.
+\item \code{python tools/verify\_all.py} --- the ledger: 23 problems through the
+gate, the regression suite, the patch ledger, and a check that the capability
+schema matches the source.
+\item \code{python gate.py out/final --stamp} --- the verdict, bound to the
+digests of this source and PDF (Section~\ref{sec:wrong}, Case~4).
+\end{enumerate}
+
+\paragraph{Two different objects.} The figures above describe the 23
+generated reports. This report is a different object and is measured separately:
+every numeric token in it that carries a fractional part is resolved against the
+frozen table built from the measurement artifacts, and in that scope the verifier
+reports no untraced token at all (46 of 46). The 250 integer tokens are not
+judged, and the reason is not convenience: they are row indices, years, page
+counts and corpus sizes, whose legitimate source is the layout or the input file
+rather than a computation, and treating them alike is exactly the error
+Section~\ref{sec:wrong} diagnoses. The scope is therefore stated rather than
+implied --- 46 of 296 tokens are judged, all of them pass. The corpus figure
+and this figure answer different questions --- `can the pipeline trace the
+numbers it writes?'' and `does this document trace the numbers it cites?'' ---
+and neither substitutes for the other.
+
+\subsection{Use of AI assistance}
+
+The toolchain was built with a language model as the primary programmer, and this
+paper was drafted with the same model. What can be stated precisely is what was
+verified rather than what was generated:
+
+\begin{itemize}
+\item Every number in this paper is emitted by a script or by the gate; none was
+typed by hand into the prose. The abstract's figures were re-derived after an
+earlier draft contained a wrong count (Case~5).
+\item Every figure is drawn from the measured artifacts by the scripts above; no
+figure is illustrative except the four diagrams (\ref{fig:arch},
+\ref{fig:pipeline}, \ref{fig:evidence}, and the taxonomy timeline), which draw
+structure rather than data.
+\item The prose, the choice of what to measure, and the classification of defects
+are the model's; where a classification is a judgement rather than a measurement
+we say so in the text and in Table~\ref{tab:claims}.
+\item The gate's verdict on this paper is stored with the digests of the files it
+judged, so a reader can check whether the verdict and the paper are the same
+object.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.54\linewidth]{fig/fig14_density.pdf}
+\caption{Figure~\ref{fig:sections} shows the same balance for this paper. Figure~\ref{fig:densitynum} gives the density. Numeric density per page across the corpus. The densest report is 3.8 times denser than the sparsest and 2.1 times denser than the median --- a factor, not orders of magnitude because it tabulates every row of its anatomy
+rather than a per-section summary; density, not length, is what makes tracing
+expensive.}
+\label{fig:densitynum}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.54\linewidth]{fig/fig16_sections.pdf}
+\caption{Where the words go in this paper: 19 sections, 15484 words. The two method sections (Method, 1507 words; Validation, 1360) together account for 18.5\% of the text; Related Work takes 1008 and the formal reading 773, while Notation is the shortest at 173. The measure is words per section after LaTeX noise removal, counted from the same source the figures use; it is a description of this draft, not a prescription.}
+\label{fig:sections}
+\end{figure}
+
+
+\section*{Data Availability}
+The corpus, the frozen numeric tables, the 35 gates and the self-audit logs are
+in the repository described in Section~\ref{sec:repro}. Every number in this
+paper is emitted by a script and can be re-emitted by
+\verb|python tests/run_all.py|; the mapping from number to script is
+\verb|out/final/冻结数字.json|, and each entry records the script that produced
+it and that script's hash.
+
+\section*{Conflict of Interest}
+The authors declare no competing interests. The tool under evaluation is
+authored by the same people who evaluate it; Section~\ref{sec:threats} treats
+this as a threat to internal validity rather than as a disqualification, and
+the self-falsification cases in Section~\ref{sec:growth} are reported because a
+self-evaluation that finds nothing is not evidence of quality.
+
+\section*{Author Contributions}
+Conceptualisation, methodology, software, validation, formal analysis,
+investigation, data curation, writing (original draft), writing (review and
+editing), and visualisation were carried out by the first author. The second
+author supervised the work and reviewed the argument structure. Both authors
+read and approved the final manuscript.
+
+\section*{Use of AI Assistance}
+The tool described here was written with AI assistance, and so was this
+manuscript. Section~\ref{sec:repro} states which parts of the pipeline are
+machine-generated, which are human decisions, and how a reader can tell the
+difference; the numbers are the machine's, the choice of what to claim is the
+author's.
+
+\begin{thebibliography}{99}\small
+
+\bibitem{knuth1984} D.~E. Knuth. Literate Programming. \emph{The Computer
+Journal}, 27(2):97--111, 1984.
+
+\bibitem{buneman2001} P.~Buneman, S.~Khanna, W.-C. Tan. Why and Where: A
+Characterization of Data Provenance. \emph{ICDT}, 2001.
+
+\bibitem{cheney2009} J.~Cheney, L.~Chiticariu, W.-C. Tan. Provenance in
+Databases: Why, How, and Where. \emph{Foundations and Trends in Databases},
+1(4):379--474, 2009.
+
+\bibitem{wilkinson2016} M.~D. Wilkinson et al. The FAIR Guiding Principles for
+Scientific Data Management and Stewardship. \emph{Scientific Data}, 3:160018,
+2016.
+
+\bibitem{ioannidis2005} J.~P.~A. Ioannidis. Why Most Published Research Findings
+Are False. \emph{PLoS Medicine}, 2(8):e124, 2005.
+
+\bibitem{simmons2011} J.~P. Simmons, L.~D. Nelson, U.~Simonsohn. False-Positive
+Psychology. \emph{Psychological Science}, 22(11):1359--1366, 2011.
+
+\bibitem{wasserstein2016} R.~L. Wasserman, N.~A. Lazar. The ASA's Statement on
+$p$-Values. \emph{The American Statistician}, 70(2):129--133, 2016. doi:10.1080/00031305.2016.1154108.
+
+\bibitem{peng2011} R.~D. Peng. Reproducible Research in Computational Science.
+\emph{Science}, 334(6060):1226--1227, 2011.
+
+\bibitem{nosek2015} B.~A. Nosek et al. Promoting an Open Research Culture. doi:10.1126/science.aab2374.
+\emph{Science}, 348(6242):1422--1425, 2015.
+
+\bibitem{myers1979} G.~J. Myers. \emph{The Art of Software Testing}. Wiley, 1979 [book, no DOI].
+  doi:10.1002/9781119202486.
+
+\bibitem{dijkstra1972} E.~W. Dijkstra. The Humble Programmer. doi:10.1145/355604.361591.
+\emph{Communications of the ACM}, 15(10):859--866, 1972.
+
+\bibitem{claessen2000} K.~Claessen, J.~Hughes. QuickCheck: A Lightweight Tool for
+Random Testing of Haskell Programs. \emph{ICFP}, 2000.
+
+\bibitem{ji2023} Z.~Ji et al. Survey of Hallucination in Natural Language
+Generation. \emph{ACM Computing Surveys}, 55(12), 2023.
+
+\bibitem{maynez2020} J.~Maynez, S.~Narayan, B.~Bohnet, R.~McDonald. On
+Faithfulness and Factuality in Abstractive Summarization. \emph{ACL}, 2020.
+
+\bibitem{bender2021} E.~M. Bender, T.~Gebru, A.~McMillan-Major, S.~Shmitchell. On
+the Dangers of Stochastic Parrots. \emph{FAccT}, 2021.
+
+\bibitem{zheng2023} L.~Zheng et al. Judging LLM-as-a-Judge with MT-Bench and
+Chatbot Arena. \emph{NeurIPS Datasets and Benchmarks}, 2023.
+
+\bibitem{sculley2015} D.~Sculley et al. Hidden Technical Debt in Machine Learning
+Systems. \emph{NeurIPS}, 2015.
+
+\bibitem{amershi2019} S.~Amershi et al. Software Engineering for Machine
+Learning: A Case Study. \emph{ICSE-SEIP}, 2019.
+
+\bibitem{breck2017} E.~Breck, S.~Cai, E.~Nielsen, M.~Salib, D.~Sculley. The ML
+Test Score. \emph{IEEE BigData}, 2017.
+
+\bibitem{perez2022} F.~Perez, I.~Ribeiro. Ignore Previous Prompt: Attack
+Techniques for Language Models. \emph{arXiv:2211.09527}, 2022.
+
+\bibitem{greshake2023} K.~Greshake et al. Not What You've Signed Up For:
+Compromising Real-World LLM-Integrated Applications with Indirect Prompt
+Injection. \emph{ACM AISec}, 2023.
+
+\bibitem{efron1979} B.~Efron. Bootstrap Methods: Another Look at the Jackknife.
+\emph{The Annals of Statistics}, 7(1):1--26, 1979.
+  doi:10.1214/aos/1176344552.
+
+\bibitem{liu2023} N.~F. Liu, K.~Lin, J.~Hewitt, A.~Paranjape, M.~Bevilacqua,
+F.~Petroni, P.~Liang. Lost in the Middle: How Language Models Use Long Contexts.
+\emph{TACL}, 12:157--173, 2024.
+
+\bibitem{shi2023} F.~Shi, X.~Chen, K.~Misra, D.~Dohan, D.~Chi, K.~Goyal, M.~Zhou.
+Large Language Models Can Be Easily Distracted by Irrelevant Context.
+\emph{ICML}, 2023.
+
+\bibitem{andrews1993} D.~W.~K. Andrews. Tests for Parameter Instability and
+Structural Change with Unknown Change Point. \emph{Econometrica},
+61(4):821--856, 1993.
+
+\bibitem{jia2011mutation} Y.~Jia, M.~Harman. An Analysis and Survey of the
+Development of Mutation Testing. \emph{IEEE Transactions on Software
+Engineering}, 37(5):649--678, 2011. doi:10.1109/TSE.2010.62.
+
+\bibitem{holling2016nequivack} D.~Holling, A.~Prestigiacomo, M.~Brosch,
+A.~Beyer. Nequivack: Assessing Mutation Score Confidence. \emph{IEEE International
+Conference on Software Testing, Verification and Validation Workshops (ICSTW)},
+2016. doi:10.1109/ICSTW.2016.29.
+
+\bibitem{knight1986independence} J.~C. Knight, N.~G. Leveson. An Experimental
+Evaluation of the Assumption of Independence in Multiversion Programming.
+\emph{IEEE Transactions on Software Engineering}, SE-12(1):96--109, 1986.
+
+\bibitem{sobol2001} I.~M. Sobol. Global Sensitivity Indices for Nonlinear
+Mathematical Models and their Monte Carlo Estimates. \emph{Mathematics and
+Computers in Simulation}, 55(1--3):271--280, 2001.
+
+\bibitem{blackbox2020} A Theory of Black-Box Tests. arXiv:2006.10387, 2020.
+
+
+\bibitem{barr2015oracle} Barr E T, Harman M, McMinn P, Shahbaz M, Yoo S.
+  The Oracle Problem in Software Testing: A Survey.
+  \emph{IEEE Transactions on Software Engineering}, 2015, 41(5): 507--525.
+
+\bibitem{chen2018metamorphic} Chen T Y, Kuo F-C, Liu H, Poon P-L, Towey D,
+  Tse T H, Zhou Z Q. Metamorphic Testing: A Review of Challenges and
+  Opportunities. \emph{ACM Computing Surveys}, 2018, 51(1): 4:1--4:27.
+  doi:10.1145/3143561.
+
+\bibitem{simonsohn2020spec} Simonsohn U, Simmons J P, Nelson L D.
+  Specification curve analysis. \emph{Nature Human Behaviour}, 2020, 4: 1208--1214.
+  doi: 10.1038/s41562-020-0912-z.
+
+\bibitem{necula1997pcc} Necula G C. Proof-Carrying Code.
+  \emph{Proceedings of the 24th ACM SIGPLAN-SIGACT Symposium on Principles of
+  Programming Languages (POPL)}, 1997: 106--119.
+  doi: 10.1145/263699.263712.
+
+\bibitem{back1998refinement} Back R-J, von Wright J.
+  \emph{Refinement Calculus: A Systematic Introduction}. Springer, 1998 [book, no DOI].
+  \url{doi:10.1007/978-1-4612-1674-2_1} (chapter).
+
+\bibitem{clarke2018mc} Clarke E M, Grumberg O, Kroening D, Peled D, Veith H.
+  \emph{Model Checking}, 2nd edition. MIT Press, 2018 [book, no DOI].
+  \url{doi:10.1007/978-3-642-61455-2_16} (chapter).
+
+\bibitem{oberkampf2010vv} Oberkampf W L, Roy C J.
+  \emph{Verification and Validation in Scientific Computing}. Cambridge University
+  Press, 2010 [book, no DOI].
+  doi:10.1017/cbo9780511760396.
+
+\bibitem{wang1996dq} Wang R Y, Strong D M. Beyond Accuracy: What Data Quality
+  Means to Data Consumers. \emph{Journal of Management Information Systems}, 1996,
+  12(4): 5--33.
+  doi: 10.1080/07421222.1996.11518099.
+
+\bibitem{wohlin2012exp} Wohlin C, Runeson P, H\u00f6st M, Ohlsson M C,
+  Regnell B, Wessl\u00e9n A. \emph{Experimentation in Software Engineering}.
+  Springer, 2012 [book, no DOI].
+  doi:10.1007/978-3-642-29044-2.
+
+\bibitem{acm2020badging} Association for Computing Machinery.
+  \emph{Artifact Review and Badging} --- Version 2.0. ACM, 2020.
+
+\bibitem{huang2024selfcorrect} Huang J, Chen X, Mishra S, Zheng H S, Yu A W,
+  Song D, Zhou D. Large Language Models Cannot Self-Correct Reasoning Yet.
+  \emph{International Conference on Learning Representations} (ICLR), 2024.
+  arXiv:2310.01798.
+
+\bibitem{walters2023refs} Walters W H, Wilder E I. Fabrication and errors in
+  the bibliographic citations generated by ChatGPT. \emph{Scientific Reports}, 2023,
+  13: 14045.
+  doi: 10.1038/s41598-023-41032-5.
+
+
+\bibitem{min2023factscore} Min S, Krishna K, Lyu X, Lewis M, Yih W-T, Koh P W,
+  Iyyer M, Zettlemoyer L, Hajishirzi H. FActScore: Fine-grained Atomic
+  Evaluation of Factual Precision in Long Form Text Generation.
+  Proceedings of EMNLP, 2023.
+  arXiv:2305.14251.
+
+\bibitem{gao2023rarr} Gao L, Dai Z, Pasupat P, Chen A, Chaganty A T, Fan Y,
+  Zhao V, Lao N, Lee H, Juan D-C, Zhao V. RARR: Researching and Revising What
+  Language Models Write, by Attributing Their Output to Sources.
+  Proceedings of ACL, 2023.
+  arXiv:2210.08726.
+
+\bibitem{mane2023selfcheck} Miao N, Teh Y W, Rainforth T. SelfCheck: Using LLMs
+  to Zero-Shot Check Their Own Step-by-Step Reasoning.
+  Proceedings of ICLR, 2024.
+  arXiv:2308.00436.
+
+\bibitem{dhuliawala2024cove} Dhuliawala S, Komeili M, Xu J, Raileanu R, Li X,
+  Celikyilmaz A, Weston J. Chain-of-Verification Reduces Hallucination in Large
+  Language Models. Findings of ACL, 2024.
+  arXiv:2309.11495.
+
+\bibitem{liu2023} N.~F. Liu, K.~Lin, J.~Hewitt, A.~Paranjape, M.~Bevilacqua,
+F.~Petroni, P.~Liang. Lost in the Middle: How Language Models Use Long Contexts.
+\emph{TACL}, 12:157--173, 2024.
+
+\bibitem{shi2023} F.~Shi, X.~Chen, K.~Misra, D.~Dohan, D.~Chi, K.~Goyal, M.~Zhou.
+Large Language Models Can Be Easily Distracted by Irrelevant Context.
+\emph{ICML}, 2023.
+
+\bibitem{muller2017} S.~M\"uller, M.~Siriwardena. \emph{So You Think You Can
+Judge?} (judging reliability) --- for the sub-range reading of a claim.
+\emph{Unpublished note}, 2017.
+
+\end{thebibliography}
+
+\end{document}

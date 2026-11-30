@@ -1,0 +1,209 @@
+TITLE: Home | Empirical Software Engineering | Springer Nature Link
+URL: https://link.springer.com/journal/10664
+LEN: 5242
+
+Your privacy, your choice
+
+We use essential cookies to make sure the site can function. We also use optional cookies for advertising, personalisation of content, usage analysis, and social media, as well as to allow video information to be shared for both marketing, analytics and editorial purposes.
+
+By accepting optional cookies, you consent to the processing of your personal data - including transfers to third parties. Some third parties are outside of the European Economic Area, with varying standards of data protection.
+
+See our privacy policy for more information on the use of your personal data.
+
+Manage preferences for further information and to change your choices.
+
+Accept all cookies
+Reject optional cookies
+Skip to main content
+Log in
+Find a journal
+Publish with us
+Track your research
+Search
+ Saved research
+ Cart
+Home  Empirical Software Engineering
+Empirical Software Engineering
+
+An International Journal
+
+Publishing model
+Hybrid
+Submit your manuscript
+Save journal
+Explore open access funding Select institution
+About this journal
+Articles
+For authors
+Journal updates
+Overview
+
+Empirical Software Engineering serves as a vital forum for applied software engineering research with a strong empirical focus.
+
+A platform for empirical results relevant to both researchers and practitioners.
+Features industrial experience reports detailing the application of software technologies.
+Addresses the gap between research and practice.
+Promotes industry-relevant research.
+Encourages studies that can be replicated or expanded upon.
+Editors-in-Chief
+Robert Feldt
+Thomas Zimmermann
+View all editors 
+Journal metrics
+Journal Impact Factor
+3.4 (2025)
+5-year Journal Impact Factor
+4.0 (2025)
+Submission to first decision (median)
+24 days
+Downloads
+1.1M (2025)
+Calls for papers
+
+Collection
+
+By Invite Only - PROMISE 2026
+
+Authors should prepare their manuscript according to the Instructions for Authors available from the Journal’s submission guidelines: https://link.
+
+Status
+Open for submissions
+Submission deadline
+31 December 2026
+
+Collection
+
+By invite only - ICSME 2026
+
+This Special Issue is by invitation only.
+
+Status
+Open for submissions
+Submission deadline
+15 January 2027
+
+Collection
+
+By Invite Only - International Conference on Program Comprehension (ICPC 2027)
+
+Authors should prepare their manuscript according to the Instructions for Authors available from the Journal’s submission guidelines https://link.
+
+Status
+Open for submissions
+Submission deadline
+Ongoing
+View all calls for papers
+Latest articles
+How do senior software engineers learn soft skills? A narrative study based on social cognitive theory
+Allysson Allex AraújoTatiane OrnelasMarcos Kalinowski
+OriginalPaper
+Open access
+04 November 2026
+Article: 76
+From history to FUTURE and back again: bidirectional fuzzing for deep learning libraries
+Zhiyuan LiJingzheng WuZhiqing Rui
+OriginalPaper
+03 November 2026
+Article: 75
+Following breadcrumbs in code
+Yi-Hung ChouBoyuan JiangJames A. Jones
+OriginalPaper
+Open access
+03 November 2026
+Article: 74
+Context-aware code smell detection in industrial software systems: an empirical study using semantic and structural features
+Noha H. TahaSaad M. DarwishNevine M. Labib
+OriginalPaper
+03 November 2026
+Article: 73
+Developing LLM-based multi-agent systems in software engineering: a mixed-method experience report
+Mariama Celi Serafim De OliveiraMotunrayo Osatohanmen IbiyoPhuong T. Nguyen
+OriginalPaper
+Open access
+03 November 2026
+Article: 72
+Part of 1 collection:
+Advancing Software Engineering with Large Language Models
+View all articles
+This journal has 
+558 open access articles
+Journal updates
+Springer Nature Editor of Distinction Awards 2026
+The open science initiative of Empirical Software Engineering
+
+EMSE is introducing an open science initiative. Read the full article here.
+
+Empirical Software Engineering participates in Journals-First conference tracks
+Call for Papers: AI Foundation Models and Software Engineering
+
+Submission Deadline: Aug 23, 2025
+
+View all updates
+Sign up for alerts
+
+Get notified when new articles are published.
+
+Journal information
+Electronic ISSN
+1573-7616
+ 
+Print ISSN
+1382-3256
+Abstracted and indexed in
+ACM Digital Library
+BFI List
+Baidu
+CLOCKSS
+CNKI
+CNPIEC
+Chinese Academy of Medical Science (CAMS)
+Current Contents/Engineering, Computing and Technology
+DBLP
+Dimensions
+EBSCO
+EI Compendex
+Google Scholar
+INSPEC
+Japanese Science and Technology Agency (JST)
+Naver
+OCLC WorldCat Discovery Service
+Ovid Discovery
+Portico
+ProQuest
+SCImago
+SCOPUS
+Science Citation Index Expanded (SCIE)
+TD Net Discovery Service
+Wanfang
+eLibrary.ru
+© Springer Science+Business Media, LLC, part of Springer Nature
+Footer Navigation
+Discover content
+Journals A-Z
+Books A-Z
+Subjects A-Z
+Publish with us
+Journal finder
+Publish your research
+Language editing
+Open access publishing
+Products and services
+Our products
+Librarians
+Societies
+Partners and advertisers
+Our brands
+Springer
+Nature Portfolio
+BMC
+Palgrave Macmillan
+Apress
+Discover
+Corporate Navigation
+Your privacy choices/Manage cookies Your US state privacy rights Accessibility statement Terms and conditions Privacy policy Help and support Legal notice Cancel contracts here
+
+124.88.251.17
+
+Not affiliated
+
+© 2026 Springer Nature

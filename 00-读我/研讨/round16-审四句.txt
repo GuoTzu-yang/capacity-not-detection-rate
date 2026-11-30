@@ -1,0 +1,16 @@
+只审下面 4 句英文。不要分析内容、不要回答问题、不要复述背景、不要写整篇改写稿。
+
+目标：读起来像本领域（software engineering 实证方法学）资深作者写的。作者母语中文。
+
+请只给两样：
+1. 每句的「问题类型 + 一句改写」；若某句没问题就写 OK。
+2. 有没有一句在事实上过度承诺。
+
+---
+1. Such checks are evaluated, when they are evaluated at all, by their miss rate.
+
+2. The reason is algebraic.
+
+3. What carries information instead is a capacity: the number of same-class defects a document can still absorb before the verdict flips.
+
+4. The artifact also records two negative results and one defect in our own measurement code that we found and fixed, on the view that a measurement paper's credibility rests on what it reports against itself.

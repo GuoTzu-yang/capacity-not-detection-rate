@@ -1,0 +1,6 @@
+# Frozen values this sentence must trace to
+derived.untraced_tokens = 5690
+derived.untraced_count = 143
+derived.untraced_pct = 2.51
+derived.computed_values = 23
+derived.computed_pct = 16.1

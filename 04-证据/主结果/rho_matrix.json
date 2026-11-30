@@ -1,0 +1,11 @@
+{
+ "rho_pool_scale": 0.1905,
+ "rho_pool_strict": 0.2378,
+ "rho_n_scale": -0.0388,
+ "rho_n_strict": 0.0149,
+ "rho_ratio_scale": 0.2032,
+ "rho_ratio_strict": 0.2356,
+ "verdict": "S6 撤回：全部 |rho| < 0.3，无单一池属性解释 EDC 变异",
+ "error_no": 31,
+ "error": "R23 初版把 ρ 的正负写反，解读与数据相反"
+}
