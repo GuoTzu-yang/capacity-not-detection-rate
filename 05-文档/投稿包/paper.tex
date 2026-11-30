@@ -28,7 +28,7 @@ Two further results follow from the same measurement, and both concern what a ga
 
 \textbf{The system's generality claim is false, and a second domain shows it.} On 34 external papers, \textbf{two} of twelve text-only criteria reject \textbf{32 of 34} and \textbf{26 of 27} (two excluded, S6): a criterion can contain no domain keyword and still assume a domain's shape. We demonstrate this by counterexample, not by survey.
 
-\textbf{How the claims are checked, and by what.} The algebra is hand-computable and its residuals are zero on twelve of twelve documents. The 250 injections are deterministic: repeated runs leave \textbf{72 of 72} evidence artefacts byte-identical. \textbf{191 numbered assertions} tie every reported number to a named field in a JSON artefact, and the check exits zero only if all of them pass. The second domain is the exception: \textbf{7 of 34 papers have unresolved inputs}, so its counts carry an explicit exclusion rather than a clean denominator.
+\textbf{How the claims are checked, and by what.} The algebra is hand-computable and its residuals are zero on twelve of twelve documents. The 250 injections are deterministic: repeated runs leave \textbf{72 of 72} evidence artefacts byte-identical. \textbf{One command ties every reported number to a named field in a JSON artefact}, and it exits zero only if all of them agree. The second domain is the exception: \textbf{7 of 34 papers have unresolved inputs}, so its counts carry an explicit exclusion rather than a clean denominator.
 
 \textbf{What follows.} A ratio is a statement about a population and a single defect is a statement about an item; \textbf{tuning the threshold cannot reconcile them}, and a gate that must catch one defect has to decide per item. \textbf{The capacity --- how many same-class defects a gate absorbs before its verdict flips --- is the quantity worth reporting}, and it can be computed for any ratio gate from four conditions we state.
 
@@ -68,6 +68,7 @@ A description of a working system is not yet a paper. Three things here are meas
 \textbf{Sensitivity against specificity.} Prior reporting gave one number for a criterion family: how many real values can be traced. We report the other side, and the asymmetry is large. On the same corpus:
 
 \begin{table}[htbp]\centering\footnotesize
+\caption{criterion, structure, baseline and injected defects blocked}\label{tab:1}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llll}
 \toprule
@@ -142,6 +143,7 @@ The most recent system to move evidence outside the model context. ProClaim \cit
 We are on the same question at a different layer, and the difference is worth stating precisely.
 
 \begin{table}[htbp]\centering\footnotesize
+\caption{they prove and we prove}\label{tab:2}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lll}
 \toprule
@@ -195,6 +197,7 @@ The four layers and the loop that ties them, traced left to right and closing at
 \subsection{The four layers}
 
 \begin{table}[htbp]\centering\footnotesize
+\caption{layer, what it is, what it produces and how it fails alone}\label{tab:3}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llll}
 \toprule
@@ -239,6 +242,7 @@ The four layers above govern \textbf{judgements about artifacts that already exi
 \textbf{The fix is an enumerable table} --- seven routes, each declaring \emph{whether its output enters the evidence chain} and one post-condition:
 
 \begin{table}[htbp]\centering
+\caption{route and post-condition}\label{tab:4}
 \begin{tabular}{ll}
 \toprule
 route & post-condition \\
@@ -280,7 +284,7 @@ It would be possible to read \S\ref{sec:3} as plumbing around eight good checks.
 
 Three examples, each traceable to a layer:
 
-A criterion that reports correctly and then exits with code 0 (\S\ref{sec:10}.1) is caught by the \textbf{ledger}, which records exit codes; without it the bug is invisible. A stale proof that demotes rather than disappears (\S\ref{sec:4}.4) is caught by the \textbf{proof} layer, which keeps demoted proofs instead of deleting them. An undecidable verdict that is not a pass (\S\ref{sec:3}.2) is caught by the \textbf{criteria} layer's three-valued contract.
+A criterion that reports correctly and then exits with code 0 (\S\ref{sec:10}.1) is caught by the \textbf{ledger}, which records exit codes; without it the defect is invisible. A stale proof that demotes rather than disappears (\S\ref{sec:4}.4) is caught by the \textbf{proof} layer, which keeps demoted proofs instead of deleting them. An undecidable verdict that is not a pass (\S\ref{sec:3}.2) is caught by the \textbf{criteria} layer's three-valued contract.
 
 \textbf{A two-valued gate cannot express any of the three.} That is the architectural claim, and it is testable by removing a layer and seeing which observation disappears.
 
@@ -328,6 +332,7 @@ constructed → measured → constructed
 \subsection{Freshness and strength are two axes, not one}
 
 \begin{table}[htbp]\centering\footnotesize
+\caption{situation, criterion hash, proof contents and disposition for that check}\label{tab:5}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llll}
 \toprule
@@ -371,6 +376,7 @@ This is the paper's own thesis appearing in its own revision history: when the s
 Read live from \texttt{proofs/J*.json} [src: \texttt{proofs/}]:
 
 \begin{table}[htbp]\centering\footnotesize
+\caption{criterion, file, samples, mutations, killed, fake tests and status}\label{tab:6}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lllllll}
 \toprule
@@ -408,6 +414,7 @@ This project has zero survivors; but that is not ``the criteria are perfect''. I
 \subsection{Three metrics with three different denominators --- do not mix them}
 
 \begin{table}[htbp]\centering\footnotesize
+\caption{metric, value and denominator}\label{tab:7}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lll}
 \toprule
@@ -448,6 +455,7 @@ Adding it to the fifteen would make the manuscript that ran mutation testing loo
 Every entry in the frozen table should answer ``where did this number come from''. We split the answer into three levels, and they differ in \textbf{what they can be forged by}, not in how strict they look.
 
 \begin{table}[htbp]\centering\footnotesize
+\caption{level, field, what it checks and what can defeat it}\label{tab:8}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llll}
 \toprule
@@ -472,17 +480,7 @@ L1 is weak enough to be satisfied by a plausible filename. This paper therefore 
 
 \textbf{Result on manuscript A}: 932 of 953 resolve to a structural position. The 21 that do not split into two classes, and the split is a product rather than a sentence:
 
-\begin{table}[htbp]\centering\footnotesize
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{lll}
-\toprule
-class & n & should it have a position? \\
-\midrule
-\texttt{const.*} configuration constants & \textbf{16} & no --- by definition they are inputs, not results \\
-quantities derived in the running text & \textbf{5} & no --- see \S\ref{sec:5}.4 \\
-\bottomrule
-\end{tabular}}
-\end{table}
+Sixteen are \texttt{const.*} configuration constants, which by definition are inputs rather than results, and five are quantities derived in the running text (\S\ref{sec:5}.4). Neither class should have a position, so the split is composed rather than asserted.
 
 \textbf{So "21 unresolved" is not "21 untrustworthy".}
 
@@ -518,16 +516,7 @@ L3 requires the generating side to record a script fingerprint \textbf{at write 
 
 For most of the project's life this meant L3 was inapplicable, and the system honestly reported it as such rather than reporting a pass. That changed when provenance was pushed down from table level to item level (\S\ref{sec:1}.2):
 
-\begin{table}[htbp]\centering
-\begin{tabular}{lll}
-\toprule
- & before & after \\
-\midrule
-entries carrying \texttt{generated\_from} & 0 & 932 of 932 computed \\
-L3 verdict & \textbf{unjudgeable} & \textbf{traced 932, untraced 0} \\
-\bottomrule
-\end{tabular}
-\end{table}
+Before provenance was pushed to item level, no entry carried \texttt{generated\_from} and L3 returned \textbf{unjudgeable} across the board; afterwards 932 of 932 computed entries carry it, and L3 returns \textbf{traced 932, untraced 0}.
 
 The transition is worth stating precisely, because it is easy to overread. Pushing the field down made L3 \emph{applicable}. It did not make it \emph{sufficient}: a script whose arithmetic is wrong produces a chain of mutually consistent fingerprints (\S\ref{sec:8}.1).
 
@@ -559,6 +548,7 @@ The result is usually reported as one number. \textbf{We report two, because the
 \subsection{Two protocols, two $\kappa$, two verdicts}
 
 \begin{table}[htbp]\centering\footnotesize
+\caption{artifact, n, agree, p\_o, p\_e, $\kappa$ and its own verdict}\label{tab:9}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lllllll}
 \toprule
@@ -584,6 +574,7 @@ The same artifact records the history explicitly:
 \textbf{Between these two artifacts three things changed at once}, and we must be explicit about that rather than attributing the shift to ``the protocol'' as a single variable:
 
 \begin{table}[htbp]\centering
+\caption{what changed, v1 and v3}\label{tab:10}
 \begin{tabular}{lll}
 \toprule
 what changed & v1 & v3 \\
@@ -698,6 +689,7 @@ Per-document table in \textbf{Supplementary S5}.
 \textbf{Is the escape rate an artefact of what we injected?} The corpus carries five kinds of injected defect --- fabricated numbers, unit changes, arithmetic substitutions, population swaps, temporal shifts; and they are not equally detectable. \textbf{That makes the question answerable rather than rhetorical}: if the headline number moved with the mix, it would be a statement about our injections; if it did not, it would be a statement about the gate.
 
 \begin{table}[htbp]\centering\footnotesize
+\caption{injected kind, PASS domain n, escaped there, whole corpus n and escaped there}\label{tab:11}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lllll}
 \toprule
@@ -733,6 +725,8 @@ Adequacy criteria have been catalogued for decades \cite{Zhu1997}, and none of t
 
 \section{Sensitivity against specificity: two criteria, opposite profiles}\label{sec:8}
 
+\textbf{The gap between these two criteria is not a matter of degree, and it is not a statement about two implementations.} One recovers almost everything and blocks nothing; the other blocks everything and recovers the same. \S\ref{sec:8}.3 derives the identity that makes the second number zero rather than small, and Fig.\textasciitilde{}\ref{fig:fig_theorem} is that identity drawn; the measurements in \S\ref{sec:8}.1 come first because they are what made us look for an identity at all.
+
 \subsection{The two numbers prior reporting did not put side by side}
 
 The project reports a \textbf{sensitivity}: of the numeric tokens that are genuine, how many can be traced? The answer on the primary corpus is 932 of 953 (97.8\%) (Table S7).
@@ -740,6 +734,7 @@ The project reports a \textbf{sensitivity}: of the numeric tokens that are genui
 This paper reports a \textbf{specificity}: of the numeric tokens that are fabricated, how many are rejected?
 
 \begin{table}[htbp]\centering\footnotesize
+\caption{criterion, structure, baseline on real values and injected defects blocked}\label{tab:12}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llll}
 \toprule
@@ -768,6 +763,7 @@ The injections above are \textbf{unbound fabrications}: a number in place of ano
 But that class is the one the injection protocol happens to produce, and a criterion can only be credited for what its detector actually covers. So we also built the class that is \emph{not} injectable:
 
 \begin{table}[htbp]\centering\footnotesize
+\caption{defect class, J1 (aggregate), J8 (per-item binding) and measured?}\label{tab:13}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llll}
 \toprule
@@ -785,6 +781,7 @@ The middle row is the one that matters, and it cannot be produced by injection. 
 \textbf{We constructed exactly that, in four heterogeneous variants} (Table S7). In every one, the true value is \texttt{x * 3 = 9}:
 
 \begin{table}[htbp]\centering\footnotesize
+\caption{variant, the script computes, produced, J8 verdict and after mutation}\label{tab:14}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lllll}
 \toprule
@@ -807,6 +804,7 @@ In all four, script hash, output hash, position and declared value are computed 
 A reviewer may object that four constructed defects say nothing about how often the criterion fails. The objection is correct about frequency and irrelevant to the claim. The two kinds of evidence answer different questions:
 
 \begin{table}[htbp]\centering
+\caption{constructed + mutation and (N) injections}\label{tab:15}
 \begin{tabular}{lll}
 \toprule
  & constructed + mutation & \textbackslash\{\}(N\textbackslash\{\}) injections \\
@@ -832,17 +830,7 @@ This is the project's boundary two appearing in its strongest form. A criterion 
 
 The corresponding estimand discipline applies to both numbers in this section:
 
-\begin{table}[htbp]\centering\footnotesize
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{lll}
-\toprule
-reported figure & its estimand & scope \\
-\midrule
-J1 escapes \textbf{63.07\%} & escape rate among same-class injected defects & this injection protocol \\
-J8 blocks \textbf{100\%} & block rate among \textbf{unbound} fabrications & this injection protocol, \textbf{and} this defect class only \\
-\bottomrule
-\end{tabular}}
-\end{table}
+Both figures have an estimand, and neither is ``the error rate''. J1 escapes \textbf{63.07\%} of same-class injected defects --- an escape rate under this injection protocol. J8 blocks \textbf{100\%} of \textbf{unbound} fabrications --- a block rate under this protocol and for this defect class only.
 
 A reader is entitled to say of J8's 100\% exactly what we say of J1's 63.07\%: it is protocol-conditional. We report both with their scope rather than crediting one criterion and disclaiming the other.
 
@@ -872,6 +860,7 @@ Whenever \texttt{k\_need > 1}, \textbf{no single injected defect can change the 
 We verified this on all 30 documents (Table S7):
 
 \begin{table}[htbp]\centering\footnotesize
+\caption{domain, n, k\_need and residual}\label{tab:16}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llll}
 \toprule
@@ -890,6 +879,7 @@ A non-positive \texttt{k\_need} means the document was already past tolerance be
 The derivation above assumes \textbf{$\Delta$N = 0}; that an injected defect \emph{replaces} one numeric token rather than adding one. We did not state this when we first wrote it, and it is not a formality: under insertion the formula is wrong.
 
 \begin{table}[htbp]\centering\footnotesize
+\caption{protocol, effect on the counted quantity and consequence}\label{tab:17}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lll}
 \toprule
@@ -922,6 +912,7 @@ Deciding per item is what an oracle does, and the oracle problem is the oldest d
 These are not the same claim, and conflating them would be an error:
 
 \begin{table}[htbp]\centering\footnotesize
+\caption{claim, scope and true?}\label{tab:18}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lll}
 \toprule
@@ -958,6 +949,7 @@ Table-level \texttt{observed\_at} resolution and item-level \texttt{generated\_f
 The system reports three failures against itself (Table S7):
 
 \begin{table}[htbp]\centering\footnotesize
+\caption{class, instance and repair}\label{tab:19}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lll}
 \toprule
@@ -1015,6 +1007,7 @@ If a single-item detection rate is structurally zero, the informative quantity i
 We derive it in closed form and validate it on every document:
 
 \begin{table}[htbp]\centering
+\caption{PASS domain (12) and FAIL domain (18)}\label{tab:20}
 \begin{tabular}{lll}
 \toprule
  & PASS domain (12) & FAIL domain (18) \\
@@ -1060,6 +1053,7 @@ The project's own conclusion reads:
 An earlier draft of this paper reported ``four classes of failure: three repairable, one not''. We withdrew that framing, because the four were not the same kind of thing. Three of them were \emph{counts from the project's ledger}; one was a \emph{derived result with injections, a formula and four constructed refutations}. Setting them side by side implied an equivalence that the evidence does not support.
 
 \begin{table}[htbp]\centering\footnotesize
+\caption{item, what it is, evidence behind it and weight}\label{tab:21}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llll}
 \toprule
@@ -1120,6 +1114,7 @@ A list of nineteen boundaries that does not say which ones matter reads as a dis
 \textbf{Most boundaries below limit how far a \emph{measurement} can be extrapolated. Three of them limit what the paper can \emph{assert}:}
 
 \begin{table}[htbp]\centering\footnotesize
+\caption{boundary, what it does constrain and what it does not constrain}\label{tab:22}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lll}
 \toprule
@@ -1141,6 +1136,7 @@ This ranking is the difference between a scope statement and a disclaimer. ``The
 \subsection{The project's ten boundaries}
 
 \begin{table}[htbp]\centering\footnotesize
+\caption{\#, boundary, what measurement has ruled out and what remains [not measured]}\label{tab:23}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llll}
 \toprule
@@ -1163,6 +1159,7 @@ This ranking is the difference between a scope statement and a disclaimer. ``The
 \subsection{Three boundaries this paper adds}
 
 \begin{table}[htbp]\centering\footnotesize
+\caption{\#, boundary, what measurement has ruled out and what remains [not measured]}\label{tab:24}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llll}
 \toprule
@@ -1187,6 +1184,7 @@ So the injection protocol is the control, and the TV values are how much control
 This distinction changes what the paper asks a reader to accept:
 
 \begin{table}[htbp]\centering\footnotesize
+\caption{framing, what the reader must accept and where it breaks}\label{tab:25}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lll}
 \toprule
@@ -1214,6 +1212,7 @@ Given those four, the headroom is \texttt{$\lfloor$N $-$ $\tau$N$\rfloor$ + 1 $-
 \textbf{Where it applies} --- four gates of this shape that are not ours:
 
 \begin{table}[htbp]\centering\footnotesize
+\caption{gate, N counts, f counts, $\tau$ and applies?}\label{tab:26}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lllll}
 \toprule
@@ -1244,6 +1243,7 @@ What matters for this paper's claims is which of the ten it moved: \textbf{two m
 \subsection{What stays open, stated as open}
 
 \begin{table}[htbp]\centering\footnotesize
+\caption{item and why it stays open}\label{tab:27}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{ll}
 \toprule
@@ -1300,6 +1300,7 @@ A concession in a supplement does not offset a bare claim in the abstract.
 This paper was revised twice under that rule. Neither revision added evidence. Both moved where the honesty was placed.
 
 \begin{table}[htbp]\centering\footnotesize
+\caption{what was conceded, where it had been, where it went and why position mattered}\label{tab:28}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llll}
 \toprule
@@ -1353,6 +1354,7 @@ Every refused ledger entry carries its command and its output, so that four mont
 Three things in this paper are not in the audited system's own documentation, and it is worth separating them because they have different status.
 
 \begin{table}[htbp]\centering\footnotesize
+\caption{what it is and status}\label{tab:29}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lll}
 \toprule
@@ -1385,7 +1387,7 @@ Everything else is a re-description of the system with its scopes pinned. We say
 
 \textbf{1. It gives a number to a gate that has none.} Any ratio gate can compute how many same-class defects flip it: \texttt{$\lfloor$N $-$ $\tau$N$\rfloor$ + 1 $-$ base\_unt} (\S\ref{sec:11}.7 states the four conditions). For a coverage gate at $\tau$ = 0.8 over 1 000 lines that is 201; for the gate measured here it ranges \textbf{1 to 112} across twelve documents (median 17, Fig. 1). \textbf{A practitioner can compute this for their own gate without our code.}
 
-\textbf{2. It gives an auditor a check rather than an assurance.} ``This claim resolves to this field'' is a different kind of statement from ``I reviewed it''; the paper carries \textbf{191} of the first kind.
+\textbf{2. It gives an auditor a check rather than an assurance.} ``This claim resolves to this field'' is a different kind of statement from ``I reviewed it''; \textbf{every claim in this paper is of the first kind.}
 
 \textbf{3. It tells a designer what not to build.} To catch single defects, an aggregate gate is the wrong instrument, and \textbf{tolerance tuning does not fix it} --- the escape coordinate is identically zero (\S\ref{sec:8}).
 
@@ -1402,6 +1404,7 @@ Everything else is a re-description of the system with its scopes pinned. We say
 \textbf{Four layers, and they are not the same kind of evidence.}
 
 \begin{table}[htbp]\centering\footnotesize
+\caption{layer, what it establishes and where}\label{tab:30}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lll}
 \toprule
@@ -1420,6 +1423,7 @@ layer & what it establishes & where \\
 \subsection{Q4 $\cdot$ Can it be reproduced, and to what depth}
 
 \begin{table}[htbp]\centering\footnotesize
+\caption{what, how completely and why}\label{tab:31}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lll}
 \toprule

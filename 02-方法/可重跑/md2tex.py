@@ -58,6 +58,9 @@ SPECIAL = {"\\": r"\textbackslash{}", "&": r"\&", "%": r"\%", "$": r"\$",
            "~": r"\textasciitilde{}", "^": r"\textasciicircum{}"}
 
 
+# 表编号：md 里没有编号，这里按出现顺序生成，供 \caption 与 \label 使用。
+_TAB_N = [0]
+
 def fix_neg_exp(t):
     def repl(m):
         exp = "".join(SUP.get(c, c) for c in m.group(2))
@@ -167,6 +170,38 @@ def esc(s):
     return s
 
 
+# 表编号：md 里没有表号，这里按出现顺序生成，供 \caption 与 \label 使用。
+#   为什么需要：34 张表原来一个 caption 都没有（PDF 里 "Table N" 出现 0 次），
+#   而图有编号。审稿人第一眼会说 "tables are unnumbered and uncaptioned"。
+_TAB_N = [0]
+
+
+def _caption_from(cells):
+    """由表头拼一个描述性标题。
+
+    md 里没有表标题，只有列名。所以标题就是列名的自然连接。
+
+    第一版用「第一列: 其余」的形态，结果是双冒号：
+        Table 1: criterion: structure, baseline and injected defects blocked
+    而且遇到对比型表头（'they prove' / 'we prove'）会拼成
+        Table 2: they prove: we prove object threat model failure they ...
+    所以现在只做一件事：把非空列名按顺序连起来。
+        Table 1: criterion, structure, baseline and injected defects blocked
+        Table 2: they prove and we prove
+    """
+    if not cells or not cells[0]:
+        return ""
+    head = [re.sub(r"[*`\\{}]", "", h).strip() for h in cells[0]]
+    head = [h for h in head if h]
+    if not head:
+        return ""
+    if len(head) == 1:
+        return head[0]
+    if len(head) == 2:
+        return "%s and %s" % (head[0], head[1])
+    return "%s and %s" % (", ".join(head[:-1]), head[-1])
+
+
 def table(rows):
     cells = [[c.strip() for c in r.strip().strip("|").split("|")] for r in rows]
     cells = [c for c in cells if not all(re.fullmatch(r":?-{2,}:?", x or "-") for x in c)]
@@ -184,11 +219,17 @@ def table(rows):
     wide = n >= 4 or longest >= 45 or total >= 110
 
     if wide:
+        _TAB_N[0] += 1
+        cap = _caption_from(cells)
         lines = [r"\begin{table}[htbp]\centering\footnotesize",
+                 r"\caption{%s}\label{tab:%d}" % (esc(cap), _TAB_N[0]),
                  r"\resizebox{\textwidth}{!}{%",
                  r"\begin{tabular}{%s}" % ("l" * n), r"\toprule"]
     else:
+        _TAB_N[0] += 1
+        cap = _caption_from(cells)
         lines = [r"\begin{table}[htbp]\centering",
+                 r"\caption{%s}\label{tab:%d}" % (esc(cap), _TAB_N[0]),
                  r"\begin{tabular}{%s}" % ("l" * n), r"\toprule"]
     for i, row in enumerate(cells):
         lines.append(" & ".join(esc(x) for x in row) + r" \\")
