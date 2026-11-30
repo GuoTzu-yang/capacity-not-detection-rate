@@ -53,6 +53,42 @@ section_audit.py               0         0.4s  全部通过：md 的每一部分
 pdf_lint.py                    0         0.4s  全部通过：PDF 的符号层干净
 总计 11 个脚本，非零退出 0 个
 ```
+### What exit code 2 means, and why it is not a silent failure
+
+This matters more here than in most packages. The paper argues that a check which
+drops something without saying so is worse than one that crashes. A skip that is not
+labelled would be exactly that failure, in this package.
+
+So the convention is fixed and printed:
+
+| exit code | meaning | how to read it |
+|---|---|---|
+| 0 | the check ran against data present in this package and passed | trust it |
+| **2** | **the check could not run because its subject is not bundled** | **not a pass, not a failure — see the named script below** |
+| 1 | the check ran and found a real defect | investigate |
+
+`final_check.py` ends with an explicit list rather than leaving you to infer it:
+
+```
+SKIPPED (exit 2 = external dependency missing, NOT a code error):
+  - gate_samples.py
+  - outcome_family_inject.py
+  - external_corpus_judge.py
+  - semantic_defect_probe.py
+  - cross_manuscript_verify.py
+  These verify the audited system or the external corpus; neither is
+  bundled. They report absence rather than failing, and REPRODUCE.md
+  says how to point them at the system with AUDITEE_ROOT.
+```
+
+On a machine that has the audited system and the corpus, the same line reads
+`SKIPPED: none -- every check ran against data present in this package.` Nothing else
+in the output changes: the count of non-zero exits stays 0 either way.
+
+**A skip is never counted as a pass.** The fourteen `[cross-manuscript]` assertions
+that `claim_audit.py` skips are reported as `跳过 14`, not folded into `通过 183`.
+If a check did not run, the output says so, and it does not add to any passing total.
+
 
 Five skips and fourteen skipped assertions. **That is the expected result, not a
 partial failure.** The skipped items all verify the *audited system* or the

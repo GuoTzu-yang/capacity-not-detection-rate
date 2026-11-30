@@ -201,6 +201,22 @@ def main():
         print("%-30s %-6s          %s" % ("pdf_lint.py", "SKIP", "not present"))
 
     print()
+    # SKIP-SUMMARY：把跳过的脚本单独列一行。
+    #   千问指出：退出码 2 与「静默失败」在行为上同形 —— 都没做事、都没报错。
+    #   区别只在有没有明说。这篇论文的核心论点正是「静默丢弃比崩溃危险」，
+    #   所以这一行不是礼貌，是自洽性要求。
+    _skipped = [r["script"] for r in rows if r.get("exit") == 2]
+    if _skipped:
+        print()
+        print("SKIPPED (exit 2 = external dependency missing, NOT a code error):")
+        for _n in _skipped:
+            print("  - " + _n)
+        print("  These verify the audited system or the external corpus; neither is")
+        print("  bundled. They report absence rather than failing, and REPRODUCE.md")
+        print("  says how to point them at the system with AUDITEE_ROOT.")
+    else:
+        print()
+        print("SKIPPED: none -- every check ran against data present in this package.")
     print("总计 %d 个脚本，非零退出 %d 个" % (len(rows), bad))
     return 0 if bad == 0 else 1
 
