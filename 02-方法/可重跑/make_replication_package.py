@@ -14,7 +14,7 @@
     02-方法/可重跑    37 个脚本（含 191 条核、11 个健壮性测试）
     04-证据/主结果    所有证据 JSON（数字的落点）
     05-文档/投稿包    论文源、图、length justification
-    00-读我/研讨      与千问/智谱的对抗记录（可选，但它是「怎么做出来的」的证据）
+    00-读我/研讨      与内部评审的对抗记录（可选，但它是「怎么做出来的」的证据）
 
 不收什么，以及为什么：
     03-样本/外部语料  34 篇 arXiv 论文，第三方版权，约 10 MB
@@ -47,7 +47,10 @@ PLAN = [
     (r"05-文档\论文", True),
     (r"04-证据\主结果", True),
     (r"05-文档\投稿包", True),
-    (r"00-读我\研讨", True),
+    # PURE-PACKAGE：`00-读我/研讨` **不打进包**。
+    #   那里是和内部评审的对话记录（26 个 .log + 96 个 .md），
+    #   属于内部工作过程，不是研究者需要的东西。
+    #   一句话：**包里只放「能跑的东西」和「数字的落点」，不放「我是怎么想出来的」。**
 ]
 
 README = """# Replication package
@@ -89,7 +92,6 @@ The paper build additionally needs a TeX distribution with `xelatex` and `xeCJK`
 | `02-方法/可重跑/` | **37 scripts** — the seven the paper's numbers come from, the eleven robustness tests, and the converters (markdown → LaTeX, figure generation) |
 | `04-证据/主结果/` | **every evidence JSON** — each number in the manuscript carries an inline `[src: file → field]` pointer into this directory |
 | `05-文档/投稿包/` | paper source, three figures (PNG + PDF, 300 dpi), length justification |
-| `00-读我/研讨/` | the adversarial-review log: every round's question, the reviewer model's answer, and what was changed because of it |
 
 ---
 
@@ -193,7 +195,9 @@ def main():
                 "pages", "pages_all", "sheet_*.png",
                 # 递归 2.0：zip 本身就在 05-文档/投稿包 里，会把自己打进去。
                 #   第一版漏了这条，包从 3.6 MB 涨到 15.2 MB。
-                "*.zip", "_old"))
+                "*.zip", "_old",
+                # 构建产物与备份目录，不是复现所需
+                "*.log", "_backup_before_*"))
             cnt = sum(len(fs) for _r, _d, fs in os.walk(dst))
         else:
             shutil.copy2(src, dst)

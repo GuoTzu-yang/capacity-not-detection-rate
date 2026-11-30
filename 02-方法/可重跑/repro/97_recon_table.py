@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""97_recon_table —— 30 篇对账表（千问建议的八列，一次闭合 acap / S14 / k_need）。
+"""97_recon_table —— 30 篇对账表（对抗评审建议的八列，一次闭合 acap / S14 / k_need）。
 
 列：
   paper | N | base_unt | acapA=⌊(1−τ)N⌋ | acapB=⌊N−τN⌋ | measured | 残差A | 残差B | E_null
@@ -94,7 +94,7 @@ for x in ok:
               % (x["paper"], x["residB"], x["base_ratio"], x["status"]))
 print()
 print("  E_null 非零的篇：%s" % {x["paper"]: x["e_null"] for x in rows if x["e_null"]})
-print("  min=1 那篇的 E_null = %d（若为 0，则千问的 K6 疑虑不成立）"
+print("  min=1 那篇的 E_null = %d（若为 0，则对抗评审的 K6 疑虑不成立）"
       % next((x["e_null"] for x in rows if x["measured"] == 1), -1))
 
 out = os.path.join(ARCH, "04-证据", "主结果", "recon_table.json")

@@ -220,7 +220,7 @@ def main():
     empty_papers = [r["paper"] for r in per_paper if not r.get("tex_bytes")]
 
     # ★ verdict：可机读的质量判据。
-    #    千问指出，「默认退出 0 + 告警打到 stderr」把「要不要人工介入」
+    #    对抗评审指出，「默认退出 0 + 告警打到 stderr」把「要不要人工介入」
     #    完全交给了人眼和 CI 日志 —— 那和「只写进 json」是同一类静默的变体。
     #    所以除了退出码，再给一个不依赖退出码、不依赖人眼的字段：
     #      ok        = 0 未解析、0 空篇

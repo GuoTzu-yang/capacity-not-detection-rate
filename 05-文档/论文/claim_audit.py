@@ -290,7 +290,7 @@ CHECKS = [
     ("[二域] significance 失效率", 0.706, lambda: ecj_rate("significance"),        5e-4),
     # ── 二域产物的质量判据（不是数字，是状态）
     #    verdict 是 2026-11-30 加的：默认退出码 0 + 告警打到 stderr，
-    #    等于把「要不要人工介入」交给 CI 日志和人眼 —— 千问指出那是
+    #    等于把「要不要人工介入」交给 CI 日志和人眼 —— 那等于把
     #    「只写进 json」的同类变体。所以给一个可机读的字段，并在这里核它。
     ("[二域] verdict",        "degraded", lambda: ecj("verdict"),          0),
     ("[二域] 未解析篇数",      7,         lambda: ecj("n_unresolved"),      0),
@@ -314,7 +314,7 @@ CHECKS = [
      lambda: (ecj("per_check", "refs", "judged")
               - (ecj("per_check", "refs", "fail") + ecj("per_check", "refs", "warn")
                  + ecj("per_check", "refs", "pass_") + ecj("per_check", "refs", "na"))), 0),
-    # ── 派生值一致性（R6 第二轮，千问指出上一条不够）
+    # ── 派生值一致性（R6 第二轮：上一条不够）
     #    前一条堵住「总量 vs 分项」，这一条堵「比率 vs 分项」。
     #    实测：把 refs.fail_rate 设成 -0.5 时，前一条抓不到（分项没变），
     #    这一条能抓到（-0.5 != 25/34）。
@@ -390,7 +390,7 @@ CHECKS = [
     ("[语义] 四例全变异敏感",   True,
      lambda: all(v["sample_detects_mutation"] for v in load("semantic_defect_probe.json")["variants"]), 0),
 
-    # ══ 三因子 TV（§11.2 边界 A）—— 第 30 轮从 cross_arm_v2.json 现读，不再手抄 ══
+    # ══ 三因子 TV（§11.2 边界 A）——从 cross_arm_v2.json 现读，不再手抄 ══
     # 原先稿子写 0.244 / 0.323 / 0.097–0.206，其中 0.323 与 0.097 对不上精确源；
     # 现统一取 permutation.*.tv_equal_size 与 observed.*，并把两者并列。
     ("[TV] F1 等量 TV",         0.2437, lambda: load("cross_arm_v2.json")["permutation"]["F1 形态"]["tv_equal_size"], 5e-5),
@@ -407,8 +407,8 @@ CHECKS = [
     ("[TV] 边界文档的 N",        346,   lambda: [r for r in load("kneed_all30.json")["rows"] if r["paper"] == "2611.34831"][0]["N"], 0),
     ("[TV] 边界文档 base_unt",   34,    lambda: [r for r in load("kneed_all30.json")["rows"] if r["paper"] == "2611.34831"][0]["base_unt"], 0),
 
-    # ══ 跨稿复算（§5.7）── 第 34 轮用项目自带 verify.py 跑出产物 ══════════════
-    # 第 33 轮发现这六个数字只在叙述文档里；第 34 轮核出 A/B/C 的 paper.tex 都在，
+    # ══ 跨稿复算（§5.7）── 早期一版用项目自带 verify.py 跑出产物 ══════════════
+    # 早期一版发现这六个数字只在叙述文档里；早期一版核出 A/B/C 的 paper.tex 都在，
     # 于是直接调项目自己的 verify.py 复算，结果与 §5.7 完全一致。
     ("[跨稿] A 分子（traced）",  367, lambda: load("cross_manuscript_verify.json")["rows"][0]["traced"], 0),
     ("[跨稿] A 分母（n_numbers）", 370, lambda: load("cross_manuscript_verify.json")["rows"][0]["n_numbers"], 0),
@@ -418,7 +418,7 @@ CHECKS = [
     ("[跨稿] C 分母",           402, lambda: load("cross_manuscript_verify.json")["rows"][2]["n_numbers"], 0),
     ("[跨稿] 三篇全部与声称一致", True, lambda: load("cross_manuscript_verify.json")["all_match"], 0),
 
-    # ══ 证明可重生（§11.5 第一行）── 第 35 轮用项目自己的 check_proof_regen.py 跑出 ══
+    # ══ 证明可重生（§11.5 第一行）── 早期一版用项目自己的 check_proof_regen.py 跑出 ══
     # 这不是「我另做了一套等价验证」，是项目自己的工具真跑生成器并比对判定字段。
     ("[重生] 8 份证明全部一致（✔ 计数）", 8,
      lambda: io.open(os.path.join(ARCH, "04-证据", "主结果", "proof_regen_verify.txt"),
@@ -454,8 +454,8 @@ CHECKS = [
      lambda: load("forged_pointer_probe.json")["traced"], 0),
     ("[探针] untraced 50", 50,
      lambda: load("forged_pointer_probe.json")["untraced"], 0),
-    # ══ 余量分布（§9）── 第 29 轮据 r30 的第一刀补上 ══════════
-    # 智谱说：0/250 能被恒等式解释，前提是被注入的每篇余量 ≥ 1。这六条把那个前提变成可核的。
+    # ══ 余量分布（§9）── 早期一版据 r30 的第一刀补上 ══════════
+    # 还有一个前提值得核：0/250 能被恒等式解释，前提是被注入的每篇余量 ≥ 1。这六条把那个前提变成可核的。
     ("[余量] 通过篇数", 12,
      lambda: sum(1 for r in load("kneed_all30.json")["rows"] if r.get("k_need_pred", 0) >= 1), 0),
     ("[余量] 失败篇数", 18,

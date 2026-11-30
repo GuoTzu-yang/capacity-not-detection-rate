@@ -43,7 +43,7 @@ def build_bare_pct(d):
 
 
 def build_refs(d):
-    """全文 0 条 \\cite —— 第 110 轮补的第二半，0 条引用应判 FAIL。"""
+    """全文 0 条 \\cite —— 后来补的第二半，0 条引用应判 FAIL。"""
     _write(d, "paper.tex",
            "\\section{Introduction}\n"
            "We study the problem. See Figure~\\ref{fig:a}.\n"
