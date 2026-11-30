@@ -7,7 +7,7 @@ Length justification
 
 ## 1 Submitted length
 
-Approximately **18 000 words** of body text, **seven figures**, **26 numbered tables**, **18 references**, rendering to **38 pages** in single-column 12 pt single-spaced journal layout, against the **encouraged** ceiling of 36.
+Approximately **18 000 words** of body text, **seven figures**, **25 numbered tables**, **18 references**, rendering to **38 pages** in single-column 12 pt single-spaced journal layout, against the **encouraged** ceiling of 36.
 
 **No content was added to reach 38.** Every page above 36 is a *format* requirement or a *traceability* requirement, not a new claim.
 
@@ -18,7 +18,7 @@ Approximately **18 000 words** of body text, **seven figures**, **26 numbered ta
 | addition | pages | why it cannot be cut |
 |---|---|---|
 | **The abstract** | **~1.0** | Before this revision the manuscript **had no abstract in the PDF at all**. `md2tex` emitted `\begin{abstract}` after `\maketitle`, which elsarticle silently drops: no error, no warning, `Overfull 0`, and the 191 assertions still passed because they check numbers rather than sections. Restoring it costs a page and is not optional. |
-| **26 table captions and numbers** | **~0.9** | Before this revision `\caption` appeared 7 times (all figures) and `\ref{tab:}` zero times. **"Tables are unnumbered and uncaptioned" is a desk-reject observation, not a style note.** A table a reader cannot name is not a table. |
+| **25 table captions and numbers** | **~0.9** | Before this revision `\caption` appeared 7 times (all figures) and `\ref{tab:}` zero times. **"Tables are unnumbered and uncaptioned" is a desk-reject observation, not a style note.** A table a reader cannot name is not a table. |
 | **Fig. 7, headroom against per-defect detection rate** | **~0.4** | The paper's only *argument* figure: twelve documents on one zero line, the ε ≡ 0 band shaded, the flip boundary marked. Before it the theorem lived only in the derivation. |
 | **Six references (12 → 18)** | **~0.4** | Each anchors a sentence that previously asserted without support: coverage vs effectiveness, the oracle problem, mutants as a proxy for real faults, measure validity, empirical reporting, adequacy criteria. |
 
@@ -36,7 +36,7 @@ The section does not restate the paper. **It consolidates the boundary statement
 
 | action | effect |
 |---|---|
-| **18 two-column contrast tables converted to prose** | 34 tables → 26. A three-row table is a slide, not a paper. Every number and every contrast kept. |
+| **18 two-column contrast tables converted to prose** | 34 tables → 25. A three-row table is a slide, not a paper. Every number and every contrast kept. |
 | **One table deleted as a duplicate** | §9 restated the §8.3 headroom numbers in a different layout; the second one now points at the first. |
 | figure width 0.62 → 0.50 textwidth | ~0.3 page |
 | line spacing 1.00 → 0.98 | ~0.7 page |
