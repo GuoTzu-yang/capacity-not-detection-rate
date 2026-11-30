@@ -28,8 +28,26 @@ import re
 import subprocess
 import sys
 
-ARCH = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-PDF = os.path.join(ARCH, "05-文档", "投稿包", "paper.pdf")
+ARCH = None  # 由 _paths 决定，不用 dirname 硬算
+PDF = None
+
+
+def _init_paths():
+    """走 _paths，不硬算层级。
+
+    PATHS：第一版写 os.path.dirname 三次，在开发树（02-方法/可重跑 -> 根）对，
+    到发布树（scripts/ -> 根）多退一级，找不到 paper.pdf，干净 clone 里退出码 1。
+    同一个错我在 section_audit 上刚犯过一次。
+    """
+    global ARCH, PDF
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from _paths import root as _root, dir_of as _dir_of
+    ARCH = _root()
+    paper_dir = _dir_of("paper") or os.path.join(ARCH, "05-文档", "投稿包")
+    PDF = os.path.join(paper_dir, "paper.pdf")
+
+
+_init_paths()
 
 
 def pdf_text(path):
