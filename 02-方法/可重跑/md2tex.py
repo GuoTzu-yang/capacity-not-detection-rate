@@ -601,8 +601,11 @@ def main():
         "\\begin{document}",
         "\\author[inst1]{Ziyang Guo\\corref{cor1}}\n"
         "\\ead{2124675822@qq.com}\n"
+        "\\author[inst2]{Zihan Gao}\n"
+        "\\author[inst1]{Tao Wang}\n"
         "\\cortext[cor1]{Corresponding author. E-mail address: 2124675822@qq.com}\n"
         "\\address[inst1]{School of Information Engineering, Tarim University, 705 Hongqiao South Road, Alar, Xinjiang 843300, China}\n"
+        "\\address[inst2]{College of International Education, Hebei Normal University, 20 South 2nd Ring East Road, Shijiazhuang, Hebei 050024, China}\n"
         "\\fntext[fn1]{Present address: Room 121, New Dormitory Building 6, "
         "East Expansion Zone, Alar, Xinjiang 843300, China.}\n"
         "\\fnref{fn1}\n"
