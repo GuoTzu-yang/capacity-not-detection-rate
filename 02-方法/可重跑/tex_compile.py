@@ -64,7 +64,11 @@ for engine in ("xelatex", "xelatex", "xelatex", "xelatex"):
         print("  --- 前 12 条错误 ---")
         for e in errs[:12]:
             print("    " + e[:150])
+    # NO-BREAK：四遍要全部跑完。
+    #   原来这里有个 break —— 第一遍就有 PDF，于是立刻跳出，后三遍从未执行。
+    #   后果：aux 里的 \newlabel 是第一遍写的，而第一遍编译正文时 aux 里还没有它，
+    #   每个 \ref 都落到 undefined 分支，PDF 上印成 "Table ?"。
+    #   实测过：25 条 newlabel 在 aux 里齐备，PDF 里仍有 16 个 "Table ?"。
     pdf = os.path.join(D, TEX.replace(".tex", ".pdf"))
     if os.path.exists(pdf):
         print("  PDF: %s (%.0f KB)" % (pdf, os.path.getsize(pdf) / 1024))
-        break
