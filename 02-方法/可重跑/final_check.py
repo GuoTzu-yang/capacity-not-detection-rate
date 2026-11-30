@@ -58,9 +58,37 @@ def key_of(name, d):
 
 def main():
     rows = []
-    print("%-30s %-6s %-7s %s" % ("脚本", "退出码", "耗时", "关键数"))
-    print("-" * 92)
     bad = 0
+    print("%-30s %-6s %-7s %s" % ("脚本", "退出码", "耗时", "关键数"))
+    # FRESHNESS：md -> 合并稿 -> tex -> pdf 的顺序对不对。
+    #   为什么放第一道：它是唯一能发现「源改了、产物没重建」的检查。
+    #   本轮实测过：摘要从 72 of 72 改成 50 of 50 之后，final_check 九个脚本
+    #   全绿，而 paper.pdf 里仍是 72 —— 因为那九个脚本里没有 md2tex 和
+    #   tex_compile，它们检查 PDF 却不重建 PDF。全绿的含义于是变成
+    #   「旧的 PDF 是干净的」。
+    fa = os.path.join(RUN, "freshness_audit.py")
+    if os.path.exists(fa):
+        t0 = time.time()
+        # 用 --rebuild：这里是全链的第一步，必须先把 md -> 合并稿 -> tex -> pdf
+        # 重建到一致，否则后面的 section_audit / pdf_lint 检查的是旧 PDF。
+        cp = subprocess.run([sys.executable, fa, "--force"], capture_output=True,
+                            text=True, encoding="utf-8", cwd=RUN)
+        sec = time.time() - t0
+        tail = [ln for ln in (cp.stdout or "").split("\n") if ln.strip()][-1:]
+        print("%-30s %-6d %6.1fs  %s" % ("freshness_audit.py", cp.returncode, sec,
+                                         (tail[0] if tail else "")[:58]))
+        if cp.returncode != 0:
+            bad += 1
+            for ln in (cp.stdout or "").split("\n"):
+                if ln.strip().startswith("- ") or "**" in ln:
+                    print("    " + ln.strip()[:110])
+            print("    run: python freshness_audit.py --rebuild")
+        rows.append(dict(script="freshness_audit.py", exit=cp.returncode,
+                         sec=round(sec, 1), note=(tail[0] if tail else "")))
+    else:
+        print("%-30s %-6s          %s" % ("freshness_audit.py", "SKIP", "not present"))
+
+    print("-" * 92)
     for script, json_name in STEPS:
         p = os.path.join(RUN, script)
         t0 = time.time()
