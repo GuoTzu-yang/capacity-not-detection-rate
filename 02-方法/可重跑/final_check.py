@@ -32,6 +32,7 @@ STEPS = [
     ("semantic_defect_probe.py",   "semantic_defect_probe.json"),
     ("cross_manuscript_verify.py", "cross_manuscript_verify.json"),
     ("merge_paper.py",             None),
+    ("submission_readiness.py", None),
 ]
 
 
