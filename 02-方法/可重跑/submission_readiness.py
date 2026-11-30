@@ -121,10 +121,24 @@ def main():
     else:
         add("C7 biography <= 100 words", False, "section not found")
 
-    # ── C8 .docx 存在 ───────────────────────────────────
-    dx = os.path.join(PAPER, "declaration-of-competing-interests.docx")
-    add("C8 competing-interests .docx", os.path.exists(dx),
-        "%d bytes" % os.path.getsize(dx) if os.path.exists(dx) else "missing")
+    # ── C8 官方 declaration 文件 ─────────────────────────
+    # 判据升级：不只看存在，还看它是不是那个工具产出的形态 ——
+    #   标题 "Declaration of interests"、两个复选框、勾的是「无冲突」那条。
+    dx = os.path.join(PAPER, "declarationStatement.docx")
+    if not os.path.exists(dx):
+        add("C8 declaration tool .docx", False, "missing")
+    else:
+        try:
+            from docx import Document
+            _dt = "\n".join(p.text for p in Document(dx).paragraphs if p.text.strip())
+            _ok = ("Declaration of interests" in _dt
+                   and "\u2612" in _dt          # ☒ 勾选
+                   and "\u2610" in _dt          # ☐ 未选
+                   and "have no known competing" in _dt)
+            add("C8 declaration tool .docx", _ok,
+                "%d bytes, checkmark=%s" % (os.path.getsize(dx), "\u2612" in _dt))
+        except Exception as _e:
+            add("C8 declaration tool .docx", False, "unreadable: %s" % type(_e).__name__)
 
     # ── C12 图：单独文件 + 分辨率 ───────────────────────
     figs = re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}", tex)
