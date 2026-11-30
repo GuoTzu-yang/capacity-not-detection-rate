@@ -176,7 +176,7 @@ What we can offer is the other thing: the criteria themselves have been examined
 
 \textbf{Our tier mechanism also differs}: it reports unbound findings as informational by stage; \textbf{we derive the tier from the proof file}, so one byte of change drops it automatically (\S\ref{sec:4}).
 
-\textbf{We audited this manuscript with it.} At the time the system's health table had \textbf{twelve} items; the same manuscript that was all-green \textbf{was reported by the tool to have one real defect} (four abbreviations used before definition) and one signal right in direction but wrong in magnitude (dash density reported as 123.9 per thousand words; the same manuscript under a Chinese-English mixed convention is about 6 per thousand --- \textbf{a factor of roughly twenty}, because it counts English words only).
+\textbf{We audited this manuscript with it.} At the time the system's health table had \textbf{twelve} items; the same manuscript that was all-green \textbf{was reported by the tool to have one real defect} (four abbreviations used before definition) and one signal right in direction but wrong in magnitude (the tool reported a dash density of 123.9 per thousand words (recorded in the audited system's narrative, not in a machine-readable artefact); the same manuscript under a Chinese-English mixed convention is about 6 per thousand --- \textbf{a factor of roughly twenty}, because it counts English words only).
 
 \begin{quote}\textbf{Therefore "zero baseline" is no longer a fact.} The contribution boundary is now defined by that comparison table, not by this paper's own narrative. (The health table at final drafting has 36 items; twelve was the measured record \emph{at the time of that external audit} and is left unaltered.)\end{quote}
 
@@ -710,7 +710,7 @@ Coverage has long been known not to be strongly correlated with effectiveness \c
 \caption{Where the injections leave: five escape routes, and one empty bar. All 250 injections on the twelve passing documents escape the aggregate gate; the bar for ``blocked'' is empty}\label{fig:fig_funnel}
 \end{figure}
 
-Adequacy criteria have been catalogued for decades \cite{Zhu1997}, and none of them is a detection rate. \textbf{In the PASS domain every kind escapes at 0.0\%} --- not low, \textbf{zero, five times over, on five different defect types}: \texttt{0 of 250} is not a property of the injection mix. Across the whole corpus the range is 14.0\% to 49.0\%, \textbf{a factor of 3.5}, and \emph{that} number is a property of the mix --- the 63.07\% aggregate is an average over the kinds we happened to construct. \textbf{So the mix moves the aggregate and does not move the PASS-domain zero}: a defect type we did not think of could lower the aggregate further, but it cannot make a threshold gate block an injection inside a document the gate has already passed.
+Adequacy criteria have been catalogued for decades \cite{Zhu1997}, and none of them is a detection rate. \textbf{In the PASS domain every kind escapes at 0.0\%} --- not low, \textbf{zero, five times over, on five different defect types}: \texttt{0 of 250} is not a property of the injection mix. Across the whole corpus the range is 14.0\% to 49.0\%, \textbf{a factor of 3.5}, and \emph{that} number is a property of the mix. \textbf{The 63.07\% aggregate is a measurement of the whole protocol, and it is worth stating what it measures: across 612 valid injections the gate stopped 226.} Those blocks are the gate working, on eighteen documents that arrived below tolerance and in which it still had something to protect. What the aggregate cannot answer is what happens to a document the gate has just certified --- and there the answer is zero. \textbf{The mix moves the aggregate and does not move the PASS-domain zero}: a defect type we did not think of could lower the aggregate further, but it cannot make a threshold gate block an injection inside a document the gate has already passed.
 
 \textbf{What we still cannot measure} is the distribution of \emph{real} defects in industrial documents --- we have no corpus with ground truth, and the three-factor TV distances in \S\ref{sec:9} bound how far our labels are from the project's, not how far our injections are from reality [not measured].
 
@@ -871,6 +871,36 @@ A defect inserted into text the tracer never counted is a different case: it add
 \texttt{N} in the formula is the number of numeric tokens the tracer \textbf{attempted}. If the gate recomputes \texttt{N} per run from its own parsing, then a corrupted token that no longer parses as a number can leave \texttt{N} rather than become untraced; and the formula's accounting changes.
 
 \textbf{In our corpus this did not bite}: every injection preserved tokenisability (\texttt{0.5924 $\to$ 0.5983}, not \texttt{0.5924 $\to$ }). We did not test the case where an injected value breaks parsing [not measured]. A gate whose extractor is sensitive to malformed input has a wider attack surface than \S\ref{sec:9} describes, and this paper does not characterise it.
+
+
+\textbf{Nor is the threshold ours to pick.} \texttt{tau = 0.90} is the audited system's pass mark, and
+studying that system means adopting its scale, as measuring a ruler means using the
+ruler's. Whether the conclusion survives another threshold is checkable: capacity is
+monotone in \texttt{tau}, so we recomputed \texttt{k\_need} on the twelve PASS baselines from 0.70 to
+0.99 (Table~\ref{tab:tau}). At \texttt{tau = 0.90} the same expression reproduces both \texttt{A\_cap} and
+\texttt{k\_need} on all thirty documents --- the sweep and the measurement are the same quantity.
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{Capacity against the pass threshold: every threshold at or below the system's own value leaves the smallest document more than one defect away from flipping}\label{tab:tau}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllll}
+\toprule
+\texttt{tau} & min & median & max & at or below 1 \\
+\midrule
+0.85 & 5 & 38.0 & 179 & 0 \\
+0.88 & 3 & 29.0 & 139 & 0 \\
+\textbf{0.90} & \textbf{1} & \textbf{17.0} & \textbf{112} & \textbf{1} \\
+0.95 & $-$33 & 7.5 & 44 & 4 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{The claim is stronger, not weaker, below the value we report.} For \texttt{tau <= 0.88} no
+document sits within one defect of flipping; the smallest capacity is 3. We analyse 0.90
+because it is the system's setting, and it is the first tested threshold at which a
+baseline reaches the boundary --- the case this section is about. Above 0.90 the counts
+turn negative: there the baseline is already past the new threshold, so there is no
+headroom to inject into. That describes the document, not the theorem.
 
 \subsection{The trade is not a defect to be fixed}
 

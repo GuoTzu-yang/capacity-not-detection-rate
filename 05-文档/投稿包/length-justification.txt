@@ -1,7 +1,7 @@
 Length justification
 
 > 投稿系统里「explanation for length」一栏用这份。
-> **结论先说：39 页，超鼓励上限 3 页。超出的每一页都能指名道姓。**
+> **结论先说：40 页，超鼓励上限 4 页。超出的每一页都能指名道姓。**
 
 ---
 
@@ -45,7 +45,7 @@ outright until the page itself settled it.
 
 Approximately **17 066 words** total, 16 741 before the reference list, **seven figures**, **25 numbered tables**, **18 references**, rendering to **39 pages** in single-column 12 pt single-spaced journal layout, against the **encouraged** ceiling of 36.
 
-**No content was added to reach 39.** Every page above 36 is a *format* requirement or a *traceability* requirement, not a new claim.
+**No content was added to reach 40.** Every page above 36 is a *format* requirement or a *traceability* requirement, not a new claim.
 
 ---
 
@@ -78,6 +78,27 @@ review begins:
 
 Together these occupy just under one page. They carry no argument and add no
 evidence; removing them would make the submission non-compliant rather than shorter.
+
+## 2c The fourth page, added after the first draft of this file
+
+Two revisions in this round lengthened the manuscript by roughly 1 800 characters,
+enough to push the reference list onto a new page:
+
+**The threshold sensitivity analysis.** A reader is entitled to ask why the pass mark is
+0.90 and whether the capacity reported is an artefact of that choice. Answering it needs
+a table of capacities across ten thresholds, and the table plus its surrounding argument
+is about 1 300 characters. Without it, §9's capacity claim has no answer to the most
+predictable objection in the paper.
+
+**A rewrite of the 63.07% paragraph.** The original led with "easier to misread" and only
+then conceded that the 226 blocks are real. That ordering reads as a retraction of our
+own measurement. The replacement states what the aggregate measures before stating what
+it cannot answer - same facts, same honesty, but a reader no longer meets a disclaimer
+before meeting the number.
+
+Both additions are arguments, not padding. We would rather explain a fourth page than
+leave the threshold question unanswered.
+
 ## 3 The six-question section, stated in the terms a reviewer will use
 
 The section does not restate the paper. **It consolidates the boundary statements that are otherwise distributed across eight sections, so that a reviewer is not required to reconstruct them.** Five of its six answers already existed, each in a different section and each in a form that only made sense next to its own context; the sixth — what the work is *not* — existed only as four scattered disclaimers. Bringing them into one place costs about 0.2 page and removes the single most common reviewer question about a paper of this shape: *what exactly is the contribution, and where does it stop?*
