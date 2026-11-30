@@ -58,10 +58,6 @@ SPECIAL = {"\\": r"\textbackslash{}", "&": r"\&", "%": r"\%", "$": r"\$",
            "~": r"\textasciitilde{}", "^": r"\textasciicircum{}"}
 
 
-# TILDE-SENTINEL：esc() 会把 ~ 转成 \textasciitilde{}，而 Fig.~\ref{...} 里的
-#   ~ 是 LaTeX 的不换行空格。用一个 esc 不认识的哨兵串占位，最后再还原。
-TILDE_SENTINEL = "\x02TILDE\x02"
-
 
 def fix_neg_exp(t):
     def repl(m):
@@ -101,6 +97,15 @@ def esc(s):
         held.append((fmt, m.group(1)))
         return "\x00%d\x00" % (len(held) - 1)
 
+    def hold_literal(txt):
+        """把一段字面文本塞进 held，返回占位符。
+
+        给 `~` 这种不是 match 对象的东西用。上一版用字面哨兵 \x02TILDE\x02，
+        结果 \x02 被剥掉，PDF 上印出 Fig.TILDE7。
+        """
+        held.append(("raw", txt))
+        return "\x00%d\x00" % (len(held) - 1)
+
     # REF-HOLD：`\ref{}` / `\label{}` / `\cite{}` / `\eqref{}` 必须整体抽走，
     # 否则会被当成普通文本转义成 `\textbackslash\{\}ref\{...\}`，
     # 交叉引用就变成一串字面垃圾 —— 实测三张图的 \ref 全部这样，成了孤立图。
@@ -118,7 +123,7 @@ def esc(s):
     #   落单，被 esc 当作普通字符转义。
     #   修法：先把紧邻 \ref/\cite/\eqref 的 `~` 换成占位符，esc 之后还原成 `~`。
     s = re.sub(r"~(?=\\(?:S)?(?:ref|cite|eqref|autoref)\{)",
-               TILDE_SENTINEL, s)
+               lambda m: hold_literal("~"), s)
     s = re.sub(
         r"(\\(?:S)?(?:ref|label|cite|eqref|autoref)\{[^}]*\})",
         lambda m: hold(m, "raw"), s)
@@ -145,10 +150,6 @@ def esc(s):
         else:
             out.append(ch)
     s = "".join(out)
-
-    # TILDE-SENTINEL 还原：占位串在 esc 全程都不动，到这里换回 LaTeX 的 ~。
-    #   没有这一步，PDF 上会印出字面的 "Fig.~7"。
-    s = s.replace(TILDE_SENTINEL, "~")
 
     def back(m):
         fmt, body = held[int(m.group(1))]

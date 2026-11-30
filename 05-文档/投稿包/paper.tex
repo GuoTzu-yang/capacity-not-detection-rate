@@ -52,7 +52,7 @@ A green check says nothing about four things: which criterion passed, whether th
 
 The system ships \textbf{eight} criteria, each an independent script with constructed samples and mutations (Table S7): 7 + 7 + 5 + 9 + 5 + 5 + 5 + 8 = 51 mutations, \textbf{60 constructed samples}, \textbf{zero fake tests} (Table S7).
 
-The eighth , script-level tracing,  was for a long time described as inapplicable. Its judgement requires each computed entry to carry a \texttt{generated\_from} field; the corpus had none, so all 953 entries came back \texttt{unjudgeable}. \textbf{That is no longer true.} After provenance was pushed down from the table level to the item level, the criterion operates and resolves 932 of 932 computed entries with zero untraced (Table S7).
+The eighth, script-level tracing,  was for a long time described as inapplicable. Its judgement requires each computed entry to carry a \texttt{generated\_from} field; the corpus had none, so all 953 entries came back \texttt{unjudgeable}. \textbf{That is no longer true.} After provenance was pushed down from the table level to the item level, the criterion operates and resolves 932 of 932 computed entries with zero untraced (Table S7).
 
 We treat that transition as a result rather than a chore, because it draws the line the system keeps running into:
 
@@ -102,7 +102,7 @@ Reporting what a study cannot establish is part of empirical method rather than 
 
 \textbf{Two domains, unequal depth.} The mathematical-modelling corpus carries the depth (953 entries, 51 mutations). The external arXiv corpus carries breadth only, and only for criteria that read text without requiring a generation pipeline.
 
-\textbf{The 932 figure appears twice with different meanings.} Table-level \texttt{observed\_at} resolution (L1: the pointer dereferences to a value) and item-level \texttt{generated\_from} verification (L3: script hash, output hash, and value all agree) both yield 932 on this corpus. That coincidence is not a theorem , L1 can pass where L3 fails,  and we report both paths separately rather than letting one number stand for two things.
+\textbf{The 932 figure appears twice with different meanings.} Table-level \texttt{observed\_at} resolution (L1: the pointer dereferences to a value) and item-level \texttt{generated\_from} verification (L3: script hash, output hash, and value all agree) both yield 932 on this corpus. That coincidence is not a theorem, L1 can pass where L3 fails,  and we report both paths separately rather than letting one number stand for two things.
 
 \subsection{What this paper does not claim}
 
@@ -497,7 +497,7 @@ A forged pointer to an existing but nearby wrong value would not be caught. That
 
 \subsection{The five derived quantities cannot be reconstructed}
 
-We tried \textbf{twelve candidate definitions} , means, medians, spot-check products, difference terms,  requiring \textbf{exact} equality with the target value (deliberately stricter than J8's tolerance). \textbf{Precise hits: zero.} The closest missed by a few parts per thousand to two tenths.
+We tried \textbf{twelve candidate definitions}, means, medians, spot-check products, difference terms,  requiring \textbf{exact} equality with the target value (deliberately stricter than J8's tolerance). \textbf{Precise hits: zero.} The closest missed by a few parts per thousand to two tenths.
 
 \textbf{Conclusion: those five depend on intermediates that were never persisted.} They can be recomputed by re-running the generator; they cannot be inverted from what was stored.
 
@@ -570,7 +570,7 @@ The same artifact records the history explicitly:
 
 Three things changed between the two protocols. \textbf{Unit granularity} moved from adjective level to predicate level; \textbf{the sample} from n = 19 to n = 27; and \textbf{the marginal distribution} \texttt{p\_e} from 0.3213 to 0.4705.
 
-We cannot decompose the shift into these three components from the artifacts we have [not measured]. What we can say is narrower and still worth saying: $\kappa$ moved from 0.2245 to 0.6503 across a change that altered all three, and the project's own recorded verdict moved with it. A reader who wants the mechanism , \emph{which} of the three features did the work,  will not find it here, and we say so instead of implying that ``the protocol'' is one variable.
+We cannot decompose the shift into these three components from the artifacts we have [not measured]. What we can say is narrower and still worth saying: $\kappa$ moved from 0.2245 to 0.6503 across a change that altered all three, and the project's own recorded verdict moved with it. A reader who wants the mechanism, \emph{which} of the three features did the work,  will not find it here, and we say so instead of implying that ``the protocol'' is one variable.
 
 \subsection{Why we report both}
 
@@ -641,7 +641,7 @@ That is the version of the number we report, because \textbf{the repair is the e
 
 We reported three in an earlier draft, and the correction is worth stating. The third was \texttt{innovation}. The working data carried a single combined rate in which a \emph{rejection} and a \emph{warning} counted the same; split by outcome, \texttt{innovation} is \textbf{0 rejections and 32 warnings} --- it says the shape is unexpected, not that it is wrong. \textbf{The count is two.} The mechanism is unaffected, because two criteria reject on the whole corpus while containing no domain keyword, and two is a count the data supports without a merged rate (Supplementary S3.2).
 
-\textbf{Fig.TILDE\ref{fig:fig_criteria}} orders all twelve. Two reach 100\%; six more fall between 29\% and 94\%; one is never judged because the corpus lacks the field it needs.
+\textbf{Fig.~\ref{fig:fig_criteria}} orders all twelve. Two reach 100\%; six more fall between 29\% and 94\%; one is never judged because the corpus lacks the field it needs.
 
 \begin{figure}[htbp]\centering
 \includegraphics[width=0.46\textwidth]{figs/fig_criteria.png}
@@ -654,7 +654,7 @@ Six further criteria failed at rates from 94.1\% down to 0\%, but those rates ar
 
 The twelve-criterion result table, the three criteria that could not be transferred at all, and a specification question we could not settle are in \textbf{Supplementary S3}.
 
-Does the escape rate follow from the identity, or from where the injections happened to land? The identity is conditional , a single defect cannot flip a verdict when the headroom is at least one,  so \texttt{0 of 250} is evidence for it only if \textbf{every injected document had headroom $\geq$ 1}. That is checkable, and we checked it:
+Does the escape rate follow from the identity, or from where the injections happened to land? The identity is conditional, a single defect cannot flip a verdict when the headroom is at least one,  so \texttt{0 of 250} is evidence for it only if \textbf{every injected document had headroom $\geq$ 1}. That is checkable, and we checked it:
 
 \textbf{Twelve documents pass and every one has headroom between 1 and 112} --- room for at least one defect before the verdict moves. \textbf{Eighteen fail, with headroom from \$-4571\$ to \$-2\$}: their baseline already crossed the threshold, so no injection was needed. \textbf{No document sits at headroom exactly 0.} Fig.~\ref{fig:fig_capacity} plots the passing twelve, one bar each, the median marked.
 
@@ -688,7 +688,7 @@ injected kind & PASS domain n & escaped there & whole corpus n & escaped there \
 \end{tabular}}
 \end{table}
 
-Coverage has long been known not to be strongly correlated with effectiveness \cite{Inozemtseva2014}, and the same caution applies to any rate this paper reports. \textbf{The five kinds do not escape the same way} (\textbf{Fig.TILDE\ref{fig:fig_kinds}}): \texttt{unit} defects are caught late, \texttt{arith} early.
+Coverage has long been known not to be strongly correlated with effectiveness \cite{Inozemtseva2014}, and the same caution applies to any rate this paper reports. \textbf{The five kinds do not escape the same way} (\textbf{Fig.~\ref{fig:fig_kinds}}): \texttt{unit} defects are caught late, \texttt{arith} early.
 
 \begin{figure}[htbp]\centering
 \includegraphics[width=0.46\textwidth]{figs/fig_kinds.png}
@@ -696,7 +696,7 @@ Coverage has long been known not to be strongly correlated with effectiveness \c
 \end{figure}
 
 
-\textbf{Fig.TILDE\ref{fig:fig_funnel}} gives the shape of the answer: the bar for \texttt{detected} is empty, and the caption carries the count.
+\textbf{Fig.~\ref{fig:fig_funnel}} gives the shape of the answer: the bar for \texttt{detected} is empty, and the caption carries the count.
 
 \begin{figure}[htbp]\centering
 \includegraphics[width=0.46\textwidth]{figs/fig_funnel.png}
@@ -797,7 +797,7 @@ So the honest statement of \S\ref{sec:8}.1 is narrower than ``per-item binding w
 \begin{quote}Per-item binding proves that the value was produced by the declared script. It does not prove the declared script computes the right thing.\end{quote}
 \begin{quote}Binding changes \textbf{visibility}, not \textbf{correctness}.\end{quote}
 
-This is the project's boundary two appearing in its strongest form. A criterion can compel a declaration; it cannot compel the declaration to be true. J8 compels a \emph{chain} of declarations , script, output, position, value,  and a chain of mutually consistent declarations is still not a proof of arithmetic.
+This is the project's boundary two appearing in its strongest form. A criterion can compel a declaration; it cannot compel the declaration to be true. J8 compels a \emph{chain} of declarations, script, output, position, value,  and a chain of mutually consistent declarations is still not a proof of arithmetic.
 
 The corresponding estimand discipline applies to both numbers in this section:
 
@@ -821,7 +821,7 @@ k_{need} = \lfloor N - \tau N\rfloor + 1 - base_{unt}
 
 Whenever \texttt{k\_need > 1}, \textbf{no single injected defect can change the verdict.} The per-item detection rate at the decision boundary is therefore not small; it is \textbf{identically zero}.
 
-\textbf{Fig.TILDE\ref{fig:fig_theorem} is that sentence as a shape.} Every one of the twelve measurable documents sits on the zero line, across a headroom range of 1 to 112 items; the shaded band is the region where the identity holds, and the strip on the left is the boundary itself, where \texttt{k\_need = 0} and the baseline has already crossed the threshold so that no injection is possible.
+\textbf{Fig.~\ref{fig:fig_theorem} is that sentence as a shape.} Every one of the twelve measurable documents sits on the zero line, across a headroom range of 1 to 112 items; the shaded band is the region where the identity holds, and the strip on the left is the boundary itself, where \texttt{k\_need = 0} and the baseline has already crossed the threshold so that no injection is possible.
 
 \begin{figure}[htbp]\centering
 \includegraphics[width=0.46\textwidth]{figs/fig_theorem.png}
@@ -886,7 +886,7 @@ Table-level \texttt{observed\_at} resolution and item-level \texttt{generated\_f
 - \textbf{L1} (\texttt{observed\_at}): the pointer dereferences to a value, and the value matches under tolerance.
 - \textbf{L3} (\texttt{generated\_from}): script hash, output hash, and value all agree.
 
-\texttt{judge()} prefers \texttt{generated\_from} when both fields exist, so our measurement is L3 while the project's reported figure is L1. \textbf{The coincidence is not a theorem} , L1 can pass where L3 fails,  and we report both paths rather than letting one number stand for two things.
+\texttt{judge()} prefers \texttt{generated\_from} when both fields exist, so our measurement is L3 while the project's reported figure is L1. \textbf{The coincidence is not a theorem}, L1 can pass where L3 fails,  and we report both paths rather than letting one number stand for two things.
 
 
 
@@ -1114,7 +1114,7 @@ D & \textbf{The evidence is generated using the audited system's own verdicts} &
 
 \textbf{Why boundary A is a methodology and not a confession.} An earlier version of this paper listed the injected-versus-real gap as a limitation. \textbf{That framing was wrong}, and the correction is worth stating because it changes what the numbers mean.
 
-The quantity this paper measures is \textbf{a capacity}: given the tokens a document prints and the threshold its gate applies, how many same-class defects can it absorb before the verdict flips. A capacity is a property of the gate's form, and it can be computed exactly §. Measuring it requires three things to be held fixed , \texttt{N}, \texttt{$\tau$}, and the \emph{shape} of the defect,  and exactly one thing to vary.
+The quantity this paper measures is \textbf{a capacity}: given the tokens a document prints and the threshold its gate applies, how many same-class defects can it absorb before the verdict flips. A capacity is a property of the gate's form, and it can be computed exactly §. Measuring it requires three things to be held fixed, \texttt{N}, \texttt{$\tau$}, and the \emph{shape} of the defect,  and exactly one thing to vary.
 
 A sample of real defects would fix none of the three. Real defects differ in whether they are syntactically detectable, whether they land in a counted region, and how far they sit from the threshold. Injecting them would produce an \textbf{escape rate under an uncontrolled mixture}, not a capacity.
 
@@ -1177,7 +1177,7 @@ A reader who wants to know whether their own gate is exposed needs to check four
 
 The system's own planning document lists ten threats to itself. \textbf{We do not reproduce them here}; they are the \emph{audited system's} self-assessment, not this paper's contribution, and a reader who wants them can find them in \textbf{Supplementary S2}.
 
-What matters for this paper's claims is which of the ten it moved: \textbf{two moved, one partially.} The largest residual risk in that list , that the classifier is a shape rule, unquantified,  \textbf{is still open}, and \S\ref{sec:7} gives one instance of it misfiring rather than a rate.
+What matters for this paper's claims is which of the ten it moved: \textbf{two moved, one partially.} The largest residual risk in that list, that the classifier is a shape rule, unquantified,  \textbf{is still open}, and \S\ref{sec:7} gives one instance of it misfiring rather than a rate.
 
 \subsection{What stays open, stated as open}
 
@@ -1411,7 +1411,7 @@ This paper adds three things the system's own documentation does not have.
 
 First, the system's generality claim is false, and a second domain shows it. On 34 external papers, \textbf{two} of twelve text-only criteria reject \textbf{32 of 34} and \textbf{26 of 27}, with the two merger-confounded papers excluded (S6); because they encode the shape of a contest report, not a universal requirement. A criterion can contain no domain keyword and still assume a domain's shape (\S\ref{sec:7}).
 
-\textbf{Second, per-item binding does not see semantic error.} Four heterogeneous constructed defects , wrong operator, wrong constant, wrong scale,  all carry script hash, output hash, position and value in agreement, \textbf{and all four are traced} (\S\ref{sec:8}.1). \textbf{Binding changes visibility, not correctness.}
+\textbf{Second, per-item binding does not see semantic error.} Four heterogeneous constructed defects, wrong operator, wrong constant, wrong scale,  all carry script hash, output hash, position and value in agreement, \textbf{and all four are traced} (\S\ref{sec:8}.1). \textbf{Binding changes visibility, not correctness.}
 
 Third, the aggregate failure has an algebraic form and cannot be repaired. When headroom exceeds one, a single injected defect \textbf{cannot} flip the verdict; the escape coordinate is identically zero, and an interval that never moves across 2 000 resamples is the signature of a constant rather than of a precise estimate (\S\ref{sec:9}). The only repair is to give up the single pass/fail verdict, which is a change of gate type rather than a bug fix.
 
