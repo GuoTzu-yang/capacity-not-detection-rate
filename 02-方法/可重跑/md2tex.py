@@ -58,9 +58,6 @@ SPECIAL = {"\\": r"\textbackslash{}", "&": r"\&", "%": r"\%", "$": r"\$",
            "~": r"\textasciitilde{}", "^": r"\textasciicircum{}"}
 
 
-# 表编号：md 里没有编号，这里按出现顺序生成，供 \caption 与 \label 使用。
-_TAB_N = [0]
-
 def fix_neg_exp(t):
     def repl(m):
         exp = "".join(SUP.get(c, c) for c in m.group(2))
@@ -176,7 +173,7 @@ def esc(s):
 _TAB_N = [0]
 
 
-def _caption_from(cells):
+def _caption_from(cells, prev=""):
     """由表头拼一个描述性标题。
 
     md 里没有表标题，只有列名。所以标题就是列名的自然连接。
@@ -189,6 +186,13 @@ def _caption_from(cells):
         Table 1: criterion, structure, baseline and injected defects blocked
         Table 2: they prove and we prove
     """
+    # PREV-REVERTED：曾试过用「表前那句引导语」当表题，结果更糟 ——
+    #   表前那段是段落不是标题，含行内公式与 LaTeX 命令，有些表前面干脆是
+    #   上一节的末段。实例：
+    #     Table 7: Read live from \textbackslash\{
+    #     Table 11: - \textbackslash\{
+    #   所以退回列名拼接。真正的表题要人工写，那是内容工作。
+
     if not cells or not cells[0]:
         return ""
     head = [re.sub(r"[*`\\{}]", "", h).strip() for h in cells[0]]
@@ -202,7 +206,25 @@ def _caption_from(cells):
     return "%s and %s" % (", ".join(head[:-1]), head[-1])
 
 
-def table(rows):
+def _last_prose(out):
+    """从已生成的行里往前找最近一段散文（跳过空行、表格行、命令行）。
+
+    为什么需要：表格前面通常有空行和一条横线，out[-1] 是 "" 或 "|..."，
+    直接拿它当表题永远是空的。所以要往回走，直到遇到一句像话的文字。
+    """
+    for line in reversed(out[-40:]):
+        t = (line or "").strip()
+        if not t:
+            continue
+        if t.startswith("|") or t.startswith("\\") or t.startswith("["):
+            continue
+        if len(t) < 25:
+            continue
+        return t
+    return ""
+
+
+def table(rows, prev=""):
     cells = [[c.strip() for c in r.strip().strip("|").split("|")] for r in rows]
     cells = [c for c in cells if not all(re.fullmatch(r":?-{2,}:?", x or "-") for x in c)]
     if not cells:
@@ -220,14 +242,14 @@ def table(rows):
 
     if wide:
         _TAB_N[0] += 1
-        cap = _caption_from(cells)
+        cap = _caption_from(cells, prev)
         lines = [r"\begin{table}[htbp]\centering\footnotesize",
                  r"\caption{%s}\label{tab:%d}" % (esc(cap), _TAB_N[0]),
                  r"\resizebox{\textwidth}{!}{%",
                  r"\begin{tabular}{%s}" % ("l" * n), r"\toprule"]
     else:
         _TAB_N[0] += 1
-        cap = _caption_from(cells)
+        cap = _caption_from(cells, prev)
         lines = [r"\begin{table}[htbp]\centering",
                  r"\caption{%s}\label{tab:%d}" % (esc(cap), _TAB_N[0]),
                  r"\begin{tabular}{%s}" % ("l" * n), r"\toprule"]
@@ -274,7 +296,7 @@ def main():
             buf.append(ln)
             continue
         if buf:
-            out.append(table(buf))
+            out.append(table(buf, prev=_last_prose(out)))
             buf = []
         # Markdown 图片 ![alt](path) → figure 环境。第一版完全没处理，
         # 结果 `![Four layers…](…/fig_arch.png)` 原样印在 PDF 上，图根本没出现。
@@ -360,7 +382,7 @@ def main():
             continue
         out.append(esc(ln) if s else "")
     if buf:
-        out.append(table(buf))
+        out.append(table(buf, prev=_last_prose(out)))
     if in_abs:
         out.append(r"\end{abstract}")
 
