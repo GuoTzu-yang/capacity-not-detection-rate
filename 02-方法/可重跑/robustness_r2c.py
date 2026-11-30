@@ -18,6 +18,7 @@
 
 不动的：项目源码与既有证据 json 只读；测试只改临时复制品或改完就恢复。
 """
+from _paths import root as _root, ev as _ev, paper_dir as _paper_dir, dir_of as _dir_of
 import io
 import json
 import os
@@ -26,10 +27,10 @@ import subprocess
 import sys
 
 PY = sys.executable
-ARCH = r"C:\Users\21246\Desktop\model1-audit-archive"
-JUDGE = os.path.join(ARCH, "02-方法", "可重跑", "external_corpus_judge.py")
-CORPUS = os.path.join(ARCH, "03-样本", "外部语料")
-EV = os.path.join(ARCH, "04-证据", "主结果")
+ARCH = _root()
+JUDGE = os.path.join(_dir_of('scripts'), "external_corpus_judge.py")
+CORPUS = _dir_of('corpus')
+EV = _dir_of('evidence')
 OUT = os.path.join(EV, "external_corpus_judge.json")
 
 
@@ -62,7 +63,7 @@ def main():
     # ── A. 语料目录不存在
     print("[A] 把 CORPUS 指向一个不存在的路径")
     patched = judge_src.replace(
-        'CORPUS = os.path.join(ARCH, "03-样本", "外部语料")',
+        "CORPUS = _dir_of('corpus')",
         'CORPUS = os.path.join(ARCH, "03-样本", "__NO_SUCH_DIR__")')
     if patched == judge_src:
         print("    打补丁失败（找不到 CORPUS 定义），跳过")
@@ -100,7 +101,7 @@ def main():
                 n_tex += 1
     print("    删掉了 %s 的 %d 个 .tex" % (victim_paper, n_tex))
     patched2 = judge_src.replace(
-        'CORPUS = os.path.join(ARCH, "03-样本", "外部语料")',
+        "CORPUS = _dir_of('corpus')",
         'CORPUS = os.path.join(ARCH, "03-样本", "__probe_corpus__")')
     tmp2 = JUDGE.replace(".py", "_probeB.py")
     io.open(tmp2, "w", encoding="utf-8", newline="\n").write(patched2)

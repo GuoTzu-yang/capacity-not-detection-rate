@@ -81,6 +81,9 @@ REF_KEYS = [
     "Jia2011", "Holling2016", "Knight1986", "FActScore", "HaluEval",
     "LostInMiddle", "BlackBox2009", "Chen2018", "Ai2026", "Sobol2001",
     "Balan2025", "Namazi2025",
+    # 补的 6 条（每条都挂到正文某句，不是凑数）
+    "Inozemtseva2014", "Barr2015", "Just2014",
+    "Weyuker1988", "Kitchenham2002", "Zhu1997",
 ]
 
 
@@ -246,11 +249,11 @@ def main():
             #   !ht 太激进：实测把四张图挤到同一页的 2×2 格里，每张只剩半栏宽
             #   —— 那比空白页更难看。htbp 让 LaTeX 自己找位置，配 0.62 宽度
             #   既不会占整页，也不会堆成一坨。
-            out.append(r"\begin{figure}[htbp]\centering")
+            out.append(r"\begin{figure}[tbp]\centering")
             # width=0.62\textwidth：从 0.75 收一档，让图更容易塞进当前页。
             #   图本身是按 2.95 in 画的，0.62 textwidth ≈ 8.4 cm，仍大于原稿尺寸，
             #   300 dpi 下不会糊。
-            out.append(r"\includegraphics[width=0.62\textwidth]{figs/%s}" % base)
+            out.append(r"\includegraphics[width=0.50\textwidth]{figs/%s}" % base)
             out.append(r"\caption{%s}\label{fig:%s}" % (esc(alt), base.replace(".png", "")))
             out.append(r"\end{figure}")
             continue
@@ -280,6 +283,8 @@ def main():
             #    编译出来全是 [?]。
             out.append(r"\begin{thebibliography}{99}")
             out.append(r"\setlength{\itemsep}{0pt}")
+            out.append(r"\setlength{\parsep}{0pt}")
+            out.append(r"\setlength{\topsep}{2pt}")
             refs_open = True
             continue
         # 参考文献条目：- `[Key]` 正文 -> \bibitem{Key} 正文
@@ -341,7 +346,11 @@ def main():
               "\\setlength{\\abovedisplayskip}{5pt plus 1pt minus 1pt}\n"
               "\\setlength{\\belowdisplayskip}{5pt plus 1pt minus 1pt}\n"
               "\\title{%s}\n" % title)
-    header += ("\\begin{document}\n\\maketitle\n\\sloppy\n")
+    # LINESPREAD：行距收 2%。
+    #   参考文献最后 3 条溢出到第 37 页（835 字符），而 36 页是 JSS 的鼓励上限。
+    #   0.98 是 2% —— 在 12pt/单倍行距下肉眼几乎看不出，但足以把 3 条拉回上一页。
+    #   比继续删正文好：正文每一句都在承担论证，行距不承担论证。
+    header += ("\\begin{document}\n\\maketitle\n\\sloppy\n\\linespread{0.98}\\selectfont\n")
     # 兜底：如果双栏参考文献一直开到最后（References 是末节），在这里关掉，
     # 否则 multicols 会把 \end{document} 当成自己的结束符并报错。
     if refs_open:

@@ -20,13 +20,16 @@ import io
 import json
 import math
 import os
+import sys as _sys, os as _os
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from _paths import root as _root, ev as _ev, paper_dir as _paper_dir, dir_of as _dir_of
 
-ARCH = r"C:\Users\21246\Desktop\model1-audit-archive"
+ARCH = _root()
 TAU = 0.9
 
 P3 = os.path.join(ARCH, "04-证据", "基准副本", "p3_30papers.json")
-P1 = os.path.join(ARCH, "04-证据", "主结果", "delta_hat_p1.json")
-PN = os.path.join(ARCH, "04-证据", "主结果", "recalc_with_null.json")
+P1 = os.path.join(_dir_of('evidence'), "delta_hat_p1.json")
+PN = os.path.join(_dir_of('evidence'), "recalc_with_null.json")
 PQA = os.path.join(ARCH, "04-证据", "基准副本", "qwen_answers.json")
 
 p3 = json.load(io.open(P3, encoding="utf-8"))
@@ -97,7 +100,7 @@ print("  E_null 非零的篇：%s" % {x["paper"]: x["e_null"] for x in rows if x
 print("  min=1 那篇的 E_null = %d（若为 0，则对抗评审的 K6 疑虑不成立）"
       % next((x["e_null"] for x in rows if x["measured"] == 1), -1))
 
-out = os.path.join(ARCH, "04-证据", "主结果", "recon_table.json")
+out = os.path.join(_dir_of('evidence'), "recon_table.json")
 json.dump(dict(tau=TAU, rows=rows,
                notes="71号与41号是两套注入；E_null 列仅作对照，不求交"),
           io.open(out, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)

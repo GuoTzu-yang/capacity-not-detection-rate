@@ -22,13 +22,16 @@ import random
 import re
 import sys
 
-ARCH = r"C:\Users\21246\Desktop\model1-audit-archive"
+ARCH = _root()
 sys.path.insert(0, os.path.join(ARCH, "02-方法", "核"))
 import numeric_trace as V          # noqa: E402
+import sys as _sys, os as _os
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from _paths import root as _root, ev as _ev, paper_dir as _paper_dir, dir_of as _dir_of
 
 OUT = os.path.join(ARCH, "04-证据", "oracle")
 INTERNAL = os.path.join(ARCH, "03-样本", "被审计报告", "paper.tex")
-CORPUS = os.path.join(ARCH, "03-样本", "外部语料")
+CORPUS = _dir_of('corpus')
 SEED = 20261130
 N_INT = 50
 N_EXT = 50

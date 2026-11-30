@@ -24,6 +24,7 @@
     偶发截断                    → 不健壮（说清概率）
     中断留下半截文件            → 不健壮（下游会消费它）
 """
+from _paths import root as _root, ev as _ev, paper_dir as _paper_dir, dir_of as _dir_of
 import io
 import json
 import os
@@ -33,9 +34,9 @@ import sys
 import time
 
 PY = sys.executable
-ARCH = r"C:\Users\21246\Desktop\model1-audit-archive"
-EV = os.path.join(ARCH, "04-证据", "主结果")
-BIN = os.path.join(ARCH, "02-方法", "可重跑")
+ARCH = _root()
+EV = _dir_of('evidence')
+BIN = _dir_of('scripts')
 
 
 def load_ok(p):

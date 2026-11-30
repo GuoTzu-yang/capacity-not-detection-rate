@@ -17,6 +17,7 @@
     python external_corpus_judge.py            # 全部
     python external_corpus_judge.py --limit 3  # 只跑前 3 篇（试跑）
 """
+from _paths import root as _root, ev as _ev, paper_dir as _paper_dir, dir_of as _dir_of
 import io
 import json
 import os
@@ -25,9 +26,9 @@ import shutil
 import sys
 import tempfile
 
-ARCH = r"C:\Users\21246\Desktop\model1-audit-archive"
+ARCH = _root()
 PROJ = r"C:\Users\21246\Documents\deepseek-harness\default-workspace\model1-arch"
-CORPUS = os.path.join(ARCH, "03-样本", "外部语料")
+CORPUS = _dir_of('corpus')
 sys.path.insert(0, PROJ)
 
 import gate  # noqa: E402
@@ -149,6 +150,14 @@ def flatten(path, root, depth=0, seen=None):
 
 
 def main():
+    # CORPUS-MISSING：发布树里不带 34 篇语料（第三方版权），_dir_of('corpus') 返回 None。
+    #   os.path.isdir(None) 会抛 TypeError，所以先判 None。
+    #   返回 2 = 「明确跳过」，由 final_check 识别，不算失败。
+    if CORPUS is None:
+        print("SKIP: 本仓库不分发外部语料（第三方 arXiv 论文）。")
+        print("      把 34 篇按 ID 取回，放在 03-样本/外部语料/ 或设 CORPUS_DIR。")
+        print("      ID 清单见 evidence/external_corpus_judge.json -> per_paper[].paper")
+        return 2
     if not os.path.isdir(CORPUS):
         print("MISSING corpus: %s" % CORPUS)
         return 2
@@ -268,7 +277,7 @@ def main():
         print("!! 有 %d 篇一个 .tex 都没读到（tex_bytes = 0）：%s" %
               (len(empty_papers), ", ".join(empty_papers)))
 
-    o = os.path.join(ARCH, "04-证据", "主结果", "external_corpus_judge.json")
+    o = os.path.join(_dir_of('evidence'), "external_corpus_judge.json")
     atomic_write_json(out, o)
     print()
     print()

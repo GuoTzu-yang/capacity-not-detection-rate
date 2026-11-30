@@ -19,6 +19,7 @@
     自愈（重新生成）    → 健壮（但有前提：生成脚本本身没坏）
     **绿着但结果失真** → 不健壮（这就是论文反对的那种）
 """
+from _paths import root as _root, ev as _ev, paper_dir as _paper_dir, dir_of as _dir_of
 import io
 import json
 import os
@@ -27,13 +28,13 @@ import subprocess
 import sys
 
 PY = sys.executable
-ARCH = r"C:\Users\21246\Desktop\model1-audit-archive"
-EV = os.path.join(ARCH, "04-证据", "主结果")
-CORPUS = os.path.join(ARCH, "03-样本", "外部语料")
-BIN = os.path.join(ARCH, "02-方法", "可重跑")
+ARCH = _root()
+EV = _dir_of('evidence')
+CORPUS = _dir_of('corpus')
+BIN = _dir_of('scripts')
 JUDGE = os.path.join(BIN, "external_corpus_judge.py")
 FINAL = os.path.join(BIN, "final_check.py")
-AUDIT = os.path.join(ARCH, "05-文档", "论文", "claim_audit.py")
+AUDIT = os.path.join(_dir_of('paper_src'), "claim_audit.py")
 
 
 def run(cmd, timeout=900):

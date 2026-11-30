@@ -17,11 +17,14 @@ import io
 import json
 import math
 import os
+import sys as _sys, os as _os
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from _paths import root as _root, ev as _ev, paper_dir as _paper_dir, dir_of as _dir_of
 
-ARCH = r"C:\Users\21246\Desktop\model1-audit-archive"
+ARCH = _root()
 TAU = 0.9
 P3 = os.path.join(ARCH, "04-证据", "基准副本", "p3_30papers.json")
-P1 = os.path.join(ARCH, "04-证据", "主结果", "delta_hat_p1.json")
+P1 = os.path.join(_dir_of('evidence'), "delta_hat_p1.json")
 
 p3 = json.load(io.open(P3, encoding="utf-8"))
 p1 = json.load(io.open(P1, encoding="utf-8"))
@@ -78,7 +81,7 @@ print()
 print("  残差（pred − measured）在 %d 篇可实测篇上：全部为 0？ %s"
       % (len(ok), all(r["pred_minus_measured"] == 0 for r in ok)))
 
-o = os.path.join(ARCH, "04-证据", "主结果", "kneed_all30.json")
+o = os.path.join(_dir_of('evidence'), "kneed_all30.json")
 json.dump(dict(tau=TAU, rows=rows,
                n_pass=len(passr), n_fail=len(failr),
                note="FAIL 篇的 k_need_pred ≤ 0 表示基线已越界"),

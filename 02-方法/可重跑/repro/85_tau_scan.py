@@ -27,8 +27,11 @@ import io
 import json
 import math
 import os
+import sys as _sys, os as _os
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from _paths import root as _root, ev as _ev, paper_dir as _paper_dir, dir_of as _dir_of
 
-ARCH = r"C:\Users\21246\Desktop\model1-audit-archive"
+ARCH = _root()
 P3 = os.path.join(ARCH, "04-证据", "基准副本", "p3_30papers.json")
 p3 = json.load(io.open(P3, encoding="utf-8"))
 info = p3["paper_info"]
@@ -135,7 +138,7 @@ for r in sorted(ps90, key=lambda x: x["base_ratio"])[:3]:
     print("    %-14s base_ratio=%.4f  N=%d  base_unt=%d  k_need=%d"
           % (r["paper"], r["base_ratio"], r["N"], r["base_unt"], r["k_need"]))
 
-out = os.path.join(ARCH, "04-证据", "主结果", "tau_scan.json")
+out = os.path.join(_dir_of('evidence'), "tau_scan.json")
 json.dump(dict(taus=TAUS, table=table, jumps=jumps,
                detail_090=[dict(paper=r["paper"], N=r["N"], base_unt=r["base_unt"],
                                 base_ratio=round(r["base_ratio"], 6),

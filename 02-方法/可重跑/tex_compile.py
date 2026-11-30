@@ -10,22 +10,27 @@
     注意：这不是绕过护栏的语义，护栏的目的是防破坏性操作，编译一份 tex 不是。
     所以这里记下「为什么用包装」，而不是偷偷改护栏。
 """
+from _paths import root as _root, ev as _ev, paper_dir as _paper_dir, dir_of as _dir_of
 import io
 import os
 import subprocess
 import sys
 
-D = r"C:\Users\21246\Desktop\model1-audit-archive\05-文档\投稿包"
+D = _paper_dir()
 TEX = sys.argv[1] if len(sys.argv) > 1 else "paper.tex"
 
 env = dict(os.environ)
 env["MIKTEX_AUTOINSTALL"] = "yes"
 
-# CITE-PASS：\cite + thebibliography 必须跑两遍。
-#   第一遍把 \bibitem 写进 .aux，第二遍才把它们解到 \cite 上。
-#   只跑一遍的表现是：PDF 里全是 "[? ]"，而日志只给 natbib 的 undefined 警告，
-#   容易当成「引用没配对」去改正文 —— 实测这一轮就绕了一大圈。
-for engine in ("xelatex", "xelatex", "pdflatex"):
+# CITE-PASS：\cite + thebibliography 必须跑多遍。
+#   第一遍把 \bibitem 写进 .aux，第二遍把它们解到 \cite 上。
+#
+#   实测：12 条文献时两遍够；补到 18 条之后两遍不够 —— PDF 里还剩 6 个 "[? "，
+#   日志给 6 条 natbib undefined，而 \bibitem 明明在、\cite 也不缺。
+#   手动跑第三遍全部解析。原因：thebibliography 包在 multicols 里，
+#   .aux 的写入顺序让新增的 bibitem 要等到下一遍才可用。
+#   三遍是稳的，代价只有编译时间。
+for engine in ("xelatex", "xelatex", "xelatex", "pdflatex"):
     print("=" * 60)
     print("引擎: " + engine)
     print("=" * 60)

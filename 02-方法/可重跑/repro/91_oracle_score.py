@@ -18,8 +18,11 @@ import csv
 import json
 import os
 import sys
+import sys as _sys, os as _os
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from _paths import root as _root, ev as _ev, paper_dir as _paper_dir, dir_of as _dir_of
 
-ARCH = r"C:\Users\21246\Desktop\model1-audit-archive"
+ARCH = _root()
 OUT = os.path.join(ARCH, "04-证据", "oracle")
 FORMS = ("int", "1dp", "2dp", "3dp+")
 

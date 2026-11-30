@@ -35,11 +35,14 @@ import re
 import sys
 from collections import Counter, defaultdict
 
-ARCH = r"C:\Users\21246\Desktop\model1-audit-archive"
+ARCH = _root()
 sys.path.insert(0, os.path.join(ARCH, "02-方法", "核"))
 import numeric_trace as V          # noqa: E402
+import sys as _sys, os as _os
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from _paths import root as _root, ev as _ev, paper_dir as _paper_dir, dir_of as _dir_of
 
-CORPUS = os.path.join(ARCH, "03-样本", "外部语料")
+CORPUS = _dir_of('corpus')
 BASE = json.load(open(os.path.join(ARCH, "04-证据", "基准副本", "p3_30papers.json"),
                       encoding="utf-8"))
 TAU = BASE["tau"]
@@ -318,7 +321,7 @@ def main() -> int:
            "factors": out, "sum_tv": round(tot, 4),
            "k3_all_cover_zero": allzero,
            "note": "不可区分 ≠ 等价；等价需 TOST，未做"}
-    o = os.path.join(ARCH, "04-证据", "主结果", "cross_arm.json")
+    o = os.path.join(_dir_of('evidence'), "cross_arm.json")
     json.dump(res, open(o, "w", encoding="utf-8", newline="\n"),
               ensure_ascii=False, indent=1)
     print()

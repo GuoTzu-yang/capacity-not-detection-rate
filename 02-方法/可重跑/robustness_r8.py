@@ -17,13 +17,14 @@
     有任一未排序的遍历           → 有条件健壮（依赖文件系统顺序）
     有随机/时间源                → 不健壮
 """
+from _paths import root as _root, ev as _ev, paper_dir as _paper_dir, dir_of as _dir_of
 import io
 import os
 import re
 import sys
 
-ARCH = r"C:\Users\21246\Desktop\model1-audit-archive"
-BIN = os.path.join(ARCH, "02-方法", "可重跑")
+ARCH = _root()
+BIN = _dir_of('scripts')
 
 CORE = ["gate_samples.py", "outcome_family_inject.py", "external_corpus_judge.py",
         "semantic_defect_probe.py", "cross_manuscript_verify.py",

@@ -14,6 +14,7 @@
     全部相同   → 健壮
     有文件不同 → 不健壮（列出哪几个、差在哪）
 """
+from _paths import root as _root, ev as _ev, paper_dir as _paper_dir, dir_of as _dir_of
 import hashlib
 import io
 import os
@@ -21,9 +22,9 @@ import subprocess
 import sys
 
 PY = sys.executable
-ARCH = r"C:\Users\21246\Desktop\model1-audit-archive"
-EV = os.path.join(ARCH, "04-证据", "主结果")
-FINAL = os.path.join(ARCH, "02-方法", "可重跑", "final_check.py")
+ARCH = _root()
+EV = _dir_of('evidence')
+FINAL = os.path.join(_dir_of('scripts'), "final_check.py")
 
 
 def hashes():

@@ -18,15 +18,16 @@
 
 失败时非零退出——**不能让一个对不上的数悄悄落盘**。
 """
+from _paths import root as _root, ev as _ev, paper_dir as _paper_dir, dir_of as _dir_of
 import io
 import json
 import os
 import subprocess
 import sys
 
-ARCH = r"C:\Users\21246\Desktop\model1-audit-archive"
+ARCH = _root()
 PROJ = r"C:\Users\21246\Documents\deepseek-harness\default-workspace\model1-arch"
-OUT = os.path.join(ARCH, "04-证据", "主结果", "cross_manuscript_verify.json")
+OUT = os.path.join(_dir_of('evidence'), "cross_manuscript_verify.json")
 
 # 本文 §5.7 声称的（分子, 分母）
 CLAIMED = {

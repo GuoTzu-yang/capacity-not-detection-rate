@@ -10,14 +10,14 @@
 它不替代各维的判定，只回答一个问题：
     **「九条命令现在能不能跑通，跑出来的结论是什么」**
 """
+from _paths import root as _root, ev as _ev, paper_dir as _paper_dir, dir_of as _dir_of
 import os
 import re
 import subprocess
 import sys
 
 PY = sys.executable
-BIN = r"C:\Users\21246\Desktop\model1-audit-archive\02-方法\可重跑"
-
+BIN = _dir_of('scripts')
 CMDS = [
     ("R1 重跑一致性", "robustness_r1.py", r"判定[:：]\s*(.+)"),
     ("R2a 结构破坏", "robustness_r2.py", r"静默通过的项:\s*(.+)"),

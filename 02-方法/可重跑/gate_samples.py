@@ -15,17 +15,36 @@
 
 铁律：构造缺陷 + 调用真围栏。两条缺一，样本无效。
 """
+from _paths import root as _root, ev as _ev, paper_dir as _paper_dir, dir_of as _dir_of
 import io
 import os
 import shutil
 import sys
 import tempfile
 
-ARCH = r"C:\Users\21246\Desktop\model1-audit-archive"
-PROJ = r"C:\Users\21246\Documents\deepseek-harness\default-workspace\model1-arch"
-sys.path.insert(0, PROJ)
+ARCH = _root()
+# AUDITEE-OPTIONAL：这个脚本要 import **被审计系统**的 `gate` 模块。
+#   那个模块属于另一个项目（model1-arch），不在本仓库里。
+#   找不到时**明确跳过**（exit 2），不假装通过 —— 一个「跳过」比一个假的「通过」诚实。
+_CANDIDATES = [
+    os.environ.get("AUDITEE_ROOT") or "",
+    os.path.join(_root(), "..", "model1-arch"),
+    os.path.join(_root(), "..", "..", "default-workspace", "model1-arch"),
+    r"C:\Users\21246\Documents\deepseek-harness\default-workspace\model1-arch",
+]
+_PROJ = next((c for c in _CANDIDATES
+              if c and os.path.isfile(os.path.join(c, "gate.py"))), None)
+if _PROJ:
+    sys.path.insert(0, _PROJ)
 
-import gate  # noqa: E402
+try:
+    import gate  # noqa: E402
+except ImportError:
+    print("")
+    print("SKIP: gate_samples 需要被审计系统的 gate 模块。")
+    print("      设 AUDITEE_ROOT 指向那个项目，或把 gate.py 放进本目录。")
+    print("      其余六个脚本不受影响。")
+    raise SystemExit(2)
 
 
 def _write(d, name, text, enc="utf-8"):

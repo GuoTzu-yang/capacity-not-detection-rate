@@ -11,6 +11,7 @@
     2. 记录每个的退出码、耗时、以及落盘 json 的关键字段
     3. 输出一张总表；任何非零退出都让本脚本非零
 """
+from _paths import root as _root, ev as _ev, paper_dir as _paper_dir, dir_of as _dir_of
 import io
 import json
 import os
@@ -18,10 +19,10 @@ import subprocess
 import sys
 import time
 
-ARCH = r"C:\Users\21246\Desktop\model1-audit-archive"
-RUN = os.path.join(ARCH, "02-方法", "可重跑")
-EV = os.path.join(ARCH, "04-证据", "主结果")
-PAPER = os.path.join(ARCH, "05-文档", "论文")
+ARCH = _root()
+RUN = _dir_of('scripts')
+EV = _dir_of('evidence')
+PAPER = _dir_of('paper_src')
 
 STEPS = [
     ("gate_samples.py",            "gate_samples.json"),
@@ -76,12 +77,25 @@ def main():
         elif json_name:
             note = "**json missing**"
         ok = cp.returncode == 0
-        if not ok:
+        # SKIP-CONTRACT：退出码 2 = 「缺外部依赖，明确跳过」，不算失败。
+        # 为什么要有这个约定：
+        #   gate_samples 需要**被审计系统**的 gate 模块（另一个项目，不随本仓库分发）；
+        #   external_corpus_judge 需要 34 篇 arXiv 语料（第三方版权，不随本仓库分发）。
+        #   在开发者机器上它们能跑；在一个干净的 clone 里不能。
+        #   一个「明确跳过」比一个假的「通过」诚实 —— 所以不把它们藏起来，
+        #   也不让它们把整条链染红。
+        skipped = cp.returncode == 2
+        if not ok and not skipped:
             bad += 1
-        print("%-30s %-6d %6.1fs  %s" % (script, cp.returncode, sec, note))
-        if not ok:
+        print("%-30s %-6s %6.1fs  %s" % (
+            script,
+            ("SKIP" if skipped else str(cp.returncode)),
+            sec,
+            note if not skipped else "needs an external dependency (see README)"))
+        if not ok and not skipped:
             print("    stderr: " + (cp.stderr or "")[-300:].replace("\n", " "))
-        rows.append(dict(script=script, exit=cp.returncode, sec=round(sec, 1), note=note))
+        rows.append(dict(script=script, exit=cp.returncode, sec=round(sec, 1),
+                         note=("SKIP" if skipped else note)))
 
     # 断言核
     print("-" * 92)

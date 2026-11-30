@@ -67,7 +67,7 @@ This is the same claim the paper makes about gates, applied to its own validatio
 
 The **audited system's own documentation** reports 34 of 57 agreeing, `p_o = 34/57 ≈ 0.5965`, `p_e = 0.4786`, κ ≈ 0.2261 [文 主文 §6].
 
-**We verified that arithmetic**: it is self-consistent, and `归属统计.json` records `labeled: 57` [文 `平台/归属统计.json`]. **That figure is the v1 protocol**, and it is the more conservative of the two.
+**We verified that arithmetic**: it is self-consistent, and `attribution-stats.json` records `labeled: 57` [文 `attribution-stats.json`]. **That figure is the v1 protocol**, and it is the more conservative of the two.
 
 We report the v1 arithmetic as the project reports it, and the v3 artifact as the project's own later revision. **We do not choose between them.** A reader who takes one number must take the protocol that produced it.
 
@@ -103,7 +103,7 @@ We therefore treat multi-model voting as a sieve, not as evidence.
 | κ 0.6503（n=27, agree 22, p_o 0.8148, p_e 0.4705） | `R08_predicates_and_kappa/kappa_v3_final.json` | [实] 直读 |
 | `kappa_history` v1 0.224 / v3 0.6503 | 同上 | [实] |
 | 34/57, p_o 0.5965, p_e 0.4786, κ 0.2261 | 主文 §6 | [实] 直读 + 算术复算 |
-| `labeled: 57` | `平台/归属统计.json` | [实] |
+| `labeled: 57` | `attribution-stats.json` | [实] |
 | p = 0.0119（20000 次置换）、Wald [−0.0182, 0.4704] | 主文 §6 | [实] 直读 |
 | 10 次运行稳定度 0/3；另一族 3/3 且 1 条稳定错 | 主文 §6 | [实] 直读 |
 | 2/9、2/13、0/3、8/9 | 主文 §6 | [实] 直读 |

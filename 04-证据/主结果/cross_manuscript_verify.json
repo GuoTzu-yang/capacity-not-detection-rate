@@ -1,6 +1,6 @@
 {
  "generated_by": "02-方法/可重跑/cross_manuscript_verify.py",
- "purpose": "用项目自带的 verify.py 复算 §5.7 跨稿表的六个数字；第 33 轮发现它们原本只在叙述文档里，第 34 轮改为可复算",
+ "purpose": "用项目自带的 verify.py 复算 §5.7 跨稿表的六个数字；早期一版发现它们原本只在叙述文档里，早期一版改为可复算",
  "command_template": "python verify.py out/kzs2026/<P>/paper.tex --json",
  "claimed_from": "05-文档/论文/03-出处三级.md §5.7",
  "rows": [

@@ -14,6 +14,7 @@
 
 全部英文，Times，无标题（标题归 caption），300 dpi。
 """
+from _paths import root as _root, ev as _ev, paper_dir as _paper_dir, dir_of as _dir_of
 import io
 import json
 import os
@@ -33,9 +34,9 @@ except Exception as e:  # noqa: BLE001
     print("figstyle 不可用: %s —— 退回裸 matplotlib" % e)
     HAS_FS = False
 
-ARCH = r"C:\Users\21246\Desktop\model1-audit-archive"
-EV = os.path.join(ARCH, "04-证据", "主结果")
-OUT = os.path.join(ARCH, "05-文档", "投稿包", "figs")
+ARCH = _root()
+EV = _dir_of('evidence')
+OUT = os.path.join(_dir_of('paper'), "figs")
 os.makedirs(OUT, exist_ok=True)
 
 plt.rcParams["font.family"] = "Times New Roman"

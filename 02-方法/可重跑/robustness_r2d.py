@@ -17,6 +17,7 @@
       与之前测 claim_audit.py 完全同一套。
 风险控制：每个 case 用 try/finally，即使脚本崩溃也一定恢复。
 """
+from _paths import root as _root, ev as _ev, paper_dir as _paper_dir, dir_of as _dir_of
 import io
 import json
 import os
@@ -25,10 +26,10 @@ import subprocess
 import sys
 
 PY = sys.executable
-ARCH = r"C:\Users\21246\Desktop\model1-audit-archive"
+ARCH = _root()
 PROJ = r"C:\Users\21246\Documents\deepseek-harness\default-workspace\model1-arch"
-BIN = os.path.join(ARCH, "02-方法", "可重跑")
-EV = os.path.join(ARCH, "04-证据", "主结果")
+BIN = _dir_of('scripts')
+EV = _dir_of('evidence')
 
 
 def run(script, timeout=300):

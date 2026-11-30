@@ -32,8 +32,11 @@ import os
 import random
 import sys
 from collections import Counter, defaultdict
+import sys as _sys, os as _os
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from _paths import root as _root, ev as _ev, paper_dir as _paper_dir, dir_of as _dir_of
 
-ARCH = r"C:\Users\21246\Desktop\model1-audit-archive"
+ARCH = _root()
 BASE = json.load(open(os.path.join(ARCH, "04-证据", "基准副本", "p3_30papers.json"),
                       encoding="utf-8"))
 TAU = BASE["tau"]
@@ -136,7 +139,7 @@ def main() -> int:
     print("=" * 100)
     print("表 3 ε 的累积口径：ε_cum = 1 / k_need（单条口径下恒为 0，累积口径下才有意义）")
     print("=" * 100)
-    p1 = os.path.join(ARCH, "04-证据", "主结果", "delta_hat_p1.json")
+    p1 = os.path.join(_dir_of('evidence'), "delta_hat_p1.json")
     if os.path.exists(p1):
         d = json.load(open(p1, encoding="utf-8"))
         eps = []
@@ -227,7 +230,7 @@ def main() -> int:
                                        "可报点估计（≥8）" if len(pass_p) >= 8
                                        else "只报区间（<8）"))
 
-    out = os.path.join(ARCH, "04-证据", "主结果", "coordinates.json")
+    out = os.path.join(_dir_of('evidence'), "coordinates.json")
     json.dump(result, open(out, "w", encoding="utf-8", newline="\n"),
               ensure_ascii=False, indent=1)
     print()

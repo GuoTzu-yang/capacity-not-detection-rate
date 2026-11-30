@@ -16,6 +16,7 @@
     任意 cwd 都跑通且产物一致  → 健壮
     换 cwd 就失败或产物落到别处 → 不健壮（说清哪个脚本）
 """
+from _paths import root as _root, ev as _ev, paper_dir as _paper_dir, dir_of as _dir_of
 import io
 import json
 import os
@@ -23,11 +24,11 @@ import subprocess
 import sys
 
 PY = sys.executable
-ARCH = r"C:\Users\21246\Desktop\model1-audit-archive"
-EV = os.path.join(ARCH, "04-证据", "主结果")
-BIN = os.path.join(ARCH, "02-方法", "可重跑")
+ARCH = _root()
+EV = _dir_of('evidence')
+BIN = _dir_of('scripts')
 FINAL = os.path.join(BIN, "final_check.py")
-AUDIT = os.path.join(ARCH, "05-文档", "论文", "claim_audit.py")
+AUDIT = os.path.join(_dir_of('paper_src'), "claim_audit.py")
 
 CWDS = [
     (ARCH, "项目根"),
@@ -94,7 +95,7 @@ def main():
 
     # ── B. 带空格括号的目录
     print("[B] 带空格和括号的目录能不能读")
-    weird = os.path.join(ARCH, "03-样本", "外部语料", "2112.12870",
+    weird = os.path.join(_dir_of('corpus'), "2112.12870",
                          "AIS Paper (Arxiv Copy) - July 19, 2022")
     if os.path.isdir(weird):
         n = 0

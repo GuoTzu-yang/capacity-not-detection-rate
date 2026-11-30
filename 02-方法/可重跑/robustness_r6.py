@@ -17,6 +17,7 @@
 测法：直接改产物里的值，跑核，看它响不响。
      这是「下游行为」测试，不是「上游计算」测试。
 """
+from _paths import root as _root, ev as _ev, paper_dir as _paper_dir, dir_of as _dir_of
 import io
 import json
 import os
@@ -25,9 +26,9 @@ import subprocess
 import sys
 
 PY = sys.executable
-ARCH = r"C:\Users\21246\Desktop\model1-audit-archive"
-EV = os.path.join(ARCH, "04-证据", "主结果")
-AUDIT = os.path.join(ARCH, "05-文档", "论文", "claim_audit.py")
+ARCH = _root()
+EV = _dir_of('evidence')
+AUDIT = os.path.join(_dir_of('paper_src'), "claim_audit.py")
 J = os.path.join(EV, "external_corpus_judge.json")
 
 

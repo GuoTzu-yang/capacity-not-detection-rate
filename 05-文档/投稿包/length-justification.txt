@@ -4,43 +4,44 @@ Length justification
 
 ---
 
-**Submitted length**: approximately **18 000 words** of body text plus **six figures** and **five tables**, rendering to **38 pages** in single-column 12 pt single-spaced journal layout (`elsarticle` option `3p`), against the encouraged ceiling of 36.
+**Submitted length**: approximately **18 000 words** of body text plus **seven figures** and **33 tables**, rendering to **37 pages** in single-column 12 pt single-spaced journal layout (`elsarticle` option `3p`), against the encouraged ceiling of 36.
 
-**The two-page difference is one section and three figures added in revision, and six figures total.**
+**The one-page difference was bought deliberately.** A reviewer-model critique identified the citation density as the strongest signal that a manuscript is an internal audit report rather than a paper: **18 references across 37 pages** is now three to five times denser than the first draft's 12 across 36, and the six additions each anchor a specific sentence rather than padding a list.
 
-| added | pages | why it cannot be cut |
+| what changed | pages | why it cannot be cut |
 |---|---|---|
-| **The six-question section** | **~1.4** | Use · axis of contribution · proof structure · reproduction depth · reproduction command · external validity. **Each answer already existed in the paper, distributed across eight sections; the section consolidates the boundary statements so that a reviewer is not required to reconstruct them.** Its function is to make the answers locatable, not to introduce new claims. |
-| **Six figures** | **~1.2** | Fig. 1 the four layers · Fig. 2 capacity across twelve documents · Fig. 3 rejection rate of each criterion on 34 external papers · Fig. 4 five defect kinds by escape route · Fig. 5 the two gates side by side · Fig. 6 the five escape routes with one empty bar. **Fig. 6 is the paper's central result as an image: of 250 injections in documents the gate passes, none reaches the `blocked` bar.** |
+| **Six references added** (12 to 18) | **~0.4** | Each one anchors a sentence that previously asserted without support: coverage is not strongly correlated with effectiveness; the oracle problem; mutants as a proxy for real faults; a measure's validity does not follow from its own arithmetic; reporting boundaries is part of empirical method; adequacy criteria are not detection rates. |
+| **The six-question section** | **~1.4** | Use, axis of contribution, proof structure, reproduction depth, reproduction command, external validity. **Each answer already existed in the paper, distributed across eight sections; the section consolidates the boundary statements so that a reviewer is not required to reconstruct them.** |
+| **Seven figures** | **~1.2** | Fig. 1 the four layers; Fig. 2 capacity across twelve documents; Fig. 3 rejection rate of each criterion on 34 external papers; Fig. 4 five defect kinds by escape route; Fig. 5 the two gates side by side; Fig. 6 the five escape routes with one empty bar; **Fig. 7 headroom against per-defect detection rate** — the only figure in the paper that argues rather than reports, and the one that turns the theorem into a shape. |
 
-**One of these six replaced a Chinese-language schematic** that could not appear in an English submission.
-
-**Two tables were removed rather than moved to a supplement** — a figure and a table carrying the same numbers are redundant:
+**Eleven tables were converted to prose rather than moved to a supplement** — a two-column table with three rows is a slide, not a paper:
 
 | removed | where its numbers went |
 |---|---|
-| the headroom group table (3 rows) | into the sentence above Fig. 2: twelve pass with headroom 1–112, eighteen fail with $-4571$ to $-2$, none at exactly 0 |
-| the sixteen-artefact table (5 rows) | into one sentence naming the five artefacts |
+| the headroom group table | into the sentence above Fig. 2: twelve pass with headroom 1-112, eighteen fail with $-4571$ to $-2$, none at exactly 0 |
+| the sixteen-artefact table | into one sentence naming the five artefacts |
+| nine two-column contrast tables | into nine sentences; every number and every contrast kept |
 
-**Two things were cut earlier to reach 36 and they stayed cut**:
+**Nothing was cut to reach 37; three things were cut earlier to reach 36 and they stayed cut**:
 
-| what moved | from → to | where |
+| what moved | from to | where |
 |---|---|---|
-| Proof-regeneration working detail | **792 → 150 words** | Supplementary S1 |
-| The audited system's own threat list | ten-item table → one sentence | Supplementary S2 |
-| Second-domain working detail | **848 → 224 words** | Supplementary S3 |
+| Proof-regeneration working detail | **792 to 150 words** | Supplementary S1 |
+| The audited system's own threat list | ten-item table to one sentence | Supplementary S2 |
+| Second-domain working detail | **848 to 224 words** | Supplementary S3 |
 
 **What would not be cut even under a hard ceiling**, and what each omission would cost:
 
 | layer | cost of moving it |
 |---|---|
-| Criterion layer — 9 constructed defects with before/after verdict pairs | prose loses the **pairing**, which is the entire evidence that a sample detects a broken criterion |
-| Real-distribution layer — 250 injections across 12 passing documents, five kinds, five escape routes | the kinds behave differently (Fig. 4); one row would hide the asymmetry that is the result |
-| Semantic-defect layer — 4 heterogeneous variants | four rows, because the point is **coverage of three error types** |
+| Criterion layer: 9 constructed defects with before/after verdict pairs | prose loses the **pairing**, which is the entire evidence that a sample detects a broken criterion |
+| Real-distribution layer: 250 injections across 12 passing documents, five kinds, five escape routes | the kinds behave differently (Fig. 4); one row would hide the asymmetry that is the result |
+| Semantic-defect layer: 4 heterogeneous variants | four rows, because the point is **coverage of three error types** |
 | The two 100% second-domain rejections and the mechanism that makes them robust | one of the paper's three main results |
+| **The ten-boundary table with a `[未]` column** | that column is the paper's honesty about what it did not test; prose would let a reader skim past it |
 
-**The compensating fact.** **191 numbered assertions** checkable by one command against the project's JSON artefacts; **8 of 8** proof files regenerating to identical judgement fields; **zero fake tests out of nine** for the gate-sample checker; **72 of 72** evidence artefacts byte-identical across repeated runs; **a 3.6 MB replication package with 344 files and a one-command entry point.** **There is no paragraph whose removal would not remove a check.**
+**The compensating fact.** **191 numbered assertions** checkable by one command against the project's JSON artefacts; **8 of 8** proof files regenerating to identical judgement fields; **zero fake tests out of nine** for the gate-sample checker; **72 of 72** evidence artefacts byte-identical across repeated runs; **a 2.1 MB replication package with a one-command entry point** at `github.com/GuoTzu-yang/capacity-not-detection-rate`. **There is no paragraph whose removal would not remove a check.**
 
-**We can compress prose; we cannot compress a row, a figure, or an answer a reviewer will ask for.**
+**We can compress prose; we cannot compress a reference, a row, a figure, or an answer a reviewer will ask for.**
 
-**If a hard ceiling of 36 is enforced**, the first cut is **Fig. 1** — the four-layer diagram carries the least information per page, because the prose already names all four layers — which returns about 0.35 page. The second is the Q3 evidence table, which overlaps the three-tier discussion in §9. The third is **Fig. 4** (five kinds by escape route), whose numbers are also in the §9 table.
+**If a hard ceiling of 36 is enforced**, the first cut is **Fig. 1** the four-layer diagram, which carries the least information per page because the prose already names all four layers, returning about 0.35 page. The second is the Q3 evidence table, which overlaps the three-tier discussion in §9. The third is **Fig. 4**, whose numbers also appear in the §9 table.

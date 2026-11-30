@@ -14,6 +14,7 @@
 
 判定口径：能测的给实测，测不了的明说测不了（不写「没有」）。
 """
+from _paths import root as _root, ev as _ev, paper_dir as _paper_dir, dir_of as _dir_of
 import io
 import json
 import os
@@ -23,9 +24,9 @@ import tempfile
 import time
 
 PY = sys.executable
-ARCH = r"C:\Users\21246\Desktop\model1-audit-archive"
-EV = os.path.join(ARCH, "04-证据", "主结果")
-BIN = os.path.join(ARCH, "02-方法", "可重跑")
+ARCH = _root()
+EV = _dir_of('evidence')
+BIN = _dir_of('scripts')
 J = os.path.join(BIN, "external_corpus_judge.py")
 
 

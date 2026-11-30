@@ -22,11 +22,14 @@ import re
 import sys
 import time
 
-ARCH = r"C:\Users\21246\Desktop\model1-audit-archive"
+ARCH = _root()
 sys.path.insert(0, os.path.join(ARCH, "02-方法", "核"))
 import numeric_trace as V          # noqa: E402
+import sys as _sys, os as _os
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from _paths import root as _root, ev as _ev, paper_dir as _paper_dir, dir_of as _dir_of
 
-CORPUS = os.path.join(ARCH, "03-样本", "外部语料")
+CORPUS = _dir_of('corpus')
 OLD = json.load(open(os.path.join(ARCH, "04-证据", "基准副本",
                                   "controlled_gates.json"), encoding="utf-8"))
 
@@ -227,7 +230,7 @@ def main() -> int:
         line += "".join("%-11.6f" % rates[k][i] for k in NAMES)
         print(line)
 
-    out = os.path.join(ARCH, "04-证据", "主结果", "controlled_gates_recomputed.json")
+    out = os.path.join(_dir_of('evidence'), "controlled_gates_recomputed.json")
     json.dump({"papers": [p for p, _a, _b in papers],
                "variants": rates,
                "old": {m: OLD["modes"][m]["rates"] for m in OLD["modes"]},

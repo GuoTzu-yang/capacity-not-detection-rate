@@ -16,6 +16,7 @@
 
 本脚本做 4 个异构实例，每个都：真判据必须放行 + 变异后必须变漏检。
 """
+from _paths import root as _root, ev as _ev, paper_dir as _paper_dir, dir_of as _dir_of
 import hashlib
 import io
 import json
@@ -25,7 +26,7 @@ import subprocess
 import sys
 import tempfile
 
-ARCH = r"C:\Users\21246\Desktop\model1-audit-archive"
+ARCH = _root()
 PROJ = r"C:\Users\21246\Documents\deepseek-harness\default-workspace\model1-arch"
 BIN = os.path.join(PROJ, "平台", "bin")
 sys.path.insert(0, BIN)
@@ -128,7 +129,7 @@ def run():
                   "50 条注入是统计式估计证据，distribution-anchored，结论止于样本。"
                   "定性命题只欠前者。异构实例展示机制覆盖面，不是抽样。"),
         )
-        o = os.path.join(ARCH, "04-证据", "主结果", "semantic_defect_probe.json")
+        o = os.path.join(_dir_of('evidence'), "semantic_defect_probe.json")
         json.dump(out, io.open(o, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         print()
         print("[json] " + o)

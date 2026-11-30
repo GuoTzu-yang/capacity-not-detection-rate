@@ -15,13 +15,14 @@
 
 不改项目源码：每次注入都在内存副本上做，调用项目自己的 check/judge。
 """
+from _paths import root as _root, ev as _ev, paper_dir as _paper_dir, dir_of as _dir_of
 import copy
 import io
 import json
 import os
 import sys
 
-ARCH = r"C:\Users\21246\Desktop\model1-audit-archive"
+ARCH = _root()
 PROJ = r"C:\Users\21246\Documents\deepseek-harness\default-workspace\model1-arch"
 BIN = os.path.join(PROJ, "平台", "bin")
 sys.path.insert(0, BIN)
@@ -200,7 +201,7 @@ def main():
             out["results"][name] = dict(error=repr(e)[:400])
 
     print()
-    o = os.path.join(ARCH, "04-证据", "主结果", "outcome_family_inject.json")
+    o = os.path.join(_dir_of('evidence'), "outcome_family_inject.json")
     json.dump(out, io.open(o, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("[json] " + o)
     return 0

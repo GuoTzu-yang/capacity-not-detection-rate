@@ -17,6 +17,7 @@
     python external_corpus_judge.py            # 全部
     python external_corpus_judge.py --limit 3  # 只跑前 3 篇（试跑）
 """
+from _paths import root as _root, ev as _ev, paper_dir as _paper_dir, dir_of as _dir_of
 import io
 import json
 import os
@@ -25,9 +26,9 @@ import shutil
 import sys
 import tempfile
 
-ARCH = r"C:\Users\21246\Desktop\model1-audit-archive"
+ARCH = _root()
 PROJ = r"C:\Users\21246\Documents\deepseek-harness\default-workspace\model1-arch"
-CORPUS = os.path.join(ARCH, "03-样本", "外部语料")
+CORPUS = _dir_of('corpus')
 sys.path.insert(0, PROJ)
 
 import gate  # noqa: E402
@@ -183,7 +184,7 @@ def main():
                                      pass_=t["pass_"], na=t["na"],
                                      fail_rate=round(rate, 4) if rate is not None else None)
 
-    o = os.path.join(ARCH, "04-证据", "主结果", "external_corpus_judge.json")
+    o = os.path.join(_dir_of('evidence'), "external_corpus_judge.json")
     json.dump(out, io.open(o, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print()
     print("[json] " + o)

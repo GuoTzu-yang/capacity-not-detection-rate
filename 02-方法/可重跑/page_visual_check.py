@@ -17,6 +17,7 @@
     因为**正常文字页的墨迹密度本来就是 3–5%**（文字只占页面一小块面积）。
     真正空白的页是 < 1.5%。**阈值定错会把工具变成噪音。**
 """
+from _paths import root as _root, ev as _ev, paper_dir as _paper_dir, dir_of as _dir_of
 import os
 import re
 import subprocess
@@ -24,7 +25,7 @@ import sys
 
 from PIL import Image, ImageDraw
 
-DEFAULT_PDF = r"C:\Users\21246\Desktop\model1-audit-archive\05-文档\投稿包\paper.pdf"
+DEFAULT_PDF = __import__('os').path.join(_paper_dir(), 'paper.pdf')
 DPI = 80
 THUMB = 300
 COLS, ROWS = 4, 3

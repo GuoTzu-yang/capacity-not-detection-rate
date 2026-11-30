@@ -21,6 +21,7 @@
                       → 改成「如何获取」清单（arXiv ID 全在 kneed_all30.json 里）
     99-元            本次会话的临时文件
 """
+from _paths import root as _root, ev as _ev, paper_dir as _paper_dir, dir_of as _dir_of
 import io
 import json
 import os
@@ -28,8 +29,8 @@ import shutil
 import sys
 import zipfile
 
-ARCH = r"C:\Users\21246\Desktop\model1-audit-archive"
-OUT = os.path.join(ARCH, "05-文档", "投稿包")
+ARCH = _root()
+OUT = _dir_of('paper')
 # TEMP-STAGE：staging 必须放在被复制树的**外面**。
 #   第一版写成 OUT/_replication，而 OUT 本身就在 PLAN 里要复制，
 #   于是 copytree 把自己复制进自己 → 无限嵌套 → WinError 206（路径太长）。

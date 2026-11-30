@@ -15,6 +15,7 @@
 这一轮测 ①②③⑤（④ 需要在文本层手工构造，见 C 段）。
 判定措辞照对抗评审的纠正：不说「健壮」，说「在已测破坏模型下未观察到静默通过」。
 """
+from _paths import root as _root, ev as _ev, paper_dir as _paper_dir, dir_of as _dir_of
 import io
 import json
 import os
@@ -23,9 +24,9 @@ import subprocess
 import sys
 
 PY = sys.executable
-ARCH = r"C:\Users\21246\Desktop\model1-audit-archive"
-EV = os.path.join(ARCH, "04-证据", "主结果")
-AUDIT = os.path.join(ARCH, "05-文档", "论文", "claim_audit.py")
+ARCH = _root()
+EV = _dir_of('evidence')
+AUDIT = os.path.join(_dir_of('paper_src'), "claim_audit.py")
 VICTIM = os.path.join(EV, "gate_samples.json")
 
 

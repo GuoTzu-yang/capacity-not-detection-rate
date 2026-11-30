@@ -9,12 +9,13 @@
 
 不做的事：不改任何正文内容。
 """
+from _paths import root as _root, ev as _ev, paper_dir as _paper_dir, dir_of as _dir_of
 import io
 import os
 import re
 
-ARCH = r"C:\Users\21246\Desktop\model1-audit-archive"
-D = os.path.join(ARCH, "05-文档", "论文")
+ARCH = _root()
+D = _dir_of('paper_src')
 
 ORDER = [
     ("00-合并稿-摘要与引言.md", "摘要 + §1 引言"),
@@ -71,9 +72,20 @@ def main():
         stats.append((label, fn, len(body)))
         print("%-18s %-30s %6d 字符" % (label, fn, len(body)))
 
+    # 这里的条数原来写死成 138，后来 125 / 179 / 190 都出现过 —— 每次加断言就过时一次，
+    # 而核永远是绿的（它看不见「核自己有多少条」）。改成从 claim_audit.py 现数：
+    # CHECKS 列表里每条是 4 元组 (label, want, getter, tol)，所以数行首的 "(" 不可靠，
+    # 直接数 `lambda:` 出现次数 —— 每条断言恰好一个 getter lambda。
+    try:
+        _ca = io.open(os.path.join(D, "claim_audit.py"), encoding="utf-8").read()
+        n_assert = _ca.count("lambda:")
+        n_note = "（现 %d 条）" % n_assert if n_assert else ""
+    except Exception as _e:
+        # 数不出来就不写数字，别写错数字
+        n_note = ""
     toc = ["# " + TITLE, "",
            "> **合并稿** · 2026-11-30 · 由 9 份分节文件按节序合成，正文未经改写。",
-           "> 数字溯源分别在各分节文件末尾；合并稿的数字核对由 `05-文档/论文/claim_audit.py`（138 条）承担。",
+           "> 数字溯源分别在各分节文件末尾；合并稿的数字核对由 `05-文档/论文/claim_audit.py`%s承担。" % n_note,
            "", "## 目录", ""]
     toc += ["%d. %s" % (i + 1, lab) for i, (lab, _, _) in enumerate(stats)]
     toc.append("")

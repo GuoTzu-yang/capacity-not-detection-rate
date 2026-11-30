@@ -13,14 +13,15 @@
     把合并稿与项目主文都归一（去标点、小写、压空白），切成 8-gram，
     算合并稿里有多少 8-gram 也出现在主文里。然后列出最长的重合片段。
 """
+from _paths import root as _root, ev as _ev, paper_dir as _paper_dir, dir_of as _dir_of
 import io
 import os
 import re
 import sys
 
-ARCH = r"C:\Users\21246\Desktop\model1-audit-archive"
+ARCH = _root()
 PROJ = r"C:\Users\21246\Documents\deepseek-harness\default-workspace\model1-arch"
-PAPER = os.path.join(ARCH, "05-文档", "论文", "合并稿-全文.md")
+PAPER = os.path.join(_dir_of('paper_src'), "合并稿-全文.md")
 SOURCES = [
     ("项目主文", os.path.join(PROJ, "平台", "论文-主文.md")),
     ("工程版", os.path.join(PROJ, "平台", "论文-工程.md")),

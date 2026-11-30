@@ -20,9 +20,12 @@ import json
 import os
 import random
 from collections import Counter, defaultdict
+import sys as _sys, os as _os
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from _paths import root as _root, ev as _ev, paper_dir as _paper_dir, dir_of as _dir_of
 
-ARCH = r"C:\Users\21246\Desktop\model1-audit-archive"
-PN = os.path.join(ARCH, "04-证据", "主结果", "recalc_with_null.json")
+ARCH = _root()
+PN = os.path.join(_dir_of('evidence'), "recalc_with_null.json")
 P3 = os.path.join(ARCH, "04-证据", "基准副本", "p3_30papers.json")
 TAU = 0.9
 B = 2000
@@ -137,7 +140,7 @@ def main() -> int:
     for k, _s, nm in COORD:
         print("  %-12s 648: %.3f → 612: %.3f   差 %+.3f" % (nm, old_all[k], new_all[k], new_all[k] - old_all[k]))
 
-    o = os.path.join(ARCH, "04-证据", "主结果", "coordinates_612.json")
+    o = os.path.join(_dir_of('evidence'), "coordinates_612.json")
     json.dump(out, io.open(o, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
     print()
     print("已写", o)

@@ -27,11 +27,14 @@ import re
 import sys
 import time
 
-ARCH = r"C:\Users\21246\Desktop\model1-audit-archive"
+ARCH = _root()
 sys.path.insert(0, os.path.join(ARCH, "02-方法", "核"))
 import numeric_trace as V          # noqa: E402
+import sys as _sys, os as _os
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+from _paths import root as _root, ev as _ev, paper_dir as _paper_dir, dir_of as _dir_of
 
-CORPUS = os.path.join(ARCH, "03-样本", "外部语料")
+CORPUS = _dir_of('corpus')
 BASE = json.load(open(os.path.join(ARCH, "04-证据", "基准副本", "p3_30papers.json"),
                       encoding="utf-8"))
 TAU = 0.9
@@ -208,7 +211,7 @@ def main() -> int:
         print("  跳过 %d 篇：%s" % (len(skipped),
                                   ", ".join(r["paper"] + "(" + r["status"] + ")"
                                             for r in skipped[:6])))
-    out = os.path.join(ARCH, "04-证据", "主结果", "delta_hat.json")
+    out = os.path.join(_dir_of('evidence'), "delta_hat.json")
     json.dump({"tau": TAU, "p_assumed": 1.0, "rows": rows,
                "total_seconds": round(time.time() - t_start, 1)},
               open(out, "w", encoding="utf-8", newline="\n"),

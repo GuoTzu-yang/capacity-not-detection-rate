@@ -11,6 +11,7 @@
     fig_kinds    五种注入类型 × 四种逃逸阶段（堆叠柱）
     fig_criteria 12 项外部判据的拒绝率（排序）
 """
+from _paths import root as _root, ev as _ev, paper_dir as _paper_dir, dir_of as _dir_of
 import io
 import json
 import os
@@ -20,9 +21,9 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-ARCH = r"C:\Users\21246\Desktop\model1-audit-archive"
-EV = os.path.join(ARCH, "04-证据", "主结果")
-OUT = os.path.join(ARCH, "05-文档", "投稿包", "figs")
+ARCH = _root()
+EV = _dir_of('evidence')
+OUT = os.path.join(_dir_of('paper'), "figs")
 os.makedirs(OUT, exist_ok=True)
 
 plt.rcParams["font.family"] = "Times New Roman"
