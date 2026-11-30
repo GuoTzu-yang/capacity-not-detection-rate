@@ -58,6 +58,11 @@ SPECIAL = {"\\": r"\textbackslash{}", "&": r"\&", "%": r"\%", "$": r"\$",
            "~": r"\textasciitilde{}", "^": r"\textasciicircum{}"}
 
 
+# TILDE-SENTINEL：esc() 会把 ~ 转成 \textasciitilde{}，而 Fig.~\ref{...} 里的
+#   ~ 是 LaTeX 的不换行空格。用一个 esc 不认识的哨兵串占位，最后再还原。
+TILDE_SENTINEL = "\x02TILDE\x02"
+
+
 def fix_neg_exp(t):
     def repl(m):
         exp = "".join(SUP.get(c, c) for c in m.group(2))
@@ -106,6 +111,14 @@ def esc(s):
     #    [未] / [表 x] 这些本项目自己的标记。
     for _k in REF_KEYS:
         s = s.replace("[%s]" % _k, "\\cite{%s}" % _k)
+    # TILDE-NBSP：正文里的 `Fig.~\ref{...}` / `Table~\ref{...}` 用的是 LaTeX
+    #   的不换行空格 `~`。但 esc() 会把 `~` 转成 \textasciitilde{}，于是 PDF 上
+    #   印出 "Fig.~7" 而不是 "Fig. 7"。
+    #   为什么只在 \ref 上出问题：\ref{...} 被下面那条 hold 抽走了，留下的 `~`
+    #   落单，被 esc 当作普通字符转义。
+    #   修法：先把紧邻 \ref/\cite/\eqref 的 `~` 换成占位符，esc 之后还原成 `~`。
+    s = re.sub(r"~(?=\\(?:S)?(?:ref|cite|eqref|autoref)\{)",
+               TILDE_SENTINEL, s)
     s = re.sub(
         r"(\\(?:S)?(?:ref|label|cite|eqref|autoref)\{[^}]*\})",
         lambda m: hold(m, "raw"), s)
@@ -132,6 +145,10 @@ def esc(s):
         else:
             out.append(ch)
     s = "".join(out)
+
+    # TILDE-SENTINEL 还原：占位串在 esc 全程都不动，到这里换回 LaTeX 的 ~。
+    #   没有这一步，PDF 上会印出字面的 "Fig.~7"。
+    s = s.replace(TILDE_SENTINEL, "~")
 
     def back(m):
         fmt, body = held[int(m.group(1))]
@@ -195,7 +212,10 @@ def _is_formula(body):
         return False
     if "|" in txt or txt.startswith("- "):
         return False
-    if "=" not in txt and "\u2208" not in txt:
+    # 第一版只认 = 和 ∈，于是 "base_unt + k > (1 − τ)·N" 被判成代码、
+    # 进了 verbatim，而等宽字体没有 τ 字形，PDF 上是 "(1 − ) · N"。
+    # 大于小于号也必须算。
+    if not any(op in txt for op in ("=", "\u2208", ">", "<", "\u2265", "\u2264")):
         return False
     return bool(_MATH_HINT.search(txt))
 
@@ -426,7 +446,7 @@ def main():
             # width=0.62\textwidth：从 0.75 收一档，让图更容易塞进当前页。
             #   图本身是按 2.95 in 画的，0.62 textwidth ≈ 8.4 cm，仍大于原稿尺寸，
             #   300 dpi 下不会糊。
-            out.append(r"\includegraphics[width=0.50\textwidth]{figs/%s}" % base)
+            out.append(r"\includegraphics[width=0.46\textwidth]{figs/%s}" % base)
             out.append(r"\caption{%s}\label{fig:%s}" % (esc(alt), base.replace(".png", "")))
             out.append(r"\end{figure}")
             continue
@@ -533,7 +553,7 @@ def main():
     #   参考文献最后 3 条溢出到第 37 页（835 字符），而 36 页是 JSS 的鼓励上限。
     #   0.98 是 2% —— 在 12pt/单倍行距下肉眼几乎看不出，但足以把 3 条拉回上一页。
     #   比继续删正文好：正文每一句都在承担论证，行距不承担论证。
-    header += ("\\begin{document}\n\\maketitle\n\\sloppy\n\\linespread{0.98}\\selectfont\n")
+    header += ("\\begin{document}\n\\maketitle\n\\sloppy\n\\linespread{0.97}\\selectfont\n")
 
     # ABSTRACT-ORDER：elsarticle 要求 abstract 在 \maketitle **之前**。
     #   第一版把 abstract 放在 body 里，于是生成顺序是

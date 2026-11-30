@@ -34,7 +34,7 @@ Two further results follow from the same measurement, and both concern what a ga
 \end{abstract}
 \maketitle
 \sloppy
-\linespread{0.98}\selectfont
+\linespread{0.97}\selectfont
 
 
 
@@ -188,10 +188,10 @@ We do not claim novelty for mutation testing, for provenance tracking, or for th
 
 The system has four layers. \textbf{Each runs alone and fails alone}: a failure in one does not silently disable another, which is the property that makes the failure classes in \S\ref{sec:10} observable rather than inferred.
 
-The four layers and the loop that ties them, traced left to right and closing at the bottom (Fig.\textasciitilde{}\ref{fig:fig_layers}).
+The four layers and the loop that ties them, traced left to right and closing at the bottom (Fig.~\ref{fig:fig_layers}).
 
 \begin{figure}[htbp]\centering
-\includegraphics[width=0.50\textwidth]{figs/fig_layers.png}
+\includegraphics[width=0.46\textwidth]{figs/fig_layers.png}
 \caption{Four layers and the refusal loop}\label{fig:fig_layers}
 \end{figure}
 
@@ -641,10 +641,10 @@ That is the version of the number we report, because \textbf{the repair is the e
 
 We reported three in an earlier draft, and the correction is worth stating. The third was \texttt{innovation}. The working data carried a single combined rate in which a \emph{rejection} and a \emph{warning} counted the same; split by outcome, \texttt{innovation} is \textbf{0 rejections and 32 warnings} --- it says the shape is unexpected, not that it is wrong. \textbf{The count is two.} The mechanism is unaffected, because two criteria reject on the whole corpus while containing no domain keyword, and two is a count the data supports without a merged rate (Supplementary S3.2).
 
-\textbf{Fig.\textasciitilde{}\ref{fig:fig_criteria}} orders all twelve. Two reach 100\%; six more fall between 29\% and 94\%; one is never judged because the corpus lacks the field it needs.
+\textbf{Fig.TILDE\ref{fig:fig_criteria}} orders all twelve. Two reach 100\%; six more fall between 29\% and 94\%; one is never judged because the corpus lacks the field it needs.
 
 \begin{figure}[htbp]\centering
-\includegraphics[width=0.50\textwidth]{figs/fig_criteria.png}
+\includegraphics[width=0.46\textwidth]{figs/fig_criteria.png}
 \caption{Rejection rate of each criterion on the 34 external papers. Two of twelve text-only criteria reject 32 of 34 and 26 of 27; the other ten reject none}\label{fig:fig_criteria}
 \end{figure}
 
@@ -656,10 +656,10 @@ The twelve-criterion result table, the three criteria that could not be transfer
 
 Does the escape rate follow from the identity, or from where the injections happened to land? The identity is conditional , a single defect cannot flip a verdict when the headroom is at least one,  so \texttt{0 of 250} is evidence for it only if \textbf{every injected document had headroom $\geq$ 1}. That is checkable, and we checked it:
 
-\textbf{Twelve documents pass and every one has headroom between 1 and 112} --- room for at least one defect before the verdict moves. \textbf{Eighteen fail, with headroom from \$-4571\$ to \$-2\$}: their baseline already crossed the threshold, so no injection was needed. \textbf{No document sits at headroom exactly 0.} Fig.\textasciitilde{}\ref{fig:fig_capacity} plots the passing twelve, one bar each, the median marked.
+\textbf{Twelve documents pass and every one has headroom between 1 and 112} --- room for at least one defect before the verdict moves. \textbf{Eighteen fail, with headroom from \$-4571\$ to \$-2\$}: their baseline already crossed the threshold, so no injection was needed. \textbf{No document sits at headroom exactly 0.} Fig.~\ref{fig:fig_capacity} plots the passing twelve, one bar each, the median marked.
 
 \begin{figure}[htbp]\centering
-\includegraphics[width=0.50\textwidth]{figs/fig_capacity.png}
+\includegraphics[width=0.46\textwidth]{figs/fig_capacity.png}
 \caption{Defects needed to flip the verdict, for the twelve documents the gate passes. The values span 1 to 112 with a median of 17, and one document flips on a single injection}\label{fig:fig_capacity}
 \end{figure}
 
@@ -688,18 +688,18 @@ injected kind & PASS domain n & escaped there & whole corpus n & escaped there \
 \end{tabular}}
 \end{table}
 
-Coverage has long been known not to be strongly correlated with effectiveness \cite{Inozemtseva2014}, and the same caution applies to any rate this paper reports. \textbf{The five kinds do not escape the same way} (\textbf{Fig.\textasciitilde{}\ref{fig:fig_kinds}}): \texttt{unit} defects are caught late, \texttt{arith} early.
+Coverage has long been known not to be strongly correlated with effectiveness \cite{Inozemtseva2014}, and the same caution applies to any rate this paper reports. \textbf{The five kinds do not escape the same way} (\textbf{Fig.TILDE\ref{fig:fig_kinds}}): \texttt{unit} defects are caught late, \texttt{arith} early.
 
 \begin{figure}[htbp]\centering
-\includegraphics[width=0.50\textwidth]{figs/fig_kinds.png}
+\includegraphics[width=0.46\textwidth]{figs/fig_kinds.png}
 \caption{Five defect kinds by escape route, whole corpus}\label{fig:fig_kinds}
 \end{figure}
 
 
-\textbf{Fig.\textasciitilde{}\ref{fig:fig_funnel}} gives the shape of the answer: the bar for \texttt{detected} is empty, and the caption carries the count.
+\textbf{Fig.TILDE\ref{fig:fig_funnel}} gives the shape of the answer: the bar for \texttt{detected} is empty, and the caption carries the count.
 
 \begin{figure}[htbp]\centering
-\includegraphics[width=0.50\textwidth]{figs/fig_funnel.png}
+\includegraphics[width=0.46\textwidth]{figs/fig_funnel.png}
 \caption{Where the injections leave: five escape routes, and one empty bar. All 250 injections on the twelve passing documents escape the aggregate gate; the bar for ``blocked'' is empty}\label{fig:fig_funnel}
 \end{figure}
 
@@ -709,7 +709,7 @@ Adequacy criteria have been catalogued for decades \cite{Zhu1997}, and none of t
 
 \section{Sensitivity against specificity: two criteria, opposite profiles}\label{sec:8}
 
-\textbf{The gap between these two criteria is not a matter of degree, and it is not a statement about two implementations.} One recovers almost everything and blocks nothing; the other blocks everything and recovers the same. \S\ref{sec:8}.3 derives the identity that makes the second number zero rather than small, and Fig.\textasciitilde{}\ref{fig:fig_theorem} is that identity drawn; the measurements in \S\ref{sec:8}.1 come first because they are what made us look for an identity at all.
+\textbf{The gap between these two criteria is not a matter of degree, and it is not a statement about two implementations.} One recovers almost everything and blocks nothing; the other blocks everything and recovers the same. \S\ref{sec:8}.3 derives the identity that makes the second number zero rather than small, and Fig.~\ref{fig:fig_theorem} is that identity drawn; the measurements in \S\ref{sec:8}.1 come first because they are what made us look for an identity at all.
 
 \subsection{The two numbers prior reporting did not put side by side}
 
@@ -717,10 +717,10 @@ The project reports a \textbf{sensitivity}: of the numeric tokens that are genui
 
 This paper reports a \textbf{specificity}: of the numeric tokens that are fabricated, how many are rejected?
 
-The two profiles, side by side in Fig.\textasciitilde{}\ref{fig:fig_two_gates}, one criterion per side.
+The two profiles, side by side in Fig.~\ref{fig:fig_two_gates}, one criterion per side.
 
 \begin{figure}[htbp]\centering
-\includegraphics[width=0.50\textwidth]{figs/fig_two_gates.png}
+\includegraphics[width=0.46\textwidth]{figs/fig_two_gates.png}
 \caption{Same corpus, same defects, two gate designs. \texttt{J1} decides on an aggregate threshold (\texttt{traced\_ratio $\geq$ 0.9}), passes 250 of 250 on real values, and blocks 0 of 250 injected defects. \texttt{J8} binds per item --- script hash, output hash, value --- traces 932 of 932, and blocks 98 of 98.}\label{fig:fig_two_gates}
 \end{figure}
 
@@ -809,9 +809,9 @@ A reader is entitled to say of J8's 100\% exactly what we say of J1's 63.07\%: i
 
 Let a document print \texttt{N} numeric tokens of which \texttt{base\_unt} are already untraced, and let the gate pass when \texttt{traced\_ratio $\geq$ $\tau$}. Injecting one defect raises the untraced count by at most one. The verdict flips only when
 
-\begin{verbatim}
-base_unt + k  >  (1 − τ)·N
-\end{verbatim}
+\[
+base_{unt} + k > (1 - \tau)\cdot N
+\]
 
 so the number of same-class defects needed to flip is
 
@@ -821,10 +821,10 @@ k_{need} = \lfloor N - \tau N\rfloor + 1 - base_{unt}
 
 Whenever \texttt{k\_need > 1}, \textbf{no single injected defect can change the verdict.} The per-item detection rate at the decision boundary is therefore not small; it is \textbf{identically zero}.
 
-\textbf{Fig.\textasciitilde{}\ref{fig:fig_theorem} is that sentence as a shape.} Every one of the twelve measurable documents sits on the zero line, across a headroom range of 1 to 112 items; the shaded band is the region where the identity holds, and the strip on the left is the boundary itself, where \texttt{k\_need = 0} and the baseline has already crossed the threshold so that no injection is possible.
+\textbf{Fig.TILDE\ref{fig:fig_theorem} is that sentence as a shape.} Every one of the twelve measurable documents sits on the zero line, across a headroom range of 1 to 112 items; the shaded band is the region where the identity holds, and the strip on the left is the boundary itself, where \texttt{k\_need = 0} and the baseline has already crossed the threshold so that no injection is possible.
 
 \begin{figure}[htbp]\centering
-\includegraphics[width=0.50\textwidth]{figs/fig_theorem.png}
+\includegraphics[width=0.46\textwidth]{figs/fig_theorem.png}
 \caption{Headroom against per-defect detection rate: twelve documents, one zero line. For every k\_need $\geq$ 1 the per-defect detection rate is identically zero; the twelve measured points sit on that line}\label{fig:fig_theorem}
 \end{figure}
 
