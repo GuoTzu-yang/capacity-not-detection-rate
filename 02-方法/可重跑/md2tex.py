@@ -499,8 +499,15 @@ def main():
             #    scriptsize 试过，第 37 页仍剩 513 字符的文献尾巴；
             #    双栏能把这段压进上一页，且 JSS/Elsevier 的参考文献本来就常排双栏。
             #    用 multicols 的可选参数承载 \section*，否则节标题会被并进第一栏。
+            # REFS-TITLE-ONCE：标题只出一遍，且在分栏之外。
+            #   原来写的是 r"[\section*{References}]" —— 方括号本想当
+            #   multicols 的可选参数，但上一行已经是 \begin{multicols}{2}
+            #   没带 [，于是方括号落进正文；同时 thebibliography 自带
+            #   \section*{\refname}，PDF 上 "References" 就印了两次。
+            #   现在：标题先出，再把 \refname 置空，让它不再重复。
+            out.append(r"\section*{References}")
+            out.append(r"\renewcommand{\refname}{}")
             out.append(r"\begin{multicols}{2}")
-            out.append(r"[\section*{References}]")
             out.append(r"\scriptsize")
             # THEBIB：改成标准 thebibliography，让 26 处 \cite 有东西可指。
             #    原来是一条条手写 "- \texttt{[Key]} ..."，\cite 解析不到，
@@ -585,7 +592,7 @@ def main():
     #   0.98 是 2% —— 在 12pt/单倍行距下肉眼几乎看不出，但足以把 3 条拉回上一页。
     #   比继续删正文好：正文每一句都在承担论证，行距不承担论证。
 
-    header += ("\\begin{document}\n\\maketitle\n\\sloppy\n\\linespread{0.97}\\selectfont\n")
+    header += ("\\begin{document}\n\\maketitle\n\\sloppy\n\\linespread{0.97}\\selectfont\n\\raggedbottom\n")
     # TITLEPAGE：JSS 要求 title page 有作者、单位（含完整邮政地址与国家）、
     #   通讯作者 email（会印在文章里），以及可选的现址。
     #   机构地址用 \address（这是 affiliation 的本来意思）；

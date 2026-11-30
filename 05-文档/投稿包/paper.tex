@@ -38,6 +38,7 @@ evidence strength \sep criterion anchoring \sep audit gate \sep mutation testing
 \maketitle
 \sloppy
 \linespread{0.97}\selectfont
+\raggedbottom
 
 
 
@@ -405,7 +406,7 @@ J7 & \texttt{markers.py} & 28 & 5 & 5 & 0/28 & applied (A/B/C) \\
 \end{tabular}}
 \end{table}
 
-\textbf{Total: 60 samples, 51 mutations, 51 killed, zero fake tests} [src: \texttt{claim\_audit.py} \texttt{[main report] mutation total}].
+\textbf{Total: 60 samples, 51 mutations, 51 killed, zero fake tests} (counted by \texttt{claim\_audit.py}, which ships with the replication package).
 
 \textbf{J8's status changed} (\S\ref{sec:1}.2, \S\ref{sec:5}.5): once provenance moved to item level, it operates and traces 932 of 932. \textbf{We report the change rather than silently editing the row}, because the row itself is evidence that the criterion was honestly declared inapplicable for most of the project's life.
 
@@ -430,7 +431,7 @@ Three metrics are in play and their denominators differ. The mutation score is \
 
 \textbf{Even the 0.92 is local}: it holds \textbf{for that mutation set}, and we do not extrapolate it to mutations nobody wrote.
 
-\begin{quote}\textbf{A number that moved, and why we state both.} The audited system's own report gives ``35 of 35'' for seven criteria. That figure is \textbf{an earlier state}: J1--J7 now carry 43 mutations (7+7+5+9+5+5+5), and adding J8's 8 gives 51 [src: \texttt{proofs/J1--J8.json} summed over the eight]. The report's own table lists 40 for eight rows --- so the report is internally inconsistent (35 vs 40) and both are behind the artifacts. We use 51 because we counted it in this session; \S\ref{sec:11}'s boundary on stale numbers is the general form of this problem.\end{quote}
+\begin{quote}\textbf{A number that moved, and why we state both.} The audited system's own report gives ``35 of 35'' for seven criteria. That figure is \textbf{an earlier state}: J1--J7 now carry 43 mutations (7+7+5+9+5+5+5), and adding J8's 8 gives 51 (summed over the eight \texttt{proofs/J1--J8.json} files). The report's own table lists 40 for eight rows --- so the report is internally inconsistent (35 vs 40) and both are behind the artifacts. We use 51 because we counted it in this session; \S\ref{sec:11}'s boundary on stale numbers is the general form of this problem.\end{quote}
 
 \subsection{Manuscript-level tiers: the denominator is 8, not 15}
 
@@ -497,7 +498,7 @@ So 932 is not a natural constant; it is a function of the tolerance. We report t
 
 \textbf{More importantly, tolerance forgives a specific kind of forgery.} The entry \texttt{spot\_check.u\_sun[0]} has an expected value that is very small, while the position it points to holds zero. The two are equal within tolerance --- so the question ``where does this number actually point'' is dissolved by the tolerance.
 
-This is why the forgery probe succeeded completely and should not be read too broadly. That probe rewrote 50 pointers to \textbf{entirely non-existent paths}; the criterion then reported \texttt{traced 882, untraced 50} --- it caught exactly the 50 that were changed, with the denominator being the 932 originally resolvable [src: the report \S\ref{sec:5}].
+This is why the forgery probe succeeded completely and should not be read too broadly. That probe rewrote 50 pointers to \textbf{entirely non-existent paths}; the criterion then reported \texttt{traced 882, untraced 50} --- it caught exactly the 50 that were changed, with the denominator being the 932 originally resolvable (the audited system's report, \S\ref{sec:5}).
 
 A forged pointer to an existing but nearby wrong value would not be caught. That is a different defect class from the one the probe covers, and \S\ref{sec:8}.1 shows the analogous gap at L3 with four constructed variants. Both gaps have the same shape: the criterion checks that a declaration resolves, not that it resolves to the right thing.
 
@@ -561,7 +562,7 @@ artifact & n & agree & p\_o & p\_e & \textbf{$\kappa$} & its own verdict \\
 \end{tabular}}
 \end{table}
 
-[src: \path{out/archive/rounds/R08\_predicates\_and\_kappa/results/kappa\_v3\_final.json}]
+(from the v3 run, \texttt{kappa\_v3\_final.json})
 
 The same artifact records the history explicitly:
 
@@ -602,9 +603,9 @@ This is the same claim the paper makes about gates, applied to its own validatio
 
 \subsection{The 57-entry figure in the main report, and how it relates}
 
-The \textbf{audited system's own documentation} reports 34 of 57 agreeing, \texttt{p\_o = 34/57 $\approx$ 0.5965}, \texttt{p\_e = 0.4786}, $\kappa$ $\approx$ 0.2261 [src: the report \S\ref{sec:6}].
+The \textbf{audited system's own documentation} reports 34 of 57 agreeing, \texttt{p\_o = 34/57 $\approx$ 0.5965}, \texttt{p\_e = 0.4786}, $\kappa$ $\approx$ 0.2261 (the audited system's report, \S\ref{sec:6}).
 
-\textbf{We verified that arithmetic}: it is self-consistent, and \texttt{attribution-stats.json} records \texttt{labeled: 57} [src: \texttt{attribution-stats.json}]. \textbf{That figure is the v1 protocol}, and it is the more conservative of the two.
+\textbf{We verified that arithmetic}: it is self-consistent, and \texttt{attribution-stats.json} records \texttt{labeled: 57} (from \texttt{attribution-stats.json}). \textbf{That figure is the v1 protocol}, and it is the more conservative of the two.
 
 We report the v1 arithmetic as the project reports it, and the v3 artifact as the project's own later revision. \textbf{We do not choose between them.} A reader who takes one number must take the protocol that produced it.
 
@@ -1460,8 +1461,9 @@ pass or fail verdict can and cannot establish about the individual items it is
 computed from. This paper grew out of an attempt to make a self-audit of his own
 writing quantitative rather than impressionistic.
 
+\section*{References}
+\renewcommand{\refname}{}
 \begin{multicols}{2}
-[\section*{References}]
 \scriptsize
 \begin{thebibliography}{99}
 \setlength{\itemsep}{0pt}

@@ -43,7 +43,7 @@ outright until the page itself settled it.
 
 ## 1 Submitted length
 
-Approximately **17 066 words** total, 16 741 before the reference list, **seven figures**, **25 numbered tables**, **18 references**, rendering to **38 pages** in single-column 12 pt single-spaced journal layout, against the **encouraged** ceiling of 36.
+Approximately **17 066 words** total, 16 741 before the reference list, **seven figures**, **25 numbered tables**, **18 references**, rendering to **39 pages** in single-column 12 pt single-spaced journal layout, against the **encouraged** ceiling of 36.
 
 **No content was added to reach 39.** Every page above 36 is a *format* requirement or a *traceability* requirement, not a new claim.
 

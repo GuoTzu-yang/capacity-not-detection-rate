@@ -40,16 +40,18 @@ Measured in a fresh virtualenv containing nothing but `pip 25.0.1`, with no
 `AUDITEE_ROOT` set:
 
 ```
+freshness_audit.py             0        13.1s  全部新鲜：md -> 合并稿 -> tex -> pdf 顺序正确。
 gate_samples.py                SKIP      0.1s  needs an external dependency (see README)
 outcome_family_inject.py       SKIP      0.1s  needs an external dependency (see README)
 external_corpus_judge.py       SKIP      0.1s  needs an external dependency (see README)
+corpus_truncation_audit.py     SKIP      0.0s  needs an external dependency (see README)
 semantic_defect_probe.py       SKIP      0.1s  needs an external dependency (see README)
 cross_manuscript_verify.py     SKIP      0.1s  needs an external dependency (see README)
 merge_paper.py                 0         0.1s
 claim_audit.py                 0         0.1s  检查 197 条 · 通过 183 · 跳过 14 · 失败 0
 section_audit.py               0         0.4s  全部通过：md 的每一部分都在 PDF 里
 pdf_lint.py                    0         0.4s  全部通过：PDF 的符号层干净
-总计 9 个脚本，非零退出 0 个
+总计 11 个脚本，非零退出 0 个
 ```
 
 Five skips and fourteen skipped assertions. **That is the expected result, not a

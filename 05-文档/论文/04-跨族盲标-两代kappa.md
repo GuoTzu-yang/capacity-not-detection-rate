@@ -24,7 +24,7 @@ The two values are set side by side in [tab:kappa].
 | `R07_intercoder_kappa/coder2_kappa.json` | 19 | — | 0.4737 | 0.3213 | **0.2245** | **"slight agreement ⇒ base rate not trustworthy"** |
 | `R08_predicates_and_kappa/kappa_v3_final.json` | **27** | **22** | 0.8148 | 0.4705 | **0.6503** | **"substantial agreement ⇒ base rate citable"** |
 
-[文 `out/archive/rounds/R08_predicates_and_kappa/results/kappa_v3_final.json`]
+(from the v3 run, `kappa_v3_final.json`)
 
 The same artifact records the history explicitly:
 
@@ -65,9 +65,9 @@ This is the same claim the paper makes about gates, applied to its own validatio
 
 ### The 57-entry figure in the main report, and how it relates
 
-The **audited system's own documentation** reports 34 of 57 agreeing, `p_o = 34/57 ≈ 0.5965`, `p_e = 0.4786`, κ ≈ 0.2261 [文 主文 §6].
+The **audited system's own documentation** reports 34 of 57 agreeing, `p_o = 34/57 ≈ 0.5965`, `p_e = 0.4786`, κ ≈ 0.2261 (the audited system's report, §6).
 
-**We verified that arithmetic**: it is self-consistent, and `attribution-stats.json` records `labeled: 57` [文 `attribution-stats.json`]. **That figure is the v1 protocol**, and it is the more conservative of the two.
+**We verified that arithmetic**: it is self-consistent, and `attribution-stats.json` records `labeled: 57` (from `attribution-stats.json`). **That figure is the v1 protocol**, and it is the more conservative of the two.
 
 We report the v1 arithmetic as the project reports it, and the v3 artifact as the project's own later revision. **We do not choose between them.** A reader who takes one number must take the protocol that produced it.
 
