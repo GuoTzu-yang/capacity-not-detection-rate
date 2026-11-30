@@ -374,10 +374,10 @@ This is the paper's own thesis appearing in its own revision history: when the s
 
 \subsection{The eight criteria and their proofs}
 
-Read live from \texttt{proofs/J*.json} [src: \texttt{proofs/}]:
+Read live from \texttt{proofs/J*.json} (Table~\ref{tab:criteria}):
 
 \begin{table}[htbp]\centering\footnotesize
-\caption{criterion, file, samples, mutations, killed, fake tests and status}\label{tab:6}
+\caption{criterion, file, samples, mutations, killed, fake tests and status}\label{tab:criteria}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lllllll}
 \toprule
@@ -536,8 +536,10 @@ The result is usually reported as one number. \textbf{We report two, because the
 
 \subsection{Two protocols, two $\kappa$, two verdicts}
 
+The two values are set side by side in Table~\ref{tab:kappa}.
+
 \begin{table}[htbp]\centering\footnotesize
-\caption{artifact, n, agree, p\_o, p\_e, $\kappa$ and its own verdict}\label{tab:8}
+\caption{artifact, n, agree, p\_o, p\_e, $\kappa$ and its own verdict}\label{tab:kappa}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lllllll}
 \toprule
@@ -738,10 +740,10 @@ The same system, the same corpus, opposite profiles --- for one class of defect.
 
 The injections above are \textbf{unbound fabrications}: a number in place of another number with no \texttt{generated\_from} pointing anywhere. The two criteria can be compared on that class because both see it.
 
-But that class is the one the injection protocol happens to produce, and a criterion can only be credited for what its detector actually covers. So we also built the class that is \emph{not} injectable:
+But that class is the one the injection protocol happens to produce, and a criterion can only be credited for what its detector actually covers. So we also built the class that is \emph{not} injectable, and Table~\ref{tab:kinds} sets the two criteria against three defect classes rather than one:
 
 \begin{table}[htbp]\centering\footnotesize
-\caption{defect class, J1 (aggregate), J8 (per-item binding) and measured?}\label{tab:11}
+\caption{defect class, J1 (aggregate), J8 (per-item binding) and measured?}\label{tab:kinds}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llll}
 \toprule
@@ -1077,8 +1079,10 @@ This ranking is the difference between a scope statement and a disclaimer. ``The
 
 \subsection{The project's ten boundaries}
 
+The ten are collected in Table~\ref{tab:boundaries}; the three this paper adds follow it.
+
 \begin{table}[htbp]\centering\footnotesize
-\caption{\#, boundary, what measurement has ruled out and what remains [not measured]}\label{tab:18}
+\caption{\#, boundary, what measurement has ruled out and what remains [not measured]}\label{tab:boundaries}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llll}
 \toprule

@@ -15,6 +15,9 @@ The result is usually reported as one number. **We report two, because the proje
 
 ### Two protocols, two κ, two verdicts
 
+The two values are set side by side in [tab:kappa].
+
+<!-- tab:kappa -->
 | artifact | n | agree | p_o | p_e | **κ** | its own verdict |
 |---|---|---|---|---|---|---|
 | `R07_intercoder_kappa/coder2_kappa.json` | 19 | — | 0.4737 | 0.3213 | **0.2245** | **"slight agreement ⇒ base rate not trustworthy"** |

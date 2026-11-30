@@ -239,6 +239,16 @@ def _mathify(body):
 #   而图有编号。审稿人第一眼会说 "tables are unnumbered and uncaptioned"。
 _TAB_N = [0]
 
+# TAB-ANCHOR：表锚点。
+#   问题：md 里没有表号，所以正文写不出「as Table 3 shows」，26 张表全都没有
+#   一处 \ref{tab:} —— 一个审稿模型把这判成「正文与证据层彻底断联」。
+#   做法：
+#     表的上一行写  <!-- tab:key -->   -> 这张表得到 \label{tab:key}
+#     正文写        [tab:key]          -> 换成 Table \ref{tab:key}
+#   编号仍在生成时按顺序分配，所以不需要两遍扫描：key 只影响 label 文本。
+_TAB_KEYS = {}
+_TAB_PENDING = [None]
+
 
 def _caption_from(cells, prev=""):
     """由表头拼一个描述性标题。
@@ -291,6 +301,21 @@ def _last_prose(out):
     return ""
 
 
+def _tab_label():
+    """给当前这张表一个 label 文本：有锚点就用锚点名，否则用序号。
+
+    用锚点名时，正文写 [tab:criteria] 就解析成 Table \\ref{tab:criteria}，
+    读者看到的仍是「Table 12」这样的编号 —— LaTeX 负责编号，我们只负责
+    让正文能指过去。
+    """
+    k = _TAB_PENDING[0]
+    _TAB_PENDING[0] = None
+    if k:
+        _TAB_KEYS[k] = _TAB_N[0]
+        return k
+    return "%d" % _TAB_N[0]
+
+
 def table(rows, prev=""):
     cells = [[c.strip() for c in r.strip().strip("|").split("|")] for r in rows]
     cells = [c for c in cells if not all(re.fullmatch(r":?-{2,}:?", x or "-") for x in c)]
@@ -311,14 +336,14 @@ def table(rows, prev=""):
         _TAB_N[0] += 1
         cap = _caption_from(cells, prev)
         lines = [r"\begin{table}[htbp]\centering\footnotesize",
-                 r"\caption{%s}\label{tab:%d}" % (esc(cap), _TAB_N[0]),
+                 r"\caption{%s}\label{tab:%s}" % (esc(cap), _tab_label()),
                  r"\resizebox{\textwidth}{!}{%",
                  r"\begin{tabular}{%s}" % ("l" * n), r"\toprule"]
     else:
         _TAB_N[0] += 1
         cap = _caption_from(cells, prev)
         lines = [r"\begin{table}[htbp]\centering",
-                 r"\caption{%s}\label{tab:%d}" % (esc(cap), _TAB_N[0]),
+                 r"\caption{%s}\label{tab:%s}" % (esc(cap), _tab_label()),
                  r"\begin{tabular}{%s}" % ("l" * n), r"\toprule"]
     for i, row in enumerate(cells):
         lines.append(" & ".join(esc(x) for x in row) + r" \\")
@@ -368,6 +393,11 @@ def main():
             continue
         if in_code:
             cbuf.append(ln)
+            continue
+        # TAB-ANCHOR：HTML 注释形式的表锚点，只影响下一张表的 label，本身不输出。
+        m_tab = re.match(r"^<!--\s*tab:([A-Za-z0-9_\-]+)\s*-->$", s)
+        if m_tab:
+            _TAB_PENDING[0] = m_tab.group(1)
             continue
         # ② 跳过元信息 blockquote
         if s.startswith(">") and ("\u5408\u5e76\u7a3f" in s or "\u6570\u5b57\u6eaf\u6e90\u5206\u522b" in s):
@@ -467,6 +497,16 @@ def main():
         out.append(r"\end{abstract}")
 
     body = "\n".join(out)
+
+    # TAB-REF：正文里的 [tab:key] -> Table \ref{tab:key}
+    #   这样 md 不需要知道表的序号；序号由 LaTeX 给，我们只负责可指向。
+    def _tabref(m):
+        k = m.group(1)
+        if k in _TAB_KEYS:
+            return "Table~\\ref{tab:%s}" % k
+        return m.group(0)          # 没有对应锚点就原样留着，便于发现
+
+    body = re.sub(r"\[tab:([A-Za-z0-9_\-]+)\]", _tabref, body)
     body = re.sub(r"\u00a7(\d+)", lambda m: r"\S\ref{sec:%s}" % m.group(1), body)
 
     # 稿子里有真实的中文路径（平台/证明/J*.json），pdflatex 一律报错。

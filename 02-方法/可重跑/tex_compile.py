@@ -30,7 +30,13 @@ env["MIKTEX_AUTOINSTALL"] = "yes"
 #   手动跑第三遍全部解析。原因：thebibliography 包在 multicols 里，
 #   .aux 的写入顺序让新增的 bibitem 要等到下一遍才可用。
 #   三遍是稳的，代价只有编译时间。
-for engine in ("xelatex", "xelatex", "xelatex", "pdflatex"):
+#
+# ENGINE-ORDER：最后一遍不能是 pdflatex。
+#   加表锚点后出现 3 个 "Reference `tab:criteria' undefined"，而 paper.aux 里
+#   明明有 \newlabel{tab:criteria}{...}{10}。原因是末遍 pdflatex 读不懂
+#   xelatex 写的 aux，把正向引用的编号丢了，PDF 上就是 "Table ??"。
+#   改成四遍 xelatex。pdflatex 那遍原本只是历史遗留。
+for engine in ("xelatex", "xelatex", "xelatex", "xelatex"):
     print("=" * 60)
     print("引擎: " + engine)
     print("=" * 60)
