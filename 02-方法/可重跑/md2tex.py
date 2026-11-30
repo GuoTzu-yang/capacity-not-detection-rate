@@ -259,6 +259,7 @@ def _mathify(body):
 #   为什么需要：34 张表原来一个 caption 都没有（PDF 里 "Table N" 出现 0 次），
 #   而图有编号。审稿人第一眼会说 "tables are unnumbered and uncaptioned"。
 _TAB_N = [0]
+_TAB_CAP = [""]   # <!-- caption: ... --> 指定的表题
 
 # TAB-ANCHOR：表锚点。
 #   问题：md 里没有表号，所以正文写不出「as Table 3 shows」，26 张表全都没有
@@ -290,6 +291,12 @@ def _caption_from(cells, prev=""):
     #     Table 7: Read live from \textbackslash\{
     #     Table 11: - \textbackslash\{
     #   所以退回列名拼接。真正的表题要人工写，那是内容工作。
+
+    # 显式表题优先。有就用它，没有才退回列名拼接（保底，防止空标题）。
+    if _TAB_CAP[0]:
+        cap = _TAB_CAP[0]
+        _TAB_CAP[0] = ""          # 一条只作用于下一张表
+        return cap
 
     if not cells or not cells[0]:
         return ""
@@ -416,6 +423,11 @@ def main():
             cbuf.append(ln)
             continue
         # TAB-ANCHOR：HTML 注释形式的表锚点，只影响下一张表的 label，本身不输出。
+        # CAPTION-LINE：<!-- caption: 一句话表题 -->
+        m_cap = re.match(r"^<!--\s*caption:\s*(.+?)\s*-->$", s)
+        if m_cap:
+            _TAB_CAP[0] = m_cap.group(1)
+            continue
         m_tab = re.match(r"^<!--\s*tab:([A-Za-z0-9_\-]+)\s*-->$", s)
         if m_tab:
             _TAB_PENDING[0] = m_tab.group(1)

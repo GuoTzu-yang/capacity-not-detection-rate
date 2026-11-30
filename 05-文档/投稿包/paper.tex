@@ -75,7 +75,7 @@ A description of a working system is not yet a paper. Three things here are meas
 \textbf{Sensitivity against specificity.} Prior reporting gave one number for a criterion family: how many real values can be traced. We report the other side, and the asymmetry is large. On the same corpus:
 
 \begin{table}[htbp]\centering\footnotesize
-\caption{criterion, structure, baseline and injected defects blocked}\label{tab:1}
+\caption{Two gate designs on the same corpus: an aggregate threshold and per-item binding}\label{tab:1}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llll}
 \toprule
@@ -150,7 +150,7 @@ The most recent system to move evidence outside the model context. ProClaim \cit
 We are on the same question at a different layer, and the difference is worth stating precisely.
 
 \begin{table}[htbp]\centering\footnotesize
-\caption{they prove and we prove}\label{tab:2}
+\caption{Where cryptographic verifiability stops and this paper begins}\label{tab:2}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lll}
 \toprule
@@ -206,7 +206,7 @@ The four layers and the loop that ties them, traced left to right and closing at
 Four layers, and the failure each one catches on its own is a different failure --- which is why none of them is redundant with another Table~\ref{tab:layers}.
 
 \begin{table}[htbp]\centering\footnotesize
-\caption{layer, what it is, what it produces and how it fails alone}\label{tab:layers}
+\caption{The four layers, and the failure each one catches alone}\label{tab:layers}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llll}
 \toprule
@@ -251,7 +251,7 @@ The four layers above govern \textbf{judgements about artifacts that already exi
 \textbf{The fix is an enumerable table} --- seven routes, each declaring \emph{whether its output enters the evidence chain} and one post-condition:
 
 \begin{table}[htbp]\centering
-\caption{route and post-condition}\label{tab:4}
+\caption{Seven editing routes and the post-condition each must leave intact}\label{tab:4}
 \begin{tabular}{ll}
 \toprule
 route & post-condition \\
@@ -343,7 +343,7 @@ constructed → measured → constructed
 Four situations, and a proof's tier depends on which one it is in Table~\ref{tab:freshness}: whether the criterion still hashes to what the proof records, and whether the proof still contains what it claims.
 
 \begin{table}[htbp]\centering\footnotesize
-\caption{situation, criterion hash, proof contents and disposition for that check}\label{tab:freshness}
+\caption{Four situations that decide a proof's tier}\label{tab:freshness}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llll}
 \toprule
@@ -387,7 +387,7 @@ This is the paper's own thesis appearing in its own revision history: when the s
 Read live from \texttt{proofs/J*.json} (Table~\ref{tab:criteria}):
 
 \begin{table}[htbp]\centering\footnotesize
-\caption{criterion, file, samples, mutations, killed, fake tests and status}\label{tab:criteria}
+\caption{The eight criteria, read from their own proof files}\label{tab:criteria}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lllllll}
 \toprule
@@ -454,7 +454,7 @@ Adding it to the fifteen would make the manuscript that ran mutation testing loo
 Every entry in the frozen table should answer ``where did this number come from''. We split the answer into three levels, and they differ in \textbf{what they can be forged by}, not in how strict they look.
 
 \begin{table}[htbp]\centering\footnotesize
-\caption{level, field, what it checks and what can defeat it}\label{tab:7}
+\caption{Three provenance levels, and what defeats each one}\label{tab:7}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llll}
 \toprule
@@ -549,7 +549,7 @@ The result is usually reported as one number. \textbf{We report two, because the
 The two values are set side by side in Table~\ref{tab:kappa}.
 
 \begin{table}[htbp]\centering\footnotesize
-\caption{artifact, n, agree, p\_o, p\_e, $\kappa$ and its own verdict}\label{tab:kappa}
+\caption{Two kappa protocols over the same artefacts, and their opposite verdicts}\label{tab:kappa}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lllllll}
 \toprule
@@ -679,7 +679,7 @@ Per-document table in \textbf{Supplementary S5}.
 \textbf{Is the escape rate an artefact of what we injected?} The corpus carries five kinds of injected defect --- fabricated numbers, unit changes, arithmetic substitutions, population swaps, temporal shifts; and they are not equally detectable. \textbf{That makes the question answerable rather than rhetorical}: if the headline number moved with the mix, it would be a statement about our injections; if it did not, it would be a statement about the gate.
 
 \begin{table}[htbp]\centering\footnotesize
-\caption{injected kind, PASS domain n, escaped there, whole corpus n and escaped there}\label{tab:9}
+\caption{Five injected defect kinds, and where each one escapes}\label{tab:9}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lllll}
 \toprule
@@ -740,7 +740,7 @@ The injections above are \textbf{unbound fabrications}: a number in place of ano
 But that class is the one the injection protocol happens to produce, and a criterion can only be credited for what its detector actually covers. So we also built the class that is \emph{not} injectable, and Table~\ref{tab:kinds} sets the two criteria against three defect classes rather than one:
 
 \begin{table}[htbp]\centering\footnotesize
-\caption{defect class, J1 (aggregate), J8 (per-item binding) and measured?}\label{tab:kinds}
+\caption{Six defect classes: what an aggregate gate sees and what a per-item gate sees}\label{tab:kinds}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llll}
 \toprule
@@ -758,7 +758,7 @@ The middle row is the one that matters, and it cannot be produced by injection. 
 \textbf{We constructed exactly that, in four heterogeneous variants} (Table S7). In every one, the true value is \texttt{x * 3 = 9}:
 
 \begin{table}[htbp]\centering\footnotesize
-\caption{variant, the script computes, produced, J8 verdict and after mutation}\label{tab:11}
+\caption{Four constructed semantic defects that satisfy every hash check}\label{tab:11}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lllll}
 \toprule
@@ -781,7 +781,7 @@ In all four, script hash, output hash, position and declared value are computed 
 A reviewer may object that four constructed defects say nothing about how often the criterion fails. The objection is correct about frequency and irrelevant to the claim. The two kinds of evidence answer different questions:
 
 \begin{table}[htbp]\centering
-\caption{constructed + mutation and (N) injections}\label{tab:12}
+\caption{Deductive refutation and statistical estimate: what each can support}\label{tab:12}
 \begin{tabular}{lll}
 \toprule
  & constructed + mutation & \textbackslash\{\}(N\textbackslash\{\}) injections \\
@@ -845,7 +845,7 @@ A non-positive \texttt{k\_need} means the document was already past tolerance be
 The derivation above assumes \textbf{$\Delta$N = 0}; that an injected defect \emph{replaces} one numeric token rather than adding one. We did not state this when we first wrote it, and it is not a formality: under insertion the formula is wrong.
 
 \begin{table}[htbp]\centering\footnotesize
-\caption{protocol, effect on the counted quantity and consequence}\label{tab:13}
+\caption{Substitution and insertion: what each does to the counted quantity}\label{tab:13}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lll}
 \toprule
@@ -903,7 +903,7 @@ Table-level \texttt{observed\_at} resolution and item-level \texttt{generated\_f
 The system reports three failures against itself (Table S7):
 
 \begin{table}[htbp]\centering\footnotesize
-\caption{class, instance and repair}\label{tab:14}
+\caption{Three known failure classes, one instance each, and the repair}\label{tab:14}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lll}
 \toprule
@@ -994,7 +994,7 @@ The project's own conclusion reads:
 An earlier draft of this paper reported ``four classes of failure: three repairable, one not''. We withdrew that framing, because the four were not the same kind of thing. Three of them were \emph{counts from the project's ledger}; one was a \emph{derived result with injections, a formula and four constructed refutations}. Setting them side by side implied an equivalence that the evidence does not support.
 
 \begin{table}[htbp]\centering\footnotesize
-\caption{item, what it is, evidence behind it and weight}\label{tab:15}
+\caption{Ten instances of self-failure and the weight each carries}\label{tab:15}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llll}
 \toprule
@@ -1055,7 +1055,7 @@ A list of nineteen boundaries that does not say which ones matter reads as a dis
 \textbf{Most boundaries below limit how far a \emph{measurement} can be extrapolated. Three of them limit what the paper can \emph{assert}:}
 
 \begin{table}[htbp]\centering\footnotesize
-\caption{boundary, what it does constrain and what it does not constrain}\label{tab:16}
+\caption{What each boundary does and does not constrain}\label{tab:16}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lll}
 \toprule
@@ -1079,7 +1079,7 @@ This ranking is the difference between a scope statement and a disclaimer. ``The
 The ten are collected in Table~\ref{tab:boundaries}; the three this paper adds follow it.
 
 \begin{table}[htbp]\centering\footnotesize
-\caption{\#, boundary, what measurement has ruled out and what remains [not measured]}\label{tab:boundaries}
+\caption{The project's ten boundaries: what measurement ruled out, and what stays open}\label{tab:boundaries}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llll}
 \toprule
@@ -1104,7 +1104,7 @@ The ten are collected in Table~\ref{tab:boundaries}; the three this paper adds f
 The ten above are the project's; the three in Table~\ref{tab:added} are this paper's own, and each is the reason one of its claims stops where it does.
 
 \begin{table}[htbp]\centering\footnotesize
-\caption{\#, boundary, what measurement has ruled out and what remains [not measured]}\label{tab:added}
+\caption{Three boundaries this paper adds, with what each rules out}\label{tab:added}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llll}
 \toprule
@@ -1129,7 +1129,7 @@ So the injection protocol is the control, and the TV values are how much control
 This distinction changes what the paper asks a reader to accept:
 
 \begin{table}[htbp]\centering\footnotesize
-\caption{framing, what the reader must accept and where it breaks}\label{tab:19}
+\caption{Four framings of the injection protocol, and where each breaks}\label{tab:19}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lll}
 \toprule
@@ -1157,7 +1157,7 @@ Given those four, the headroom is \texttt{$\lfloor$N $-$ $\tau$N$\rfloor$ + 1 $-
 \textbf{Where it applies} --- four gates of this shape that are not ours:
 
 \begin{table}[htbp]\centering\footnotesize
-\caption{gate, N counts, f counts, $\tau$ and applies?}\label{tab:20}
+\caption{Five gate shapes, and whether the algebra applies to each}\label{tab:20}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lllll}
 \toprule
@@ -1190,7 +1190,7 @@ What matters for this paper's claims is which of the ten it moved: \textbf{two m
 Six items remain open Table~\ref{tab:open}, and each one is open for a stated reason rather than by omission.
 
 \begin{table}[htbp]\centering\footnotesize
-\caption{item and why it stays open}\label{tab:open}
+\caption{Six items that stay open, and the reason for each}\label{tab:open}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{ll}
 \toprule
@@ -1247,7 +1247,7 @@ A concession in a supplement does not offset a bare claim in the abstract.
 This paper was revised twice under that rule. Neither revision added evidence. Both moved where the honesty was placed.
 
 \begin{table}[htbp]\centering\footnotesize
-\caption{what was conceded, where it had been, where it went and why position mattered}\label{tab:22}
+\caption{Where each concession sat, where it moved, and why position changed its worth}\label{tab:22}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llll}
 \toprule
@@ -1301,7 +1301,7 @@ Every refused ledger entry carries its command and its output, so that four mont
 Three things in this paper are not in the audited system's own documentation, and it is worth separating them because they have different status.
 
 \begin{table}[htbp]\centering\footnotesize
-\caption{what it is and status}\label{tab:23}
+\caption{Three results that are not in the audited system's own documentation}\label{tab:23}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lll}
 \toprule
@@ -1351,7 +1351,7 @@ Everything else is a re-description of the system with its scopes pinned. We say
 \textbf{Four layers, and they are not the same kind of evidence.}
 
 \begin{table}[htbp]\centering\footnotesize
-\caption{layer, what it establishes and where}\label{tab:24}
+\caption{Four kinds of evidence, and what each one establishes}\label{tab:24}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lll}
 \toprule
@@ -1372,7 +1372,7 @@ layer & what it establishes & where \\
 The answer differs by layer Table~\ref{tab:repro}, and the differences are the honest part: the algebra is fully reproducible, the injections are, the second domain is not, and human hours never were.
 
 \begin{table}[htbp]\centering\footnotesize
-\caption{what, how completely and why}\label{tab:repro}
+\caption{How completely each part reproduces, and why}\label{tab:repro}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lll}
 \toprule
