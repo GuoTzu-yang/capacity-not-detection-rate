@@ -78,7 +78,7 @@ python scripts/final_check.py
 
 Python 3.11+. The core chain uses the standard library only.
 
-It runs **seven scripts**, then the paper's numbered assertions, and prints one line
+It runs **eleven scripts**, then the paper's numbered assertions, and prints one line
 per script with its exit code. **It exits 0 only if every script exits 0 and every
 assertion passes.**
 
@@ -104,9 +104,9 @@ python paper-source/claim_audit.py
 
 | directory | contents |
 |---|---|
-| `paper/` | the manuscript (`paper.tex`, `paper.pdf`), six figures at 300 dpi, highlights, length justification, Supplementary S1-S7 |
+| `paper/` | the manuscript (`paper.tex`, `paper.pdf`), seven figures at 300 dpi, highlights, length justification, Supplementary S1-S7 |
 | `paper-source/` | the markdown section files the manuscript is built from, plus `claim_audit.py` and the build scripts |
-| `scripts/` | 37 scripts: the seven-script main chain, eleven robustness tests, and the format converters |
+| `scripts/` | 47 scripts: the eleven-script check chain (`claim_audit.py` lives in `paper-source/`), thirteen robustness tests, and the converters and generators |
 | `evidence/` | every evidence JSON. Every reported number carries a pointer into this directory |
 | `spec/` | the specification the criteria were written against |
 
@@ -117,7 +117,7 @@ python paper-source/claim_audit.py
 ```bash
 python scripts/merge_paper.py                                    # sections -> one markdown
 python scripts/md2tex.py <merged.md> paper/paper.tex             # markdown -> LaTeX
-python scripts/make_figs.py && python scripts/make_figs2.py      # six figures, PNG + PDF
+python scripts/make_figs.py && python scripts/make_figs2.py      # seven figures, PNG + PDF
 python scripts/tex_compile.py                                    # xelatex twice, then pdflatex
 ```
 
