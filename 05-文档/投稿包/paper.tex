@@ -641,7 +641,7 @@ We reported three in an earlier draft, and the correction is worth stating. The 
 
 \begin{figure}[htbp]\centering
 \includegraphics[width=0.50\textwidth]{figs/fig_criteria.png}
-\caption{Rejection rate of each criterion on the 34 external papers}\label{fig:fig_criteria}
+\caption{Rejection rate of each criterion on the 34 external papers. Two of twelve text-only criteria reject 32 of 34 and 26 of 27; the other ten reject none}\label{fig:fig_criteria}
 \end{figure}
 
 Six further criteria failed at rates from 94.1\% down to 0\%, but those rates are upper bounds: the corpus was assembled by a merging tool we did not validate (\S\ref{sec:11}.4). \textbf{Only the three 100\% results survive that admission}, because a tool that deletes text cannot invent a missing section.
@@ -656,7 +656,7 @@ Does the escape rate follow from the identity, or from where the injections happ
 
 \begin{figure}[htbp]\centering
 \includegraphics[width=0.50\textwidth]{figs/fig_capacity.png}
-\caption{Defects needed to flip the verdict, for the twelve documents the gate passes}\label{fig:fig_capacity}
+\caption{Defects needed to flip the verdict, for the twelve documents the gate passes. The values span 1 to 112 with a median of 17, and one document flips on a single injection}\label{fig:fig_capacity}
 \end{figure}
 
 
@@ -692,11 +692,11 @@ Coverage has long been known not to be strongly correlated with effectiveness \c
 \end{figure}
 
 
-\textbf{Fig.\textasciitilde{}\ref{fig:fig_funnel}} shows why: of the 250 injections in documents the gate passes, \textbf{none reaches the \texttt{detected} bar} --- every one leaves by some other route.
+\textbf{Fig.\textasciitilde{}\ref{fig:fig_funnel}} gives the shape of the answer: the bar for \texttt{detected} is empty, and the caption carries the count.
 
 \begin{figure}[htbp]\centering
 \includegraphics[width=0.50\textwidth]{figs/fig_funnel.png}
-\caption{Where the injections leave: five escape routes, and one empty bar}\label{fig:fig_funnel}
+\caption{Where the injections leave: five escape routes, and one empty bar. All 250 injections on the twelve passing documents escape the aggregate gate; the bar for ``blocked'' is empty}\label{fig:fig_funnel}
 \end{figure}
 
 Adequacy criteria have been catalogued for decades \cite{Zhu1997}, and none of them is a detection rate. \textbf{In the PASS domain every kind escapes at 0.0\%} --- not low, \textbf{zero, five times over, on five different defect types}: \texttt{0 of 250} is not a property of the injection mix. Across the whole corpus the range is 14.0\% to 49.0\%, \textbf{a factor of 3.5}, and \emph{that} number is a property of the mix --- the 63.07\% aggregate is an average over the kinds we happened to construct. \textbf{So the mix moves the aggregate and does not move the PASS-domain zero}: a defect type we did not think of could lower the aggregate further, but it cannot make a threshold gate block an injection inside a document the gate has already passed.
@@ -713,24 +713,11 @@ The project reports a \textbf{sensitivity}: of the numeric tokens that are genui
 
 This paper reports a \textbf{specificity}: of the numeric tokens that are fabricated, how many are rejected?
 
-\begin{table}[htbp]\centering\footnotesize
-\caption{criterion, structure, baseline on real values and injected defects blocked}\label{tab:10}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{llll}
-\toprule
-criterion & structure & baseline on real values & injected defects blocked \\
-\midrule
-\texttt{J1} numeric tracing & \textbf{aggregate threshold} (\texttt{traced\_ratio $\geq$ 0.9}) & PASS domain 250/250 & \textbf{0 of 250 = 0.0\%} \\
-\texttt{J8} script tracing & \textbf{per-item binding} (script hash + output hash + value) & \textbf{932 of 932 traced, 0 untraced} & \textbf{98 of 98 = 100\%} \\
-\bottomrule
-\end{tabular}}
-\end{table}
-
-The two profiles, side by side (Fig.\textasciitilde{}\ref{fig:fig_two_gates}).
+The two profiles, side by side in Fig.\textasciitilde{}\ref{fig:fig_two_gates}, one criterion per side.
 
 \begin{figure}[htbp]\centering
 \includegraphics[width=0.50\textwidth]{figs/fig_two_gates.png}
-\caption{Same corpus, same defects, two gate designs}\label{fig:fig_two_gates}
+\caption{Same corpus, same defects, two gate designs. \texttt{J1} decides on an aggregate threshold (\texttt{traced\_ratio $\geq$ 0.9}), passes 250 of 250 on real values, and blocks 0 of 250 injected defects. \texttt{J8} binds per item --- script hash, output hash, value --- traces 932 of 932, and blocks 98 of 98.}\label{fig:fig_two_gates}
 \end{figure}
 
 
@@ -761,7 +748,7 @@ The middle row is the one that matters, and it cannot be produced by injection. 
 \textbf{We constructed exactly that, in four heterogeneous variants} (Table S7). In every one, the true value is \texttt{x * 3 = 9}:
 
 \begin{table}[htbp]\centering\footnotesize
-\caption{variant, the script computes, produced, J8 verdict and after mutation}\label{tab:12}
+\caption{variant, the script computes, produced, J8 verdict and after mutation}\label{tab:11}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lllll}
 \toprule
@@ -784,7 +771,7 @@ In all four, script hash, output hash, position and declared value are computed 
 A reviewer may object that four constructed defects say nothing about how often the criterion fails. The objection is correct about frequency and irrelevant to the claim. The two kinds of evidence answer different questions:
 
 \begin{table}[htbp]\centering
-\caption{constructed + mutation and (N) injections}\label{tab:13}
+\caption{constructed + mutation and (N) injections}\label{tab:12}
 \begin{tabular}{lll}
 \toprule
  & constructed + mutation & \textbackslash\{\}(N\textbackslash\{\}) injections \\
@@ -834,7 +821,7 @@ Whenever \texttt{k\_need > 1}, \textbf{no single injected defect can change the 
 
 \begin{figure}[htbp]\centering
 \includegraphics[width=0.50\textwidth]{figs/fig_theorem.png}
-\caption{Headroom against per-defect detection rate: twelve documents, one zero line}\label{fig:fig_theorem}
+\caption{Headroom against per-defect detection rate: twelve documents, one zero line. For every k\_need $\geq$ 1 the per-defect detection rate is identically zero; the twelve measured points sit on that line}\label{fig:fig_theorem}
 \end{figure}
 
 We verified this on all 30 documents (Table S7):
@@ -848,7 +835,7 @@ A non-positive \texttt{k\_need} means the document was already past tolerance be
 The derivation above assumes \textbf{$\Delta$N = 0}; that an injected defect \emph{replaces} one numeric token rather than adding one. We did not state this when we first wrote it, and it is not a formality: under insertion the formula is wrong.
 
 \begin{table}[htbp]\centering\footnotesize
-\caption{protocol, effect on the counted quantity and consequence}\label{tab:14}
+\caption{protocol, effect on the counted quantity and consequence}\label{tab:13}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lll}
 \toprule
@@ -906,7 +893,7 @@ Table-level \texttt{observed\_at} resolution and item-level \texttt{generated\_f
 The system reports three failures against itself (Table S7):
 
 \begin{table}[htbp]\centering\footnotesize
-\caption{class, instance and repair}\label{tab:15}
+\caption{class, instance and repair}\label{tab:14}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lll}
 \toprule
@@ -997,7 +984,7 @@ The project's own conclusion reads:
 An earlier draft of this paper reported ``four classes of failure: three repairable, one not''. We withdrew that framing, because the four were not the same kind of thing. Three of them were \emph{counts from the project's ledger}; one was a \emph{derived result with injections, a formula and four constructed refutations}. Setting them side by side implied an equivalence that the evidence does not support.
 
 \begin{table}[htbp]\centering\footnotesize
-\caption{item, what it is, evidence behind it and weight}\label{tab:16}
+\caption{item, what it is, evidence behind it and weight}\label{tab:15}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llll}
 \toprule
@@ -1058,7 +1045,7 @@ A list of nineteen boundaries that does not say which ones matter reads as a dis
 \textbf{Most boundaries below limit how far a \emph{measurement} can be extrapolated. Three of them limit what the paper can \emph{assert}:}
 
 \begin{table}[htbp]\centering\footnotesize
-\caption{boundary, what it does constrain and what it does not constrain}\label{tab:17}
+\caption{boundary, what it does constrain and what it does not constrain}\label{tab:16}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lll}
 \toprule
@@ -1105,7 +1092,7 @@ The ten are collected in Table~\ref{tab:boundaries}; the three this paper adds f
 \subsection{Three boundaries this paper adds}
 
 \begin{table}[htbp]\centering\footnotesize
-\caption{\#, boundary, what measurement has ruled out and what remains [not measured]}\label{tab:19}
+\caption{\#, boundary, what measurement has ruled out and what remains [not measured]}\label{tab:18}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llll}
 \toprule
@@ -1130,7 +1117,7 @@ So the injection protocol is the control, and the TV values are how much control
 This distinction changes what the paper asks a reader to accept:
 
 \begin{table}[htbp]\centering\footnotesize
-\caption{framing, what the reader must accept and where it breaks}\label{tab:20}
+\caption{framing, what the reader must accept and where it breaks}\label{tab:19}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lll}
 \toprule
@@ -1158,7 +1145,7 @@ Given those four, the headroom is \texttt{$\lfloor$N $-$ $\tau$N$\rfloor$ + 1 $-
 \textbf{Where it applies} --- four gates of this shape that are not ours:
 
 \begin{table}[htbp]\centering\footnotesize
-\caption{gate, N counts, f counts, $\tau$ and applies?}\label{tab:21}
+\caption{gate, N counts, f counts, $\tau$ and applies?}\label{tab:20}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lllll}
 \toprule
@@ -1189,7 +1176,7 @@ What matters for this paper's claims is which of the ten it moved: \textbf{two m
 \subsection{What stays open, stated as open}
 
 \begin{table}[htbp]\centering\footnotesize
-\caption{item and why it stays open}\label{tab:22}
+\caption{item and why it stays open}\label{tab:21}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{ll}
 \toprule
@@ -1246,7 +1233,7 @@ A concession in a supplement does not offset a bare claim in the abstract.
 This paper was revised twice under that rule. Neither revision added evidence. Both moved where the honesty was placed.
 
 \begin{table}[htbp]\centering\footnotesize
-\caption{what was conceded, where it had been, where it went and why position mattered}\label{tab:23}
+\caption{what was conceded, where it had been, where it went and why position mattered}\label{tab:22}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llll}
 \toprule
@@ -1300,7 +1287,7 @@ Every refused ledger entry carries its command and its output, so that four mont
 Three things in this paper are not in the audited system's own documentation, and it is worth separating them because they have different status.
 
 \begin{table}[htbp]\centering\footnotesize
-\caption{what it is and status}\label{tab:24}
+\caption{what it is and status}\label{tab:23}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lll}
 \toprule
@@ -1350,7 +1337,7 @@ Everything else is a re-description of the system with its scopes pinned. We say
 \textbf{Four layers, and they are not the same kind of evidence.}
 
 \begin{table}[htbp]\centering\footnotesize
-\caption{layer, what it establishes and where}\label{tab:25}
+\caption{layer, what it establishes and where}\label{tab:24}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lll}
 \toprule
@@ -1369,7 +1356,7 @@ layer & what it establishes & where \\
 \subsection{Q4 $\cdot$ Can it be reproduced, and to what depth}
 
 \begin{table}[htbp]\centering\footnotesize
-\caption{what, how completely and why}\label{tab:26}
+\caption{what, how completely and why}\label{tab:25}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lll}
 \toprule
