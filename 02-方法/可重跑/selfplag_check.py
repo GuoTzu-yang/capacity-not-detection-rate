@@ -20,7 +20,7 @@ import re
 import sys
 
 ARCH = _root()
-PROJ = os.environ.get("AUDITEE_ROOT", r"C:\Users\21246\Documents\deepseek-harness\default-workspace\model1-arch")
+PROJ = os.environ.get("AUDITEE_ROOT", "")
 PAPER = os.path.join(_dir_of('paper_src'), "合并稿-全文.md")
 SOURCES = [
     ("项目主文", os.path.join(PROJ, "平台", "论文-主文.md")),

@@ -19,7 +19,7 @@ import os
 import sys
 
 # PATHS-ROOT：自己向上找根，不写死开发树路径。
-#   第一版写死 ARCH = r"C:\Users\21246\Desktop\model1-audit-archive"。
+#   第一版把 ARCH 写死成作者机器上的绝对路径。
 #   后果：发布树 paper-source/claim_audit.py 里也是这一行，于是它在发布树里
 #   仍然读我这台机器上的开发树 —— 197 条断言「全过」，而评委 clone 下来是
 #   MISSING + 退出码 2。「能复现」这句话本身没有证据。
@@ -38,14 +38,41 @@ def _find_root():
     return None
 
 
-ARCH = _find_root() or r"C:\Users\21246\Desktop\model1-audit-archive"
-PROJ = r"C:\Users\21246\Documents\deepseek-harness\default-workspace\model1-arch"
+ARCH = _find_root()
+if ARCH is None:
+    raise SystemExit(
+        "This script needs to sit inside the audit archive: no ancestor directory "
+        "contains 04-\u8bc1\u636e (dev tree) or evidence/ (release tree).")
+PROJ = os.environ.get("AUDITEE_ROOT", "")
 _EV_CN = os.path.join(ARCH, "04-证据", "主结果")
 _EV_EN = os.path.join(ARCH, "evidence")
 EV = _EV_CN if os.path.isdir(_EV_CN) else _EV_EN
 VERBOSE = "-v" in sys.argv
 
 _cache = {}
+
+
+class Skip(Exception):
+    """这条断言需要本仓库之外的数据（被审计系统 / 第三方语料），此处不可判。
+
+    与 FAIL 的区别：FAIL 说「值不对」，Skip 说「读不到，无从判」。
+    两者不能混为一谈 —— 前者是论文的问题，后者是环境的问题。
+    """
+
+
+def optional(getter, why):
+    """包一层：取不到就 Skip，取到了照常返回。
+
+    只吞「读不到」这一类异常（KeyError / IndexError / FileNotFoundError /
+    TypeError），不吞逻辑错误 —— 后者是真 bug，应该冒出来。
+    """
+    def wrapped():
+        try:
+            return getter()
+        except (KeyError, IndexError, FileNotFoundError, TypeError) as e:
+            raise Skip("%s (%s)" % (why, type(e).__name__))
+    return wrapped
+
 
 
 def load(name):
@@ -153,10 +180,17 @@ _pj = {}
 
 
 def pload(rel):
+    """读被审计系统的文件。没有那个项目时抛 Skip，不抛 FileNotFoundError。
+
+    为什么：这 14 条 [主文] 断言依赖 model1-arch，而它不随本仓库分发。
+    让它们在这里转成 Skip，主循环就会报「跳过」而不是「失败」。
+    """
     if rel not in _pj:
+        if not PROJ:
+            raise Skip("needs the audited system (set AUDITEE_ROOT)")
         fp = os.path.join(PROJ, rel)
         if not os.path.exists(fp):
-            raise FileNotFoundError(fp)
+            raise Skip("needs the audited system: %s not found" % os.path.basename(rel))
         _pj[rel] = json.load(io.open(fp, encoding="utf-8"))
     return _pj[rel]
 
@@ -450,13 +484,13 @@ CHECKS = [
     # ══ 跨稿复算（§5.7）── 早期一版用项目自带 verify.py 跑出产物 ══════════════
     # 早期一版发现这六个数字只在叙述文档里；早期一版核出 A/B/C 的 paper.tex 都在，
     # 于是直接调项目自己的 verify.py 复算，结果与 §5.7 完全一致。
-    ("[跨稿] A 分子（traced）",  367, lambda: load("cross_manuscript_verify.json")["rows"][0]["traced"], 0),
-    ("[跨稿] A 分母（n_numbers）", 370, lambda: load("cross_manuscript_verify.json")["rows"][0]["n_numbers"], 0),
-    ("[跨稿] B 分子",           398, lambda: load("cross_manuscript_verify.json")["rows"][1]["traced"], 0),
-    ("[跨稿] B 分母",           398, lambda: load("cross_manuscript_verify.json")["rows"][1]["n_numbers"], 0),
-    ("[跨稿] C 分子",           402, lambda: load("cross_manuscript_verify.json")["rows"][2]["traced"], 0),
-    ("[跨稿] C 分母",           402, lambda: load("cross_manuscript_verify.json")["rows"][2]["n_numbers"], 0),
-    ("[跨稿] 三篇全部与声称一致", True, lambda: load("cross_manuscript_verify.json")["all_match"], 0),
+    ("[跨稿] A 分子（traced）",  367, optional(lambda: load("cross_manuscript_verify.json")["rows"][0]["traced"], "needs the audited system (AUDITEE_ROOT)"), 0),
+    ("[跨稿] A 分母（n_numbers）", 370, optional(lambda: load("cross_manuscript_verify.json")["rows"][0]["n_numbers"], "needs the audited system (AUDITEE_ROOT)"), 0),
+    ("[跨稿] B 分子",           398, optional(lambda: load("cross_manuscript_verify.json")["rows"][1]["traced"], "needs the audited system (AUDITEE_ROOT)"), 0),
+    ("[跨稿] B 分母",           398, optional(lambda: load("cross_manuscript_verify.json")["rows"][1]["n_numbers"], "needs the audited system (AUDITEE_ROOT)"), 0),
+    ("[跨稿] C 分子",           402, optional(lambda: load("cross_manuscript_verify.json")["rows"][2]["traced"], "needs the audited system (AUDITEE_ROOT)"), 0),
+    ("[跨稿] C 分母",           402, optional(lambda: load("cross_manuscript_verify.json")["rows"][2]["n_numbers"], "needs the audited system (AUDITEE_ROOT)"), 0),
+    ("[跨稿] 三篇全部与声称一致", True, optional(lambda: load("cross_manuscript_verify.json")["all_match"], "needs the audited system (AUDITEE_ROOT)"), 0),
 
     # ══ 证明可重生（§11.5 第一行）── 早期一版用项目自己的 check_proof_regen.py 跑出 ══
     # 这不是「我另做了一套等价验证」，是项目自己的工具真跑生成器并比对判定字段。
@@ -520,9 +554,16 @@ def main():
     fails = []
     print("%-38s %-14s %-14s %s" % ("标签", "论文写的", "实际取到", "结果"))
     print("-" * 82)
+    skipped = []
     for label, want, getter, tol in CHECKS:
         try:
             got = getter()
+        except Skip as e:
+            # 缺外部依赖：这条不可判。不污染 fails —— 它不是「值不对」。
+            skipped.append((label, str(e)))
+            if VERBOSE:
+                print("%-38s %-14s %-14s SKIP  %s" % (label, str(want)[:14], "-", str(e)[:40]))
+            continue
         except Exception as e:                       # noqa: BLE001
             print("%-38s %-14s %-14s ERROR" % (label, str(want), repr(e)[:20]))
             fails.append(label)
@@ -549,15 +590,31 @@ def main():
             print("%-38s %-14s %-14s %s" % (label, str(want)[:14], str(got)[:14], status))
 
     print("-" * 82)
-    print("检查 %d 条 · 通过 %d · 失败 %d" % (len(CHECKS), len(CHECKS) - len(fails), len(fails)))
+    passed = len(CHECKS) - len(fails) - len(skipped)
+    print("检查 %d 条 · 通过 %d · 跳过 %d · 失败 %d"
+          % (len(CHECKS), passed, len(skipped), len(fails)))
+    if skipped:
+        print()
+        print("跳过项（缺本仓库之外的数据，不可判，不算失败）：")
+        seen = set()
+        for lbl, why in skipped:
+            if why not in seen:
+                print("  - %d 条 → %s" % (sum(1 for _l, w in skipped if w == why), why))
+                seen.add(why)
     if fails:
         print()
         print("失败项：")
         for f in fails:
             print("  - %s" % f)
-        return 1
+        return 2 if len(fails) == 0 else 1
     print()
-    print("全部通过：论文正文引用的每一个数都能在证据 json 里取到且值一致。")
+    if skipped:
+        print("通过的 %d 条：论文正文引用的数都能在证据 json 里取到且值一致。"
+              % passed)
+        print("跳过的 %d 条需要本仓库之外的数据，已在上面点名 —— 未被判为失败。"
+              % len(skipped))
+    else:
+        print("全部通过：论文正文引用的每一个数都能在证据 json 里取到且值一致。")
     return 0
 
 

@@ -25,7 +25,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 
-WS = os.environ.get("AUDITEE_ROOT", r"C:\Users\21246\Documents\deepseek-harness\default-workspace\apmcm2026")
+WS = os.environ.get("AUDITEE_ROOT", "")
 sys.path.insert(0, WS)
 try:
     import figstyle as fs

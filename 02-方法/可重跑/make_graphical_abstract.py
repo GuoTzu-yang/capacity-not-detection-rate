@@ -80,7 +80,7 @@ ax.text(50, 1.3,
         "Same corpus, same defects, two gate designs.",
         ha="center", fontsize=6.0, color=GREY)
 
-out = r"C:\Users\21246\Desktop\model1-audit-archive\05-文档\投稿包\graphical-abstract.png"
+out = os.path.join(_root(), "05-文档", "投稿包", "graphical-abstract.png")
 fig.savefig(out, dpi=DPI, facecolor="white")
 fig.savefig(out.replace(".png", ".pdf"), facecolor="white")
 plt.close(fig)

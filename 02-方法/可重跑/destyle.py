@@ -23,7 +23,7 @@ import os
 import re
 import sys
 
-D = r"C:\Users\21246\Desktop\model1-audit-archive\05-文档\论文"
+D = os.path.join(_root(), "05-文档", "论文")
 FILES = [
     "00-合并稿-摘要与引言.md", "00b-相关工作.md", "01-架构.md",
     "02-证据强度.md", "03-出处三级.md", "04-跨族盲标-两代kappa.md",

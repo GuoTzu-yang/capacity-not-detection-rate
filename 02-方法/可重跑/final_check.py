@@ -125,9 +125,14 @@ def main():
                             encoding="utf-8", cwd=RUN)
         sec = time.time() - t0
         tail = [ln for ln in (cp.stdout or "").split("\n") if ln.strip()][-1:]
-        print("%-30s %-6d %6.1fs  %s" % ("section_audit.py", cp.returncode, sec,
-                                         (tail[0] if tail else "")[:58]))
-        if cp.returncode != 0:
+        # 与主循环同一条 SKIP-CONTRACT：2 表示缺外部依赖（这里是 pdftotext），
+        # 不是失败。少了这一句，pdf_lint / section_audit 的 SKIP 会被算成红的。
+        _skip1 = cp.returncode == 2
+        print("%-30s %-6s %6.1fs  %s" % (
+            "section_audit.py",
+            ("SKIP" if _skip1 else str(cp.returncode)), sec,
+            (tail[0] if tail else "")[:58] if not _skip1 else "needs pdftotext (see README)"))
+        if cp.returncode != 0 and not _skip1:
             bad += 1
             for ln in (cp.stdout or "").split("\n"):
                 if "**" in ln or "缺" in ln or "mismatch" in ln:
@@ -151,9 +156,12 @@ def main():
                             encoding="utf-8", cwd=RUN)
         sec = time.time() - t0
         tail = [ln for ln in (cp.stdout or "").split("\n") if ln.strip()][-1:]
-        print("%-30s %-6d %6.1fs  %s" % ("pdf_lint.py", cp.returncode, sec,
-                                         (tail[0] if tail else "")[:58]))
-        if cp.returncode != 0:
+        _skip2 = cp.returncode == 2
+        print("%-30s %-6s %6.1fs  %s" % (
+            "pdf_lint.py",
+            ("SKIP" if _skip2 else str(cp.returncode)), sec,
+            (tail[0] if tail else "")[:58] if not _skip2 else "needs pdftotext (see README)"))
+        if cp.returncode != 0 and not _skip2:
             bad += 1
             for ln in (cp.stdout or "").split("\n"):
                 if "**" in ln:

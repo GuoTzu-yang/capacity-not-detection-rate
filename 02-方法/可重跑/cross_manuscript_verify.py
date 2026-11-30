@@ -26,7 +26,7 @@ import subprocess
 import sys
 
 ARCH = _root()
-PROJ = os.environ.get("AUDITEE_ROOT", r"C:\Users\21246\Documents\deepseek-harness\default-workspace\model1-arch")
+PROJ = os.environ.get("AUDITEE_ROOT", "")
 OUT = os.path.join(_dir_of('evidence'), "cross_manuscript_verify.json")
 
 # 本文 §5.7 声称的（分子, 分母）
@@ -79,6 +79,21 @@ def main():
             "%d/%d" % (r["claimed_num"], r["claimed_den"]),
             "是" if ok else "**否**",
             r["verify_exit"]))
+
+    # NO-DATA-NO-WRITE：一条数据都没拿到时，**不写 json**。
+    # 理由：这个 json 是证据。拿不到数据就覆写它，等于把「我不知道」写成
+    # 「我查过了，是否」—— 而那正是本论文 §10.2 控诉的错误形态。
+    # 实测过：AUDITEE_ROOT 指向假路径时，旧代码把 all_match=false 写了进去，
+    # 随后 claim_audit 的 7 条 [跨稿] 断言全部由通过转为失败。
+    got_data = any("traced" in r for r in rows)
+    if not got_data:
+        print()
+        print("SKIP: none of the three manuscripts could be read.")
+        print("      Needs the audited system on AUDITEE_ROOT; %s left unchanged."
+              % os.path.basename(OUT))
+        print("      A missing input is not a failed check, and an unchanged artefact")
+        print("      is better evidence than an overwritten one.")
+        return 2
 
     out = dict(
         generated_by="02-方法/可重跑/cross_manuscript_verify.py",

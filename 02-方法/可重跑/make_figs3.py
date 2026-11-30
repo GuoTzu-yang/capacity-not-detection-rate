@@ -27,7 +27,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-ARCH = r"C:\Users\21246\Desktop\model1-audit-archive"
+ARCH = _root()
 EV = os.path.join(ARCH, "04-证据", "主结果")
 OUT = os.path.join(ARCH, "05-文档", "投稿包", "figs")
 os.makedirs(OUT, exist_ok=True)

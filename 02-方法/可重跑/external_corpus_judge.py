@@ -27,9 +27,30 @@ import sys
 import tempfile
 
 ARCH = _root()
-PROJ = os.environ.get("AUDITEE_ROOT", r"C:\Users\21246\Documents\deepseek-harness\default-workspace\model1-arch")
+PROJ = os.environ.get("AUDITEE_ROOT", "")
 CORPUS = _dir_of('corpus')
 sys.path.insert(0, PROJ)
+
+
+# AUDITEE-GUARD：被审计系统的模块不在本仓库里。读不到它不是论文的问题，
+# 是「这台机器上没有那个项目」。所以给 SKIP（exit 2），不给 FAIL。
+# 为什么放在这里而不是包住每个 import：预检过了，下面的 import 必然也过；
+# 而 outcome_family_inject.py 的三个 import 分散在三个函数里，逐个包会更乱。
+def _require_auditee(*mods):
+    missing = []
+    for m in mods:
+        try:
+            __import__(m)
+        except ModuleNotFoundError:
+            missing.append(m)
+    if missing:
+        print("SKIP: needs the audited system's modules (%s), which are not in this "
+              "repository." % ", ".join(missing))
+        print("      Set AUDITEE_ROOT to a checkout of that project, or ignore this "
+              "check: it verifies the audited system, not this paper.")
+        raise SystemExit(2)
+
+_require_auditee("gate")
 
 import gate  # noqa: E402
 

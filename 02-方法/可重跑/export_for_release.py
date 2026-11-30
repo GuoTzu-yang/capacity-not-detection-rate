@@ -20,9 +20,10 @@ import io
 import os
 import shutil
 import sys
+import tempfile
 
 ARCH = _root()
-OUT = sys.argv[1] if len(sys.argv) > 1 else r"C:\Users\21246\AppData\Local\Temp\release"
+OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(tempfile.gettempdir(), "release")
 
 # (源, 目标, 是否收)
 PLAN = [
@@ -242,6 +243,16 @@ def main():
     io.open(os.path.join(OUT, "README.md"), "w", encoding="utf-8",
             newline="\n").write(README)
     print("  README.md written")
+
+    # 顶层也要有「怎么跑」：README 说这是什么，REPRODUCE 说怎么验。
+    # 评委第一个找的是后者，埋在 paper/ 里等于没有。
+    for _name in ("REPRODUCE.md", "requirements.txt"):
+        _src = os.path.join(ARCH, "05-文档", "投稿包", _name)
+        if os.path.exists(_src):
+            shutil.copy2(_src, os.path.join(OUT, _name))
+            print("  %s copied to top level" % _name)
+        else:
+            print("  **missing** 05-文档/投稿包/%s" % _name)
 
     # 顶层还缺 .gitignore
     gi = """# build artefacts

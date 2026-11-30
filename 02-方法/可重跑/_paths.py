@@ -3,7 +3,7 @@
 """_paths.py — 让同一套脚本在开发树和发布树里都能跑。
 
 问题（这是一个真问题，不是洁癖）：
-    37 个脚本原来都写死 `ARCH = r"C:\\Users\\21246\\Desktop\\model1-audit-archive"`。
+37 个脚本原来都把 ARCH 写死成作者机器上的同一个绝对路径。
     在开发者机器上它能跑；**换一台机器就失败**。而 README 承诺的是
     「clone 下来 python scripts/final_check.py 就能跑」。
 

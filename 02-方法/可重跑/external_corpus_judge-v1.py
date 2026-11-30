@@ -27,7 +27,7 @@ import sys
 import tempfile
 
 ARCH = _root()
-PROJ = os.environ.get("AUDITEE_ROOT", r"C:\Users\21246\Documents\deepseek-harness\default-workspace\model1-arch")
+PROJ = os.environ.get("AUDITEE_ROOT", "")
 CORPUS = _dir_of('corpus')
 sys.path.insert(0, PROJ)
 

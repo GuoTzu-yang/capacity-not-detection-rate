@@ -20,7 +20,7 @@ import re
 import sys
 
 CORPUS = sys.argv[1] if len(sys.argv) > 1 else \
-    r"C:\Users\21246\Desktop\model1-audit-archive\03-样本\外部语料"
+    os.path.join(_root(), "03-样本", "外部语料")
 PAPERS = sys.argv[2:] or []
 
 INPUT_RE = re.compile(r"\\(?:input|include)\s*\{([^}]+)\}")

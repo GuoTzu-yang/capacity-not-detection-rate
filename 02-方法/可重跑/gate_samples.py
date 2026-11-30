@@ -30,12 +30,34 @@ _CANDIDATES = [
     os.environ.get("AUDITEE_ROOT") or "",
     os.path.join(_root(), "..", "model1-arch"),
     os.path.join(_root(), "..", "..", "default-workspace", "model1-arch"),
-    r"C:\Users\21246\Documents\deepseek-harness\default-workspace\model1-arch",
+    # 作者机器上的路径已删除：发布包里不该出现任何人的家目录。
+    # 需要它的人设 AUDITEE_ROOT；找不到就 SKIP（见下面的 _require_auditee）。
 ]
 _PROJ = next((c for c in _CANDIDATES
               if c and os.path.isfile(os.path.join(c, "gate.py"))), None)
 if _PROJ:
     sys.path.insert(0, _PROJ)
+
+
+# AUDITEE-GUARD：被审计系统的模块不在本仓库里。读不到它不是论文的问题，
+# 是「这台机器上没有那个项目」。所以给 SKIP（exit 2），不给 FAIL。
+# 为什么放在这里而不是包住每个 import：预检过了，下面的 import 必然也过；
+# 而 outcome_family_inject.py 的三个 import 分散在三个函数里，逐个包会更乱。
+def _require_auditee(*mods):
+    missing = []
+    for m in mods:
+        try:
+            __import__(m)
+        except ModuleNotFoundError:
+            missing.append(m)
+    if missing:
+        print("SKIP: needs the audited system's modules (%s), which are not in this "
+              "repository." % ", ".join(missing))
+        print("      Set AUDITEE_ROOT to a checkout of that project, or ignore this "
+              "check: it verifies the audited system, not this paper.")
+        raise SystemExit(2)
+
+_require_auditee("gate")
 
 try:
     import gate  # noqa: E402

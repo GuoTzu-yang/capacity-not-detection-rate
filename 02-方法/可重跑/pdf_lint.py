@@ -50,9 +50,23 @@ def _init_paths():
 _init_paths()
 
 
+_POPPLER_HINT = (
+    "SKIP: this check reads the PDF, which needs Poppler's pdftotext on PATH.\n"
+    "  Windows: MiKTeX ships it (miktex\\bin\\x64), or install Poppler separately\n"
+    "  Debian/Ubuntu: apt-get install poppler-utils\n"
+    "  macOS: brew install poppler\n"
+    "Nothing is wrong with the manuscript; the tool is absent."
+)
+
+
 def pdf_text(path):
-    r = subprocess.run(["pdftotext", path, "-"], capture_output=True,
-                       text=True, encoding="utf-8", errors="replace")
+    # 命令不存在时 subprocess.run 抛 FileNotFoundError，不返回非零 —— 必须单独接住。
+    try:
+        r = subprocess.run(["pdftotext", path, "-"], capture_output=True,
+                           text=True, encoding="utf-8", errors="replace")
+    except FileNotFoundError:
+        print(_POPPLER_HINT)
+        raise SystemExit(2)
     if r.returncode != 0:
         raise SystemExit("pdftotext failed: %s" % (r.stderr or "")[:200])
     return re.sub(r"\s+", " ", r.stdout or "")
