@@ -1,0 +1,1214 @@
+{
+ "judgement": "J7",
+ "judge": "markers.py",
+ "judge_sha": "ce0b00d23a77b1f68e5e3b250a9447f1bad7c695ce45a2912de723ca21649f5e",
+ "note": "J7 = 反向哨兵（结论标记 + 否定语境区分）",
+ "mutations": [
+  "M1-blind-negation",
+  "M2-blind-token",
+  "M3-blind-missing",
+  "M4-blind-sentence",
+  "M5-raw-period"
+ ],
+ "mutation_rows": [
+  {
+   "mutation": "M1-blind-negation",
+   "status": "applied",
+   "flips": [
+    {
+     "sample": "s1-concl-found",
+     "base": true,
+     "mutated": true,
+     "flipped": false
+    },
+    {
+     "sample": "s2-not-impl",
+     "base": false,
+     "mutated": true,
+     "flipped": true
+    },
+    {
+     "sample": "s3-suspect",
+     "base": true,
+     "mutated": true,
+     "flipped": false
+    },
+    {
+     "sample": "s4-empty",
+     "base": false,
+     "mutated": false,
+     "flipped": false
+    },
+    {
+     "sample": "s5-cross-sentence",
+     "base": true,
+     "mutated": true,
+     "flipped": false
+    },
+    {
+     "sample": "s6-same-sentence",
+     "base": false,
+     "mutated": true,
+     "flipped": true
+    },
+    {
+     "sample": "s7-post-negation",
+     "base": false,
+     "mutated": true,
+     "flipped": true
+    },
+    {
+     "sample": "s8-en-cross",
+     "base": true,
+     "mutated": true,
+     "flipped": false
+    },
+    {
+     "sample": "s9-decimal",
+     "base": false,
+     "mutated": true,
+     "flipped": true
+    },
+    {
+     "sample": "s11-quiet-fail",
+     "base": false,
+     "mutated": false,
+     "flipped": false
+    },
+    {
+     "sample": "t-verify-pos",
+     "base": true,
+     "mutated": true,
+     "flipped": false
+    },
+    {
+     "sample": "t-verify-neg",
+     "base": false,
+     "mutated": true,
+     "flipped": true
+    },
+    {
+     "sample": "t-j2-pos",
+     "base": true,
+     "mutated": true,
+     "flipped": false
+    },
+    {
+     "sample": "t-j2-neg",
+     "base": false,
+     "mutated": true,
+     "flipped": true
+    },
+    {
+     "sample": "t-j3-pos",
+     "base": true,
+     "mutated": true,
+     "flipped": false
+    },
+    {
+     "sample": "t-j3-neg",
+     "base": false,
+     "mutated": true,
+     "flipped": true
+    },
+    {
+     "sample": "t-j4-pos",
+     "base": true,
+     "mutated": true,
+     "flipped": false
+    },
+    {
+     "sample": "t-j4-neg",
+     "base": false,
+     "mutated": true,
+     "flipped": true
+    },
+    {
+     "sample": "t-j5-pos",
+     "base": true,
+     "mutated": true,
+     "flipped": false
+    },
+    {
+     "sample": "t-j5-neg",
+     "base": false,
+     "mutated": true,
+     "flipped": true
+    },
+    {
+     "sample": "t-j6-pos",
+     "base": true,
+     "mutated": true,
+     "flipped": false
+    },
+    {
+     "sample": "t-j6-neg",
+     "base": false,
+     "mutated": true,
+     "flipped": true
+    },
+    {
+     "sample": "t-mutation-pos",
+     "base": true,
+     "mutated": true,
+     "flipped": false
+    },
+    {
+     "sample": "t-mutation-neg",
+     "base": false,
+     "mutated": true,
+     "flipped": true
+    },
+    {
+     "sample": "t-figs-pos",
+     "base": true,
+     "mutated": true,
+     "flipped": false
+    },
+    {
+     "sample": "t-figs-neg",
+     "base": false,
+     "mutated": true,
+     "flipped": true
+    },
+    {
+     "sample": "t-pkg-pos",
+     "base": true,
+     "mutated": true,
+     "flipped": false
+    },
+    {
+     "sample": "t-pkg-neg",
+     "base": false,
+     "mutated": true,
+     "flipped": true
+    }
+   ]
+  },
+  {
+   "mutation": "M2-blind-token",
+   "status": "applied",
+   "flips": [
+    {
+     "sample": "s1-concl-found",
+     "base": true,
+     "mutated": false,
+     "flipped": true
+    },
+    {
+     "sample": "s2-not-impl",
+     "base": false,
+     "mutated": false,
+     "flipped": false
+    },
+    {
+     "sample": "s3-suspect",
+     "base": true,
+     "mutated": false,
+     "flipped": true
+    },
+    {
+     "sample": "s4-empty",
+     "base": false,
+     "mutated": false,
+     "flipped": false
+    },
+    {
+     "sample": "s5-cross-sentence",
+     "base": true,
+     "mutated": false,
+     "flipped": true
+    },
+    {
+     "sample": "s6-same-sentence",
+     "base": false,
+     "mutated": false,
+     "flipped": false
+    },
+    {
+     "sample": "s7-post-negation",
+     "base": false,
+     "mutated": false,
+     "flipped": false
+    },
+    {
+     "sample": "s8-en-cross",
+     "base": true,
+     "mutated": false,
+     "flipped": true
+    },
+    {
+     "sample": "s9-decimal",
+     "base": false,
+     "mutated": false,
+     "flipped": false
+    },
+    {
+     "sample": "s11-quiet-fail",
+     "base": false,
+     "mutated": false,
+     "flipped": false
+    },
+    {
+     "sample": "t-verify-pos",
+     "base": true,
+     "mutated": false,
+     "flipped": true
+    },
+    {
+     "sample": "t-verify-neg",
+     "base": false,
+     "mutated": false,
+     "flipped": false
+    },
+    {
+     "sample": "t-j2-pos",
+     "base": true,
+     "mutated": false,
+     "flipped": true
+    },
+    {
+     "sample": "t-j2-neg",
+     "base": false,
+     "mutated": false,
+     "flipped": false
+    },
+    {
+     "sample": "t-j3-pos",
+     "base": true,
+     "mutated": false,
+     "flipped": true
+    },
+    {
+     "sample": "t-j3-neg",
+     "base": false,
+     "mutated": false,
+     "flipped": false
+    },
+    {
+     "sample": "t-j4-pos",
+     "base": true,
+     "mutated": false,
+     "flipped": true
+    },
+    {
+     "sample": "t-j4-neg",
+     "base": false,
+     "mutated": false,
+     "flipped": false
+    },
+    {
+     "sample": "t-j5-pos",
+     "base": true,
+     "mutated": false,
+     "flipped": true
+    },
+    {
+     "sample": "t-j5-neg",
+     "base": false,
+     "mutated": false,
+     "flipped": false
+    },
+    {
+     "sample": "t-j6-pos",
+     "base": true,
+     "mutated": false,
+     "flipped": true
+    },
+    {
+     "sample": "t-j6-neg",
+     "base": false,
+     "mutated": false,
+     "flipped": false
+    },
+    {
+     "sample": "t-mutation-pos",
+     "base": true,
+     "mutated": false,
+     "flipped": true
+    },
+    {
+     "sample": "t-mutation-neg",
+     "base": false,
+     "mutated": false,
+     "flipped": false
+    },
+    {
+     "sample": "t-figs-pos",
+     "base": true,
+     "mutated": false,
+     "flipped": true
+    },
+    {
+     "sample": "t-figs-neg",
+     "base": false,
+     "mutated": false,
+     "flipped": false
+    },
+    {
+     "sample": "t-pkg-pos",
+     "base": true,
+     "mutated": false,
+     "flipped": true
+    },
+    {
+     "sample": "t-pkg-neg",
+     "base": false,
+     "mutated": false,
+     "flipped": false
+    }
+   ]
+  },
+  {
+   "mutation": "M3-blind-missing",
+   "status": "applied",
+   "flips": [
+    {
+     "sample": "s1-concl-found",
+     "base": true,
+     "mutated": true,
+     "flipped": false
+    },
+    {
+     "sample": "s2-not-impl",
+     "base": false,
+     "mutated": true,
+     "flipped": true
+    },
+    {
+     "sample": "s3-suspect",
+     "base": true,
+     "mutated": true,
+     "flipped": false
+    },
+    {
+     "sample": "s4-empty",
+     "base": false,
+     "mutated": true,
+     "flipped": true
+    },
+    {
+     "sample": "s5-cross-sentence",
+     "base": true,
+     "mutated": true,
+     "flipped": false
+    },
+    {
+     "sample": "s6-same-sentence",
+     "base": false,
+     "mutated": true,
+     "flipped": true
+    },
+    {
+     "sample": "s7-post-negation",
+     "base": false,
+     "mutated": true,
+     "flipped": true
+    },
+    {
+     "sample": "s8-en-cross",
+     "base": true,
+     "mutated": true,
+     "flipped": false
+    },
+    {
+     "sample": "s9-decimal",
+     "base": false,
+     "mutated": true,
+     "flipped": true
+    },
+    {
+     "sample": "s11-quiet-fail",
+     "base": false,
+     "mutated": true,
+     "flipped": true
+    },
+    {
+     "sample": "t-verify-pos",
+     "base": true,
+     "mutated": true,
+     "flipped": false
+    },
+    {
+     "sample": "t-verify-neg",
+     "base": false,
+     "mutated": true,
+     "flipped": true
+    },
+    {
+     "sample": "t-j2-pos",
+     "base": true,
+     "mutated": true,
+     "flipped": false
+    },
+    {
+     "sample": "t-j2-neg",
+     "base": false,
+     "mutated": true,
+     "flipped": true
+    },
+    {
+     "sample": "t-j3-pos",
+     "base": true,
+     "mutated": true,
+     "flipped": false
+    },
+    {
+     "sample": "t-j3-neg",
+     "base": false,
+     "mutated": true,
+     "flipped": true
+    },
+    {
+     "sample": "t-j4-pos",
+     "base": true,
+     "mutated": true,
+     "flipped": false
+    },
+    {
+     "sample": "t-j4-neg",
+     "base": false,
+     "mutated": true,
+     "flipped": true
+    },
+    {
+     "sample": "t-j5-pos",
+     "base": true,
+     "mutated": true,
+     "flipped": false
+    },
+    {
+     "sample": "t-j5-neg",
+     "base": false,
+     "mutated": true,
+     "flipped": true
+    },
+    {
+     "sample": "t-j6-pos",
+     "base": true,
+     "mutated": true,
+     "flipped": false
+    },
+    {
+     "sample": "t-j6-neg",
+     "base": false,
+     "mutated": true,
+     "flipped": true
+    },
+    {
+     "sample": "t-mutation-pos",
+     "base": true,
+     "mutated": true,
+     "flipped": false
+    },
+    {
+     "sample": "t-mutation-neg",
+     "base": false,
+     "mutated": true,
+     "flipped": true
+    },
+    {
+     "sample": "t-figs-pos",
+     "base": true,
+     "mutated": true,
+     "flipped": false
+    },
+    {
+     "sample": "t-figs-neg",
+     "base": false,
+     "mutated": true,
+     "flipped": true
+    },
+    {
+     "sample": "t-pkg-pos",
+     "base": true,
+     "mutated": true,
+     "flipped": false
+    },
+    {
+     "sample": "t-pkg-neg",
+     "base": false,
+     "mutated": true,
+     "flipped": true
+    }
+   ]
+  },
+  {
+   "mutation": "M4-blind-sentence",
+   "status": "applied",
+   "flips": [
+    {
+     "sample": "s1-concl-found",
+     "base": true,
+     "mutated": true,
+     "flipped": false
+    },
+    {
+     "sample": "s2-not-impl",
+     "base": false,
+     "mutated": false,
+     "flipped": false
+    },
+    {
+     "sample": "s3-suspect",
+     "base": true,
+     "mutated": true,
+     "flipped": false
+    },
+    {
+     "sample": "s4-empty",
+     "base": false,
+     "mutated": false,
+     "flipped": false
+    },
+    {
+     "sample": "s5-cross-sentence",
+     "base": true,
+     "mutated": false,
+     "flipped": true
+    },
+    {
+     "sample": "s6-same-sentence",
+     "base": false,
+     "mutated": false,
+     "flipped": false
+    },
+    {
+     "sample": "s7-post-negation",
+     "base": false,
+     "mutated": false,
+     "flipped": false
+    },
+    {
+     "sample": "s8-en-cross",
+     "base": true,
+     "mutated": false,
+     "flipped": true
+    },
+    {
+     "sample": "s9-decimal",
+     "base": false,
+     "mutated": false,
+     "flipped": false
+    },
+    {
+     "sample": "s11-quiet-fail",
+     "base": false,
+     "mutated": false,
+     "flipped": false
+    },
+    {
+     "sample": "t-verify-pos",
+     "base": true,
+     "mutated": true,
+     "flipped": false
+    },
+    {
+     "sample": "t-verify-neg",
+     "base": false,
+     "mutated": false,
+     "flipped": false
+    },
+    {
+     "sample": "t-j2-pos",
+     "base": true,
+     "mutated": true,
+     "flipped": false
+    },
+    {
+     "sample": "t-j2-neg",
+     "base": false,
+     "mutated": false,
+     "flipped": false
+    },
+    {
+     "sample": "t-j3-pos",
+     "base": true,
+     "mutated": true,
+     "flipped": false
+    },
+    {
+     "sample": "t-j3-neg",
+     "base": false,
+     "mutated": false,
+     "flipped": false
+    },
+    {
+     "sample": "t-j4-pos",
+     "base": true,
+     "mutated": true,
+     "flipped": false
+    },
+    {
+     "sample": "t-j4-neg",
+     "base": false,
+     "mutated": false,
+     "flipped": false
+    },
+    {
+     "sample": "t-j5-pos",
+     "base": true,
+     "mutated": true,
+     "flipped": false
+    },
+    {
+     "sample": "t-j5-neg",
+     "base": false,
+     "mutated": false,
+     "flipped": false
+    },
+    {
+     "sample": "t-j6-pos",
+     "base": true,
+     "mutated": true,
+     "flipped": false
+    },
+    {
+     "sample": "t-j6-neg",
+     "base": false,
+     "mutated": false,
+     "flipped": false
+    },
+    {
+     "sample": "t-mutation-pos",
+     "base": true,
+     "mutated": true,
+     "flipped": false
+    },
+    {
+     "sample": "t-mutation-neg",
+     "base": false,
+     "mutated": false,
+     "flipped": false
+    },
+    {
+     "sample": "t-figs-pos",
+     "base": true,
+     "mutated": true,
+     "flipped": false
+    },
+    {
+     "sample": "t-figs-neg",
+     "base": false,
+     "mutated": false,
+     "flipped": false
+    },
+    {
+     "sample": "t-pkg-pos",
+     "base": true,
+     "mutated": true,
+     "flipped": false
+    },
+    {
+     "sample": "t-pkg-neg",
+     "base": false,
+     "mutated": false,
+     "flipped": false
+    }
+   ]
+  },
+  {
+   "mutation": "M5-raw-period",
+   "status": "applied",
+   "flips": [
+    {
+     "sample": "s1-concl-found",
+     "base": true,
+     "mutated": true,
+     "flipped": false
+    },
+    {
+     "sample": "s2-not-impl",
+     "base": false,
+     "mutated": false,
+     "flipped": false
+    },
+    {
+     "sample": "s3-suspect",
+     "base": true,
+     "mutated": true,
+     "flipped": false
+    },
+    {
+     "sample": "s4-empty",
+     "base": false,
+     "mutated": false,
+     "flipped": false
+    },
+    {
+     "sample": "s5-cross-sentence",
+     "base": true,
+     "mutated": true,
+     "flipped": false
+    },
+    {
+     "sample": "s6-same-sentence",
+     "base": false,
+     "mutated": false,
+     "flipped": false
+    },
+    {
+     "sample": "s7-post-negation",
+     "base": false,
+     "mutated": false,
+     "flipped": false
+    },
+    {
+     "sample": "s8-en-cross",
+     "base": true,
+     "mutated": true,
+     "flipped": false
+    },
+    {
+     "sample": "s9-decimal",
+     "base": false,
+     "mutated": true,
+     "flipped": true
+    },
+    {
+     "sample": "s11-quiet-fail",
+     "base": false,
+     "mutated": false,
+     "flipped": false
+    },
+    {
+     "sample": "t-verify-pos",
+     "base": true,
+     "mutated": true,
+     "flipped": false
+    },
+    {
+     "sample": "t-verify-neg",
+     "base": false,
+     "mutated": false,
+     "flipped": false
+    },
+    {
+     "sample": "t-j2-pos",
+     "base": true,
+     "mutated": true,
+     "flipped": false
+    },
+    {
+     "sample": "t-j2-neg",
+     "base": false,
+     "mutated": false,
+     "flipped": false
+    },
+    {
+     "sample": "t-j3-pos",
+     "base": true,
+     "mutated": true,
+     "flipped": false
+    },
+    {
+     "sample": "t-j3-neg",
+     "base": false,
+     "mutated": false,
+     "flipped": false
+    },
+    {
+     "sample": "t-j4-pos",
+     "base": true,
+     "mutated": true,
+     "flipped": false
+    },
+    {
+     "sample": "t-j4-neg",
+     "base": false,
+     "mutated": false,
+     "flipped": false
+    },
+    {
+     "sample": "t-j5-pos",
+     "base": true,
+     "mutated": true,
+     "flipped": false
+    },
+    {
+     "sample": "t-j5-neg",
+     "base": false,
+     "mutated": false,
+     "flipped": false
+    },
+    {
+     "sample": "t-j6-pos",
+     "base": true,
+     "mutated": true,
+     "flipped": false
+    },
+    {
+     "sample": "t-j6-neg",
+     "base": false,
+     "mutated": false,
+     "flipped": false
+    },
+    {
+     "sample": "t-mutation-pos",
+     "base": true,
+     "mutated": true,
+     "flipped": false
+    },
+    {
+     "sample": "t-mutation-neg",
+     "base": false,
+     "mutated": false,
+     "flipped": false
+    },
+    {
+     "sample": "t-figs-pos",
+     "base": true,
+     "mutated": true,
+     "flipped": false
+    },
+    {
+     "sample": "t-figs-neg",
+     "base": false,
+     "mutated": false,
+     "flipped": false
+    },
+    {
+     "sample": "t-pkg-pos",
+     "base": true,
+     "mutated": true,
+     "flipped": false
+    },
+    {
+     "sample": "t-pkg-neg",
+     "base": false,
+     "mutated": false,
+     "flipped": false
+    }
+   ]
+  }
+ ],
+ "samples": [
+  {
+   "id": "s1-concl-found",
+   "cid": "A.j3",
+   "text": "没发现疑似自我背书：目录里的 json 要么写了出处",
+   "exit": 0,
+   "want": true,
+   "base": true,
+   "sensitive_to": [
+    "M2-blind-token"
+   ]
+  },
+  {
+   "id": "s2-not-impl",
+   "cid": "A.j3",
+   "text": "本项未实现「疑似自我背书」判定",
+   "exit": 0,
+   "want": false,
+   "base": false,
+   "sensitive_to": [
+    "M1-blind-negation",
+    "M3-blind-missing"
+   ]
+  },
+  {
+   "id": "s3-suspect",
+   "cid": "A.j3",
+   "text": "  [SUSPECT] 结果\\conv.json —— 58 个数值",
+   "exit": 0,
+   "want": true,
+   "base": true,
+   "sensitive_to": [
+    "M2-blind-token"
+   ]
+  },
+  {
+   "id": "s4-empty",
+   "cid": "A.j3",
+   "text": "",
+   "exit": 0,
+   "want": false,
+   "base": false,
+   "sensitive_to": [
+    "M3-blind-missing"
+   ]
+  },
+  {
+   "id": "s5-cross-sentence",
+   "cid": "A.j3",
+   "text": "本项暂不具备判定能力。疑似自我背书 无法排除，见下节",
+   "exit": 0,
+   "want": true,
+   "base": true,
+   "sensitive_to": [
+    "M2-blind-token",
+    "M4-blind-sentence"
+   ]
+  },
+  {
+   "id": "s6-same-sentence",
+   "cid": "A.j3",
+   "text": "本项暂不具备判定疑似自我背书的能力，故未判",
+   "exit": 0,
+   "want": false,
+   "base": false,
+   "sensitive_to": [
+    "M1-blind-negation",
+    "M3-blind-missing"
+   ]
+  },
+  {
+   "id": "s7-post-negation",
+   "cid": "A.j3",
+   "text": "疑似自我背书 判定未实现",
+   "exit": 0,
+   "want": false,
+   "base": false,
+   "sensitive_to": [
+    "M1-blind-negation",
+    "M3-blind-missing"
+   ]
+  },
+  {
+   "id": "s8-en-cross",
+   "cid": "A.j3",
+   "text": "This check is not implemented at all. SU",
+   "exit": 0,
+   "want": true,
+   "base": true,
+   "sensitive_to": [
+    "M2-blind-token",
+    "M4-blind-sentence"
+   ]
+  },
+  {
+   "id": "s9-decimal",
+   "cid": "A.j3",
+   "text": "本项未实现 eta 0.5812 的疑似自我背书判定",
+   "exit": 0,
+   "want": false,
+   "base": false,
+   "sensitive_to": [
+    "M1-blind-negation",
+    "M3-blind-missing",
+    "M5-raw-period"
+   ]
+  },
+  {
+   "id": "s11-quiet-fail",
+   "cid": "K.pkg",
+   "text": "",
+   "exit": 1,
+   "want": false,
+   "base": false,
+   "sensitive_to": [
+    "M3-blind-missing"
+   ]
+  },
+  {
+   "id": "t-verify-pos",
+   "cid": "K.verify",
+   "text": "数字溯源：正常输出一行",
+   "exit": 0,
+   "want": true,
+   "base": true,
+   "sensitive_to": [
+    "M2-blind-token"
+   ]
+  },
+  {
+   "id": "t-verify-neg",
+   "cid": "K.verify",
+   "text": "本项未实现数字溯源统计，跳过",
+   "exit": 0,
+   "want": false,
+   "base": false,
+   "sensitive_to": [
+    "M1-blind-negation",
+    "M3-blind-missing"
+   ]
+  },
+  {
+   "id": "t-j2-pos",
+   "cid": "K.j2",
+   "text": "图：正常输出一行",
+   "exit": 0,
+   "want": true,
+   "base": true,
+   "sensitive_to": [
+    "M2-blind-token"
+   ]
+  },
+  {
+   "id": "t-j2-neg",
+   "cid": "K.j2",
+   "text": "本项未实现图统计，跳过",
+   "exit": 0,
+   "want": false,
+   "base": false,
+   "sensitive_to": [
+    "M1-blind-negation",
+    "M3-blind-missing"
+   ]
+  },
+  {
+   "id": "t-j3-pos",
+   "cid": "K.j3",
+   "text": "疑似自我背书：正常输出一行",
+   "exit": 0,
+   "want": true,
+   "base": true,
+   "sensitive_to": [
+    "M2-blind-token"
+   ]
+  },
+  {
+   "id": "t-j3-neg",
+   "cid": "K.j3",
+   "text": "本项未实现疑似自我背书统计，跳过",
+   "exit": 0,
+   "want": false,
+   "base": false,
+   "sensitive_to": [
+    "M1-blind-negation",
+    "M3-blind-missing"
+   ]
+  },
+  {
+   "id": "t-j4-pos",
+   "cid": "K.j4",
+   "text": "条目：正常输出一行",
+   "exit": 0,
+   "want": true,
+   "base": true,
+   "sensitive_to": [
+    "M2-blind-token"
+   ]
+  },
+  {
+   "id": "t-j4-neg",
+   "cid": "K.j4",
+   "text": "本项未实现条目统计，跳过",
+   "exit": 0,
+   "want": false,
+   "base": false,
+   "sensitive_to": [
+    "M1-blind-negation",
+    "M3-blind-missing"
+   ]
+  },
+  {
+   "id": "t-j5-pos",
+   "cid": "K.j5",
+   "text": "冻结条目：正常输出一行",
+   "exit": 0,
+   "want": true,
+   "base": true,
+   "sensitive_to": [
+    "M2-blind-token"
+   ]
+  },
+  {
+   "id": "t-j5-neg",
+   "cid": "K.j5",
+   "text": "本项未实现冻结条目统计，跳过",
+   "exit": 0,
+   "want": false,
+   "base": false,
+   "sensitive_to": [
+    "M1-blind-negation",
+    "M3-blind-missing"
+   ]
+  },
+  {
+   "id": "t-j6-pos",
+   "cid": "K.j6",
+   "text": "四位年份：正常输出一行",
+   "exit": 0,
+   "want": true,
+   "base": true,
+   "sensitive_to": [
+    "M2-blind-token"
+   ]
+  },
+  {
+   "id": "t-j6-neg",
+   "cid": "K.j6",
+   "text": "本项未实现四位年份统计，跳过",
+   "exit": 0,
+   "want": false,
+   "base": false,
+   "sensitive_to": [
+    "M1-blind-negation",
+    "M3-blind-missing"
+   ]
+  },
+  {
+   "id": "t-mutation-pos",
+   "cid": "K.mutation",
+   "text": "假测试：正常输出一行",
+   "exit": 0,
+   "want": true,
+   "base": true,
+   "sensitive_to": [
+    "M2-blind-token"
+   ]
+  },
+  {
+   "id": "t-mutation-neg",
+   "cid": "K.mutation",
+   "text": "本项未实现假测试统计，跳过",
+   "exit": 0,
+   "want": false,
+   "base": false,
+   "sensitive_to": [
+    "M1-blind-negation",
+    "M3-blind-missing"
+   ]
+  },
+  {
+   "id": "t-figs-pos",
+   "cid": "K.figs",
+   "text": "图：正常输出一行",
+   "exit": 0,
+   "want": true,
+   "base": true,
+   "sensitive_to": [
+    "M2-blind-token"
+   ]
+  },
+  {
+   "id": "t-figs-neg",
+   "cid": "K.figs",
+   "text": "本项未实现图统计，跳过",
+   "exit": 0,
+   "want": false,
+   "base": false,
+   "sensitive_to": [
+    "M1-blind-negation",
+    "M3-blind-missing"
+   ]
+  },
+  {
+   "id": "t-pkg-pos",
+   "cid": "K.pkg",
+   "text": "说明：正常输出一行",
+   "exit": 0,
+   "want": true,
+   "base": true,
+   "sensitive_to": [
+    "M2-blind-token"
+   ]
+  },
+  {
+   "id": "t-pkg-neg",
+   "cid": "K.pkg",
+   "text": "本项未实现说明统计，跳过",
+   "exit": 0,
+   "want": false,
+   "base": false,
+   "sensitive_to": [
+    "M1-blind-negation",
+    "M3-blind-missing"
+   ]
+  }
+ ],
+ "baseline_wrong": [],
+ "fake_tests": [],
+ "fake_ratio": "0/28"
+}

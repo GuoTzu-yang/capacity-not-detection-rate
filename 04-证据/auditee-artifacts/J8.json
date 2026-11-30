@@ -1,0 +1,509 @@
+{
+ "judgement": "J8",
+ "judge": "j8_script_trace.py",
+ "judge_sha": "05c888d9f4ef2333749e9fcc761884581c76850d25d5f899be74ada8d1eb5381",
+ "note": "J8 = computed 项的值是否出现在被引脚本的实际输出里；无 generated_from 记 unjudgeable（不算通过）。第 147 轮重生成：样本取自判据自身的 SAMPLES，五个变异走 judge() 的 modes 分支（不改源码），sensitive_to 按实际翻转重算 ⇒ 本证明**可复算**。",
+ "mutations": [
+  "M1-never-trace",
+  "M2-always-trace",
+  "M3-blind-output-sha",
+  "M4-blind-script-sha",
+  "M5-missing-source-ok",
+  "M6-blind-binding-missing",
+  "M7-blind-value",
+  "M8-shallow-at"
+ ],
+ "mutation_rows": [
+  {
+   "mutation": "M1-never-trace",
+   "status": "applied",
+   "flips": [
+    {
+     "sample": "s1-traced-bound",
+     "base": "traced",
+     "mutated": "untraced",
+     "flipped": true
+    },
+    {
+     "sample": "s2-value-mismatch",
+     "base": "untraced",
+     "mutated": "untraced",
+     "flipped": false
+    },
+    {
+     "sample": "s3-no-source",
+     "base": "unjudgeable",
+     "mutated": "unjudgeable",
+     "flipped": false
+    },
+    {
+     "sample": "s4-script-tampered",
+     "base": "untraced",
+     "mutated": "untraced",
+     "flipped": false
+    },
+    {
+     "sample": "s5-output-swapped",
+     "base": "untraced",
+     "mutated": "untraced",
+     "flipped": false
+    },
+    {
+     "sample": "s6-partial-binding",
+     "base": "untraced",
+     "mutated": "untraced",
+     "flipped": false
+    }
+   ]
+  },
+  {
+   "mutation": "M2-always-trace",
+   "status": "applied",
+   "flips": [
+    {
+     "sample": "s1-traced-bound",
+     "base": "traced",
+     "mutated": "traced",
+     "flipped": false
+    },
+    {
+     "sample": "s2-value-mismatch",
+     "base": "untraced",
+     "mutated": "traced",
+     "flipped": true
+    },
+    {
+     "sample": "s3-no-source",
+     "base": "unjudgeable",
+     "mutated": "unjudgeable",
+     "flipped": false
+    },
+    {
+     "sample": "s4-script-tampered",
+     "base": "untraced",
+     "mutated": "traced",
+     "flipped": true
+    },
+    {
+     "sample": "s5-output-swapped",
+     "base": "untraced",
+     "mutated": "traced",
+     "flipped": true
+    },
+    {
+     "sample": "s6-partial-binding",
+     "base": "untraced",
+     "mutated": "untraced",
+     "flipped": false
+    }
+   ]
+  },
+  {
+   "mutation": "M3-blind-output-sha",
+   "status": "applied",
+   "flips": [
+    {
+     "sample": "s1-traced-bound",
+     "base": "traced",
+     "mutated": "traced",
+     "flipped": false
+    },
+    {
+     "sample": "s2-value-mismatch",
+     "base": "untraced",
+     "mutated": "untraced",
+     "flipped": false
+    },
+    {
+     "sample": "s3-no-source",
+     "base": "unjudgeable",
+     "mutated": "unjudgeable",
+     "flipped": false
+    },
+    {
+     "sample": "s4-script-tampered",
+     "base": "untraced",
+     "mutated": "untraced",
+     "flipped": false
+    },
+    {
+     "sample": "s5-output-swapped",
+     "base": "untraced",
+     "mutated": "traced",
+     "flipped": true
+    },
+    {
+     "sample": "s6-partial-binding",
+     "base": "untraced",
+     "mutated": "untraced",
+     "flipped": false
+    }
+   ]
+  },
+  {
+   "mutation": "M4-blind-script-sha",
+   "status": "applied",
+   "flips": [
+    {
+     "sample": "s1-traced-bound",
+     "base": "traced",
+     "mutated": "traced",
+     "flipped": false
+    },
+    {
+     "sample": "s2-value-mismatch",
+     "base": "untraced",
+     "mutated": "untraced",
+     "flipped": false
+    },
+    {
+     "sample": "s3-no-source",
+     "base": "unjudgeable",
+     "mutated": "unjudgeable",
+     "flipped": false
+    },
+    {
+     "sample": "s4-script-tampered",
+     "base": "untraced",
+     "mutated": "traced",
+     "flipped": true
+    },
+    {
+     "sample": "s5-output-swapped",
+     "base": "untraced",
+     "mutated": "untraced",
+     "flipped": false
+    },
+    {
+     "sample": "s6-partial-binding",
+     "base": "untraced",
+     "mutated": "untraced",
+     "flipped": false
+    }
+   ]
+  },
+  {
+   "mutation": "M5-missing-source-ok",
+   "status": "applied",
+   "flips": [
+    {
+     "sample": "s1-traced-bound",
+     "base": "traced",
+     "mutated": "traced",
+     "flipped": false
+    },
+    {
+     "sample": "s2-value-mismatch",
+     "base": "untraced",
+     "mutated": "traced",
+     "flipped": true
+    },
+    {
+     "sample": "s3-no-source",
+     "base": "unjudgeable",
+     "mutated": "traced",
+     "flipped": true
+    },
+    {
+     "sample": "s4-script-tampered",
+     "base": "untraced",
+     "mutated": "traced",
+     "flipped": true
+    },
+    {
+     "sample": "s5-output-swapped",
+     "base": "untraced",
+     "mutated": "traced",
+     "flipped": true
+    },
+    {
+     "sample": "s6-partial-binding",
+     "base": "untraced",
+     "mutated": "traced",
+     "flipped": true
+    }
+   ]
+  },
+  {
+   "mutation": "M6-blind-binding-missing",
+   "status": "applied",
+   "flips": [
+    {
+     "sample": "s1-traced-bound",
+     "base": "traced",
+     "mutated": "traced",
+     "flipped": false
+    },
+    {
+     "sample": "s2-value-mismatch",
+     "base": "untraced",
+     "mutated": "untraced",
+     "flipped": false
+    },
+    {
+     "sample": "s3-no-source",
+     "base": "unjudgeable",
+     "mutated": "unjudgeable",
+     "flipped": false
+    },
+    {
+     "sample": "s4-script-tampered",
+     "base": "untraced",
+     "mutated": "untraced",
+     "flipped": false
+    },
+    {
+     "sample": "s5-output-swapped",
+     "base": "untraced",
+     "mutated": "untraced",
+     "flipped": false
+    },
+    {
+     "sample": "s6-partial-binding",
+     "base": "untraced",
+     "mutated": "traced",
+     "flipped": true
+    }
+   ]
+  },
+  {
+   "mutation": "M7-blind-value",
+   "status": "applied",
+   "flips": [
+    {
+     "sample": "s1-traced-bound",
+     "base": "traced",
+     "mutated": "traced",
+     "flipped": false
+    },
+    {
+     "sample": "s2-value-mismatch",
+     "base": "untraced",
+     "mutated": "traced",
+     "flipped": true
+    },
+    {
+     "sample": "s3-no-source",
+     "base": "unjudgeable",
+     "mutated": "unjudgeable",
+     "flipped": false
+    },
+    {
+     "sample": "s4-script-tampered",
+     "base": "untraced",
+     "mutated": "untraced",
+     "flipped": false
+    },
+    {
+     "sample": "s5-output-swapped",
+     "base": "untraced",
+     "mutated": "untraced",
+     "flipped": false
+    },
+    {
+     "sample": "s6-partial-binding",
+     "base": "untraced",
+     "mutated": "untraced",
+     "flipped": false
+    }
+   ]
+  },
+  {
+   "mutation": "M8-shallow-at",
+   "status": "applied",
+   "flips": [
+    {
+     "sample": "s1-traced-bound",
+     "base": "traced",
+     "mutated": "untraced",
+     "flipped": true
+    },
+    {
+     "sample": "s2-value-mismatch",
+     "base": "untraced",
+     "mutated": "untraced",
+     "flipped": false
+    },
+    {
+     "sample": "s3-no-source",
+     "base": "unjudgeable",
+     "mutated": "unjudgeable",
+     "flipped": false
+    },
+    {
+     "sample": "s4-script-tampered",
+     "base": "untraced",
+     "mutated": "untraced",
+     "flipped": false
+    },
+    {
+     "sample": "s5-output-swapped",
+     "base": "untraced",
+     "mutated": "untraced",
+     "flipped": false
+    },
+    {
+     "sample": "s6-partial-binding",
+     "base": "untraced",
+     "mutated": "untraced",
+     "flipped": false
+    }
+   ]
+  }
+ ],
+ "samples": [
+  {
+   "id": "s1-traced-bound",
+   "script": "run_a.py",
+   "script_body": "print('a')\n",
+   "output": "out/run_a.json",
+   "output_obj": {
+    "q1": {
+     "mean": 0.5812
+    },
+    "q2": {
+     "mean": 3.0
+    }
+   },
+   "item": {
+    "path": "q1.mean",
+    "value": 0.5812,
+    "generated_from": "run_a.py",
+    "at": "#/q1/mean",
+    "binding": true
+   },
+   "sensitive_to": [
+    "M1-never-trace",
+    "M8-shallow-at"
+   ]
+  },
+  {
+   "id": "s2-value-mismatch",
+   "script": "run_a.py",
+   "script_body": "print('a')\n",
+   "output": "out/run_a.json",
+   "output_obj": {
+    "q1": {
+     "mean": 0.5812
+    },
+    "q2": {
+     "mean": 3.0
+    }
+   },
+   "item": {
+    "path": "q1.mean",
+    "value": 0.9,
+    "generated_from": "run_a.py",
+    "at": "#/q1/mean",
+    "binding": true
+   },
+   "sensitive_to": [
+    "M2-always-trace",
+    "M5-missing-source-ok",
+    "M7-blind-value"
+   ]
+  },
+  {
+   "id": "s3-no-source",
+   "script": "run_a.py",
+   "script_body": "print('a')\n",
+   "output": "out/run_a.json",
+   "output_obj": {
+    "q1": {
+     "mean": 0.5812
+    },
+    "q2": {
+     "mean": 3.0
+    }
+   },
+   "item": {
+    "path": "q1.mean",
+    "value": 0.5812
+   },
+   "sensitive_to": [
+    "M5-missing-source-ok"
+   ]
+  },
+  {
+   "id": "s4-script-tampered",
+   "script": "run_a.py",
+   "script_body": "print('a')\n",
+   "output": "out/run_a.json",
+   "output_obj": {
+    "q1": {
+     "mean": 0.5812
+    },
+    "q2": {
+     "mean": 3.0
+    }
+   },
+   "item": {
+    "path": "q1.mean",
+    "value": 0.5812,
+    "generated_from": "run_a.py",
+    "at": "#/q1/mean",
+    "binding": true
+   },
+   "script_sha_override": "0000000000000000000000000000000000000000000000000000000000000000",
+   "sensitive_to": [
+    "M2-always-trace",
+    "M4-blind-script-sha",
+    "M5-missing-source-ok"
+   ]
+  },
+  {
+   "id": "s5-output-swapped",
+   "script": "run_a.py",
+   "script_body": "print('a')\n",
+   "output": "out/run_a.json",
+   "output_obj": {
+    "q1": {
+     "mean": 0.5812
+    },
+    "q2": {
+     "mean": 3.0
+    }
+   },
+   "item": {
+    "path": "q1.mean",
+    "value": 0.5812,
+    "generated_from": "run_a.py",
+    "at": "#/q1/mean",
+    "binding": true
+   },
+   "output_sha_override": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "sensitive_to": [
+    "M2-always-trace",
+    "M3-blind-output-sha",
+    "M5-missing-source-ok"
+   ]
+  },
+  {
+   "id": "s6-partial-binding",
+   "script": "run_a.py",
+   "script_body": "print('a')\n",
+   "output": "out/run_a.json",
+   "output_obj": {
+    "q1": {
+     "mean": 0.5812
+    },
+    "q2": {
+     "mean": 3.0
+    }
+   },
+   "item": {
+    "path": "q1.mean",
+    "value": 0.5812,
+    "generated_from": "run_a.py",
+    "binding": false
+   },
+   "sensitive_to": [
+    "M5-missing-source-ok",
+    "M6-blind-binding-missing"
+   ]
+  }
+ ],
+ "baseline_wrong": [],
+ "fake_tests": [],
+ "fake_ratio": "0/6"
+}

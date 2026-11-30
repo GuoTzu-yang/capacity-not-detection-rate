@@ -30,6 +30,9 @@ PLAN = [
     (r"01-规格", "spec", True),
     (r"02-方法\可重跑", "scripts", True),
     (r"04-证据\主结果", "evidence", True),
+    # 被审计系统的产物快照：claim_audit 的 14 条 [主文] 断言靠它，
+    # 否则干净机器上会退回 188/197。这些是产物不是系统，见其 README。
+    (r"04-证据\auditee-artifacts", "evidence/auditee-artifacts", True),
     (r"05-文档\投稿包", "paper", True),
     (r"05-文档\论文", "paper-source", True),   # claim_audit.py 在这里
 ]

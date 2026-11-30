@@ -1,0 +1,178 @@
+{
+ "judgement": "J6",
+ "judge": "j6_years.py",
+ "judge_sha": "938092c4c4100e7bdc118a3ca9df025a636017b9bd08a936c85dbfd5b14f0f90",
+ "note": "J6 = 四位年份归类（登记 / 文献位置 / 未归类）",
+ "mutations": [
+  "M1-never-report",
+  "M2-always-report",
+  "M3-blind-registry",
+  "M4-blind-bib",
+  "M5-blind-unregistered"
+ ],
+ "mutation_rows": [
+  {
+   "mutation": "M1-never-report",
+   "status": "applied",
+   "flips": [
+    {
+     "sample": "s1-registered",
+     "base": "clean",
+     "mutated": "clean",
+     "flipped": false
+    },
+    {
+     "sample": "s2-bib",
+     "base": "clean",
+     "mutated": "clean",
+     "flipped": false
+    },
+    {
+     "sample": "s3-unclass",
+     "base": "bad",
+     "mutated": "clean",
+     "flipped": true
+    }
+   ]
+  },
+  {
+   "mutation": "M2-always-report",
+   "status": "applied",
+   "flips": [
+    {
+     "sample": "s1-registered",
+     "base": "clean",
+     "mutated": "bad",
+     "flipped": true
+    },
+    {
+     "sample": "s2-bib",
+     "base": "clean",
+     "mutated": "bad",
+     "flipped": true
+    },
+    {
+     "sample": "s3-unclass",
+     "base": "bad",
+     "mutated": "bad",
+     "flipped": false
+    }
+   ]
+  },
+  {
+   "mutation": "M3-blind-registry",
+   "status": "applied",
+   "flips": [
+    {
+     "sample": "s1-registered",
+     "base": "clean",
+     "mutated": "bad",
+     "flipped": true
+    },
+    {
+     "sample": "s2-bib",
+     "base": "clean",
+     "mutated": "clean",
+     "flipped": false
+    },
+    {
+     "sample": "s3-unclass",
+     "base": "bad",
+     "mutated": "bad",
+     "flipped": false
+    }
+   ]
+  },
+  {
+   "mutation": "M4-blind-bib",
+   "status": "applied",
+   "flips": [
+    {
+     "sample": "s1-registered",
+     "base": "clean",
+     "mutated": "clean",
+     "flipped": false
+    },
+    {
+     "sample": "s2-bib",
+     "base": "clean",
+     "mutated": "bad",
+     "flipped": true
+    },
+    {
+     "sample": "s3-unclass",
+     "base": "bad",
+     "mutated": "bad",
+     "flipped": false
+    }
+   ]
+  },
+  {
+   "mutation": "M5-blind-unregistered",
+   "status": "applied",
+   "flips": [
+    {
+     "sample": "s1-registered",
+     "base": "clean",
+     "mutated": "clean",
+     "flipped": false
+    },
+    {
+     "sample": "s2-bib",
+     "base": "clean",
+     "mutated": "clean",
+     "flipped": false
+    },
+    {
+     "sample": "s3-unclass",
+     "base": "bad",
+     "mutated": "clean",
+     "flipped": true
+    }
+   ]
+  }
+ ],
+ "samples": [
+  {
+   "id": "s1-registered",
+   "tex": "结果见 2021 年数据。\n",
+   "frozen": {
+    "items": [
+     {
+      "path": "y",
+      "value": 2021
+     }
+    ]
+   },
+   "expect": "clean",
+   "sensitive_to": [
+    "M2-always-report",
+    "M3-blind-registry"
+   ]
+  },
+  {
+   "id": "s2-bib",
+   "tex": "\\bibitem{a} Smith 2019, On things.\n",
+   "frozen": null,
+   "expect": "clean",
+   "sensitive_to": [
+    "M2-always-report",
+    "M4-blind-bib"
+   ]
+  },
+  {
+   "id": "s3-unclass",
+   "tex": "结果见 2021 年数据。\n",
+   "frozen": null,
+   "expect": "bad",
+   "sensitive_to": [
+    "M1-never-report",
+    "M5-blind-unregistered"
+   ]
+  }
+ ],
+ "baseline_wrong": [],
+ "baseline_inconsistent": [],
+ "fake_tests": [],
+ "fake_ratio": "0/3"
+}

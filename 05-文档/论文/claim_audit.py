@@ -177,21 +177,57 @@ def ecj_rate(cid):
 
 # ── 主文侧：项目自己的产物（不在档案的 04-证据 下）──────────────────────
 _pj = {}
+_pj_source = {}   # rel -> "live" | "snapshot"
+
+
+# SNAPSHOT-FALLBACK：被审计系统的产物快照，随本仓库分发。
+#   这 14 条 [主文] 断言读的是**产物**（JSON），不是系统本身。
+#   把这些产物收进 04-证据/auditee-artifacts/，干净机器上也能 197/197，
+#   而不必克隆第二个仓库。
+#
+#   三级优先：
+#     ① AUDITEE_ROOT 有设  -> 读活系统（最权威，能反映系统当前状态）
+#     ② 没设              -> 读快照（就是当时生成的那些字节）
+#     ③ 都没有            -> Skip（不可判就说不判，不装作通过）
+#
+#   分发的是产物不是系统：读者能核每个数字，不能重跑生成器。
+#   这条区别写在 auditee-artifacts/README.md 里。
+_SNAP = {
+    "冻结数字-带kind.json": "frozen-table.json",
+    "kappa_v3_final.json": "kappa_v3_final.json",
+}
+for _i in range(1, 9):
+    _SNAP["J%d.json" % _i] = "J%d.json" % _i
+
+
+def _snapshot_path(rel):
+    """把被审计系统的相对路径映射到随包快照的文件名。"""
+    base = os.path.basename(rel)
+    name = _SNAP.get(base)
+    if not name:
+        return None
+    p = os.path.join(ARCH, "04-证据", "auditee-artifacts", name)
+    if not os.path.exists(p):
+        p = os.path.join(ARCH, "evidence", "auditee-artifacts", name)
+    return p if os.path.exists(p) else None
 
 
 def pload(rel):
-    """读被审计系统的文件。没有那个项目时抛 Skip，不抛 FileNotFoundError。
-
-    为什么：这 14 条 [主文] 断言依赖 model1-arch，而它不随本仓库分发。
-    让它们在这里转成 Skip，主循环就会报「跳过」而不是「失败」。
-    """
+    """读被审计系统的产物：先活系统，再随包快照，都没有才 Skip。"""
     if rel not in _pj:
-        if not PROJ:
-            raise Skip("needs the audited system (set AUDITEE_ROOT)")
-        fp = os.path.join(PROJ, rel)
-        if not os.path.exists(fp):
-            raise Skip("needs the audited system: %s not found" % os.path.basename(rel))
-        _pj[rel] = json.load(io.open(fp, encoding="utf-8"))
+        if PROJ:
+            fp = os.path.join(PROJ, rel)
+            if not os.path.exists(fp):
+                raise Skip("AUDITEE_ROOT set but %s not found" % os.path.basename(rel))
+            _pj[rel] = json.load(io.open(fp, encoding="utf-8"))
+            _pj_source[rel] = "live"
+        else:
+            sp = _snapshot_path(rel)
+            if sp is None:
+                raise Skip("needs the audited system (set AUDITEE_ROOT): "
+                           "no snapshot for %s" % os.path.basename(rel))
+            _pj[rel] = json.load(io.open(sp, encoding="utf-8"))
+            _pj_source[rel] = "snapshot"
     return _pj[rel]
 
 

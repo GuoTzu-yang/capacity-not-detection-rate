@@ -48,7 +48,7 @@ corpus_truncation_audit.py     SKIP      0.0s  needs an external dependency (see
 semantic_defect_probe.py       SKIP      0.1s  needs an external dependency (see README)
 cross_manuscript_verify.py     SKIP      0.1s  needs an external dependency (see README)
 merge_paper.py                 0         0.1s
-claim_audit.py                 0         0.1s  检查 197 条 · 通过 183 · 跳过 14 · 失败 0
+claim_audit.py                 0         0.1s  检查 197 条 · 通过 197 · 跳过 0 · 失败 0
 section_audit.py               0         0.4s  全部通过：md 的每一部分都在 PDF 里
 pdf_lint.py                    0         0.4s  全部通过：PDF 的符号层干净
 总计 11 个脚本，非零退出 0 个
@@ -90,7 +90,35 @@ that `claim_audit.py` skips are reported as `跳过 14`, not folded into `通过
 If a check did not run, the output says so, and it does not add to any passing total.
 
 
-Five skips and fourteen skipped assertions. **That is the expected result, not a
+### Why no assertion is skipped any more
+
+The fourteen assertions labelled `[main report]` compare a number in the manuscript
+with the audited system's own record of it. They used to skip on a machine without
+that system. They no longer do, because the record is now in the package:
+
+```
+evidence/auditee-artifacts/     530 KB, ten JSON files
+    frozen-table.json           the audited system's frozen numeric table
+    kappa_v3_final.json         the v3 inter-rater run
+    J1.json … J8.json           the eight per-criterion proof files
+```
+
+`claim_audit.py` reads them through three levels: if `AUDITEE_ROOT` is set it reads
+the live system; otherwise it reads these snapshots; only if neither exists does the
+assertion skip. All fourteen resolve from the snapshots, so a clean machine reports
+197 of 197 with nothing skipped.
+
+**These are outputs, not the instrument.** You can confirm every number the manuscript
+attributes to the audited system. You cannot regenerate these files — the code that
+produced them belongs to a separate project. `evidence/auditee-artifacts/README.md`
+states that distinction, and setting `AUDITEE_ROOT` switches all fourteen to the live
+artefacts if you have that project.
+
+The five scripts that still skip are a different matter: they *regenerate* artefacts
+rather than read them, so they genuinely need the system present.
+
+
+Five skipped scripts, and zero skipped assertions. **That is the expected result, not a
 partial failure.** The skipped items all verify the *audited system* or the
 *external corpus*; neither is distributed here, so neither can be checked here.
 
