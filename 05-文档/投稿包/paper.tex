@@ -13,11 +13,6 @@
 \setlength{\belowdisplayskip}{5pt plus 1pt minus 1pt}
 \title{Capacity, Not Detection Rate: What an Aggregate Audit Gate Actually Measures}
 \begin{document}
-\maketitle
-\sloppy
-\linespread{0.98}\selectfont
-
-
 \begin{abstract}
 
 A gate that passes a document by comparing an aggregate ratio against a threshold cannot be moved by a single defect. When the headroom exceeds one item, the per-item detection rate at the decision boundary is not small; it is \textbf{identically zero}, because one item cannot shift a ratio further than one item's worth. We derive this, test it on twelve documents, and measure the consequence: the aggregate gate blocks \textbf{0 of 250} injected defects in the documents it certifies as passing, while a per-item gate blocks \textbf{98 of 98}.
@@ -30,13 +25,19 @@ Two further results follow from the same measurement, and both concern what a ga
 
 \textbf{How the claims are checked, and by what.} The algebra is hand-computable and its residuals are zero on twelve of twelve documents. The 250 injections are deterministic: repeated runs leave \textbf{72 of 72} evidence artefacts byte-identical. \textbf{One command ties every reported number to a named field in a JSON artefact}, and it exits zero only if all of them agree. The second domain is the exception: \textbf{7 of 34 papers have unresolved inputs}, so its counts carry an explicit exclusion rather than a clean denominator.
 
-\textbf{What follows.} A ratio is a statement about a population and a single defect is a statement about an item; \textbf{tuning the threshold cannot reconcile them}, and a gate that must catch one defect has to decide per item. \textbf{The capacity --- how many same-class defects a gate absorbs before its verdict flips --- is the quantity worth reporting}, and it can be computed for any ratio gate from four conditions we state.
+\textbf{What follows.} A ratio is a statement about a population and a single defect is a statement about an item; \textbf{tuning the threshold cannot reconcile them}, and a gate that must catch one defect has to decide per item. \textbf{The capacity --- how many same-class defects a gate absorbs before its verdict flips --- is the quantity worth reporting.} It is not a fitted parameter and not an empirical index: for any gate that passes on a traced-ratio threshold $\tau$, it is the closed form \texttt{k\_need = $\lfloor$N $-$ $\tau$N$\rfloor$ + 1 $-$ base\_unt}, in three numbers a reader can take from the gate's own report. \S\ref{sec:8} derives it, \S\ref{sec:9} measures it, and the identity \texttt{$\varepsilon$ $\equiv$ 0} for \texttt{k\_need $\geq$ 1} follows from it rather than being observed of it.
 
 \textbf{Keywords}: evidence strength $\cdot$ criterion anchoring $\cdot$ audit gate $\cdot$ mutation testing $\cdot$ measurement validity
 
 
 
 \end{abstract}
+\maketitle
+\sloppy
+\linespread{0.98}\selectfont
+
+
+
 \section{Introduction}\label{sec:1}
 
 \subsection{``Tests passed'' carries almost no information}
@@ -189,7 +190,7 @@ The system has four layers. \textbf{Each runs alone and fails alone}: a failure 
 
 The four layers and the loop that ties them, traced left to right and closing at the bottom (Fig.\textasciitilde{}\ref{fig:fig_layers}).
 
-\begin{figure}[tbp]\centering
+\begin{figure}[htbp]\centering
 \includegraphics[width=0.50\textwidth]{figs/fig_layers.png}
 \caption{Four layers and the refusal loop}\label{fig:fig_layers}
 \end{figure}
@@ -413,19 +414,7 @@ This project has zero survivors; but that is not ``the criteria are perfect''. I
 
 \subsection{Three metrics with three different denominators --- do not mix them}
 
-\begin{table}[htbp]\centering\footnotesize
-\caption{metric, value and denominator}\label{tab:7}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{lll}
-\toprule
-metric & value & denominator \\
-\midrule
-mutation score & \textbf{51/51 = 1.00} & mutations \\
-samples insensitive to all mutations & \textbf{0} & samples \\
-one-sided 95\% lower bound on a fixed mutation set, $\alpha$\textasciicircum{}(1/n) & \textbf{$\approx$ 0.92} & the mutation set, \textbf{and only that set} \\
-\bottomrule
-\end{tabular}}
-\end{table}
+Three metrics are in play and their denominators differ. The mutation score is \textbf{51/51 = 1.00}, over \textbf{mutations}. The count of samples insensitive to all mutations is \textbf{0}, over \textbf{samples}. The one-sided 95\% lower bound on a fixed mutation set, $\alpha$\textasciicircum{}(1/n), is \textbf{$\approx$ 0.92}, over \textbf{the mutation set and only that set}.
 
 \textbf{The three denominators differ (mutations / samples / mutation set).} Mixing them lets ``zero fake tests'' be read as ``the criteria have no design defects''; which it does not imply \cite{Holling2016}.
 
@@ -455,7 +444,7 @@ Adding it to the fifteen would make the manuscript that ran mutation testing loo
 Every entry in the frozen table should answer ``where did this number come from''. We split the answer into three levels, and they differ in \textbf{what they can be forged by}, not in how strict they look.
 
 \begin{table}[htbp]\centering\footnotesize
-\caption{level, field, what it checks and what can defeat it}\label{tab:8}
+\caption{level, field, what it checks and what can defeat it}\label{tab:7}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llll}
 \toprule
@@ -548,7 +537,7 @@ The result is usually reported as one number. \textbf{We report two, because the
 \subsection{Two protocols, two $\kappa$, two verdicts}
 
 \begin{table}[htbp]\centering\footnotesize
-\caption{artifact, n, agree, p\_o, p\_e, $\kappa$ and its own verdict}\label{tab:9}
+\caption{artifact, n, agree, p\_o, p\_e, $\kappa$ and its own verdict}\label{tab:8}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lllllll}
 \toprule
@@ -573,18 +562,7 @@ The same artifact records the history explicitly:
 
 \textbf{Between these two artifacts three things changed at once}, and we must be explicit about that rather than attributing the shift to ``the protocol'' as a single variable:
 
-\begin{table}[htbp]\centering
-\caption{what changed, v1 and v3}\label{tab:10}
-\begin{tabular}{lll}
-\toprule
-what changed & v1 & v3 \\
-\midrule
-\textbf{unit granularity} & adjective-level & predicate-level \\
-\textbf{sample} & n = 19 & n = 27 \\
-\textbf{marginal distribution} (\texttt{p\_e}) & 0.3213 & 0.4705 \\
-\bottomrule
-\end{tabular}
-\end{table}
+Three things changed between the two protocols. \textbf{Unit granularity} moved from adjective level to predicate level; \textbf{the sample} from n = 19 to n = 27; and \textbf{the marginal distribution} \texttt{p\_e} from 0.3213 to 0.4705.
 
 We cannot decompose the shift into these three components from the artifacts we have [not measured]. What we can say is narrower and still worth saying: $\kappa$ moved from 0.2245 to 0.6503 across a change that altered all three, and the project's own recorded verdict moved with it. A reader who wants the mechanism , \emph{which} of the three features did the work,  will not find it here, and we say so instead of implying that ``the protocol'' is one variable.
 
@@ -659,7 +637,7 @@ We reported three in an earlier draft, and the correction is worth stating. The 
 
 \textbf{Fig.\textasciitilde{}\ref{fig:fig_criteria}} orders all twelve. Two reach 100\%; six more fall between 29\% and 94\%; one is never judged because the corpus lacks the field it needs.
 
-\begin{figure}[tbp]\centering
+\begin{figure}[htbp]\centering
 \includegraphics[width=0.50\textwidth]{figs/fig_criteria.png}
 \caption{Rejection rate of each criterion on the 34 external papers}\label{fig:fig_criteria}
 \end{figure}
@@ -674,7 +652,7 @@ Does the escape rate follow from the identity, or from where the injections happ
 
 \textbf{Twelve documents pass and every one has headroom between 1 and 112} --- room for at least one defect before the verdict moves. \textbf{Eighteen fail, with headroom from \$-4571\$ to \$-2\$}: their baseline already crossed the threshold, so no injection was needed. \textbf{No document sits at headroom exactly 0.} Fig.\textasciitilde{}\ref{fig:fig_capacity} plots the passing twelve, one bar each, the median marked.
 
-\begin{figure}[tbp]\centering
+\begin{figure}[htbp]\centering
 \includegraphics[width=0.50\textwidth]{figs/fig_capacity.png}
 \caption{Defects needed to flip the verdict, for the twelve documents the gate passes}\label{fig:fig_capacity}
 \end{figure}
@@ -689,7 +667,7 @@ Per-document table in \textbf{Supplementary S5}.
 \textbf{Is the escape rate an artefact of what we injected?} The corpus carries five kinds of injected defect --- fabricated numbers, unit changes, arithmetic substitutions, population swaps, temporal shifts; and they are not equally detectable. \textbf{That makes the question answerable rather than rhetorical}: if the headline number moved with the mix, it would be a statement about our injections; if it did not, it would be a statement about the gate.
 
 \begin{table}[htbp]\centering\footnotesize
-\caption{injected kind, PASS domain n, escaped there, whole corpus n and escaped there}\label{tab:11}
+\caption{injected kind, PASS domain n, escaped there, whole corpus n and escaped there}\label{tab:9}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lllll}
 \toprule
@@ -706,7 +684,7 @@ injected kind & PASS domain n & escaped there & whole corpus n & escaped there \
 
 Coverage has long been known not to be strongly correlated with effectiveness \cite{Inozemtseva2014}, and the same caution applies to any rate this paper reports. \textbf{The five kinds do not escape the same way} (\textbf{Fig.\textasciitilde{}\ref{fig:fig_kinds}}): \texttt{unit} defects are caught late, \texttt{arith} early.
 
-\begin{figure}[tbp]\centering
+\begin{figure}[htbp]\centering
 \includegraphics[width=0.50\textwidth]{figs/fig_kinds.png}
 \caption{Five defect kinds by escape route, whole corpus}\label{fig:fig_kinds}
 \end{figure}
@@ -714,7 +692,7 @@ Coverage has long been known not to be strongly correlated with effectiveness \c
 
 \textbf{Fig.\textasciitilde{}\ref{fig:fig_funnel}} shows why: of the 250 injections in documents the gate passes, \textbf{none reaches the \texttt{detected} bar} --- every one leaves by some other route.
 
-\begin{figure}[tbp]\centering
+\begin{figure}[htbp]\centering
 \includegraphics[width=0.50\textwidth]{figs/fig_funnel.png}
 \caption{Where the injections leave: five escape routes, and one empty bar}\label{fig:fig_funnel}
 \end{figure}
@@ -734,7 +712,7 @@ The project reports a \textbf{sensitivity}: of the numeric tokens that are genui
 This paper reports a \textbf{specificity}: of the numeric tokens that are fabricated, how many are rejected?
 
 \begin{table}[htbp]\centering\footnotesize
-\caption{criterion, structure, baseline on real values and injected defects blocked}\label{tab:12}
+\caption{criterion, structure, baseline on real values and injected defects blocked}\label{tab:10}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llll}
 \toprule
@@ -748,7 +726,7 @@ criterion & structure & baseline on real values & injected defects blocked \\
 
 The two profiles, side by side (Fig.\textasciitilde{}\ref{fig:fig_two_gates}).
 
-\begin{figure}[tbp]\centering
+\begin{figure}[htbp]\centering
 \includegraphics[width=0.50\textwidth]{figs/fig_two_gates.png}
 \caption{Same corpus, same defects, two gate designs}\label{fig:fig_two_gates}
 \end{figure}
@@ -763,7 +741,7 @@ The injections above are \textbf{unbound fabrications}: a number in place of ano
 But that class is the one the injection protocol happens to produce, and a criterion can only be credited for what its detector actually covers. So we also built the class that is \emph{not} injectable:
 
 \begin{table}[htbp]\centering\footnotesize
-\caption{defect class, J1 (aggregate), J8 (per-item binding) and measured?}\label{tab:13}
+\caption{defect class, J1 (aggregate), J8 (per-item binding) and measured?}\label{tab:11}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llll}
 \toprule
@@ -781,7 +759,7 @@ The middle row is the one that matters, and it cannot be produced by injection. 
 \textbf{We constructed exactly that, in four heterogeneous variants} (Table S7). In every one, the true value is \texttt{x * 3 = 9}:
 
 \begin{table}[htbp]\centering\footnotesize
-\caption{variant, the script computes, produced, J8 verdict and after mutation}\label{tab:14}
+\caption{variant, the script computes, produced, J8 verdict and after mutation}\label{tab:12}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lllll}
 \toprule
@@ -804,7 +782,7 @@ In all four, script hash, output hash, position and declared value are computed 
 A reviewer may object that four constructed defects say nothing about how often the criterion fails. The objection is correct about frequency and irrelevant to the claim. The two kinds of evidence answer different questions:
 
 \begin{table}[htbp]\centering
-\caption{constructed + mutation and (N) injections}\label{tab:15}
+\caption{constructed + mutation and (N) injections}\label{tab:13}
 \begin{tabular}{lll}
 \toprule
  & constructed + mutation & \textbackslash\{\}(N\textbackslash\{\}) injections \\
@@ -844,33 +822,22 @@ base_unt + k  >  (1 − τ)·N
 
 so the number of same-class defects needed to flip is
 
-\begin{verbatim}
-k_need = ⌊N − τN⌋ + 1 − base_unt
-\end{verbatim}
+\[
+k_{need} = \lfloor N - \tau N\rfloor + 1 - base_{unt}
+\]
 
 Whenever \texttt{k\_need > 1}, \textbf{no single injected defect can change the verdict.} The per-item detection rate at the decision boundary is therefore not small; it is \textbf{identically zero}.
 
 \textbf{Fig.\textasciitilde{}\ref{fig:fig_theorem} is that sentence as a shape.} Every one of the twelve measurable documents sits on the zero line, across a headroom range of 1 to 112 items; the shaded band is the region where the identity holds, and the strip on the left is the boundary itself, where \texttt{k\_need = 0} and the baseline has already crossed the threshold so that no injection is possible.
 
-\begin{figure}[tbp]\centering
+\begin{figure}[htbp]\centering
 \includegraphics[width=0.50\textwidth]{figs/fig_theorem.png}
 \caption{Headroom against per-defect detection rate: twelve documents, one zero line}\label{fig:fig_theorem}
 \end{figure}
 
 We verified this on all 30 documents (Table S7):
 
-\begin{table}[htbp]\centering\footnotesize
-\caption{domain, n, k\_need and residual}\label{tab:16}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{llll}
-\toprule
-domain & n & \texttt{k\_need} & residual \\
-\midrule
-PASS & 12 & \textbf{1 -- 112}, median \textbf{17} & \textbf{0 on 12/12} \\
-FAIL & 18 & \textbf{$\leq$ 0} ($-$4571 to $-$2) & analytic \\
-\bottomrule
-\end{tabular}}
-\end{table}
+Twelve documents pass with headroom \textbf{1 to 112}, median \textbf{17}, and a residual of exactly \textbf{0 on 12 of 12}. Eighteen fail with headroom \textbf{$\leq$ 0} (from $-$4571 to $-$2), where the residual is analytic rather than measured.
 
 A non-positive \texttt{k\_need} means the document was already past tolerance before any injection.
 
@@ -879,7 +846,7 @@ A non-positive \texttt{k\_need} means the document was already past tolerance be
 The derivation above assumes \textbf{$\Delta$N = 0}; that an injected defect \emph{replaces} one numeric token rather than adding one. We did not state this when we first wrote it, and it is not a formality: under insertion the formula is wrong.
 
 \begin{table}[htbp]\centering\footnotesize
-\caption{protocol, effect on the counted quantity and consequence}\label{tab:17}
+\caption{protocol, effect on the counted quantity and consequence}\label{tab:14}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lll}
 \toprule
@@ -911,19 +878,7 @@ Deciding per item is what an oracle does, and the oracle problem is the oldest d
 
 These are not the same claim, and conflating them would be an error:
 
-\begin{table}[htbp]\centering\footnotesize
-\caption{claim, scope and true?}\label{tab:18}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{lll}
-\toprule
-claim & scope & true? \\
-\midrule
-a defect is \textbf{absorbed} (enters the tolerance, gate stays silent) & any document with headroom $\geq$ 1 & ✅ \\
-a defect \textbf{cannot flip} the verdict & documents with headroom \textbf{$\geq$ 2} & ✅ \\
- & documents with headroom \textbf{= 1} & ❌ --- one defect flips those \\
-\bottomrule
-\end{tabular}}
-\end{table}
+Both claims hold, but not at the same scope. A defect is \textbf{absorbed} --- it enters the tolerance and the gate stays silent --- on any document with headroom \textbf{$\geq$ 1}. A defect \textbf{cannot flip} the verdict on documents with headroom \textbf{$\geq$ 2}. At headroom \textbf{= 1} neither holds: one defect flips those, and exactly one document in the corpus sits there.
 
 A document whose headroom is exactly one flips on a single defect (\S\ref{sec:9}.2); the ``cannot flip'' claim applies to the other \textbf{11 of the 12} passing documents. \textbf{The per-document form makes absorption \emph{possible}; it does not make single-item detection impossible.}
 
@@ -949,7 +904,7 @@ Table-level \texttt{observed\_at} resolution and item-level \texttt{generated\_f
 The system reports three failures against itself (Table S7):
 
 \begin{table}[htbp]\centering\footnotesize
-\caption{class, instance and repair}\label{tab:19}
+\caption{class, instance and repair}\label{tab:15}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lll}
 \toprule
@@ -970,15 +925,15 @@ A single defect cannot move an aggregate-threshold verdict when the headroom exc
 
 From \S\ref{sec:8}.2:
 
-\begin{verbatim}
-k_need = ⌊N − τN⌋ + 1 − base_unt
-\end{verbatim}
+\[
+k_{need} = \lfloor N - \tau N\rfloor + 1 - base_{unt}
+\]
 
 When \texttt{k\_need $\geq$ 2}, the escaped coordinate is not merely small; it is
 
-\begin{verbatim}
-ε = 0    identically
-\end{verbatim}
+\[
+\varepsilon = 0 identically
+\]
 
 \textbf{When \texttt{k\_need = 1}, it is not.} Exactly one document in our corpus sits at the boundary (\texttt{2611.34831}: N = 346, \texttt{base\_unt} = 34, so \texttt{k\_need} = 1). For that document a \textbf{single} defect does flip the verdict, and the identity does not apply.
 
@@ -1004,20 +959,7 @@ Every alternative has a price. Drop the threshold and report per-item findings, 
 
 If a single-item detection rate is structurally zero, the informative quantity is a \textbf{capacity}: how many same-class defects this document can still absorb.
 
-We derive it in closed form and validate it on every document:
-
-\begin{table}[htbp]\centering
-\caption{PASS domain (12) and FAIL domain (18)}\label{tab:20}
-\begin{tabular}{lll}
-\toprule
- & PASS domain (12) & FAIL domain (18) \\
-\midrule
-measured by bisection & residual \textbf{0 on 12/12} & --- \\
-obtained analytically & --- & \textbf{$\leq$ 0 in every case} \\
-range & \textbf{1 -- 112}, median \textbf{17} & $-$4571 to $-$2 \\
-\bottomrule
-\end{tabular}
-\end{table}
+We derive it in closed form and evaluate it on every document. \S\ref{sec:8}.3 reports the two domains side by side --- twelve documents with headroom between \textbf{1 and 112} (median \textbf{17}) and a residual of zero on all twelve, eighteen with headroom at or below zero --- so we do not repeat those numbers here.
 
 We state what the zero residual does and does not mean.
 
@@ -1053,7 +995,7 @@ The project's own conclusion reads:
 An earlier draft of this paper reported ``four classes of failure: three repairable, one not''. We withdrew that framing, because the four were not the same kind of thing. Three of them were \emph{counts from the project's ledger}; one was a \emph{derived result with injections, a formula and four constructed refutations}. Setting them side by side implied an equivalence that the evidence does not support.
 
 \begin{table}[htbp]\centering\footnotesize
-\caption{item, what it is, evidence behind it and weight}\label{tab:21}
+\caption{item, what it is, evidence behind it and weight}\label{tab:16}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llll}
 \toprule
@@ -1114,7 +1056,7 @@ A list of nineteen boundaries that does not say which ones matter reads as a dis
 \textbf{Most boundaries below limit how far a \emph{measurement} can be extrapolated. Three of them limit what the paper can \emph{assert}:}
 
 \begin{table}[htbp]\centering\footnotesize
-\caption{boundary, what it does constrain and what it does not constrain}\label{tab:22}
+\caption{boundary, what it does constrain and what it does not constrain}\label{tab:17}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lll}
 \toprule
@@ -1136,7 +1078,7 @@ This ranking is the difference between a scope statement and a disclaimer. ``The
 \subsection{The project's ten boundaries}
 
 \begin{table}[htbp]\centering\footnotesize
-\caption{\#, boundary, what measurement has ruled out and what remains [not measured]}\label{tab:23}
+\caption{\#, boundary, what measurement has ruled out and what remains [not measured]}\label{tab:18}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llll}
 \toprule
@@ -1159,7 +1101,7 @@ This ranking is the difference between a scope statement and a disclaimer. ``The
 \subsection{Three boundaries this paper adds}
 
 \begin{table}[htbp]\centering\footnotesize
-\caption{\#, boundary, what measurement has ruled out and what remains [not measured]}\label{tab:24}
+\caption{\#, boundary, what measurement has ruled out and what remains [not measured]}\label{tab:19}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llll}
 \toprule
@@ -1184,7 +1126,7 @@ So the injection protocol is the control, and the TV values are how much control
 This distinction changes what the paper asks a reader to accept:
 
 \begin{table}[htbp]\centering\footnotesize
-\caption{framing, what the reader must accept and where it breaks}\label{tab:25}
+\caption{framing, what the reader must accept and where it breaks}\label{tab:20}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lll}
 \toprule
@@ -1212,7 +1154,7 @@ Given those four, the headroom is \texttt{$\lfloor$N $-$ $\tau$N$\rfloor$ + 1 $-
 \textbf{Where it applies} --- four gates of this shape that are not ours:
 
 \begin{table}[htbp]\centering\footnotesize
-\caption{gate, N counts, f counts, $\tau$ and applies?}\label{tab:26}
+\caption{gate, N counts, f counts, $\tau$ and applies?}\label{tab:21}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lllll}
 \toprule
@@ -1243,7 +1185,7 @@ What matters for this paper's claims is which of the ten it moved: \textbf{two m
 \subsection{What stays open, stated as open}
 
 \begin{table}[htbp]\centering\footnotesize
-\caption{item and why it stays open}\label{tab:27}
+\caption{item and why it stays open}\label{tab:22}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{ll}
 \toprule
@@ -1300,7 +1242,7 @@ A concession in a supplement does not offset a bare claim in the abstract.
 This paper was revised twice under that rule. Neither revision added evidence. Both moved where the honesty was placed.
 
 \begin{table}[htbp]\centering\footnotesize
-\caption{what was conceded, where it had been, where it went and why position mattered}\label{tab:28}
+\caption{what was conceded, where it had been, where it went and why position mattered}\label{tab:23}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llll}
 \toprule
@@ -1354,7 +1296,7 @@ Every refused ledger entry carries its command and its output, so that four mont
 Three things in this paper are not in the audited system's own documentation, and it is worth separating them because they have different status.
 
 \begin{table}[htbp]\centering\footnotesize
-\caption{what it is and status}\label{tab:29}
+\caption{what it is and status}\label{tab:24}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lll}
 \toprule
@@ -1404,7 +1346,7 @@ Everything else is a re-description of the system with its scopes pinned. We say
 \textbf{Four layers, and they are not the same kind of evidence.}
 
 \begin{table}[htbp]\centering\footnotesize
-\caption{layer, what it establishes and where}\label{tab:30}
+\caption{layer, what it establishes and where}\label{tab:25}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lll}
 \toprule
@@ -1423,7 +1365,7 @@ layer & what it establishes & where \\
 \subsection{Q4 $\cdot$ Can it be reproduced, and to what depth}
 
 \begin{table}[htbp]\centering\footnotesize
-\caption{what, how completely and why}\label{tab:31}
+\caption{what, how completely and why}\label{tab:26}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lll}
 \toprule

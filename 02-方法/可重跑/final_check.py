@@ -112,6 +112,31 @@ def main():
     rows.append(dict(script="claim_audit.py", exit=cp.returncode, sec=round(sec, 1),
                      note=(last[0] if last else "")))
 
+    # SECTION-AUDIT：核对「md 的每一部分是否都印进了 PDF」。
+    #   为什么加这一道：md2tex 曾把 \begin{abstract} 排在 \maketitle 之后，
+    #   elsarticle 不打印它，而 LaTeX 不报错也不警告 —— 于是
+    #   191 条断言全过、错误 0、Overfull 0、无空白页，**而论文没有摘要**。
+    #   四道检查全绿，没有一个在问「每一部分是否印出来了」。
+    print("-" * 92)
+    sa = os.path.join(RUN, "section_audit.py")
+    if os.path.exists(sa):
+        t0 = time.time()
+        cp = subprocess.run([sys.executable, sa], capture_output=True, text=True,
+                            encoding="utf-8", cwd=RUN)
+        sec = time.time() - t0
+        tail = [ln for ln in (cp.stdout or "").split("\n") if ln.strip()][-1:]
+        print("%-30s %-6d %6.1fs  %s" % ("section_audit.py", cp.returncode, sec,
+                                         (tail[0] if tail else "")[:58]))
+        if cp.returncode != 0:
+            bad += 1
+            for ln in (cp.stdout or "").split("\n"):
+                if "**" in ln or "缺" in ln or "mismatch" in ln:
+                    print("    " + ln.strip()[:110])
+        rows.append(dict(script="section_audit.py", exit=cp.returncode,
+                         sec=round(sec, 1), note=(tail[0] if tail else "")))
+    else:
+        print("%-30s %-6s          %s" % ("section_audit.py", "SKIP", "not present"))
+
     print()
     print("总计 %d 个脚本，非零退出 %d 个" % (len(rows), bad))
     return 0 if bad == 0 else 1

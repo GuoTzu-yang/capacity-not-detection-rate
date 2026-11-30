@@ -167,6 +167,73 @@ def esc(s):
     return s
 
 
+# MATH-SYMBOLS：verbatim 用等宽字体，⌊τ⌋≥∈Δ≡ 这些字符在那里没有字形，
+#   直接印出来就是乱码。所以公式块改走数学模式，并把这些字符翻译成 LaTeX。
+MATH_SYMBOLS = {
+    "\u230a": r"\lfloor", "\u230b": r"\rfloor",
+    "\u2308": r"\lceil", "\u2309": r"\rceil",
+    "\u03c4": r"\tau", "\u03b1": r"\alpha", "\u03b5": r"\varepsilon",
+    "\u03ba": r"\kappa", "\u0394": r"\Delta", "\u03b8": r"\theta",
+    "\u2208": r"\in", "\u2261": r"\equiv", "\u2265": r"\geq",
+    "\u2264": r"\leq", "\u2260": r"\neq", "\u00d7": r"\times",
+    "\u2212": "-", "\u00b7": r"\cdot", "\u2192": r"\rightarrow",
+    "\u223c": r"\sim", "\u2248": r"\approx", "\u2135": r"\aleph",
+    "\u222a": r"\cup", "\u2229": r"\cap", "\u2200": r"\forall",
+}
+
+# 判定「这个围栏块是不是公式」：含 = 或 ∈，且含至少一个数学符号，
+# 并且没有中文、没有 markdown 结构（| 表格、- 列表）。
+_MATH_HINT = re.compile("[\u230a\u230b\u2308\u2309\u03c4\u03b1\u03b5\u03ba"
+                        "\u0394\u2208\u2261]")
+
+
+def _is_formula(body):
+    txt = body.strip()
+    if not txt or len(txt) > 200:
+        return False
+    if re.search(r"[\u4e00-\u9fff]", txt):
+        return False
+    if "|" in txt or txt.startswith("- "):
+        return False
+    if "=" not in txt and "\u2208" not in txt:
+        return False
+    return bool(_MATH_HINT.search(txt))
+
+
+def _mathify(body):
+    """把公式体翻成 LaTeX 数学模式。
+
+    三个必须做对的细节（第一版全错）：
+      ① 环境是 \\[ ... \\]，不是 [ ... ] —— 第一版写 "[\\n%s\\n]"，单方括号，
+         PDF 上就是真的方括号包着一个公式。
+      ② \\lfloor / \\lceil 后面必须补空格：\\lfloorN 会被 LaTeX 当成未定义命令
+         \\lfloorN，因为控制词由连续字母组成。
+      ③ 下划线在数学模式里是下标：k_need 要写成 k_{need}。
+    """
+    t = body.strip()
+    for ch, rep in MATH_SYMBOLS.items():
+        t = t.replace(ch, rep)
+    # ② 控制词后补空格。
+    #   这里踩过两次：
+    #     第一版只列 14 个词，漏了 tau -> \tauN 未定义命令（日志指在 l.848）
+    #     第二版改成通用正则 \\([A-Za-z]+)(?=[A-Za-z0-9])，结果**正则回溯**：
+    #       \rfloor + 1 里 [A-Za-z]+ 先吃 rfloor（后跟空格，失败），回溯成
+    #       rfloo（后跟 r，成功）-> 输出 \rfloo r + 1；\varepsilon 同理变
+    #       \varepsilo n。两条都是「未定义命令」，而且看代码看不出来。
+    #   正确做法：**已知控制词表，长的优先**。控制词的边界只有词表能说清。
+    _CW = ["varepsilon", "rightarrow", "rfloor", "lfloor", "rceil", "lceil",
+           "approx", "equiv", "times", "cdots", "kappa", "alpha", "theta",
+           "aleph", "Delta", "forall", "cdot", "cdot", "sim", "geq", "leq",
+           "neq", "cup", "cap", "tau", "in"]
+    for cw in sorted(set(_CW), key=len, reverse=True):
+        t = re.sub(r"\\" + cw + r"(?=[A-Za-z0-9])", "\\\\" + cw + " ", t)
+    # ③ 下划线变下标
+    t = re.sub(r"([A-Za-z])_([A-Za-z]{2,})", r"\1_{\2}", t)
+    t = re.sub(r"\s+", " ", t).strip()
+    # ① 正确的行间公式环境
+    return "\\[\n%s\n\\]" % t
+
+
 # 表编号：md 里没有表号，这里按出现顺序生成，供 \caption 与 \label 使用。
 #   为什么需要：34 张表原来一个 caption 都没有（PDF 里 "Table N" 出现 0 次），
 #   而图有编号。审稿人第一眼会说 "tables are unnumbered and uncaptioned"。
@@ -274,20 +341,33 @@ def main():
 
     out, buf, sec, in_abs, title, in_code = [], [], 0, False, "", False
     refs_open = False   # REFS-TWOCOL：参考文献双栏是否还开着
+    cbuf = []           # 围栏块的缓冲：关闭时才知道该进 verbatim 还是数学模式
     for ln in t.split("\n"):
         s = ln.strip()
         # 代码块要原样进 verbatim：esc() 的引号替换会把 JSON 里的 " 变成弯引号，
         # 实测第 8 页那个 JSON 例子被转成 ``…''，读不成代码。
+        #
+        # MATH-PASS：但公式块不能进 verbatim —— 等宽字体没有 ⌊τ⌋≥ 的字形，
+        # 印出来是 k_need = �N − �N� + 1 − base_unt。所以先缓冲，关闭时判断：
+        #   像公式 -> \[\ ... \] 数学模式（符号翻译成 \lfloor \tau \rfloor）
+        #   否则    -> verbatim
         if s.startswith("```"):
             if in_code:
-                out.append(r"\end{verbatim}")
+                body = "\n".join(cbuf)
+                if _is_formula(body):
+                    out.append(_mathify(body))
+                else:
+                    out.append(r"\begin{verbatim}")
+                    out.extend(cbuf)
+                    out.append(r"\end{verbatim}")
+                cbuf = []
                 in_code = False
             else:
-                out.append(r"\begin{verbatim}")
                 in_code = True
+                cbuf = []
             continue
         if in_code:
-            out.append(ln)
+            cbuf.append(ln)
             continue
         # ② 跳过元信息 blockquote
         if s.startswith(">") and ("\u5408\u5e76\u7a3f" in s or "\u6570\u5b57\u6eaf\u6e90\u5206\u522b" in s):
@@ -312,7 +392,7 @@ def main():
             #   !ht 太激进：实测把四张图挤到同一页的 2×2 格里，每张只剩半栏宽
             #   —— 那比空白页更难看。htbp 让 LaTeX 自己找位置，配 0.62 宽度
             #   既不会占整页，也不会堆成一坨。
-            out.append(r"\begin{figure}[tbp]\centering")
+            out.append(r"\begin{figure}[htbp]\centering")
             # width=0.62\textwidth：从 0.75 收一档，让图更容易塞进当前页。
             #   图本身是按 2.95 in 画的，0.62 textwidth ≈ 8.4 cm，仍大于原稿尺寸，
             #   300 dpi 下不会糊。
@@ -414,6 +494,24 @@ def main():
     #   0.98 是 2% —— 在 12pt/单倍行距下肉眼几乎看不出，但足以把 3 条拉回上一页。
     #   比继续删正文好：正文每一句都在承担论证，行距不承担论证。
     header += ("\\begin{document}\n\\maketitle\n\\sloppy\n\\linespread{0.98}\\selectfont\n")
+
+    # ABSTRACT-ORDER：elsarticle 要求 abstract 在 \maketitle **之前**。
+    #   第一版把 abstract 放在 body 里，于是生成顺序是
+    #       \begin{document} -> \maketitle -> \begin{abstract}...
+    #   而 PDF 上摘要**一个字都不打印**（实测：摘要首句 "A gate that passes a
+    #   document by comparing"、结尾 "Two further results follow"、以及后来补进去的
+    #   "not a fitted parameter" 在全文 102411 字符里都找不到）。
+    #   这解释了为什么之前每一轮都在改摘要文字，PDF 却始终是标题下面直接进 §1。
+    #   修法：把 abstract 块从 body 里抽出来，插到 \maketitle 之前。
+    m_abs = re.search(r"\\begin\{abstract\}[\s\S]*?\\end\{abstract\}", body)
+    if m_abs:
+        abs_block = m_abs.group(0)
+        body = body.replace(abs_block, "", 1)
+        header = header.replace("\\maketitle", abs_block + "\n\\maketitle", 1)
+        print("  ABSTRACT-ORDER: abstract 已移到 \\maketitle 之前（%d 字符）" % len(abs_block))
+    else:
+        print("  **ABSTRACT-ORDER: 没找到 abstract 块**")
+
     # 兜底：如果双栏参考文献一直开到最后（References 是末节），在这里关掉，
     # 否则 multicols 会把 \end{document} 当成自己的结束符并报错。
     if refs_open:

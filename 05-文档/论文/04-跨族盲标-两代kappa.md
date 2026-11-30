@@ -33,11 +33,7 @@ The same artifact records the history explicitly:
 
 **Between these two artifacts three things changed at once**, and we must be explicit about that rather than attributing the shift to "the protocol" as a single variable:
 
-| what changed | v1 | v3 |
-|---|---|---|
-| **unit granularity** | adjective-level | predicate-level |
-| **sample** | n = 19 | n = 27 |
-| **marginal distribution** (`p_e`) | 0.3213 | 0.4705 |
+Three things changed between the two protocols. **Unit granularity** moved from adjective level to predicate level; **the sample** from n = 19 to n = 27; and **the marginal distribution** `p_e` from 0.3213 to 0.4705.
 
 We cannot decompose the shift into these three components from the artifacts we have [未]. What we can say is narrower and still worth saying: κ moved from 0.2245 to 0.6503 across a change that altered all three, and the project's own recorded verdict moved with it. A reader who wants the mechanism , *which* of the three features did the work,  will not find it here, and we say so instead of implying that "the protocol" is one variable.
 

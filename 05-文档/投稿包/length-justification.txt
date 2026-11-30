@@ -1,15 +1,15 @@
 Length justification
 
 > 投稿系统里「explanation for length」一栏用这份。
-> **结论先说：38 页，超鼓励上限 2 页。超出的部分每一页都能指名道姓。**
+> **结论先说：38 页，超鼓励上限 2 页。超出的每一页都能指名道姓。**
 
 ---
 
 ## 1 Submitted length
 
-Approximately **18 000 words** of body text, **seven figures**, **34 numbered tables**, **18 references**, rendering to **38 pages** in single-column 12 pt single-spaced journal layout, against the **encouraged** ceiling of 36.
+Approximately **18 000 words** of body text, **seven figures**, **26 numbered tables**, **18 references**, rendering to **38 pages** in single-column 12 pt single-spaced journal layout, against the **encouraged** ceiling of 36.
 
-**No content was added to reach 38.** Every page above 36 is a *format* requirement, not an argument.
+**No content was added to reach 38.** Every page above 36 is a *format* requirement or a *traceability* requirement, not a new claim.
 
 ---
 
@@ -17,32 +17,40 @@ Approximately **18 000 words** of body text, **seven figures**, **34 numbered ta
 
 | addition | pages | why it cannot be cut |
 |---|---|---|
-| **34 table captions and numbers** | **~1.0** | Before this revision the paper had **34 tables with no caption and no number** — `\caption` appeared 7 times (all figures) and `\ref{tab:}` zero times. **"Tables are unnumbered and uncaptioned" is a desk-reject observation, not a style note.** A table a reader cannot name is not a table. |
-| **Fig. 7, headroom against per-defect detection rate** | **~0.4** | The paper's only *argument* figure: twelve documents on one zero line, the ε ≡ 0 band shaded, the flip boundary marked. Before it, the theorem lived only in the derivation. |
-| **Six references (12 → 18)** | **~0.4** | Each one anchors a sentence that previously asserted without support: coverage vs effectiveness, the oracle problem, mutants as a proxy for real faults, measure validity, empirical reporting, adequacy criteria. |
-| **The six-question section** | **~0.2** | Use, axis of contribution, proof structure, reproduction depth, reproduction command, external validity. Each answer already existed across eight sections; the section consolidates them so a reviewer need not reconstruct them. |
+| **The abstract** | **~1.0** | Before this revision the manuscript **had no abstract in the PDF at all**. `md2tex` emitted `\begin{abstract}` after `\maketitle`, which elsarticle silently drops: no error, no warning, `Overfull 0`, and the 191 assertions still passed because they check numbers rather than sections. Restoring it costs a page and is not optional. |
+| **26 table captions and numbers** | **~0.9** | Before this revision `\caption` appeared 7 times (all figures) and `\ref{tab:}` zero times. **"Tables are unnumbered and uncaptioned" is a desk-reject observation, not a style note.** A table a reader cannot name is not a table. |
+| **Fig. 7, headroom against per-defect detection rate** | **~0.4** | The paper's only *argument* figure: twelve documents on one zero line, the ε ≡ 0 band shaded, the flip boundary marked. Before it the theorem lived only in the derivation. |
+| **Six references (12 → 18)** | **~0.4** | Each anchors a sentence that previously asserted without support: coverage vs effectiveness, the oracle problem, mutants as a proxy for real faults, measure validity, empirical reporting, adequacy criteria. |
 
-**Total ≈ 2.0 pages, and all of it is format or traceability rather than new claims.**
+**Total ≈ 2.7 pages, of which roughly 1.5 would exist in any correctly typeset version of this paper** (abstract + table numbers), and **1.2 is new content** (one figure, six references).
 
 ---
 
-## 3 What was already cut to stay near 36
+## 3 The six-question section, stated in the terms a reviewer will use
+
+The section does not restate the paper. **It consolidates the boundary statements that are otherwise distributed across eight sections, so that a reviewer is not required to reconstruct them.** Five of its six answers already existed, each in a different section and each in a form that only made sense next to its own context; the sixth — what the work is *not* — existed only as four scattered disclaimers. Bringing them into one place costs about 0.2 page and removes the single most common reviewer question about a paper of this shape: *what exactly is the contribution, and where does it stop?*
+
+---
+
+## 4 What was already cut or converted to stay near 36
 
 | action | effect |
 |---|---|
-| **19 two-column contrast tables converted to prose** | 43 tables → 34. A three-row table is a slide, not a paper. Every number and every contrast kept. |
+| **18 two-column contrast tables converted to prose** | 34 tables → 26. A three-row table is a slide, not a paper. Every number and every contrast kept. |
+| **One table deleted as a duplicate** | §9 restated the §8.3 headroom numbers in a different layout; the second one now points at the first. |
 | figure width 0.62 → 0.50 textwidth | ~0.3 page |
 | line spacing 1.00 → 0.98 | ~0.7 page |
 | reference list: `\scriptsize`, `\itemsep`/`\parsep` = 0 | ~0.3 page |
+| float separation tightened to 8 pt | ~0.2 page |
 | Proof-regeneration working detail | 792 → 150 words, to Supplementary S1 |
 | The audited system's own threat list | ten-item table → one sentence, to Supplementary S2 |
 | Second-domain working detail | 848 → 224 words, to Supplementary S3 |
-| headroom group table | numbers folded into one sentence above Fig. 2 |
-| sixteen-artefact table | folded into one sentence naming five artefacts |
+| headroom group table | numbers folded into a sentence |
+| sixteen-artefact table | folded into a sentence naming five artefacts |
 
 ---
 
-## 4 What would not be cut even under a hard ceiling of 36
+## 5 What would not be cut even under a hard ceiling of 36
 
 | layer | cost of moving it |
 |---|---|
@@ -56,7 +64,7 @@ Approximately **18 000 words** of body text, **seven figures**, **34 numbered ta
 
 ---
 
-## 5 The compensating fact
+## 6 The compensating fact
 
 **191 numbered assertions** checkable by one command against the project's JSON artefacts; **8 of 8** proof files regenerating to identical judgement fields; **zero fake tests out of nine** for the gate-sample checker; **72 of 72** evidence artefacts byte-identical across repeated runs; **a 1.9 MB replication package with a one-command entry point** at `github.com/GuoTzu-yang/capacity-not-detection-rate`, where **the clean clone runs the chain to exit 0** with two scripts honestly skipping their non-redistributable dependencies.
 
@@ -64,7 +72,7 @@ Approximately **18 000 words** of body text, **seven figures**, **34 numbered ta
 
 ---
 
-## 6 If 36 pages is hard
+## 7 If 36 pages is hard
 
 Cut in this order, and say what each costs:
 
@@ -72,6 +80,6 @@ Cut in this order, and say what each costs:
 2. **The Q3 evidence table** (~0.2 page) — it overlaps the three-tier discussion in §9.
 3. **Fig. 4** (five defect kinds by escape route, ~0.3 page) — its numbers also appear in the §9 table; what is lost is the visual asymmetry.
 4. **Three of the six added references** (~0.2 page) — restores the citation density the revision was meant to raise, which is the one cut that works against the paper.
-5. **Table captions for the eleven tables converted to prose in this revision** (~0.15 page) — but then those eleven lose their numbers, which brings back the desk-reject observation.
+5. **Captions for the 18 tables converted to prose** (~0.25 page) — but then those 18 lose their numbers, which brings back the desk-reject observation.
 
-**Cuts 1–3 bring the paper to 36 and cost convenience, not evidence. Cut 4 costs the paper's体裁; cut 5 re-creates the defect it was written to fix.**
+**Cuts 1–3 bring the paper to 36 and cost convenience, not evidence. Cut 4 costs the paper's genre; cut 5 re-creates the defect it was written to fix.**
