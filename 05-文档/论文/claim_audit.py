@@ -18,9 +18,31 @@ import math
 import os
 import sys
 
-ARCH = r"C:\Users\21246\Desktop\model1-audit-archive"
+# PATHS-ROOT：自己向上找根，不写死开发树路径。
+#   第一版写死 ARCH = r"C:\Users\21246\Desktop\model1-audit-archive"。
+#   后果：发布树 paper-source/claim_audit.py 里也是这一行，于是它在发布树里
+#   仍然读我这台机器上的开发树 —— 197 条断言「全过」，而评委 clone 下来是
+#   MISSING + 退出码 2。「能复现」这句话本身没有证据。
+#
+#   根的特征：目录下有 04-证据（开发树）或 evidence（发布树）。
+def _find_root():
+    d = os.path.dirname(os.path.abspath(__file__))
+    for _ in range(6):
+        if (os.path.isdir(os.path.join(d, "04-证据"))
+                or os.path.isdir(os.path.join(d, "evidence"))):
+            return d
+        parent = os.path.dirname(d)
+        if parent == d:
+            break
+        d = parent
+    return None
+
+
+ARCH = _find_root() or r"C:\Users\21246\Desktop\model1-audit-archive"
 PROJ = r"C:\Users\21246\Documents\deepseek-harness\default-workspace\model1-arch"
-EV = os.path.join(ARCH, "04-证据", "主结果")
+_EV_CN = os.path.join(ARCH, "04-证据", "主结果")
+_EV_EN = os.path.join(ARCH, "evidence")
+EV = _EV_CN if os.path.isdir(_EV_CN) else _EV_EN
 VERBOSE = "-v" in sys.argv
 
 _cache = {}
@@ -439,7 +461,7 @@ CHECKS = [
     # ══ 证明可重生（§11.5 第一行）── 早期一版用项目自己的 check_proof_regen.py 跑出 ══
     # 这不是「我另做了一套等价验证」，是项目自己的工具真跑生成器并比对判定字段。
     ("[重生] 8 份证明全部一致（✔ 计数）", 8,
-     lambda: io.open(os.path.join(ARCH, "04-证据", "主结果", "proof_regen_verify.txt"),
+     lambda: io.open(os.path.join(EV, "proof_regen_verify.txt"),
                      encoding="utf-8").read().count("✔"), 0),
     # ══ v1 κ 与显著性── H1：这七个数字之前被列为「无产物」，实测源头都在 ══════
     # §6 用的两套 κ：v1（形容词级，n=19）与 v3（谓词级，n=57）。
@@ -489,7 +511,7 @@ CHECKS = [
                  if r.get("k_need_measured") is not None
                  and float(r["k_need_pred"]) != float(r["k_need_measured"])), 0),
     ("[重生] 无 ✘",              0,
-     lambda: io.open(os.path.join(ARCH, "04-证据", "主结果", "proof_regen_verify.txt"),
+     lambda: io.open(os.path.join(EV, "proof_regen_verify.txt"),
                      encoding="utf-8").read().count("✘"), 0),
 ]
 
