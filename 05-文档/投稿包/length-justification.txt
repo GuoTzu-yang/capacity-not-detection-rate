@@ -1,7 +1,7 @@
 Length justification
 
 > 投稿系统里「explanation for length」一栏用这份。
-> **结论先说：38 页，超鼓励上限 2 页。超出的每一页都能指名道姓。**
+> **结论先说：39 页，超鼓励上限 3 页。超出的每一页都能指名道姓。**
 
 ---
 
@@ -43,13 +43,13 @@ outright until the page itself settled it.
 
 ## 1 Submitted length
 
-Approximately **17 550 words** of body text, **seven figures**, **25 numbered tables**, **18 references**, rendering to **38 pages** in single-column 12 pt single-spaced journal layout, against the **encouraged** ceiling of 36.
+Approximately **17 066 words** total, 16 741 before the reference list, **seven figures**, **25 numbered tables**, **18 references**, rendering to **38 pages** in single-column 12 pt single-spaced journal layout, against the **encouraged** ceiling of 36.
 
-**No content was added to reach 38.** Every page above 36 is a *format* requirement or a *traceability* requirement, not a new claim.
+**No content was added to reach 39.** Every page above 36 is a *format* requirement or a *traceability* requirement, not a new claim.
 
 ---
 
-## 2 What the two extra pages are
+## 2 What the three extra pages are
 
 | addition | pages | why it cannot be cut |
 |---|---|---|
@@ -58,10 +58,26 @@ Approximately **17 550 words** of body text, **seven figures**, **25 numbered ta
 | **Fig. 7, headroom against per-defect detection rate** | **~0.4** | The paper's only *argument* figure: twelve documents on one zero line, the ε ≡ 0 band shaded, the flip boundary marked. Before it the theorem lived only in the derivation. |
 | **Six references (12 → 18)** | **~0.4** | Each anchors a sentence that previously asserted without support: coverage vs effectiveness, the oracle problem, mutants as a proxy for real faults, measure validity, empirical reporting, adequacy criteria. |
 
-**Those four additions total ≈ 2.7 pages; the submitted file is 2 pages over 36** because the conversions and deletions in §4 recovered about 0.7 of them in the same revision. Of the 2.7, roughly 1.5 would exist in any correctly typeset version of this paper (abstract + table numbers) and **1.2 is new content** (one figure, six references).
+**Those four additions total ≈ 2.7 pages, and the five mandatory declarations below add ≈ 0.8 more; the submitted file is 3 pages over 36** because the conversions and deletions in §4 recovered about 0.7 of them in the same revision. Of the 2.7, roughly 1.5 would exist in any correctly typeset version of this paper (abstract + table numbers) and **1.2 is new content** (one figure, six references).
 
 ---
 
+## 2b The one page that is not an editorial choice
+
+Five sections between the conclusion and the reference list are not optional. The
+journal requires each of them, and a submission missing any one is incomplete before
+review begins:
+
+| required section | why it is here |
+|---|---|
+| CRediT authorship contribution statement | "Corresponding authors are required to acknowledge co-author contributions" |
+| Declaration of competing interest | "The declarations tool should always be completed" |
+| Declaration of generative AI in the manuscript preparation process | must be declared if such tools were used |
+| Funding | "List funding sources in this standard way"; a no-funding sentence is specified |
+| Data availability | Research data Option C: deposit, link, or explain why not |
+
+Together these occupy just under one page. They carry no argument and add no
+evidence; removing them would make the submission non-compliant rather than shorter.
 ## 3 The six-question section, stated in the terms a reviewer will use
 
 The section does not restate the paper. **It consolidates the boundary statements that are otherwise distributed across eight sections, so that a reviewer is not required to reconstruct them.** Five of its six answers already existed, each in a different section and each in a form that only made sense next to its own context; the sixth — what the work is *not* — existed only as four scattered disclaimers. Bringing them into one place costs about 0.2 page and removes the single most common reviewer question about a paper of this shape: *what exactly is the contribution, and where does it stop?*

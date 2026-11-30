@@ -460,6 +460,24 @@ def main():
             out.append(r"\begin{abstract}")
             in_abs = True
             continue
+        # KEYWORDS：改成 elsarticle 的 keyword 环境。
+        #   旧写法是普通加粗段落 -> \textbf{Keywords}: a, b, c。
+        #   PDF 上能看，但投稿系统与 JSS 的 "1 to 7 keywords" 字段读不到。
+        #   elsarticle 的约定：\begin{keyword} 在 \end{abstract} 之后、
+        #   \maketitle 之前，条目之间用 \sep 分隔。
+        if ln.startswith("**Keywords**"):
+            if in_abs:
+                out.append(r"\end{abstract}")
+                in_abs = False
+            raw = ln.split(":", 1)[1] if ":" in ln else ""
+            # md 用 · 或 $\cdot$ 分隔
+            parts = [x.strip() for x in re.split(r"\s*\u00b7\s*|\s*\$\\cdot\$\s*", raw)
+                     if x.strip()]
+            if parts:
+                out.append(r"\begin{keyword}")
+                out.append(r" \sep ".join(parts))
+                out.append(r"\end{keyword}")
+            continue
         # 参考文献不编号
         if ln.startswith("## References"):
             if in_abs:
@@ -564,7 +582,10 @@ def main():
     #   "not a fitted parameter" 在全文 102411 字符里都找不到）。
     #   这解释了为什么之前每一轮都在改摘要文字，PDF 却始终是标题下面直接进 §1。
     #   修法：把 abstract 块从 body 里抽出来，插到 \maketitle 之前。
-    m_abs = re.search(r"\\begin\{abstract\}[\s\S]*?\\end\{abstract\}", body)
+    # 连 keyword 块一起搬：它必须紧跟 abstract 之后、\maketitle 之前。
+    m_abs = re.search(
+        r"\\begin\{abstract\}[\s\S]*?\\end\{abstract\}"
+        r"(?:\s*\\begin\{keyword\}[\s\S]*?\\end\{keyword\})?", body)
     if m_abs:
         abs_block = m_abs.group(0)
         body = body.replace(abs_block, "", 1)
