@@ -572,7 +572,22 @@ def main():
     #   参考文献最后 3 条溢出到第 37 页（835 字符），而 36 页是 JSS 的鼓励上限。
     #   0.98 是 2% —— 在 12pt/单倍行距下肉眼几乎看不出，但足以把 3 条拉回上一页。
     #   比继续删正文好：正文每一句都在承担论证，行距不承担论证。
+
     header += ("\\begin{document}\n\\maketitle\n\\sloppy\n\\linespread{0.97}\\selectfont\n")
+    # TITLEPAGE：JSS 要求 title page 有作者、单位（含完整邮政地址与国家）、
+    #   通讯作者 email（会印在文章里），以及可选的现址。
+    #   机构地址用 \address（这是 affiliation 的本来意思）；
+    #   作者本人的常住地址按 Elsevier 惯例放脚注，不混进 \address。
+    header = header.replace(
+        "\\begin{document}",
+        "\\author[inst1]{Ziyang Guo\\corref{cor1}}\n"
+        "\\ead{2124675822@qq.com}\n"
+        "\\cortext[cor1]{Corresponding author. E-mail address: 2124675822@qq.com}\n"
+        "\\address[inst1]{Tarim University, Alar, Xinjiang 843300, China}\n"
+        "\\fntext[fn1]{Present address: Jinxiu Lanshan, Xuanhua District, "
+        "Zhangjiakou, Hebei, China.}\n"
+        "\\fnref{fn1}\n"
+        "\\begin{document}", 1)
 
     # ABSTRACT-ORDER：elsarticle 要求 abstract 在 \maketitle **之前**。
     #   第一版把 abstract 放在 body 里，于是生成顺序是
