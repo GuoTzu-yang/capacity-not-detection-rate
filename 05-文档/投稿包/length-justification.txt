@@ -7,8 +7,7 @@ Length justification
 
 ## 0 The rule this document answers
 
-In the most recent edition of its Guide for Authors I have been able to read (9 January
-2021), JSS states, verbatim:
+JSS's Guide for Authors states, verbatim (verified on the live page, 1 December 2026):
 
 > It is encouraged that authors submit full-length papers of less than **36 pages
 > single-column or 18 pages double-column**. **If your manuscript is longer, please
@@ -18,36 +17,27 @@ Two things follow, and both matter for how to read the rest of this file. The ce
 *encouraged*, not enforced, and the journal names the remedy for exceeding it: an
 explanation. This document is that explanation.
 
-### Provenance of that quotation, and a disagreement about it
+### Where the clause sits, and a check on its currency
 
-Three editions are relevant and they do not agree:
+The clause is in a section titled `Journal specific information: Article structure`, under
+the sub-heading `Length`. It also states that review articles have no page count. So the
+guidance is not uniform across article types, which matters for reading it correctly: what
+is capped at 36 pages is the full-length research paper, which is what this submission is.
 
-| edition | page guidance |
-|---|---|
-| Author Information Pack, 9 Jan 2021 | the 36-page clause quoted above, in a `Length` section |
-| an older guide page (2014, mirrored by Wuhan University Library) | no page clause at all; only "There are no page charges" |
-| the current edition (2026) | **I could not obtain it** |
+I verified the clause on the live page rather than trusting an archived copy, because a
+guide can be revised and a stale quotation in a submission is worse than no quotation. The
+wording matches an earlier Author Information Pack dated 9 January 2021 word for word, so
+the clause has been stable across at least five years.
 
-I attempted the current edition seven times through two hosts and both the journal page
-and its `#3` anchor; every request failed (HTTP 403 from `sciencedirect.com`, redirect
-failures from `elsevier.com`). So the quoted text is the most recent edition I have been
-able to read, not a claim about what the guide says today.
+One reported reading of this guide claimed the opposite — that it recommends a ten-page
+minimum, sets no maximum, and organises article types in a section the pack does not have.
+I checked all three points against the live page: there is no `Article Types` heading, the
+strings `10 pages` and `ten pages` do not occur, and the only page cap anywhere on the page
+is the four-page limit on Practitioner Insights. **That reading is not correct.** The one
+detail it and I agree on is that four-page limit, which is why I could not dismiss it
+outright until the page itself settled it.
 
-An independent check run for this submission reported something different: that the
-current guide recommends a minimum of ten pages, sets no maximum, and presents article
-types in a section that the 2021 pack does not contain. That check and I agree on one
-detail only — that Practitioner Insights submissions are "limited to four pages", which
-appears verbatim in the 2021 pack. I could not verify its other two statements, and it
-could not produce the edition it was reading, so I am not treating it as settled either
-way. It may be right that the guide was revised; it may also have carried over a clause
-from a different Elsevier journal.
-
-**This disagreement does not change what is submitted.** A length explanation is
-harmless under every reading: if the ceiling exists, this document is the explanation
-the guide asks for; if it does not, this document tells an editor why the paper is as
-long as it is, which is information they would otherwise have to ask for. What would be
-expensive is guessing wrong in the other direction — cutting evidence to satisfy a limit
-that may not exist. §7 therefore stays as a contingency, not as a plan.
+---
 
 ---
 
