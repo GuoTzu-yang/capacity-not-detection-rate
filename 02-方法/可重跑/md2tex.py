@@ -595,7 +595,7 @@ def main():
         "\\author[inst1]{Ziyang Guo\\corref{cor1}}\n"
         "\\ead{2124675822@qq.com}\n"
         "\\cortext[cor1]{Corresponding author. E-mail address: 2124675822@qq.com}\n"
-        "\\address[inst1]{Tarim University, Alar, Xinjiang 843300, China}\n"
+        "\\address[inst1]{School of Information Engineering, Tarim University, Alar, Xinjiang 843300, China}\n"
         "\\fntext[fn1]{Present address: Jinxiu Lanshan, Xuanhua District, "
         "Zhangjiakou, Hebei, China.}\n"
         "\\fnref{fn1}\n"
