@@ -28,6 +28,7 @@ STEPS = [
     ("gate_samples.py",            "gate_samples.json"),
     ("outcome_family_inject.py",   "outcome_family_inject.json"),
     ("external_corpus_judge.py",   "external_corpus_judge.json"),
+    ("corpus_truncation_audit.py", None),
     ("semantic_defect_probe.py",   "semantic_defect_probe.json"),
     ("cross_manuscript_verify.py", "cross_manuscript_verify.json"),
     ("merge_paper.py",             None),
