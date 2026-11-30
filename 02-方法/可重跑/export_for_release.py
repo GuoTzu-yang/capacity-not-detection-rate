@@ -169,6 +169,24 @@ Fetch them by ID and place each under a directory of its choosing; the judge rea
 it uses them: `kneed_all30.json` and `recalc_with_null.json` are one-off products of
 the original archival analysis.
 
+**Evidence files carry absolute paths from the machine that produced them.** Fields
+such as `corpus`, `frozen`, `resdir`, `json_path` and `last` record where a run happened
+and what the audited system printed at the time. They are part of the evidence rather
+than configuration: no script here reads them to decide where to look, and no reported
+number depends on them. They are left untouched because editing them would turn a
+record of what happened into a cleaned-up version of it.
+
+**Four of the scripts need the audited system itself**, and they take its location from
+`AUDITEE_ROOT`. Without that variable they fall back to the path where the analysis was
+done, which will not exist on another machine. What happens then is a **loud failure,
+not a silent skip**: `outcome_family_inject.py` prints `MISSING: <path>` and exits 2,
+`cross_manuscript_verify.py` and `semantic_defect_probe.py` exit non-zero, and only
+`gate_samples.py` prints `SKIP` and exits 2 by design. That asymmetry is intentional —
+those three compute numbers this paper reports, so a missing input must stop the chain
+rather than quietly remove a row from it. The four are `outcome_family_inject.py`,
+`cross_manuscript_verify.py`, `semantic_defect_probe.py` and `gate_samples.py`; the
+other five never touch the audited system.
+
 ---
 
 ## Known limits, stated rather than hidden

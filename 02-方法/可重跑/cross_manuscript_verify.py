@@ -26,7 +26,7 @@ import subprocess
 import sys
 
 ARCH = _root()
-PROJ = r"C:\Users\21246\Documents\deepseek-harness\default-workspace\model1-arch"
+PROJ = os.environ.get("AUDITEE_ROOT", r"C:\Users\21246\Documents\deepseek-harness\default-workspace\model1-arch")
 OUT = os.path.join(_dir_of('evidence'), "cross_manuscript_verify.json")
 
 # 本文 §5.7 声称的（分子, 分母）
