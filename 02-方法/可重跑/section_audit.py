@@ -31,10 +31,19 @@ import re
 import subprocess
 import sys
 
-ARCH = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-MD = os.path.join(ARCH, "05-文档", "论文", "合并稿-全文.md")
-PDF = os.path.join(ARCH, "05-文档", "投稿包", "paper.pdf")
-TEX = os.path.join(ARCH, "05-文档", "投稿包", "paper.tex")
+# PATHS：必须走 _paths，不能用「上三级」硬算。
+#   第一版写 os.path.dirname 三次，在开发树里对（02-方法/可重跑 -> 根），
+#   到发布树（scripts/ -> 根）就多退了一级，于是找不到 paper.pdf，
+#   在干净 clone 里退出码 1。这正是 final_check 存在的意义：它抓到了。
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _paths import root as _root, dir_of as _dir_of  # noqa: E402
+
+ARCH = _root()
+_MD_DIR = _dir_of("paper_src") or os.path.join(ARCH, "05-文档", "论文")
+_PAPER_DIR = _dir_of("paper") or os.path.join(ARCH, "05-文档", "投稿包")
+MD = os.path.join(_MD_DIR, "合并稿-全文.md")
+PDF = os.path.join(_PAPER_DIR, "paper.pdf")
+TEX = os.path.join(_PAPER_DIR, "paper.tex")
 
 
 def norm(s):
