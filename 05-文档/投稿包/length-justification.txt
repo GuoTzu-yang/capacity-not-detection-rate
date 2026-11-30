@@ -1,7 +1,8 @@
 Length justification
 
 > 投稿系统里「explanation for length」一栏用这份。
-> **结论先说：40 页，超鼓励上限 4 页。超出的每一页都能指名道姓。**
+> **结论先说：40 页，比期刊 encourage 的 36 页多 4 页。**
+> 原文用词是 *encouraged*，不是 limit —— 多出的每一页都能指名道姓，这份文件就是原文要求的那份 explanation。
 
 ---
 
@@ -13,9 +14,10 @@ JSS's Guide for Authors states, verbatim (verified on the live page, 1 December 
 > single-column or 18 pages double-column**. **If your manuscript is longer, please
 > include an explanation in your submission as to why the length is justified.**
 
-Two things follow, and both matter for how to read the rest of this file. The ceiling is
-*encouraged*, not enforced, and the journal names the remedy for exceeding it: an
-explanation. This document is that explanation.
+Two things follow, and both matter for how to read the rest of this file. The figure is
+*encouraged*, not enforced; there is no ceiling in the operative sense, and the journal
+names the remedy for going past the encouraged length: an explanation. This document is
+that explanation.
 
 ### Where the clause sits, and a check on its currency
 
