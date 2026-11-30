@@ -137,6 +137,32 @@ def main():
     else:
         print("%-30s %-6s          %s" % ("section_audit.py", "SKIP", "not present"))
 
+    # PDF-LINT：符号层。查哨兵泄漏、LaTeX 命令泄漏、空参数、括号配对、
+    #   字面波浪号。
+    #   为什么加这一道：我用哨兵串给不换行空格占位，\x02 被剥掉后 PDF 上印出
+    #   "Fig.TILDE7"，而当时 tex_compile 错误 0、Overfull 0、191 条断言全过、
+    #   section_audit 全过 —— 唯一跑过的检查是 grep "Fig.~"，它也是 0 处。
+    #   「A 消失」和「A 被 B 替换」在「A 不在」这个判据下是同一个结果。
+    print("-" * 92)
+    pl = os.path.join(RUN, "pdf_lint.py")
+    if os.path.exists(pl):
+        t0 = time.time()
+        cp = subprocess.run([sys.executable, pl], capture_output=True, text=True,
+                            encoding="utf-8", cwd=RUN)
+        sec = time.time() - t0
+        tail = [ln for ln in (cp.stdout or "").split("\n") if ln.strip()][-1:]
+        print("%-30s %-6d %6.1fs  %s" % ("pdf_lint.py", cp.returncode, sec,
+                                         (tail[0] if tail else "")[:58]))
+        if cp.returncode != 0:
+            bad += 1
+            for ln in (cp.stdout or "").split("\n"):
+                if "**" in ln:
+                    print("    " + ln.strip()[:110])
+        rows.append(dict(script="pdf_lint.py", exit=cp.returncode,
+                         sec=round(sec, 1), note=(tail[0] if tail else "")))
+    else:
+        print("%-30s %-6s          %s" % ("pdf_lint.py", "SKIP", "not present"))
+
     print()
     print("总计 %d 个脚本，非零退出 %d 个" % (len(rows), bad))
     return 0 if bad == 0 else 1
