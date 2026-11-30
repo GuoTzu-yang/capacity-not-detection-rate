@@ -209,6 +209,24 @@ CHECKS = [
 
     # ── 跨臂（§4.4）
     ("n_I",                   435,    lambda: load("cross_arm_v2.json")["n_I"],     0),
+
+    # ── §7 外部语料：两个核心反例数（此前一条断言都没有）
+    #   这一对数是论文最重要的反例证据，而 191 条里原本没有一条核它。
+    #   后果：摘要用修复前的旧数（32 of 34 / 26 of 27），正文用修复后的新数
+    #   （34 of 34 / 27 of 27），两边矛盾而检查全绿。§7 自己解释过这件事：
+    #       "We first reported 32 of 34, then repaired the merger and got the same 34."
+    ("[§7] claims 判据拒 34/34", 34,
+     lambda: load("external_corpus_judge.json")["per_check"]["claims"]["fail"], 0),
+    ("[§7] claims 可判 34",      34,
+     lambda: load("external_corpus_judge.json")["per_check"]["claims"]["judged"], 0),
+    ("[§7] abstract 拒 27/27",   27,
+     lambda: load("external_corpus_judge.json")["per_check"]["abstract"]["fail"], 0),
+    ("[§7] abstract 可判 27",    27,
+     lambda: load("external_corpus_judge.json")["per_check"]["abstract"]["judged"], 0),
+    ("[§7] 语料 34 篇",          34,
+     lambda: load("external_corpus_judge.json")["n_papers"], 0),
+    ("[§7] 未解析 7 篇",         7,
+     lambda: load("external_corpus_judge.json")["n_unresolved"], 0),
     ("n_R",                   9770,   lambda: load("cross_arm_v2.json")["n_R"],     0),
     ("n_papers（注意是 27）",  27,     lambda: load("cross_arm_v2.json")["n_papers"], 0),
     ("F1 observed",           0.2401, lambda: arm("observed", "F1 形态"),           5e-5),

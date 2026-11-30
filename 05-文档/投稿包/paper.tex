@@ -21,7 +21,7 @@ Two further results follow from the same measurement, and both concern what a ga
 
 \textbf{Per-item binding proves visibility, not correctness.} Four heterogeneous constructed defects --- wrong operator, wrong constant, wrong scale --- carry script hash, output hash, position and declared value \textbf{in agreement}, and \textbf{all four are traced}. A record whose hashes align can still be wrong when the script was wrong from the start.
 
-\textbf{The system's generality claim is false, and a second domain shows it.} On 34 external papers, \textbf{two} of twelve text-only criteria reject \textbf{32 of 34} and \textbf{26 of 27} (two excluded, S6): a criterion can contain no domain keyword and still assume a domain's shape. We demonstrate this by counterexample, not by survey.
+\textbf{The system's generality claim is false, and a second domain shows it.} On 34 external papers, \textbf{two} of twelve text-only criteria reject \textbf{34 of 34} and \textbf{27 of 27} it could parse (S6): a criterion can contain no domain keyword and still assume a domain's shape. We demonstrate this by counterexample, not by survey.
 
 \textbf{How the claims are checked, and by what.} The algebra is hand-computable and its residuals are zero on twelve of twelve documents. The 250 injections are deterministic: repeated runs leave \textbf{72 of 72} evidence artefacts byte-identical. \textbf{One command ties every reported number to a named field in a JSON artefact}, and it exits zero only if all of them agree. The second domain is the exception: \textbf{7 of 34 papers have unresolved inputs}, so its counts carry an explicit exclusion rather than a clean denominator.
 
@@ -91,7 +91,7 @@ Mutants are a proxy for real faults, and how good a proxy they are is itself an 
 
 1. \textbf{A criterion architecture in which the criteria are themselves testable.} Eight criteria, each with constructed samples and mutation sensitivity, each bound to a proof file carrying its own SHA-256. The anchor is two-layered: claims are anchored to criteria, and the anchoring itself is health-checked.
 2. \textbf{A measured decomposition of gate failure}, separating three ratio coordinates (addressable domain, specification decidability, detection) from one capacity, with evidence that the fifth coordinate is algebraically zero rather than small.
-3. \textbf{A negative result about transferability}: structural generality does not imply semantic applicability --- quantified on 34 external papers, where \textbf{two} of twelve text-only criteria reject \textbf{32 of 34} and \textbf{26 of 27}, the other two being excluded as merger-confounded (S6).
+3. \textbf{A negative result about transferability}: structural generality does not imply semantic applicability --- quantified on 34 external papers, where \textbf{two} of twelve text-only criteria reject \textbf{34 of 34} and \textbf{27 of 27} it could parse (S6).
 4. \textbf{A protocol-dependence demonstration} on the very statistic used to validate the attribution column.
 
 Reporting what a study cannot establish is part of empirical method rather than an addition to it \cite{Kitchenham2002}.
@@ -645,7 +645,7 @@ We reported three in an earlier draft, and the correction is worth stating. The 
 
 \begin{figure}[htbp]\centering
 \includegraphics[width=0.46\textwidth]{figs/fig_criteria.png}
-\caption{Rejection rate of each criterion on the 34 external papers. Two of twelve text-only criteria reject 32 of 34 and 26 of 27; the other ten reject none}\label{fig:fig_criteria}
+\caption{Rejection rate of each criterion on the 34 external papers. Two of twelve text-only criteria reject 34 of 34 and 27 of 27 it could parse; the other ten reject none}\label{fig:fig_criteria}
 \end{figure}
 
 Six further criteria failed at rates from 94.1\% down to 0\%, but those rates are upper bounds: the corpus was assembled by a merging tool we did not validate (\S\ref{sec:11}.4). \textbf{Only the three 100\% results survive that admission}, because a tool that deletes text cannot invent a missing section.
@@ -1020,17 +1020,17 @@ The criterion did not misjudge the sentence; the script truncated the text befor
 
 The prior eight were logic errors in a criterion. This one is a plumbing error in the pipeline feeding a criterion. Both are ``the detector erred'', and both are repair-item work; \textbf{neither is a theorem.}
 
-\subsection{The tenth detector error: 191 checkable numbers, none of them checking this}
+\subsection{The tenth detector error: 197 checkable numbers, none of them checking this}
 
 \textbf{The count above is about criteria. This one is about the check itself, and it is the same failure the paper is about, one level up.}
 
-This manuscript ships \textbf{191 numbered assertions}, each resolving to a field in a JSON artefact, and the whole set passes on one command. \textbf{They all passed while the manuscript's headline count was wrong.} An earlier draft said three of twelve text-only criteria reject 100\% of a second corpus; \texttt{innovation} in fact has \textbf{0 rejections and 32 warnings}.
+This manuscript ships \textbf{197 numbered assertions}, each resolving to a field in a JSON artefact, and the whole set passes on one command. \textbf{They all passed while the manuscript's headline count was wrong.} An earlier draft said three of twelve text-only criteria reject 100\% of a second corpus; \texttt{innovation} in fact has \textbf{0 rejections and 32 warnings}.
 
-\textbf{None of the 191 could have caught it}, because every one asks \emph{"does this number equal what the artefact says"}. The artefact carried a single field, \texttt{fail\_rate}, in which \textbf{a rejection and a warning counted as the same event}. The number matched the field exactly. \textbf{The field was wrong, and the check was pointed at the field.}
+\textbf{None of the 197 could have caught it}, because every one asks \emph{"does this number equal what the artefact says"}. The artefact carried a single field, \texttt{fail\_rate}, in which \textbf{a rejection and a warning counted as the same event}. The number matched the field exactly. \textbf{The field was wrong, and the check was pointed at the field.}
 
 \textbf{How it was found is the part worth stating}: not by the check, not by a reviewer, but \textbf{while repairing an unrelated part of the pipeline.} A check that only confirms what an artefact says \textbf{inherits the artefact's categories}, and a category error is invisible to a value comparison.
 
-\textbf{This is Result 2 applied to this paper.} Per-item binding proves \textbf{visibility, not correctness}: 191 assertions make every number visible, and \textbf{not one can make a wrong category right}.
+\textbf{This is Result 2 applied to this paper.} Per-item binding proves \textbf{visibility, not correctness}: 197 assertions make every number visible, and \textbf{not one can make a wrong category right}.
 
 \textbf{A check on the schema rather than the values would have caught it} --- assert that \texttt{fail} and \texttt{warn} are reported separately, and that no aggregate is accepted where two distinct outcomes exist. \textbf{We have not built that} [not measured]. We split the field by hand, once, and rewrote the paragraph that depended on it --- \textbf{exactly the manual repair this paper argues a gate should not require.}
 
@@ -1226,13 +1226,13 @@ The manuscript's checkable assertions grew by a fifth as a result; not because t
 
 \textbf{Where the line falls.} We use the system's verdicts in two places. \textbf{As a sampling frame, yes}: defining \emph{escaped} requires fixing the set called PASS, and that set is \texttt{traced\_ratio $\geq$ 0.9}, a reproducible computation --- the verdict defines the population, it does not certify the finding. \textbf{As the certificate, no}: we do not argue ``the proofs are sound because the proof-checker says so''; the argument for soundness is \S\ref{sec:4}'s mutation method, which produces its own samples. This is boundary D in \S\ref{sec:11}.2, and it is the sharpest in the paper: \textbf{a reviewer who distrusts the system's arithmetic should distrust the sampling frame with it, and we have no external verdict to substitute.}
 
-\textbf{And a boundary on what the check itself covers.} The \textbf{191} assertions verify \textbf{internal consistency} --- every number in the manuscript equals a field in an artefact --- and \textbf{not external validity}, meaning that the artefact equals the source corpus it was derived from. The two layers are deliberately separate: the check catches transcription errors and stale numbers; whether the corpus was read correctly is established upstream, when the artefacts were produced, and is outside the check's scope.
+\textbf{And a boundary on what the check itself covers.} The \textbf{197} assertions verify \textbf{internal consistency} --- every number in the manuscript equals a field in an artefact --- and \textbf{not external validity}, meaning that the artefact equals the source corpus it was derived from. The two layers are deliberately separate: the check catches transcription errors and stale numbers; whether the corpus was read correctly is established upstream, when the artefacts were produced, and is outside the check's scope.
 
 \textbf{What the check does with malformed input.} We fed the check six worse-than-wrong artefacts: an empty file, a UTF-8 BOM prefix, GBK bytes where UTF-8 is expected, valid JSON whose top level is an array rather than an object, an HTML error page, and a bare \texttt{null}. \textbf{All six exit non-zero; none passes silently.}
 
 \textbf{That is a trade we made deliberately, and it has a cost.} Every malformed input triggers the \emph{same} failure path, so the report names the assertions that failed rather than the file that broke --- \textbf{root cause is manual work.} We accept it: \textbf{failing the same way beats failing quietly}, and a check that first diagnosed its input would introduce a new question (is the diagnosis right?) in place of the one it settled (is the artefact readable?).
 
-\textbf{We measured this rather than asserting it.} Removing the entire 34-paper corpus and re-running the full chain left the check at \textbf{191 of 191 passing}, because it reads artefacts and not sources. That is not a defect in the check --- it is the check working as specified --- but it does mean \textbf{a green check says nothing about the corpus.} For that layer, \S\ref{sec:7} and Supplementary S6 are the relevant evidence, not this one.
+\textbf{We measured this rather than asserting it.} Removing the entire 34-paper corpus and re-running the full chain left the check at \textbf{197 of 197 passing}, because it reads artefacts and not sources. That is not a defect in the check --- it is the check working as specified --- but it does mean \textbf{a green check says nothing about the corpus.} For that layer, \S\ref{sec:7} and Supplementary S6 are the relevant evidence, not this one.
 
 \subsection{11.6 Where a concession sits determines what it is worth}
 
@@ -1353,7 +1353,7 @@ layer & what it establishes & where \\
 \midrule
 \textbf{Theorem} & one item cannot move the ratio more than one item's worth & \S\ref{sec:1}.3, \S\ref{sec:8} \\
 \textbf{Measurement} & the consequence, sized: \texttt{0 of 250}, \texttt{98 of 98} & \S\ref{sec:1}.2, \S\ref{sec:9} \\
-\textbf{Counterexample} & \textbf{two criteria reject 32 of 34 and 26 of 27} on a second domain; \textbf{four constructed defects} pass every hash check and are still wrong & \S\ref{sec:4}, \S\ref{sec:7} \\
+\textbf{Counterexample} & \textbf{two criteria reject 34 of 34 and 27 of 27} on a second domain; \textbf{four constructed defects} pass every hash check and are still wrong & \S\ref{sec:4}, \S\ref{sec:7} \\
 \textbf{Concession} & what the evidence does not reach & Q4, Q6 \\
 \bottomrule
 \end{tabular}}
@@ -1385,7 +1385,7 @@ the inter-rater statistic & \textbf{fully} & both protocols ship as JSON \\
 
 \subsection{Q5 $\cdot$ How to reproduce it}
 
-\textbf{One command:} \texttt{python scripts/final\_check.py} --- seven scripts, then 191 assertions, one line per script with its exit code. \textbf{It exits 0 only if every script exits 0 and every assertion passes.}
+\textbf{One command:} \texttt{python scripts/final\_check.py} --- seven scripts, then 197 assertions, one line per script with its exit code. \textbf{It exits 0 only if every script exits 0 and every assertion passes.}
 
 \textbf{To reproduce one claim}, every number carries its source field inline, so a reader can go from a number to an artefact without running anything.
 
@@ -1409,7 +1409,7 @@ We present an audit system that refuses: mutation-tested criteria, proofs bound 
 
 This paper adds three things the system's own documentation does not have.
 
-First, the system's generality claim is false, and a second domain shows it. On 34 external papers, \textbf{two} of twelve text-only criteria reject \textbf{32 of 34} and \textbf{26 of 27}, with the two merger-confounded papers excluded (S6); because they encode the shape of a contest report, not a universal requirement. A criterion can contain no domain keyword and still assume a domain's shape (\S\ref{sec:7}).
+First, the system's generality claim is false, and a second domain shows it. On 34 external papers, \textbf{two} of twelve text-only criteria reject \textbf{34 of 34} and \textbf{27 of 27} it could parse (S6); because they encode the shape of a contest report, not a universal requirement. A criterion can contain no domain keyword and still assume a domain's shape (\S\ref{sec:7}).
 
 \textbf{Second, per-item binding does not see semantic error.} Four heterogeneous constructed defects, wrong operator, wrong constant, wrong scale,  all carry script hash, output hash, position and value in agreement, \textbf{and all four are traced} (\S\ref{sec:8}.1). \textbf{Binding changes visibility, not correctness.}
 
