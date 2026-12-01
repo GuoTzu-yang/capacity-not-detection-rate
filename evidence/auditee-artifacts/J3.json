@@ -1,0 +1,194 @@
+{
+ "judgement": "J3",
+ "judge": "j3_selfproof.py",
+ "judge_sha": "2dc832f877c7df48d0f514a25b7e04ceb52aedfdb2b3e9db65ca6e29a0157fe9",
+ "note": "J3 = 自我背书检测（无出处字段 + 与正文重合度 ≥0.8）",
+ "mutations": [
+  "M1-never-fire",
+  "M2-always-fire",
+  "M3-blind-provenance",
+  "M4-blind-overlap",
+  "M5-blind-threshold"
+ ],
+ "mutation_rows": [
+  {
+   "mutation": "M1-never-fire",
+   "status": "applied",
+   "flips": [
+    {
+     "sample": "s1-must-fire",
+     "base": "suspect",
+     "mutated": "clean",
+     "flipped": true
+    },
+    {
+     "sample": "s2-must-pass",
+     "base": "clean",
+     "mutated": "clean",
+     "flipped": false
+    },
+    {
+     "sample": "s3-lowsim",
+     "base": "clean",
+     "mutated": "clean",
+     "flipped": false
+    }
+   ]
+  },
+  {
+   "mutation": "M2-always-fire",
+   "status": "applied",
+   "flips": [
+    {
+     "sample": "s1-must-fire",
+     "base": "suspect",
+     "mutated": "suspect",
+     "flipped": false
+    },
+    {
+     "sample": "s2-must-pass",
+     "base": "clean",
+     "mutated": "suspect",
+     "flipped": true
+    },
+    {
+     "sample": "s3-lowsim",
+     "base": "clean",
+     "mutated": "suspect",
+     "flipped": true
+    }
+   ]
+  },
+  {
+   "mutation": "M3-blind-provenance",
+   "status": "applied",
+   "flips": [
+    {
+     "sample": "s1-must-fire",
+     "base": "suspect",
+     "mutated": "suspect",
+     "flipped": false
+    },
+    {
+     "sample": "s2-must-pass",
+     "base": "clean",
+     "mutated": "suspect",
+     "flipped": true
+    },
+    {
+     "sample": "s3-lowsim",
+     "base": "clean",
+     "mutated": "clean",
+     "flipped": false
+    }
+   ]
+  },
+  {
+   "mutation": "M4-blind-overlap",
+   "status": "applied",
+   "flips": [
+    {
+     "sample": "s1-must-fire",
+     "base": "suspect",
+     "mutated": "clean",
+     "flipped": true
+    },
+    {
+     "sample": "s2-must-pass",
+     "base": "clean",
+     "mutated": "clean",
+     "flipped": false
+    },
+    {
+     "sample": "s3-lowsim",
+     "base": "clean",
+     "mutated": "clean",
+     "flipped": false
+    }
+   ]
+  },
+  {
+   "mutation": "M5-blind-threshold",
+   "status": "applied",
+   "flips": [
+    {
+     "sample": "s1-must-fire",
+     "base": "suspect",
+     "mutated": "suspect",
+     "flipped": false
+    },
+    {
+     "sample": "s2-must-pass",
+     "base": "clean",
+     "mutated": "clean",
+     "flipped": false
+    },
+    {
+     "sample": "s3-lowsim",
+     "base": "clean",
+     "mutated": "suspect",
+     "flipped": true
+    }
+   ]
+  }
+ ],
+ "samples": [
+  {
+   "id": "s1-must-fire",
+   "vals": [
+    0.5812,
+    35.5626,
+    3049.0,
+    0.5349,
+    0.9451,
+    0.8689
+   ],
+   "prov": null,
+   "expect": "suspect",
+   "sensitive_to": [
+    "M1-never-fire",
+    "M4-blind-overlap"
+   ]
+  },
+  {
+   "id": "s2-must-pass",
+   "vals": [
+    0.5812,
+    35.5626,
+    3049.0,
+    0.5349,
+    0.9451,
+    0.8689
+   ],
+   "prov": {
+    "source": "run_all.py 的 q1.json 聚合",
+    "generated_from": "out/kzs2026/A/run_all.py"
+   },
+   "expect": "clean",
+   "sensitive_to": [
+    "M2-always-fire",
+    "M3-blind-provenance"
+   ]
+  },
+  {
+   "id": "s3-lowsim",
+   "vals": [
+    7.7711,
+    8.8822,
+    9.9933,
+    1.1122,
+    2.2233,
+    3.3344
+   ],
+   "prov": null,
+   "expect": "clean",
+   "sensitive_to": [
+    "M2-always-fire",
+    "M5-blind-threshold"
+   ]
+  }
+ ],
+ "baseline_wrong": [],
+ "fake_tests": [],
+ "fake_ratio": "0/3"
+}

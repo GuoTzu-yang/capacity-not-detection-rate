@@ -1,0 +1,197 @@
+{
+ "judgement": "J5",
+ "judge": "j5_claim_vs_fact.py",
+ "judge_sha": "a6a5e43a9922f95ad4b0b5e3fce806e56444b187c84d400dd6d049c3308be471",
+ "note": "J5 = 声明 vs 事实（表里的值能否在结果文件里找到；config 类不计）",
+ "mutations": [
+  "M1-never-report",
+  "M2-always-report",
+  "M3-blind-config",
+  "M4-blind-match",
+  "M5-blind-declared"
+ ],
+ "mutation_rows": [
+  {
+   "mutation": "M1-never-report",
+   "status": "applied",
+   "flips": [
+    {
+     "sample": "s1-fact",
+     "base": "clean",
+     "mutated": "clean",
+     "flipped": false
+    },
+    {
+     "sample": "s2-declared",
+     "base": "bad",
+     "mutated": "clean",
+     "flipped": true
+    },
+    {
+     "sample": "s3-config",
+     "base": "clean",
+     "mutated": "clean",
+     "flipped": false
+    }
+   ]
+  },
+  {
+   "mutation": "M2-always-report",
+   "status": "applied",
+   "flips": [
+    {
+     "sample": "s1-fact",
+     "base": "clean",
+     "mutated": "bad",
+     "flipped": true
+    },
+    {
+     "sample": "s2-declared",
+     "base": "bad",
+     "mutated": "bad",
+     "flipped": false
+    },
+    {
+     "sample": "s3-config",
+     "base": "clean",
+     "mutated": "clean",
+     "flipped": false
+    }
+   ]
+  },
+  {
+   "mutation": "M3-blind-config",
+   "status": "applied",
+   "flips": [
+    {
+     "sample": "s1-fact",
+     "base": "clean",
+     "mutated": "clean",
+     "flipped": false
+    },
+    {
+     "sample": "s2-declared",
+     "base": "bad",
+     "mutated": "bad",
+     "flipped": false
+    },
+    {
+     "sample": "s3-config",
+     "base": "clean",
+     "mutated": "bad",
+     "flipped": true
+    }
+   ]
+  },
+  {
+   "mutation": "M4-blind-match",
+   "status": "applied",
+   "flips": [
+    {
+     "sample": "s1-fact",
+     "base": "clean",
+     "mutated": "bad",
+     "flipped": true
+    },
+    {
+     "sample": "s2-declared",
+     "base": "bad",
+     "mutated": "bad",
+     "flipped": false
+    },
+    {
+     "sample": "s3-config",
+     "base": "clean",
+     "mutated": "clean",
+     "flipped": false
+    }
+   ]
+  },
+  {
+   "mutation": "M5-blind-declared",
+   "status": "applied",
+   "flips": [
+    {
+     "sample": "s1-fact",
+     "base": "clean",
+     "mutated": "clean",
+     "flipped": false
+    },
+    {
+     "sample": "s2-declared",
+     "base": "bad",
+     "mutated": "clean",
+     "flipped": true
+    },
+    {
+     "sample": "s3-config",
+     "base": "clean",
+     "mutated": "clean",
+     "flipped": false
+    }
+   ]
+  }
+ ],
+ "samples": [
+  {
+   "id": "s1-fact",
+   "items": [
+    {
+     "path": "q1.eta",
+     "value": 0.5812
+    }
+   ],
+   "pool": {
+    "v": [
+     0.5812,
+     35.5626
+    ]
+   },
+   "expect": "clean",
+   "sensitive_to": [
+    "M2-always-report",
+    "M4-blind-match"
+   ]
+  },
+  {
+   "id": "s2-declared",
+   "items": [
+    {
+     "path": "q1.mystery",
+     "value": 0.77771
+    }
+   ],
+   "pool": {
+    "v": [
+     0.5812
+    ]
+   },
+   "expect": "bad",
+   "sensitive_to": [
+    "M1-never-report",
+    "M5-blind-declared"
+   ]
+  },
+  {
+   "id": "s3-config",
+   "items": [
+    {
+     "path": "const.lon_deg",
+     "value": 88.1234
+    }
+   ],
+   "pool": {
+    "v": [
+     0.5812
+    ]
+   },
+   "expect": "clean",
+   "sensitive_to": [
+    "M3-blind-config"
+   ]
+  }
+ ],
+ "baseline_wrong": [],
+ "fake_tests": [],
+ "fake_ratio": "0/3"
+}

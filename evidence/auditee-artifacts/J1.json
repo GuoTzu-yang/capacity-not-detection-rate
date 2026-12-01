@@ -1,0 +1,332 @@
+{
+ "judgement": "J1",
+ "judge": "verify.py",
+ "judge_sha": "ffa287e4435346863af6153e1cf88b3b734e9453dd77c2e82aeda5b1ddbc5e1b",
+ "note": "J1 = verify.py 的数字溯源（round() 按书写精度对齐 + 100× 换算 + 元数据跳过）",
+ "mutations": [
+  "M1-never-fire",
+  "M2-always-fire",
+  "M3-near-true",
+  "M4-no-scaling",
+  "M5-no-meta-skip",
+  "M6-invert-equal",
+  "M7-no-rounding"
+ ],
+ "mutation_rows": [
+  {
+   "mutation": "M1-never-fire",
+   "status": "applied",
+   "flips": [
+    {
+     "sample": "s1-must-fire",
+     "base": "untraced",
+     "mutated": "traced",
+     "flipped": true
+    },
+    {
+     "sample": "s2-must-pass",
+     "base": "traced",
+     "mutated": "traced",
+     "flipped": false
+    },
+    {
+     "sample": "s3-rounding",
+     "base": "traced",
+     "mutated": "traced",
+     "flipped": false
+    },
+    {
+     "sample": "s4-percent",
+     "base": "traced",
+     "mutated": "traced",
+     "flipped": false
+    },
+    {
+     "sample": "s5-meta-skip",
+     "base": "traced",
+     "mutated": "traced",
+     "flipped": false
+    }
+   ]
+  },
+  {
+   "mutation": "M2-always-fire",
+   "status": "applied",
+   "flips": [
+    {
+     "sample": "s1-must-fire",
+     "base": "untraced",
+     "mutated": "untraced",
+     "flipped": false
+    },
+    {
+     "sample": "s2-must-pass",
+     "base": "traced",
+     "mutated": "untraced",
+     "flipped": true
+    },
+    {
+     "sample": "s3-rounding",
+     "base": "traced",
+     "mutated": "untraced",
+     "flipped": true
+    },
+    {
+     "sample": "s4-percent",
+     "base": "traced",
+     "mutated": "untraced",
+     "flipped": true
+    },
+    {
+     "sample": "s5-meta-skip",
+     "base": "traced",
+     "mutated": "traced",
+     "flipped": false
+    }
+   ]
+  },
+  {
+   "mutation": "M3-near-true",
+   "status": "applied",
+   "flips": [
+    {
+     "sample": "s1-must-fire",
+     "base": "untraced",
+     "mutated": "traced",
+     "flipped": true
+    },
+    {
+     "sample": "s2-must-pass",
+     "base": "traced",
+     "mutated": "traced",
+     "flipped": false
+    },
+    {
+     "sample": "s3-rounding",
+     "base": "traced",
+     "mutated": "traced",
+     "flipped": false
+    },
+    {
+     "sample": "s4-percent",
+     "base": "traced",
+     "mutated": "traced",
+     "flipped": false
+    },
+    {
+     "sample": "s5-meta-skip",
+     "base": "traced",
+     "mutated": "traced",
+     "flipped": false
+    }
+   ]
+  },
+  {
+   "mutation": "M4-no-scaling",
+   "status": "applied",
+   "flips": [
+    {
+     "sample": "s1-must-fire",
+     "base": "untraced",
+     "mutated": "untraced",
+     "flipped": false
+    },
+    {
+     "sample": "s2-must-pass",
+     "base": "traced",
+     "mutated": "traced",
+     "flipped": false
+    },
+    {
+     "sample": "s3-rounding",
+     "base": "traced",
+     "mutated": "traced",
+     "flipped": false
+    },
+    {
+     "sample": "s4-percent",
+     "base": "traced",
+     "mutated": "untraced",
+     "flipped": true
+    },
+    {
+     "sample": "s5-meta-skip",
+     "base": "traced",
+     "mutated": "traced",
+     "flipped": false
+    }
+   ]
+  },
+  {
+   "mutation": "M5-no-meta-skip",
+   "status": "applied",
+   "flips": [
+    {
+     "sample": "s1-must-fire",
+     "base": "untraced",
+     "mutated": "untraced",
+     "flipped": false
+    },
+    {
+     "sample": "s2-must-pass",
+     "base": "traced",
+     "mutated": "traced",
+     "flipped": false
+    },
+    {
+     "sample": "s3-rounding",
+     "base": "traced",
+     "mutated": "traced",
+     "flipped": false
+    },
+    {
+     "sample": "s4-percent",
+     "base": "traced",
+     "mutated": "traced",
+     "flipped": false
+    },
+    {
+     "sample": "s5-meta-skip",
+     "base": "traced",
+     "mutated": "untraced",
+     "flipped": true
+    }
+   ]
+  },
+  {
+   "mutation": "M6-invert-equal",
+   "status": "applied",
+   "flips": [
+    {
+     "sample": "s1-must-fire",
+     "base": "untraced",
+     "mutated": "untraced",
+     "flipped": false
+    },
+    {
+     "sample": "s2-must-pass",
+     "base": "traced",
+     "mutated": "untraced",
+     "flipped": true
+    },
+    {
+     "sample": "s3-rounding",
+     "base": "traced",
+     "mutated": "traced",
+     "flipped": false
+    },
+    {
+     "sample": "s4-percent",
+     "base": "traced",
+     "mutated": "traced",
+     "flipped": false
+    },
+    {
+     "sample": "s5-meta-skip",
+     "base": "traced",
+     "mutated": "traced",
+     "flipped": false
+    }
+   ]
+  },
+  {
+   "mutation": "M7-no-rounding",
+   "status": "applied",
+   "flips": [
+    {
+     "sample": "s1-must-fire",
+     "base": "untraced",
+     "mutated": "untraced",
+     "flipped": false
+    },
+    {
+     "sample": "s2-must-pass",
+     "base": "traced",
+     "mutated": "traced",
+     "flipped": false
+    },
+    {
+     "sample": "s3-rounding",
+     "base": "traced",
+     "mutated": "untraced",
+     "flipped": true
+    },
+    {
+     "sample": "s4-percent",
+     "base": "traced",
+     "mutated": "traced",
+     "flipped": false
+    },
+    {
+     "sample": "s5-meta-skip",
+     "base": "traced",
+     "mutated": "traced",
+     "flipped": false
+    }
+   ]
+  }
+ ],
+ "samples": [
+  {
+   "id": "s1-must-fire",
+   "tok": "0.6104",
+   "pool": [
+    0.5812,
+    35.5626
+   ],
+   "meta": false,
+   "sensitive_to": [
+    "M1-never-fire",
+    "M3-near-true"
+   ]
+  },
+  {
+   "id": "s2-must-pass",
+   "tok": "0.5812",
+   "pool": [
+    0.5812
+   ],
+   "meta": false,
+   "sensitive_to": [
+    "M2-always-fire",
+    "M6-invert-equal"
+   ]
+  },
+  {
+   "id": "s3-rounding",
+   "tok": "0.00743",
+   "pool": [
+    0.0074342
+   ],
+   "meta": false,
+   "sensitive_to": [
+    "M2-always-fire",
+    "M7-no-rounding"
+   ]
+  },
+  {
+   "id": "s4-percent",
+   "tok": "59.18",
+   "pool": [
+    0.5918
+   ],
+   "meta": false,
+   "sensitive_to": [
+    "M2-always-fire",
+    "M4-no-scaling"
+   ]
+  },
+  {
+   "id": "s5-meta-skip",
+   "tok": "24",
+   "pool": [],
+   "meta": true,
+   "sensitive_to": [
+    "M5-no-meta-skip"
+   ]
+  }
+ ],
+ "baseline_wrong": [],
+ "fake_tests": [],
+ "fake_ratio": "0/5"
+}

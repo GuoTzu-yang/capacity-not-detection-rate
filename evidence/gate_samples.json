@@ -1,0 +1,99 @@
+{
+ "generated_by": "00-读我/gate_samples.py",
+ "method": "construct-defect + call-real-fence + mutation-sensitivity",
+ "note": "每项须同时满足：真判据抓住 + 判据改成永远PASS后漏掉。缺一即假测试。",
+ "n_samples": 9,
+ "n_valid": 9,
+ "rows": [
+  {
+   "cid": "bare_pct",
+   "expect": "FAIL",
+   "real": "FAIL",
+   "detail": "1 处裸 %（首处 L2: ...The yield improved by 30% over the baseli",
+   "mutated": "PASS",
+   "caught": true,
+   "missed": true,
+   "ok": true
+  },
+  {
+   "cid": "refs",
+   "expect": "FAIL",
+   "real": "FAIL",
+   "detail": "1 个 \\ref 配平，但全文 0 条 \\cite —— 没有引用可查，不等于引用没问题",
+   "mutated": "PASS",
+   "caught": true,
+   "missed": true,
+   "ok": true
+  },
+  {
+   "cid": "causal",
+   "expect": "FAIL/WARN",
+   "real": "WARN",
+   "detail": "有因果措辞（proves, causes）但没有交代任何识别设计 —— 要么降级为相关，要么说明凭什么能推因果",
+   "mutated": "PASS",
+   "caught": true,
+   "missed": true,
+   "ok": true
+  },
+  {
+   "cid": "cross",
+   "expect": "FAIL/WARN",
+   "real": "WARN",
+   "detail": "7 句，1 处需人工核对（最相似 1.00：[83.5] vs [83.4]）",
+   "mutated": "PASS",
+   "caught": true,
+   "missed": true,
+   "ok": true
+  },
+  {
+   "cid": "pdf",
+   "expect": "FAIL",
+   "real": "FAIL",
+   "detail": "没有 paper.pdf，只有 tex 不算出稿",
+   "mutated": "PASS",
+   "caught": true,
+   "missed": true,
+   "ok": true
+  },
+  {
+   "cid": "ai_taste",
+   "expect": "FAIL/WARN",
+   "real": "WARN",
+   "detail": "86/100（较差）",
+   "mutated": "PASS",
+   "caught": true,
+   "missed": true,
+   "ok": true
+  },
+  {
+   "cid": "sensitivity",
+   "expect": "FAIL/WARN",
+   "real": "WARN",
+   "detail": "没有 sensitivity/robustness 的表述；没有参数范围（如 0.30--0.70、from 0.3",
+   "mutated": "PASS",
+   "caught": true,
+   "missed": true,
+   "ok": true
+  },
+  {
+   "cid": "significance",
+   "expect": "FAIL/WARN",
+   "real": "WARN",
+   "detail": "没有具体区间或误差数值（如 [0.29, 0.84]、0.83 ± 0.05）（NeurIPS Paper Chec",
+   "mutated": "PASS",
+   "caught": true,
+   "missed": true,
+   "ok": true
+  },
+  {
+   "cid": "claims",
+   "expect": "FAIL",
+   "real": "FAIL",
+   "detail": "缺「声明-证据」节 —— 没有任何地方说明哪些结论证据不足",
+   "mutated": "PASS",
+   "caught": true,
+   "missed": true,
+   "ok": true
+  }
+ ]
+}

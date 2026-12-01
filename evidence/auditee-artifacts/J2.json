@@ -1,0 +1,341 @@
+{
+ "judgement": "J2",
+ "judge": "j2_figs.py",
+ "judge_sha": "99beac540bea021aa490f74aef92177731ab37286dae27e61825c87e1cb8277f",
+ "note": "J2 = 图与正文一致（颜色方向 × caption 措辞、数据来源、y 轴截断）",
+ "mutations": [
+  "M1-never-fire",
+  "M2-always-fire",
+  "M3-blind-caption",
+  "M4-undecidable-as-fire",
+  "M5-no-yclip",
+  "M6-invert-direction",
+  "M7-swap-ylim"
+ ],
+ "mutation_rows": [
+  {
+   "mutation": "M1-never-fire",
+   "status": "applied",
+   "flips": [
+    {
+     "sample": "s1-must-fire",
+     "base": "finding",
+     "mutated": "none",
+     "flipped": true
+    },
+    {
+     "sample": "s2-must-pass",
+     "base": "none",
+     "mutated": "none",
+     "flipped": false
+    },
+    {
+     "sample": "s3-undecidable",
+     "base": "unjudgeable",
+     "mutated": "unjudgeable",
+     "flipped": false
+    },
+    {
+     "sample": "s4-r3-fire",
+     "base": "finding",
+     "mutated": "finding",
+     "flipped": false
+    },
+    {
+     "sample": "s5-r3-pass",
+     "base": "none",
+     "mutated": "none",
+     "flipped": false
+    }
+   ]
+  },
+  {
+   "mutation": "M2-always-fire",
+   "status": "applied",
+   "flips": [
+    {
+     "sample": "s1-must-fire",
+     "base": "finding",
+     "mutated": "finding",
+     "flipped": false
+    },
+    {
+     "sample": "s2-must-pass",
+     "base": "none",
+     "mutated": "finding",
+     "flipped": true
+    },
+    {
+     "sample": "s3-undecidable",
+     "base": "unjudgeable",
+     "mutated": "finding",
+     "flipped": true
+    },
+    {
+     "sample": "s4-r3-fire",
+     "base": "finding",
+     "mutated": "finding",
+     "flipped": false
+    },
+    {
+     "sample": "s5-r3-pass",
+     "base": "none",
+     "mutated": "finding",
+     "flipped": true
+    }
+   ]
+  },
+  {
+   "mutation": "M3-blind-caption",
+   "status": "applied",
+   "flips": [
+    {
+     "sample": "s1-must-fire",
+     "base": "finding",
+     "mutated": "none",
+     "flipped": true
+    },
+    {
+     "sample": "s2-must-pass",
+     "base": "none",
+     "mutated": "none",
+     "flipped": false
+    },
+    {
+     "sample": "s3-undecidable",
+     "base": "unjudgeable",
+     "mutated": "none",
+     "flipped": true
+    },
+    {
+     "sample": "s4-r3-fire",
+     "base": "finding",
+     "mutated": "finding",
+     "flipped": false
+    },
+    {
+     "sample": "s5-r3-pass",
+     "base": "none",
+     "mutated": "none",
+     "flipped": false
+    }
+   ]
+  },
+  {
+   "mutation": "M4-undecidable-as-fire",
+   "status": "applied",
+   "flips": [
+    {
+     "sample": "s1-must-fire",
+     "base": "finding",
+     "mutated": "finding",
+     "flipped": false
+    },
+    {
+     "sample": "s2-must-pass",
+     "base": "none",
+     "mutated": "none",
+     "flipped": false
+    },
+    {
+     "sample": "s3-undecidable",
+     "base": "unjudgeable",
+     "mutated": "finding",
+     "flipped": true
+    },
+    {
+     "sample": "s4-r3-fire",
+     "base": "finding",
+     "mutated": "finding",
+     "flipped": false
+    },
+    {
+     "sample": "s5-r3-pass",
+     "base": "none",
+     "mutated": "none",
+     "flipped": false
+    }
+   ]
+  },
+  {
+   "mutation": "M5-no-yclip",
+   "status": "applied",
+   "flips": [
+    {
+     "sample": "s1-must-fire",
+     "base": "finding",
+     "mutated": "finding",
+     "flipped": false
+    },
+    {
+     "sample": "s2-must-pass",
+     "base": "none",
+     "mutated": "none",
+     "flipped": false
+    },
+    {
+     "sample": "s3-undecidable",
+     "base": "unjudgeable",
+     "mutated": "unjudgeable",
+     "flipped": false
+    },
+    {
+     "sample": "s4-r3-fire",
+     "base": "finding",
+     "mutated": "none",
+     "flipped": true
+    },
+    {
+     "sample": "s5-r3-pass",
+     "base": "none",
+     "mutated": "none",
+     "flipped": false
+    }
+   ]
+  },
+  {
+   "mutation": "M6-invert-direction",
+   "status": "applied",
+   "flips": [
+    {
+     "sample": "s1-must-fire",
+     "base": "finding",
+     "mutated": "none",
+     "flipped": true
+    },
+    {
+     "sample": "s2-must-pass",
+     "base": "none",
+     "mutated": "finding",
+     "flipped": true
+    },
+    {
+     "sample": "s3-undecidable",
+     "base": "unjudgeable",
+     "mutated": "unjudgeable",
+     "flipped": false
+    },
+    {
+     "sample": "s4-r3-fire",
+     "base": "finding",
+     "mutated": "finding",
+     "flipped": false
+    },
+    {
+     "sample": "s5-r3-pass",
+     "base": "none",
+     "mutated": "none",
+     "flipped": false
+    }
+   ]
+  },
+  {
+   "mutation": "M7-swap-ylim",
+   "status": "applied",
+   "flips": [
+    {
+     "sample": "s1-must-fire",
+     "base": "finding",
+     "mutated": "finding",
+     "flipped": false
+    },
+    {
+     "sample": "s2-must-pass",
+     "base": "none",
+     "mutated": "none",
+     "flipped": false
+    },
+    {
+     "sample": "s3-undecidable",
+     "base": "unjudgeable",
+     "mutated": "unjudgeable",
+     "flipped": false
+    },
+    {
+     "sample": "s4-r3-fire",
+     "base": "finding",
+     "mutated": "finding",
+     "flipped": false
+    },
+    {
+     "sample": "s5-r3-pass",
+     "base": "none",
+     "mutated": "finding",
+     "flipped": true
+    }
+   ]
+  }
+ ],
+ "samples": [
+  {
+   "id": "s1-must-fire",
+   "cmap": "viridis",
+   "caption": "颜色越深效率越高",
+   "expect": "finding",
+   "sensitive_to": [
+    "M1-never-fire",
+    "M3-blind-caption",
+    "M6-invert-direction"
+   ]
+  },
+  {
+   "id": "s2-must-pass",
+   "cmap": "Greys",
+   "caption": "颜色越深效率越高",
+   "expect": "none",
+   "sensitive_to": [
+    "M2-always-fire",
+    "M6-invert-direction"
+   ]
+  },
+  {
+   "id": "s3-undecidable",
+   "cmap": "coolwarm",
+   "caption": "颜色越深效率越高",
+   "expect": "unjudgeable",
+   "sensitive_to": [
+    "M2-always-fire",
+    "M3-blind-caption",
+    "M4-undecidable-as-fire"
+   ]
+  },
+  {
+   "id": "s4-r3-fire",
+   "cmap": "Greys",
+   "caption": "效率",
+   "ylim": [
+    0.9,
+    1.0
+   ],
+   "data": [
+    0.5,
+    0.95
+   ],
+   "expect": "finding",
+   "sensitive_to": [
+    "M5-no-yclip"
+   ]
+  },
+  {
+   "id": "s5-r3-pass",
+   "cmap": "Greys",
+   "caption": "效率",
+   "ylim": [
+    0.4,
+    1.0
+   ],
+   "data": [
+    0.5,
+    0.95
+   ],
+   "expect": "none",
+   "sensitive_to": [
+    "M2-always-fire",
+    "M7-swap-ylim"
+   ]
+  }
+ ],
+ "baseline_wrong": [],
+ "fake_tests": [],
+ "fake_ratio": "0/5"
+}

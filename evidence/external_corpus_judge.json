@@ -1,0 +1,2080 @@
+{
+ "generated_by": "02-方法/可重跑/external_corpus_judge.py",
+ "corpus": "C:\\Users\\21246\\Desktop\\model1-audit-archive\\03-样本\\外部语料",
+ "n_papers": 34,
+ "verdict": "degraded",
+ "n_unresolved": 7,
+ "unresolved_papers": [
+  "2210.13777",
+  "2305.14251",
+  "2611.34680",
+  "2611.34776",
+  "2611.34785",
+  "2611.34819",
+  "2611.34831"
+ ],
+ "n_empty": 0,
+ "empty_papers": [],
+ "note": "第二验证域：只跑『只读 tex』的判据。J4/J5/J8 在外部语料上结构上不可判（无生成来源字段）。",
+ "per_check": {
+  "bare_pct": {
+   "judged": 34,
+   "fail": 25,
+   "warn": 0,
+   "pass_": 9,
+   "na": 0,
+   "fail_rate": 0.7353
+  },
+  "refs": {
+   "judged": 34,
+   "fail": 22,
+   "warn": 0,
+   "pass_": 12,
+   "na": 0,
+   "fail_rate": 0.6471
+  },
+  "causal": {
+   "judged": 34,
+   "fail": 0,
+   "warn": 0,
+   "pass_": 34,
+   "na": 0,
+   "fail_rate": 0.0
+  },
+  "cross": {
+   "judged": 34,
+   "fail": 0,
+   "warn": 10,
+   "pass_": 24,
+   "na": 0,
+   "fail_rate": 0.2941
+  },
+  "sensitivity": {
+   "judged": 34,
+   "fail": 0,
+   "warn": 14,
+   "pass_": 20,
+   "na": 0,
+   "fail_rate": 0.4118
+  },
+  "significance": {
+   "judged": 34,
+   "fail": 0,
+   "warn": 24,
+   "pass_": 10,
+   "na": 0,
+   "fail_rate": 0.7059
+  },
+  "claims": {
+   "judged": 34,
+   "fail": 34,
+   "warn": 0,
+   "pass_": 0,
+   "na": 0,
+   "fail_rate": 1.0
+  },
+  "ai_taste": {
+   "judged": 34,
+   "fail": 0,
+   "warn": 14,
+   "pass_": 20,
+   "na": 0,
+   "fail_rate": 0.4118
+  },
+  "abstract": {
+   "judged": 27,
+   "fail": 27,
+   "warn": 0,
+   "pass_": 0,
+   "na": 7,
+   "fail_rate": 1.0
+  },
+  "rigor": {
+   "judged": 34,
+   "fail": 0,
+   "warn": 12,
+   "pass_": 22,
+   "na": 0,
+   "fail_rate": 0.3529
+  },
+  "required": {
+   "judged": 0,
+   "fail": 0,
+   "warn": 0,
+   "pass_": 0,
+   "na": 34,
+   "fail_rate": null
+  },
+  "innovation": {
+   "judged": 34,
+   "fail": 0,
+   "warn": 32,
+   "pass_": 2,
+   "na": 0,
+   "fail_rate": 0.9412
+  }
+ },
+ "per_paper": [
+  {
+   "paper": "2004.14974",
+   "main_tex": "emnlp2020.tex",
+   "merge_unresolved": [],
+   "merge_unresolved_n": 0,
+   "tex_bytes": 88392,
+   "checks": {
+    "bare_pct": {
+     "status": "FAIL",
+     "detail": "23 处裸 %（首处 L26: ...\\aclfinalcopy % Uncomment this line for the ...）"
+    },
+    "refs": {
+     "status": "PASS",
+     "detail": "33 个 \\ref 配平；40 条引用用到 0 条文献"
+    },
+    "causal": {
+     "status": "PASS",
+     "detail": "有因果措辞（leads to），并且交代了设计（experiment, counterfactual）"
+    },
+    "cross": {
+     "status": "PASS",
+     "detail": "304 句，无跨段冲突"
+    },
+    "sensitivity": {
+     "status": "PASS",
+     "detail": "有扰动范围（31 处，例 2-4）且有扰动后的判断"
+    },
+    "significance": {
+     "status": "WARN",
+     "detail": "没有具体区间或误差数值（如 [0.29, 0.84]、0.83 ± 0.05）（NeurIPS Paper Checklist 第 7 项要求交代实验的统计显著性）"
+    },
+    "claims": {
+     "status": "FAIL",
+     "detail": "缺「声明-证据」节 —— 没有任何地方说明哪些结论证据不足"
+    },
+    "ai_taste": {
+     "status": "PASS",
+     "detail": "48/100（一般）"
+    },
+    "abstract": {
+     "status": "FAIL",
+     "detail": "73.7/100（152 词，0 处锚点），未过 ['逐问一一对应', '篇幅合理']"
+    },
+    "rigor": {
+     "status": "WARN",
+     "detail": "P5 3 处 / P6 0 处，需人看"
+    },
+    "required": {
+     "status": "N/A",
+     "detail": "没有 题型.json（未识别题型）"
+    },
+    "innovation": {
+     "status": "WARN",
+     "detail": "40.0/100，未过 ['统一核心思想', '无过度声称', '创新点不分散']"
+    }
+   }
+  },
+  {
+   "paper": "2112.12870",
+   "main_tex": "ais.tex",
+   "merge_unresolved": [],
+   "merge_unresolved_n": 0,
+   "tex_bytes": 176220,
+   "checks": {
+    "bare_pct": {
+     "status": "FAIL",
+     "detail": "4 处裸 %（首处 L28: ...\\setlength{\\paperheight}{297mm}% fixed....）"
+    },
+    "refs": {
+     "status": "PASS",
+     "detail": "34 个 \\ref 配平；32 条引用用到 0 条文献"
+    },
+    "causal": {
+     "status": "PASS",
+     "detail": "没有因果措辞，无需设计支撑"
+    },
+    "cross": {
+     "status": "WARN",
+     "detail": "909 句，5 处需人工核对（最相似 0.64：[1968.0] vs [1.0, 2.0]）"
+    },
+    "sensitivity": {
+     "status": "PASS",
+     "detail": "有扰动范围（10 处，例 2020-02）且有扰动后的判断"
+    },
+    "significance": {
+     "status": "WARN",
+     "detail": "没有置信/区间/误差的表述；没有具体区间或误差数值（如 [0.29, 0.84]、0.83 ± 0.05）（NeurIPS Paper Checklist 第 7 项要求交代实验的"
+    },
+    "claims": {
+     "status": "FAIL",
+     "detail": "缺「声明-证据」节 —— 没有任何地方说明哪些结论证据不足"
+    },
+    "ai_taste": {
+     "status": "WARN",
+     "detail": "100/100（较差）"
+    },
+    "abstract": {
+     "status": "FAIL",
+     "detail": "57.9/100（144 词，0 处锚点），未过 ['逐问一一对应', '每问有量化结果', '篇幅合理']"
+    },
+    "rigor": {
+     "status": "WARN",
+     "detail": "P5 3 处 / P6 0 处，需人看"
+    },
+    "required": {
+     "status": "N/A",
+     "detail": "没有 题型.json（未识别题型）"
+    },
+    "innovation": {
+     "status": "WARN",
+     "detail": "66.7/100，未过 ['无过度声称', '创新点不分散']"
+    }
+   }
+  },
+  {
+   "paper": "2210.13777",
+   "main_tex": "emnlp2022.tex",
+   "merge_unresolved": [
+    "table/_old_dataset_summary.tex"
+   ],
+   "merge_unresolved_n": 1,
+   "tex_bytes": 115390,
+   "checks": {
+    "bare_pct": {
+     "status": "FAIL",
+     "detail": "12 处裸 %（首处 L213: ...\\newcommand{\\djw}[1]{%...）"
+    },
+    "refs": {
+     "status": "PASS",
+     "detail": "52 个 \\ref 配平；43 条引用用到 0 条文献"
+    },
+    "causal": {
+     "status": "PASS",
+     "detail": "有因果措辞（leads to, because of），并且交代了设计（experiment, bootstrap）"
+    },
+    "cross": {
+     "status": "PASS",
+     "detail": "346 句，无跨段冲突"
+    },
+    "sensitivity": {
+     "status": "WARN",
+     "detail": "没有「扰动后结论怎样」的判断（unchanged/stable/结论不变）"
+    },
+    "significance": {
+     "status": "WARN",
+     "detail": "没有具体区间或误差数值（如 [0.29, 0.84]、0.83 ± 0.05）（NeurIPS Paper Checklist 第 7 项要求交代实验的统计显著性）"
+    },
+    "claims": {
+     "status": "FAIL",
+     "detail": "缺「声明-证据」节 —— 没有任何地方说明哪些结论证据不足"
+    },
+    "ai_taste": {
+     "status": "WARN",
+     "detail": "99/100（较差）"
+    },
+    "abstract": {
+     "status": "FAIL",
+     "detail": "57.9/100（175 词，0 处锚点），未过 ['逐问一一对应', '每问有量化结果', '篇幅合理']"
+    },
+    "rigor": {
+     "status": "PASS",
+     "detail": "无模糊引用、无缺口陈述"
+    },
+    "required": {
+     "status": "N/A",
+     "detail": "没有 题型.json（未识别题型）"
+    },
+    "innovation": {
+     "status": "WARN",
+     "detail": "86.7/100，未过 ['创新点不分散']"
+    }
+   }
+  },
+  {
+   "paper": "2305.14251",
+   "main_tex": "emnlp2023.tex",
+   "merge_unresolved": [
+    "sections/12-editing-details"
+   ],
+   "merge_unresolved_n": 1,
+   "tex_bytes": 136589,
+   "checks": {
+    "bare_pct": {
+     "status": "FAIL",
+     "detail": "87 处裸 %（首处 L90: ...\\usepackage{amssymb}% http://ctan.org/pkg/amssymb...）"
+    },
+    "refs": {
+     "status": "FAIL",
+     "detail": "2 个 \\ref 无对应 \\label: ['#1', 'tab:longform-related']"
+    },
+    "causal": {
+     "status": "PASS",
+     "detail": "有因果措辞（causes, leads to），并且交代了设计（experiment, ablation）"
+    },
+    "cross": {
+     "status": "PASS",
+     "detail": "571 句，无跨段冲突"
+    },
+    "sensitivity": {
+     "status": "PASS",
+     "detail": "有扰动范围（49 处，例 42.5--71.5）且有扰动后的判断"
+    },
+    "significance": {
+     "status": "WARN",
+     "detail": "没有置信/区间/误差的表述；没有具体区间或误差数值（如 [0.29, 0.84]、0.83 ± 0.05）（NeurIPS Paper Checklist 第 7 项要求交代实验的"
+    },
+    "claims": {
+     "status": "FAIL",
+     "detail": "缺「声明-证据」节 —— 没有任何地方说明哪些结论证据不足"
+    },
+    "ai_taste": {
+     "status": "WARN",
+     "detail": "100/100（较差）"
+    },
+    "abstract": {
+     "status": "FAIL",
+     "detail": "47.4/100（204 词，0 处锚点），未过 ['逐问一一对应', '每问有量化结果', '有验证', '无公式']"
+    },
+    "rigor": {
+     "status": "PASS",
+     "detail": "无模糊引用、无缺口陈述"
+    },
+    "required": {
+     "status": "N/A",
+     "detail": "没有 题型.json（未识别题型）"
+    },
+    "innovation": {
+     "status": "WARN",
+     "detail": "60.0/100，未过 ['统一核心思想', '创新点不分散']"
+    }
+   }
+  },
+  {
+   "paper": "2406.19276",
+   "main_tex": "emnlp2023.tex",
+   "merge_unresolved": [],
+   "merge_unresolved_n": 0,
+   "tex_bytes": 212164,
+   "checks": {
+    "bare_pct": {
+     "status": "FAIL",
+     "detail": "56 处裸 %（首处 L295: ...\\resizebox{\\textwidth}{!}{%...）"
+    },
+    "refs": {
+     "status": "FAIL",
+     "detail": "1 个 \\ref 无对应 \\label: ['#1']"
+    },
+    "causal": {
+     "status": "PASS",
+     "detail": "有因果措辞（prove that, leads to），并且交代了设计（experiment, randomiz）"
+    },
+    "cross": {
+     "status": "WARN",
+     "detail": "856 句，1 处需人工核对（最相似 0.50：[1024.0] vs [12.0, 1000.0]）"
+    },
+    "sensitivity": {
+     "status": "WARN",
+     "detail": "没有「扰动后结论怎样」的判断（unchanged/stable/结论不变）"
+    },
+    "significance": {
+     "status": "WARN",
+     "detail": "没有置信/区间/误差的表述；没有具体区间或误差数值（如 [0.29, 0.84]、0.83 ± 0.05）（NeurIPS Paper Checklist 第 7 项要求交代实验的"
+    },
+    "claims": {
+     "status": "FAIL",
+     "detail": "缺「声明-证据」节 —— 没有任何地方说明哪些结论证据不足"
+    },
+    "ai_taste": {
+     "status": "PASS",
+     "detail": "48/100（一般）"
+    },
+    "abstract": {
+     "status": "FAIL",
+     "detail": "47.4/100（190 词，0 处锚点），未过 ['逐问一一对应', '每问有量化结果', '篇幅合理', '无公式']"
+    },
+    "rigor": {
+     "status": "WARN",
+     "detail": "P5 1 处 / P6 0 处，需人看"
+    },
+    "required": {
+     "status": "N/A",
+     "detail": "没有 题型.json（未识别题型）"
+    },
+    "innovation": {
+     "status": "WARN",
+     "detail": "53.3/100，未过 ['统一核心思想', '无过度声称']"
+    }
+   }
+  },
+  {
+   "paper": "2611.34427",
+   "main_tex": "main.tex",
+   "merge_unresolved": [],
+   "merge_unresolved_n": 0,
+   "tex_bytes": 70560,
+   "checks": {
+    "bare_pct": {
+     "status": "FAIL",
+     "detail": "3 处裸 %（首处 L341: ...\\resizebox{0.98\\textwidth}{!}{%...）"
+    },
+    "refs": {
+     "status": "PASS",
+     "detail": "23 个 \\ref 配平；29 条引用用到 0 条文献"
+    },
+    "causal": {
+     "status": "PASS",
+     "detail": "有因果措辞（because of），并且交代了设计（experiment, instrument）"
+    },
+    "cross": {
+     "status": "PASS",
+     "detail": "383 句，无跨段冲突"
+    },
+    "sensitivity": {
+     "status": "WARN",
+     "detail": "没有 sensitivity/robustness 的表述"
+    },
+    "significance": {
+     "status": "PASS",
+     "detail": "有区间/误差表述，且给了 5 处具体数值（例 (4.3,0)）"
+    },
+    "claims": {
+     "status": "FAIL",
+     "detail": "缺「声明-证据」节 —— 没有任何地方说明哪些结论证据不足"
+    },
+    "ai_taste": {
+     "status": "PASS",
+     "detail": "18/100（优秀）"
+    },
+    "abstract": {
+     "status": "FAIL",
+     "detail": "73.7/100（298 词，0 处锚点），未过 ['逐问一一对应', '无公式']"
+    },
+    "rigor": {
+     "status": "PASS",
+     "detail": "无模糊引用、无缺口陈述"
+    },
+    "required": {
+     "status": "N/A",
+     "detail": "没有 题型.json（未识别题型）"
+    },
+    "innovation": {
+     "status": "WARN",
+     "detail": "26.7/100，未过 ['统一核心思想', '创新三段式', '无过度声称']"
+    }
+   }
+  },
+  {
+   "paper": "2611.34440",
+   "main_tex": "main.tex",
+   "merge_unresolved": [],
+   "merge_unresolved_n": 0,
+   "tex_bytes": 76853,
+   "checks": {
+    "bare_pct": {
+     "status": "FAIL",
+     "detail": "8 处裸 %（首处 L201: ...\\newcommand{\\figplaceholder}[2]{%...）"
+    },
+    "refs": {
+     "status": "PASS",
+     "detail": "30 个 \\ref 配平；2 条引用用到 0 条文献"
+    },
+    "causal": {
+     "status": "PASS",
+     "detail": "没有因果措辞，无需设计支撑"
+    },
+    "cross": {
+     "status": "PASS",
+     "detail": "283 句，无跨段冲突"
+    },
+    "sensitivity": {
+     "status": "PASS",
+     "detail": "有扰动范围（32 处，例 3-4）且有扰动后的判断"
+    },
+    "significance": {
+     "status": "WARN",
+     "detail": "没有置信/区间/误差的表述（NeurIPS Paper Checklist 第 7 项要求交代实验的统计显著性）"
+    },
+    "claims": {
+     "status": "FAIL",
+     "detail": "缺「声明-证据」节 —— 没有任何地方说明哪些结论证据不足"
+    },
+    "ai_taste": {
+     "status": "PASS",
+     "detail": "52/100（较差）"
+    },
+    "abstract": {
+     "status": "N/A",
+     "detail": "没有摘要（abstract 或 Summary 节）（已尝试 abstract 类环境 / \\section{Abstract|摘要|Summary}）"
+    },
+    "rigor": {
+     "status": "PASS",
+     "detail": "无模糊引用、无缺口陈述"
+    },
+    "required": {
+     "status": "N/A",
+     "detail": "没有 题型.json（未识别题型）"
+    },
+    "innovation": {
+     "status": "WARN",
+     "detail": "40.0/100，未过 ['统一核心思想', '无过度声称', '创新点不分散']"
+    }
+   }
+  },
+  {
+   "paper": "2611.34491",
+   "main_tex": "main.tex",
+   "merge_unresolved": [],
+   "merge_unresolved_n": 0,
+   "tex_bytes": 37638,
+   "checks": {
+    "bare_pct": {
+     "status": "PASS",
+     "detail": "没有裸 %"
+    },
+    "refs": {
+     "status": "FAIL",
+     "detail": "10 个 \\ref 配平，但全文 0 条 \\cite —— 没有引用可查，不等于引用没问题"
+    },
+    "causal": {
+     "status": "PASS",
+     "detail": "有因果措辞（leads to），并且交代了设计（experiment, instrument）"
+    },
+    "cross": {
+     "status": "PASS",
+     "detail": "241 句，无跨段冲突"
+    },
+    "sensitivity": {
+     "status": "PASS",
+     "detail": "有扰动范围（8 处，例 5--45）且有扰动后的判断"
+    },
+    "significance": {
+     "status": "PASS",
+     "detail": "有区间/误差表述，且给了 8 处具体数值（例 [6.0, 15.9]）"
+    },
+    "claims": {
+     "status": "FAIL",
+     "detail": "缺「声明-证据」节 —— 没有任何地方说明哪些结论证据不足"
+    },
+    "ai_taste": {
+     "status": "PASS",
+     "detail": "25/100（一般）"
+    },
+    "abstract": {
+     "status": "FAIL",
+     "detail": "57.9/100（238 词，0 处锚点），未过 ['逐问一一对应', '每问有量化结果', '有验证']"
+    },
+    "rigor": {
+     "status": "PASS",
+     "detail": "无模糊引用、无缺口陈述"
+    },
+    "required": {
+     "status": "N/A",
+     "detail": "没有 题型.json（未识别题型）"
+    },
+    "innovation": {
+     "status": "WARN",
+     "detail": "80.0/100，未过 ['无过度声称']"
+    }
+   }
+  },
+  {
+   "paper": "2611.34492",
+   "main_tex": "main.tex",
+   "merge_unresolved": [],
+   "merge_unresolved_n": 0,
+   "tex_bytes": 100728,
+   "checks": {
+    "bare_pct": {
+     "status": "PASS",
+     "detail": "没有裸 %"
+    },
+    "refs": {
+     "status": "FAIL",
+     "detail": "43 个 \\ref 配平，但全文 0 条 \\cite —— 没有引用可查，不等于引用没问题"
+    },
+    "causal": {
+     "status": "PASS",
+     "detail": "没有因果措辞，无需设计支撑"
+    },
+    "cross": {
+     "status": "PASS",
+     "detail": "548 句，无跨段冲突"
+    },
+    "sensitivity": {
+     "status": "WARN",
+     "detail": "没有 sensitivity/robustness 的表述"
+    },
+    "significance": {
+     "status": "PASS",
+     "detail": "有区间/误差表述，且给了 37 处具体数值（例 (1,000)）"
+    },
+    "claims": {
+     "status": "FAIL",
+     "detail": "缺「声明-证据」节 —— 没有任何地方说明哪些结论证据不足"
+    },
+    "ai_taste": {
+     "status": "PASS",
+     "detail": "42/100（一般）"
+    },
+    "abstract": {
+     "status": "FAIL",
+     "detail": "47.4/100（217 词，0 处锚点），未过 ['逐问一一对应', '每问有量化结果', '模型名具体', '有验证']"
+    },
+    "rigor": {
+     "status": "WARN",
+     "detail": "P5 1 处 / P6 0 处，需人看"
+    },
+    "required": {
+     "status": "N/A",
+     "detail": "没有 题型.json（未识别题型）"
+    },
+    "innovation": {
+     "status": "WARN",
+     "detail": "80.0/100，未过 ['无过度声称']"
+    }
+   }
+  },
+  {
+   "paper": "2611.34505",
+   "main_tex": "main.tex",
+   "merge_unresolved": [],
+   "merge_unresolved_n": 0,
+   "tex_bytes": 57893,
+   "checks": {
+    "bare_pct": {
+     "status": "FAIL",
+     "detail": "9 处裸 %（首处 L42: ...}\\noindent\\usebox\\tn@box\\par\\vspace{3pt}%...）"
+    },
+    "refs": {
+     "status": "FAIL",
+     "detail": "0 个 \\ref 配平，但全文 0 条 \\cite —— 没有引用可查，不等于引用没问题"
+    },
+    "causal": {
+     "status": "PASS",
+     "detail": "没有因果措辞，无需设计支撑"
+    },
+    "cross": {
+     "status": "PASS",
+     "detail": "319 句，无跨段冲突"
+    },
+    "sensitivity": {
+     "status": "PASS",
+     "detail": "有扰动范围（15 处，例 2022-136522）且有扰动后的判断"
+    },
+    "significance": {
+     "status": "WARN",
+     "detail": "没有置信/区间/误差的表述（NeurIPS Paper Checklist 第 7 项要求交代实验的统计显著性）"
+    },
+    "claims": {
+     "status": "FAIL",
+     "detail": "缺「声明-证据」节 —— 没有任何地方说明哪些结论证据不足"
+    },
+    "ai_taste": {
+     "status": "PASS",
+     "detail": "32/100（一般）"
+    },
+    "abstract": {
+     "status": "FAIL",
+     "detail": "57.9/100（205 词，0 处锚点），未过 ['逐问一一对应', '每问有量化结果', '有验证']"
+    },
+    "rigor": {
+     "status": "PASS",
+     "detail": "无模糊引用、无缺口陈述"
+    },
+    "required": {
+     "status": "N/A",
+     "detail": "没有 题型.json（未识别题型）"
+    },
+    "innovation": {
+     "status": "WARN",
+     "detail": "53.3/100，未过 ['统一核心思想', '无过度声称']"
+    }
+   }
+  },
+  {
+   "paper": "2611.34529",
+   "main_tex": "main.tex",
+   "merge_unresolved": [],
+   "merge_unresolved_n": 0,
+   "tex_bytes": 150939,
+   "checks": {
+    "bare_pct": {
+     "status": "FAIL",
+     "detail": "39 处裸 %（首处 L173: ...{\\def\\LTcaptype{reporttablebody} % The caption above owns the p...）"
+    },
+    "refs": {
+     "status": "FAIL",
+     "detail": "0 个 \\ref 配平，但全文 0 条 \\cite —— 没有引用可查，不等于引用没问题"
+    },
+    "causal": {
+     "status": "PASS",
+     "detail": "没有因果措辞，无需设计支撑"
+    },
+    "cross": {
+     "status": "WARN",
+     "detail": "900 句，1 处需人工核对（最相似 0.56：[5.0] vs [2.7, 4.0]）"
+    },
+    "sensitivity": {
+     "status": "PASS",
+     "detail": "有扰动范围（33 处，例 3-235）且有扰动后的判断"
+    },
+    "significance": {
+     "status": "WARN",
+     "detail": "没有置信/区间/误差的表述；没有具体区间或误差数值（如 [0.29, 0.84]、0.83 ± 0.05）（NeurIPS Paper Checklist 第 7 项要求交代实验的"
+    },
+    "claims": {
+     "status": "FAIL",
+     "detail": "缺「声明-证据」节 —— 没有任何地方说明哪些结论证据不足"
+    },
+    "ai_taste": {
+     "status": "PASS",
+     "detail": "39/100（一般）"
+    },
+    "abstract": {
+     "status": "FAIL",
+     "detail": "84.2/100（250 词，0 处锚点），未过 ['逐问一一对应']"
+    },
+    "rigor": {
+     "status": "WARN",
+     "detail": "P5 7 处 / P6 0 处，需人看"
+    },
+    "required": {
+     "status": "N/A",
+     "detail": "没有 题型.json（未识别题型）"
+    },
+    "innovation": {
+     "status": "WARN",
+     "detail": "80.0/100，未过 ['无过度声称']"
+    }
+   }
+  },
+  {
+   "paper": "2611.34539",
+   "main_tex": "main.tex",
+   "merge_unresolved": [],
+   "merge_unresolved_n": 0,
+   "tex_bytes": 74938,
+   "checks": {
+    "bare_pct": {
+     "status": "PASS",
+     "detail": "没有裸 %"
+    },
+    "refs": {
+     "status": "PASS",
+     "detail": "12 个 \\ref 配平；52 条引用用到 0 条文献"
+    },
+    "causal": {
+     "status": "PASS",
+     "detail": "没有因果措辞，无需设计支撑"
+    },
+    "cross": {
+     "status": "PASS",
+     "detail": "337 句，无跨段冲突"
+    },
+    "sensitivity": {
+     "status": "PASS",
+     "detail": "有扰动范围（65 处，例 3.2-1）且有扰动后的判断"
+    },
+    "significance": {
+     "status": "PASS",
+     "detail": "有区间/误差表述，且给了 5 处具体数值（例 (-4.83, 1.94)）"
+    },
+    "claims": {
+     "status": "FAIL",
+     "detail": "缺「声明-证据」节 —— 没有任何地方说明哪些结论证据不足"
+    },
+    "ai_taste": {
+     "status": "PASS",
+     "detail": "39/100（一般）"
+    },
+    "abstract": {
+     "status": "N/A",
+     "detail": "没有摘要（abstract 或 Summary 节）（已尝试 abstract 类环境 / \\section{Abstract|摘要|Summary}）"
+    },
+    "rigor": {
+     "status": "PASS",
+     "detail": "无模糊引用、无缺口陈述"
+    },
+    "required": {
+     "status": "N/A",
+     "detail": "没有 题型.json（未识别题型）"
+    },
+    "innovation": {
+     "status": "WARN",
+     "detail": "26.7/100，未过 ['统一核心思想', '创新三段式', '无过度声称']"
+    }
+   }
+  },
+  {
+   "paper": "2611.34680",
+   "main_tex": "main.tex",
+   "merge_unresolved": [
+    "sec/X_suppl"
+   ],
+   "merge_unresolved_n": 1,
+   "tex_bytes": 268247,
+   "checks": {
+    "bare_pct": {
+     "status": "FAIL",
+     "detail": "189 处裸 %（首处 L82: ...DocumentEnvironment{tabular}{O{c} m +b}{%...）"
+    },
+    "refs": {
+     "status": "FAIL",
+     "detail": "1 个 \\ref 无对应 \\label: ['tab:sci_detailed']"
+    },
+    "causal": {
+     "status": "PASS",
+     "detail": "没有因果措辞，无需设计支撑"
+    },
+    "cross": {
+     "status": "PASS",
+     "detail": "683 句，无跨段冲突"
+    },
+    "sensitivity": {
+     "status": "WARN",
+     "detail": "没有 sensitivity/robustness 的表述"
+    },
+    "significance": {
+     "status": "WARN",
+     "detail": "没有置信/区间/误差的表述（NeurIPS Paper Checklist 第 7 项要求交代实验的统计显著性）"
+    },
+    "claims": {
+     "status": "FAIL",
+     "detail": "缺「声明-证据」节 —— 没有任何地方说明哪些结论证据不足"
+    },
+    "ai_taste": {
+     "status": "WARN",
+     "detail": "100/100（较差）"
+    },
+    "abstract": {
+     "status": "FAIL",
+     "detail": "52.6/100（169 词，0 处锚点），未过 ['逐问一一对应', '模型名具体', '有验证', '篇幅合理']"
+    },
+    "rigor": {
+     "status": "PASS",
+     "detail": "无模糊引用、无缺口陈述"
+    },
+    "required": {
+     "status": "N/A",
+     "detail": "没有 题型.json（未识别题型）"
+    },
+    "innovation": {
+     "status": "WARN",
+     "detail": "80.0/100，未过 ['无过度声称']"
+    }
+   }
+  },
+  {
+   "paper": "2611.34686",
+   "main_tex": "main.tex",
+   "merge_unresolved": [],
+   "merge_unresolved_n": 0,
+   "tex_bytes": 55323,
+   "checks": {
+    "bare_pct": {
+     "status": "PASS",
+     "detail": "没有裸 %"
+    },
+    "refs": {
+     "status": "FAIL",
+     "detail": "21 个 \\ref 配平，但全文 0 条 \\cite —— 没有引用可查，不等于引用没问题"
+    },
+    "causal": {
+     "status": "PASS",
+     "detail": "没有因果措辞，无需设计支撑"
+    },
+    "cross": {
+     "status": "PASS",
+     "detail": "362 句，无跨段冲突"
+    },
+    "sensitivity": {
+     "status": "WARN",
+     "detail": "没有 sensitivity/robustness 的表述"
+    },
+    "significance": {
+     "status": "PASS",
+     "detail": "有区间/误差表述，且给了 2 处具体数值（例 [-5.24,-1.01]）"
+    },
+    "claims": {
+     "status": "FAIL",
+     "detail": "缺「声明-证据」节 —— 没有任何地方说明哪些结论证据不足"
+    },
+    "ai_taste": {
+     "status": "PASS",
+     "detail": "5/100（优秀）"
+    },
+    "abstract": {
+     "status": "FAIL",
+     "detail": "63.2/100（145 词，0 处锚点），未过 ['逐问一一对应', '有验证', '篇幅合理']"
+    },
+    "rigor": {
+     "status": "PASS",
+     "detail": "无模糊引用、无缺口陈述"
+    },
+    "required": {
+     "status": "N/A",
+     "detail": "没有 题型.json（未识别题型）"
+    },
+    "innovation": {
+     "status": "WARN",
+     "detail": "46.7/100，未过 ['统一核心思想', '创新三段式']"
+    }
+   }
+  },
+  {
+   "paper": "2611.34690",
+   "main_tex": "main.tex",
+   "merge_unresolved": [],
+   "merge_unresolved_n": 0,
+   "tex_bytes": 89630,
+   "checks": {
+    "bare_pct": {
+     "status": "FAIL",
+     "detail": "66 处裸 %（首处 L83: ...DocumentEnvironment{tabular}{O{c} m +b}{%...）"
+    },
+    "refs": {
+     "status": "PASS",
+     "detail": "20 个 \\ref 配平；45 条引用用到 0 条文献"
+    },
+    "causal": {
+     "status": "PASS",
+     "detail": "没有因果措辞，无需设计支撑"
+    },
+    "cross": {
+     "status": "PASS",
+     "detail": "349 句，无跨段冲突"
+    },
+    "sensitivity": {
+     "status": "WARN",
+     "detail": "没有 sensitivity/robustness 的表述"
+    },
+    "significance": {
+     "status": "WARN",
+     "detail": "没有置信/区间/误差的表述（NeurIPS Paper Checklist 第 7 项要求交代实验的统计显著性）"
+    },
+    "claims": {
+     "status": "FAIL",
+     "detail": "缺「声明-证据」节 —— 没有任何地方说明哪些结论证据不足"
+    },
+    "ai_taste": {
+     "status": "WARN",
+     "detail": "100/100（较差）"
+    },
+    "abstract": {
+     "status": "FAIL",
+     "detail": "47.4/100（118 词，0 处锚点），未过 ['逐问一一对应', '每问有量化结果', '有验证', '篇幅合理']"
+    },
+    "rigor": {
+     "status": "WARN",
+     "detail": "P5 7 处 / P6 0 处，需人看"
+    },
+    "required": {
+     "status": "N/A",
+     "detail": "没有 题型.json（未识别题型）"
+    },
+    "innovation": {
+     "status": "WARN",
+     "detail": "40.0/100，未过 ['统一核心思想', '无过度声称', '创新点不分散']"
+    }
+   }
+  },
+  {
+   "paper": "2611.34707",
+   "main_tex": "main.tex",
+   "merge_unresolved": [],
+   "merge_unresolved_n": 0,
+   "tex_bytes": 93458,
+   "checks": {
+    "bare_pct": {
+     "status": "FAIL",
+     "detail": "2 处裸 %（首处 L96: ...    \\resizebox{\\textwidth}{!}{%...）"
+    },
+    "refs": {
+     "status": "PASS",
+     "detail": "41 个 \\ref 配平；25 条引用用到 0 条文献"
+    },
+    "causal": {
+     "status": "PASS",
+     "detail": "有因果措辞（proves），并且交代了设计（experiment, randomiz）"
+    },
+    "cross": {
+     "status": "PASS",
+     "detail": "520 句，无跨段冲突"
+    },
+    "sensitivity": {
+     "status": "PASS",
+     "detail": "有扰动范围（8 处，例 6.3 to 10.5）且有扰动后的判断"
+    },
+    "significance": {
+     "status": "PASS",
+     "detail": "有区间/误差表述，且给了 43 处具体数值（例 (0,-0.08)）"
+    },
+    "claims": {
+     "status": "FAIL",
+     "detail": "缺「声明-证据」节 —— 没有任何地方说明哪些结论证据不足"
+    },
+    "ai_taste": {
+     "status": "PASS",
+     "detail": "34/100（一般）"
+    },
+    "abstract": {
+     "status": "FAIL",
+     "detail": "73.7/100（247 词，0 处锚点），未过 ['逐问一一对应', '无公式']"
+    },
+    "rigor": {
+     "status": "PASS",
+     "detail": "无模糊引用、无缺口陈述"
+    },
+    "required": {
+     "status": "N/A",
+     "detail": "没有 题型.json（未识别题型）"
+    },
+    "innovation": {
+     "status": "WARN",
+     "detail": "53.3/100，未过 ['统一核心思想', '无过度声称']"
+    }
+   }
+  },
+  {
+   "paper": "2611.34708",
+   "main_tex": "main.tex",
+   "merge_unresolved": [],
+   "merge_unresolved_n": 0,
+   "tex_bytes": 99035,
+   "checks": {
+    "bare_pct": {
+     "status": "FAIL",
+     "detail": "7 处裸 %（首处 L14: ...\\usepackage{pvldb}% VLDB/PVLDB formatting overri...）"
+    },
+    "refs": {
+     "status": "PASS",
+     "detail": "3 个 \\ref 配平；45 条引用用到 0 条文献"
+    },
+    "causal": {
+     "status": "PASS",
+     "detail": "有因果措辞（causes），并且交代了设计（experiment, ablation）"
+    },
+    "cross": {
+     "status": "PASS",
+     "detail": "310 句，无跨段冲突"
+    },
+    "sensitivity": {
+     "status": "PASS",
+     "detail": "有扰动范围（38 处，例 05--15）且有扰动后的判断"
+    },
+    "significance": {
+     "status": "WARN",
+     "detail": "没有置信/区间/误差的表述（NeurIPS Paper Checklist 第 7 项要求交代实验的统计显著性）"
+    },
+    "claims": {
+     "status": "FAIL",
+     "detail": "缺「声明-证据」节 —— 没有任何地方说明哪些结论证据不足"
+    },
+    "ai_taste": {
+     "status": "PASS",
+     "detail": "49/100（一般）"
+    },
+    "abstract": {
+     "status": "FAIL",
+     "detail": "73.7/100（230 词，0 处锚点），未过 ['逐问一一对应', '无公式']"
+    },
+    "rigor": {
+     "status": "PASS",
+     "detail": "无模糊引用、无缺口陈述"
+    },
+    "required": {
+     "status": "N/A",
+     "detail": "没有 题型.json（未识别题型）"
+    },
+    "innovation": {
+     "status": "PASS",
+     "detail": "100.0/100"
+    }
+   }
+  },
+  {
+   "paper": "2611.34725",
+   "main_tex": "main.tex",
+   "merge_unresolved": [],
+   "merge_unresolved_n": 0,
+   "tex_bytes": 130608,
+   "checks": {
+    "bare_pct": {
+     "status": "PASS",
+     "detail": "没有裸 %"
+    },
+    "refs": {
+     "status": "FAIL",
+     "detail": "25 个 \\ref 配平，但全文 0 条 \\cite —— 没有引用可查，不等于引用没问题"
+    },
+    "causal": {
+     "status": "PASS",
+     "detail": "没有因果措辞，无需设计支撑"
+    },
+    "cross": {
+     "status": "PASS",
+     "detail": "281 句，无跨段冲突"
+    },
+    "sensitivity": {
+     "status": "WARN",
+     "detail": "没有 sensitivity/robustness 的表述"
+    },
+    "significance": {
+     "status": "WARN",
+     "detail": "没有置信/区间/误差的表述（NeurIPS Paper Checklist 第 7 项要求交代实验的统计显著性）"
+    },
+    "claims": {
+     "status": "FAIL",
+     "detail": "缺「声明-证据」节 —— 没有任何地方说明哪些结论证据不足"
+    },
+    "ai_taste": {
+     "status": "WARN",
+     "detail": "100/100（较差）"
+    },
+    "abstract": {
+     "status": "FAIL",
+     "detail": "63.2/100（170 词，0 处锚点），未过 ['逐问一一对应', '有验证', '篇幅合理']"
+    },
+    "rigor": {
+     "status": "PASS",
+     "detail": "无模糊引用、无缺口陈述"
+    },
+    "required": {
+     "status": "N/A",
+     "detail": "没有 题型.json（未识别题型）"
+    },
+    "innovation": {
+     "status": "WARN",
+     "detail": "53.3/100，未过 ['创新三段式', '无过度声称']"
+    }
+   }
+  },
+  {
+   "paper": "2611.34756",
+   "main_tex": "main.tex",
+   "merge_unresolved": [],
+   "merge_unresolved_n": 0,
+   "tex_bytes": 53196,
+   "checks": {
+    "bare_pct": {
+     "status": "PASS",
+     "detail": "没有裸 %"
+    },
+    "refs": {
+     "status": "FAIL",
+     "detail": "1 个 \\ref 无对应 \\label: ['#1']"
+    },
+    "causal": {
+     "status": "PASS",
+     "detail": "没有因果措辞，无需设计支撑"
+    },
+    "cross": {
+     "status": "WARN",
+     "detail": "289 句，1 处需人工核对（最相似 0.50：[1.0] vs [-6.0, 10.0, 60.0, 64.0]）"
+    },
+    "sensitivity": {
+     "status": "PASS",
+     "detail": "有扰动范围（13 处，例 2-3）且有扰动后的判断"
+    },
+    "significance": {
+     "status": "WARN",
+     "detail": "没有置信/区间/误差的表述；没有具体区间或误差数值（如 [0.29, 0.84]、0.83 ± 0.05）（NeurIPS Paper Checklist 第 7 项要求交代实验的"
+    },
+    "claims": {
+     "status": "FAIL",
+     "detail": "缺「声明-证据」节 —— 没有任何地方说明哪些结论证据不足"
+    },
+    "ai_taste": {
+     "status": "PASS",
+     "detail": "4/100（优秀）"
+    },
+    "abstract": {
+     "status": "N/A",
+     "detail": "没有摘要（abstract 或 Summary 节）（已尝试 abstract 类环境 / \\section{Abstract|摘要|Summary}）"
+    },
+    "rigor": {
+     "status": "PASS",
+     "detail": "无模糊引用、无缺口陈述"
+    },
+    "required": {
+     "status": "N/A",
+     "detail": "没有 题型.json（未识别题型）"
+    },
+    "innovation": {
+     "status": "WARN",
+     "detail": "46.7/100，未过 ['统一核心思想', '创新三段式']"
+    }
+   }
+  },
+  {
+   "paper": "2611.34758",
+   "main_tex": "main.tex",
+   "merge_unresolved": [],
+   "merge_unresolved_n": 0,
+   "tex_bytes": 3152020,
+   "checks": {
+    "bare_pct": {
+     "status": "FAIL",
+     "detail": "29 处裸 %（首处 L6: ...\\usepackage[utf8]{inputenc} %...）"
+    },
+    "refs": {
+     "status": "PASS",
+     "detail": "40 个 \\ref 配平；62 条引用用到 0 条文献"
+    },
+    "causal": {
+     "status": "PASS",
+     "detail": "有因果措辞（causal effect），并且交代了设计（experiment, residual）"
+    },
+    "cross": {
+     "status": "PASS",
+     "detail": "769 句，无跨段冲突"
+    },
+    "sensitivity": {
+     "status": "WARN",
+     "detail": "没有 sensitivity/robustness 的表述"
+    },
+    "significance": {
+     "status": "WARN",
+     "detail": "没有置信/区间/误差的表述（NeurIPS Paper Checklist 第 7 项要求交代实验的统计显著性）"
+    },
+    "claims": {
+     "status": "FAIL",
+     "detail": "缺「声明-证据」节 —— 没有任何地方说明哪些结论证据不足"
+    },
+    "ai_taste": {
+     "status": "WARN",
+     "detail": "100/100（较差）"
+    },
+    "abstract": {
+     "status": "FAIL",
+     "detail": "57.9/100（200 词，0 处锚点），未过 ['逐问一一对应', '每问有量化结果', '无公式']"
+    },
+    "rigor": {
+     "status": "WARN",
+     "detail": "P5 33 处 / P6 0 处，需人看"
+    },
+    "required": {
+     "status": "N/A",
+     "detail": "没有 题型.json（未识别题型）"
+    },
+    "innovation": {
+     "status": "WARN",
+     "detail": "40.0/100，未过 ['统一核心思想', '无过度声称', '创新点不分散']"
+    }
+   }
+  },
+  {
+   "paper": "2611.34760",
+   "main_tex": "iclr2027_conference.tex",
+   "merge_unresolved": [],
+   "merge_unresolved_n": 0,
+   "tex_bytes": 216942,
+   "checks": {
+    "bare_pct": {
+     "status": "FAIL",
+     "detail": "142 处裸 %（首处 L4: ...\\documentclass{article} %...）"
+    },
+    "refs": {
+     "status": "FAIL",
+     "detail": "5 个 \\ref 无对应 \\label: ['#1', '#2', '#3']"
+    },
+    "causal": {
+     "status": "PASS",
+     "detail": "有因果措辞（causes），并且交代了设计（experiment, ablation）"
+    },
+    "cross": {
+     "status": "WARN",
+     "detail": "961 句，1 处需人工核对（最相似 0.56：[95.0] vs [0.22, 0.7, 0.75, 1.32, 1.46, 1.68]）"
+    },
+    "sensitivity": {
+     "status": "PASS",
+     "detail": "有扰动范围（221 处，例 1.92 to 3.43）且有扰动后的判断"
+    },
+    "significance": {
+     "status": "PASS",
+     "detail": "有区间/误差表述，且给了 310 处具体数值（例 [0.556,0.685]）"
+    },
+    "claims": {
+     "status": "FAIL",
+     "detail": "缺「声明-证据」节 —— 没有任何地方说明哪些结论证据不足"
+    },
+    "ai_taste": {
+     "status": "WARN",
+     "detail": "100/100（较差）"
+    },
+    "abstract": {
+     "status": "FAIL",
+     "detail": "63.2/100（198 词，0 处锚点），未过 ['逐问一一对应', '有验证', '篇幅合理']"
+    },
+    "rigor": {
+     "status": "WARN",
+     "detail": "P5 1 处 / P6 0 处，需人看"
+    },
+    "required": {
+     "status": "N/A",
+     "detail": "没有 题型.json（未识别题型）"
+    },
+    "innovation": {
+     "status": "WARN",
+     "detail": "66.7/100，未过 ['无过度声称', '创新点不分散']"
+    }
+   }
+  },
+  {
+   "paper": "2611.34776",
+   "main_tex": "main.tex",
+   "merge_unresolved": [
+    "dfy2-contents/3background",
+    "Contents/2mtp",
+    "Contents/3dflash",
+    "Contents/4inference",
+    "Contents/Modular_Performance_Analysis",
+    "Contents/5angelspec",
+    "Contents/6related_work",
+    "Contents/7conclusion"
+   ],
+   "merge_unresolved_n": 8,
+   "tex_bytes": 178787,
+   "checks": {
+    "bare_pct": {
+     "status": "FAIL",
+     "detail": "48 处裸 %（首处 L21: ...\\usepackage[utf8]{inputenc} % allow utf-8 input...）"
+    },
+    "refs": {
+     "status": "FAIL",
+     "detail": "1 个 \\ref 无对应 \\label: ['x']"
+    },
+    "causal": {
+     "status": "PASS",
+     "detail": "没有因果措辞，无需设计支撑"
+    },
+    "cross": {
+     "status": "WARN",
+     "detail": "397 句，2 处需人工核对（最相似 0.70：[128.0] vs [-31.5, -10.5, 3.9, 10.0]）"
+    },
+    "sensitivity": {
+     "status": "WARN",
+     "detail": "没有 sensitivity/robustness 的表述"
+    },
+    "significance": {
+     "status": "WARN",
+     "detail": "没有置信/区间/误差的表述；没有具体区间或误差数值（如 [0.29, 0.84]、0.83 ± 0.05）（NeurIPS Paper Checklist 第 7 项要求交代实验的"
+    },
+    "claims": {
+     "status": "FAIL",
+     "detail": "缺「声明-证据」节 —— 没有任何地方说明哪些结论证据不足"
+    },
+    "ai_taste": {
+     "status": "WARN",
+     "detail": "100/100（较差）"
+    },
+    "abstract": {
+     "status": "FAIL",
+     "detail": "73.7/100（387 词，0 处锚点），未过 ['逐问一一对应', '有验证']"
+    },
+    "rigor": {
+     "status": "PASS",
+     "detail": "无模糊引用、无缺口陈述"
+    },
+    "required": {
+     "status": "N/A",
+     "detail": "没有 题型.json（未识别题型）"
+    },
+    "innovation": {
+     "status": "WARN",
+     "detail": "46.7/100，未过 ['统一核心思想', '创新三段式']"
+    }
+   }
+  },
+  {
+   "paper": "2611.34777",
+   "main_tex": "main.tex",
+   "merge_unresolved": [],
+   "merge_unresolved_n": 0,
+   "tex_bytes": 51242,
+   "checks": {
+    "bare_pct": {
+     "status": "PASS",
+     "detail": "没有裸 %"
+    },
+    "refs": {
+     "status": "FAIL",
+     "detail": "29 个 \\ref 配平，但全文 0 条 \\cite —— 没有引用可查，不等于引用没问题"
+    },
+    "causal": {
+     "status": "PASS",
+     "detail": "没有因果措辞，无需设计支撑"
+    },
+    "cross": {
+     "status": "WARN",
+     "detail": "310 句，1 处需人工核对（最相似 0.60：[10.8] vs [8.1, 18.9]）"
+    },
+    "sensitivity": {
+     "status": "WARN",
+     "detail": "没有 sensitivity/robustness 的表述"
+    },
+    "significance": {
+     "status": "WARN",
+     "detail": "没有置信/区间/误差的表述（NeurIPS Paper Checklist 第 7 项要求交代实验的统计显著性）"
+    },
+    "claims": {
+     "status": "FAIL",
+     "detail": "缺「声明-证据」节 —— 没有任何地方说明哪些结论证据不足"
+    },
+    "ai_taste": {
+     "status": "PASS",
+     "detail": "0/100（优秀）"
+    },
+    "abstract": {
+     "status": "N/A",
+     "detail": "没有摘要（abstract 或 Summary 节）（已尝试 abstract 类环境 / \\section{Abstract|摘要|Summary}）"
+    },
+    "rigor": {
+     "status": "PASS",
+     "detail": "无模糊引用、无缺口陈述"
+    },
+    "required": {
+     "status": "N/A",
+     "detail": "没有 题型.json（未识别题型）"
+    },
+    "innovation": {
+     "status": "WARN",
+     "detail": "80.0/100，未过 ['无过度声称']"
+    }
+   }
+  },
+  {
+   "paper": "2611.34785",
+   "main_tex": "iclr_main.tex",
+   "merge_unresolved": [
+    "math_commands.tex"
+   ],
+   "merge_unresolved_n": 1,
+   "tex_bytes": 250994,
+   "checks": {
+    "bare_pct": {
+     "status": "FAIL",
+     "detail": "38 处裸 %（首处 L1: ...\\ifdefined\\pdftexversion\\pdfoutput=1\\fi % arXiv: compile with pdfLaTeX.."
+    },
+    "refs": {
+     "status": "FAIL",
+     "detail": "2 个 \\ref 无对应 \\label: ['prompt:judge-intent', 'prompt:judge-style']"
+    },
+    "causal": {
+     "status": "PASS",
+     "detail": "有因果措辞（leads to），并且交代了设计（experiment, randomiz）"
+    },
+    "cross": {
+     "status": "PASS",
+     "detail": "1268 句，无跨段冲突"
+    },
+    "sensitivity": {
+     "status": "PASS",
+     "detail": "有扰动范围（162 处，例 2--5）且有扰动后的判断"
+    },
+    "significance": {
+     "status": "PASS",
+     "detail": "有区间/误差表述，且给了 33 处具体数值（例 [13.8, 16.5]）"
+    },
+    "claims": {
+     "status": "FAIL",
+     "detail": "缺「声明-证据」节 —— 没有任何地方说明哪些结论证据不足"
+    },
+    "ai_taste": {
+     "status": "WARN",
+     "detail": "100/100（较差）"
+    },
+    "abstract": {
+     "status": "FAIL",
+     "detail": "73.7/100（228 词，0 处锚点），未过 ['逐问一一对应', '有验证']"
+    },
+    "rigor": {
+     "status": "WARN",
+     "detail": "P5 2 处 / P6 0 处，需人看"
+    },
+    "required": {
+     "status": "N/A",
+     "detail": "没有 题型.json（未识别题型）"
+    },
+    "innovation": {
+     "status": "WARN",
+     "detail": "80.0/100，未过 ['无过度声称']"
+    }
+   }
+  },
+  {
+   "paper": "2611.34819",
+   "main_tex": "iclr2027_conference.tex",
+   "merge_unresolved": [
+    "sections/08_limitations"
+   ],
+   "merge_unresolved_n": 1,
+   "tex_bytes": 81487,
+   "checks": {
+    "bare_pct": {
+     "status": "FAIL",
+     "detail": "2 处裸 %（首处 L34: ...\\author{%...）"
+    },
+    "refs": {
+     "status": "FAIL",
+     "detail": "30 个 \\ref 配平，但全文 0 条 \\cite —— 没有引用可查，不等于引用没问题"
+    },
+    "causal": {
+     "status": "PASS",
+     "detail": "没有因果措辞，无需设计支撑"
+    },
+    "cross": {
+     "status": "PASS",
+     "detail": "437 句，无跨段冲突"
+    },
+    "sensitivity": {
+     "status": "PASS",
+     "detail": "有扰动范围（21 处，例 3.5-397）且有扰动后的判断"
+    },
+    "significance": {
+     "status": "WARN",
+     "detail": "没有置信/区间/误差的表述；没有具体区间或误差数值（如 [0.29, 0.84]、0.83 ± 0.05）（NeurIPS Paper Checklist 第 7 项要求交代实验的"
+    },
+    "claims": {
+     "status": "FAIL",
+     "detail": "缺「声明-证据」节 —— 没有任何地方说明哪些结论证据不足"
+    },
+    "ai_taste": {
+     "status": "PASS",
+     "detail": "26/100（一般）"
+    },
+    "abstract": {
+     "status": "FAIL",
+     "detail": "47.4/100（137 词，0 处锚点），未过 ['逐问一一对应', '每问有量化结果', '有验证', '篇幅合理']"
+    },
+    "rigor": {
+     "status": "PASS",
+     "detail": "无模糊引用、无缺口陈述"
+    },
+    "required": {
+     "status": "N/A",
+     "detail": "没有 题型.json（未识别题型）"
+    },
+    "innovation": {
+     "status": "WARN",
+     "detail": "66.7/100，未过 ['无过度声称', '创新点不分散']"
+    }
+   }
+  },
+  {
+   "paper": "2611.34823",
+   "main_tex": "main.tex",
+   "merge_unresolved": [],
+   "merge_unresolved_n": 0,
+   "tex_bytes": 71289,
+   "checks": {
+    "bare_pct": {
+     "status": "FAIL",
+     "detail": "2 处裸 %（首处 L537: ...  \\resizebox{\\linewidth}{!}{%...）"
+    },
+    "refs": {
+     "status": "FAIL",
+     "detail": "6 个 \\ref 无对应 \\label: ['prompt:answer', 'prompt:judge', 'prompt:stage1']"
+    },
+    "causal": {
+     "status": "PASS",
+     "detail": "没有因果措辞，无需设计支撑"
+    },
+    "cross": {
+     "status": "PASS",
+     "detail": "272 句，无跨段冲突"
+    },
+    "sensitivity": {
+     "status": "PASS",
+     "detail": "有扰动范围（19 处，例 6 to 11）且有扰动后的判断"
+    },
+    "significance": {
+     "status": "WARN",
+     "detail": "没有具体区间或误差数值（如 [0.29, 0.84]、0.83 ± 0.05）（NeurIPS Paper Checklist 第 7 项要求交代实验的统计显著性）"
+    },
+    "claims": {
+     "status": "FAIL",
+     "detail": "缺「声明-证据」节 —— 没有任何地方说明哪些结论证据不足"
+    },
+    "ai_taste": {
+     "status": "PASS",
+     "detail": "45/100（一般）"
+    },
+    "abstract": {
+     "status": "FAIL",
+     "detail": "73.7/100（244 词，0 处锚点），未过 ['逐问一一对应', '有验证']"
+    },
+    "rigor": {
+     "status": "PASS",
+     "detail": "无模糊引用、无缺口陈述"
+    },
+    "required": {
+     "status": "N/A",
+     "detail": "没有 题型.json（未识别题型）"
+    },
+    "innovation": {
+     "status": "WARN",
+     "detail": "80.0/100，未过 ['无过度声称']"
+    }
+   }
+  },
+  {
+   "paper": "2611.34831",
+   "main_tex": "main.tex",
+   "merge_unresolved": [
+    "figures/experiment_protocol",
+    "figures/method_dpo_ekfac",
+    "checklist_filled"
+   ],
+   "merge_unresolved_n": 3,
+   "tex_bytes": 65852,
+   "checks": {
+    "bare_pct": {
+     "status": "FAIL",
+     "detail": "10 处裸 %（首处 L11: ...\\usepackage[utf8]{inputenc} % allow utf-8 input...）"
+    },
+    "refs": {
+     "status": "PASS",
+     "detail": "14 个 \\ref 配平；38 条引用用到 0 条文献"
+    },
+    "causal": {
+     "status": "PASS",
+     "detail": "没有因果措辞，无需设计支撑"
+    },
+    "cross": {
+     "status": "PASS",
+     "detail": "182 句，无跨段冲突"
+    },
+    "sensitivity": {
+     "status": "PASS",
+     "detail": "有扰动范围（14 处，例 2-7）且有扰动后的判断"
+    },
+    "significance": {
+     "status": "WARN",
+     "detail": "没有置信/区间/误差的表述；没有具体区间或误差数值（如 [0.29, 0.84]、0.83 ± 0.05）（NeurIPS Paper Checklist 第 7 项要求交代实验的"
+    },
+    "claims": {
+     "status": "FAIL",
+     "detail": "缺「声明-证据」节 —— 没有任何地方说明哪些结论证据不足"
+    },
+    "ai_taste": {
+     "status": "PASS",
+     "detail": "30/100（一般）"
+    },
+    "abstract": {
+     "status": "FAIL",
+     "detail": "47.4/100（173 词，0 处锚点），未过 ['逐问一一对应', '每问有量化结果', '有验证', '篇幅合理']"
+    },
+    "rigor": {
+     "status": "PASS",
+     "detail": "无模糊引用、无缺口陈述"
+    },
+    "required": {
+     "status": "N/A",
+     "detail": "没有 题型.json（未识别题型）"
+    },
+    "innovation": {
+     "status": "WARN",
+     "detail": "46.7/100，未过 ['统一核心思想', '创新点不分散', '有模型对比']"
+    }
+   }
+  },
+  {
+   "paper": "2611.34832",
+   "main_tex": "proverbs.tex",
+   "merge_unresolved": [],
+   "merge_unresolved_n": 0,
+   "tex_bytes": 40261,
+   "checks": {
+    "bare_pct": {
+     "status": "PASS",
+     "detail": "没有裸 %"
+    },
+    "refs": {
+     "status": "FAIL",
+     "detail": "4 个 \\ref 配平，但全文 0 条 \\cite —— 没有引用可查，不等于引用没问题"
+    },
+    "causal": {
+     "status": "PASS",
+     "detail": "没有因果措辞，无需设计支撑"
+    },
+    "cross": {
+     "status": "PASS",
+     "detail": "203 句，无跨段冲突"
+    },
+    "sensitivity": {
+     "status": "WARN",
+     "detail": "没有 sensitivity/robustness 的表述"
+    },
+    "significance": {
+     "status": "WARN",
+     "detail": "没有置信/区间/误差的表述；没有具体区间或误差数值（如 [0.29, 0.84]、0.83 ± 0.05）（NeurIPS Paper Checklist 第 7 项要求交代实验的"
+    },
+    "claims": {
+     "status": "FAIL",
+     "detail": "缺「声明-证据」节 —— 没有任何地方说明哪些结论证据不足"
+    },
+    "ai_taste": {
+     "status": "PASS",
+     "detail": "59/100（较差）"
+    },
+    "abstract": {
+     "status": "N/A",
+     "detail": "没有摘要（abstract 或 Summary 节）（已尝试 abstract 类环境 / \\section{Abstract|摘要|Summary}）"
+    },
+    "rigor": {
+     "status": "WARN",
+     "detail": "P5 2 处 / P6 0 处，需人看"
+    },
+    "required": {
+     "status": "N/A",
+     "detail": "没有 题型.json（未识别题型）"
+    },
+    "innovation": {
+     "status": "PASS",
+     "detail": "100.0/100"
+    }
+   }
+  },
+  {
+   "paper": "2611.34852",
+   "main_tex": "arxiv.tex",
+   "merge_unresolved": [],
+   "merge_unresolved_n": 0,
+   "tex_bytes": 204786,
+   "checks": {
+    "bare_pct": {
+     "status": "FAIL",
+     "detail": "30 处裸 %（首处 L439: ...\\newcommand{\\laplace}{\\mathrm{Laplace}} %...）"
+    },
+    "refs": {
+     "status": "FAIL",
+     "detail": "4 个 \\ref 无对应 \\label: ['#1', '#2', '#3']"
+    },
+    "causal": {
+     "status": "PASS",
+     "detail": "有因果措辞（causes），并且交代了设计（experiment, randomiz）"
+    },
+    "cross": {
+     "status": "PASS",
+     "detail": "735 句，无跨段冲突"
+    },
+    "sensitivity": {
+     "status": "PASS",
+     "detail": "有扰动范围（43 处，例 1--10）且有扰动后的判断"
+    },
+    "significance": {
+     "status": "WARN",
+     "detail": "没有置信/区间/误差的表述（NeurIPS Paper Checklist 第 7 项要求交代实验的统计显著性）"
+    },
+    "claims": {
+     "status": "FAIL",
+     "detail": "缺「声明-证据」节 —— 没有任何地方说明哪些结论证据不足"
+    },
+    "ai_taste": {
+     "status": "WARN",
+     "detail": "100/100（较差）"
+    },
+    "abstract": {
+     "status": "N/A",
+     "detail": "没有摘要（abstract 或 Summary 节）（已尝试 abstract 类环境 / \\section{Abstract|摘要|Summary}）"
+    },
+    "rigor": {
+     "status": "WARN",
+     "detail": "P5 1 处 / P6 0 处，需人看"
+    },
+    "required": {
+     "status": "N/A",
+     "detail": "没有 题型.json（未识别题型）"
+    },
+    "innovation": {
+     "status": "WARN",
+     "detail": "86.7/100，未过 ['创新点不分散']"
+    }
+   }
+  },
+  {
+   "paper": "2611.34920",
+   "main_tex": "main.tex",
+   "merge_unresolved": [],
+   "merge_unresolved_n": 0,
+   "tex_bytes": 123011,
+   "checks": {
+    "bare_pct": {
+     "status": "FAIL",
+     "detail": "10 处裸 %（首处 L12: ...\\usepackage{booktabs} % for professional tables...）"
+    },
+    "refs": {
+     "status": "PASS",
+     "detail": "24 个 \\ref 配平；11 条引用用到 0 条文献"
+    },
+    "causal": {
+     "status": "PASS",
+     "detail": "没有因果措辞，无需设计支撑"
+    },
+    "cross": {
+     "status": "WARN",
+     "detail": "530 句，6 处需人工核对（最相似 0.86：[1.0] vs [-4.0]）"
+    },
+    "sensitivity": {
+     "status": "WARN",
+     "detail": "没有 sensitivity/robustness 的表述"
+    },
+    "significance": {
+     "status": "WARN",
+     "detail": "没有置信/区间/误差的表述；没有具体区间或误差数值（如 [0.29, 0.84]、0.83 ± 0.05）（NeurIPS Paper Checklist 第 7 项要求交代实验的"
+    },
+    "claims": {
+     "status": "FAIL",
+     "detail": "缺「声明-证据」节 —— 没有任何地方说明哪些结论证据不足"
+    },
+    "ai_taste": {
+     "status": "WARN",
+     "detail": "100/100（较差）"
+    },
+    "abstract": {
+     "status": "FAIL",
+     "detail": "63.2/100（172 词，0 处锚点），未过 ['逐问一一对应', '篇幅合理', '无公式']"
+    },
+    "rigor": {
+     "status": "PASS",
+     "detail": "无模糊引用、无缺口陈述"
+    },
+    "required": {
+     "status": "N/A",
+     "detail": "没有 题型.json（未识别题型）"
+    },
+    "innovation": {
+     "status": "WARN",
+     "detail": "53.3/100，未过 ['统一核心思想', '无过度声称']"
+    }
+   }
+  },
+  {
+   "paper": "2611.34923",
+   "main_tex": "main.tex",
+   "merge_unresolved": [],
+   "merge_unresolved_n": 0,
+   "tex_bytes": 139510,
+   "checks": {
+    "bare_pct": {
+     "status": "FAIL",
+     "detail": "35 处裸 %（首处 L489: ...Norm}(X^{r,\\ell}_tW^\\ell_Q)\\right),\\quad%...）"
+    },
+    "refs": {
+     "status": "FAIL",
+     "detail": "0 个 \\ref 配平，但全文 0 条 \\cite —— 没有引用可查，不等于引用没问题"
+    },
+    "causal": {
+     "status": "PASS",
+     "detail": "有因果措辞（proves, causes），并且交代了设计（experiment, ablation）"
+    },
+    "cross": {
+     "status": "PASS",
+     "detail": "815 句，无跨段冲突"
+    },
+    "sensitivity": {
+     "status": "WARN",
+     "detail": "没有 sensitivity/robustness 的表述"
+    },
+    "significance": {
+     "status": "WARN",
+     "detail": "没有置信/区间/误差的表述（NeurIPS Paper Checklist 第 7 项要求交代实验的统计显著性）"
+    },
+    "claims": {
+     "status": "FAIL",
+     "detail": "缺「声明-证据」节 —— 没有任何地方说明哪些结论证据不足"
+    },
+    "ai_taste": {
+     "status": "WARN",
+     "detail": "66/100（较差）"
+    },
+    "abstract": {
+     "status": "N/A",
+     "detail": "没有摘要（abstract 或 Summary 节）（已尝试 abstract 类环境 / \\section{Abstract|摘要|Summary}）"
+    },
+    "rigor": {
+     "status": "PASS",
+     "detail": "无模糊引用、无缺口陈述"
+    },
+    "required": {
+     "status": "N/A",
+     "detail": "没有 题型.json（未识别题型）"
+    },
+    "innovation": {
+     "status": "WARN",
+     "detail": "40.0/100，未过 ['统一核心思想', '无过度声称', '创新点不分散']"
+    }
+   }
+  },
+  {
+   "paper": "2611.34928",
+   "main_tex": "main.tex",
+   "merge_unresolved": [],
+   "merge_unresolved_n": 0,
+   "tex_bytes": 89387,
+   "checks": {
+    "bare_pct": {
+     "status": "FAIL",
+     "detail": "12 处裸 %（首处 L41: ...rbatimEnvironment{prompttext}{Verbatim}{%...）"
+    },
+    "refs": {
+     "status": "FAIL",
+     "detail": "0 个 \\ref 配平，但全文 0 条 \\cite —— 没有引用可查，不等于引用没问题"
+    },
+    "causal": {
+     "status": "PASS",
+     "detail": "没有因果措辞，无需设计支撑"
+    },
+    "cross": {
+     "status": "WARN",
+     "detail": "493 句，1 处需人工核对（最相似 0.61：[-2.0] vs [-103.0]）"
+    },
+    "sensitivity": {
+     "status": "PASS",
+     "detail": "有扰动范围（59 处，例 3.1-8）且有扰动后的判断"
+    },
+    "significance": {
+     "status": "PASS",
+     "detail": "有区间/误差表述，且给了 7 处具体数值（例 [135,512]）"
+    },
+    "claims": {
+     "status": "FAIL",
+     "detail": "缺「声明-证据」节 —— 没有任何地方说明哪些结论证据不足"
+    },
+    "ai_taste": {
+     "status": "PASS",
+     "detail": "41/100（一般）"
+    },
+    "abstract": {
+     "status": "FAIL",
+     "detail": "73.7/100（157 词，0 处锚点），未过 ['逐问一一对应', '篇幅合理']"
+    },
+    "rigor": {
+     "status": "WARN",
+     "detail": "P5 2 处 / P6 0 处，需人看"
+    },
+    "required": {
+     "status": "N/A",
+     "detail": "没有 题型.json（未识别题型）"
+    },
+    "innovation": {
+     "status": "WARN",
+     "detail": "80.0/100，未过 ['无过度声称']"
+    }
+   }
+  },
+  {
+   "paper": "2611.34935",
+   "main_tex": "main.tex",
+   "merge_unresolved": [],
+   "merge_unresolved_n": 0,
+   "tex_bytes": 81331,
+   "checks": {
+    "bare_pct": {
+     "status": "FAIL",
+     "detail": "82 处裸 %（首处 L36: ...\\newcommand{\\tablebody}{%...）"
+    },
+    "refs": {
+     "status": "FAIL",
+     "detail": "1 个 \\ref 无对应 \\label: ['#1']"
+    },
+    "causal": {
+     "status": "PASS",
+     "detail": "没有因果措辞，无需设计支撑"
+    },
+    "cross": {
+     "status": "PASS",
+     "detail": "325 句，无跨段冲突"
+    },
+    "sensitivity": {
+     "status": "PASS",
+     "detail": "有扰动范围（23 处，例 1-24）且有扰动后的判断"
+    },
+    "significance": {
+     "status": "PASS",
+     "detail": "有区间/误差表述，且给了 6 处具体数值（例 [-16.75,-4.71]）"
+    },
+    "claims": {
+     "status": "FAIL",
+     "detail": "缺「声明-证据」节 —— 没有任何地方说明哪些结论证据不足"
+    },
+    "ai_taste": {
+     "status": "PASS",
+     "detail": "27/100（一般）"
+    },
+    "abstract": {
+     "status": "FAIL",
+     "detail": "52.6/100（115 词，0 处锚点），未过 ['逐问一一对应', '模型名具体', '有验证', '篇幅合理']"
+    },
+    "rigor": {
+     "status": "PASS",
+     "detail": "无模糊引用、无缺口陈述"
+    },
+    "required": {
+     "status": "N/A",
+     "detail": "没有 题型.json（未识别题型）"
+    },
+    "innovation": {
+     "status": "WARN",
+     "detail": "53.3/100，未过 ['创新三段式', '无过度声称']"
+    }
+   }
+  },
+  {
+   "paper": "2611.34938",
+   "main_tex": "clean.tex",
+   "merge_unresolved": [],
+   "merge_unresolved_n": 0,
+   "tex_bytes": 198320,
+   "checks": {
+    "bare_pct": {
+     "status": "PASS",
+     "detail": "没有裸 %"
+    },
+    "refs": {
+     "status": "FAIL",
+     "detail": "14 个 \\ref 配平，但全文 0 条 \\cite —— 没有引用可查，不等于引用没问题"
+    },
+    "causal": {
+     "status": "PASS",
+     "detail": "有因果措辞（proves, prove that），并且交代了设计（robust）"
+    },
+    "cross": {
+     "status": "WARN",
+     "detail": "833 句，1 处需人工核对（最相似 0.50：[0.0] vs [1.0]）"
+    },
+    "sensitivity": {
+     "status": "PASS",
+     "detail": "有扰动范围（6 处，例 4-2）且有扰动后的判断"
+    },
+    "significance": {
+     "status": "WARN",
+     "detail": "没有置信/区间/误差的表述（NeurIPS Paper Checklist 第 7 项要求交代实验的统计显著性）"
+    },
+    "claims": {
+     "status": "FAIL",
+     "detail": "缺「声明-证据」节 —— 没有任何地方说明哪些结论证据不足"
+    },
+    "ai_taste": {
+     "status": "WARN",
+     "detail": "100/100（较差）"
+    },
+    "abstract": {
+     "status": "FAIL",
+     "detail": "47.4/100（74 词，0 处锚点），未过 ['逐问一一对应', '每问有量化结果', '有验证', '篇幅合理']"
+    },
+    "rigor": {
+     "status": "PASS",
+     "detail": "无模糊引用、无缺口陈述"
+    },
+    "required": {
+     "status": "N/A",
+     "detail": "没有 题型.json（未识别题型）"
+    },
+    "innovation": {
+     "status": "WARN",
+     "detail": "13.3/100，未过 ['统一核心思想', '创新三段式', '无过度声称', '有模型对比']"
+    }
+   }
+  }
+ ]
+}

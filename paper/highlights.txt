@@ -1,0 +1,7 @@
+Highlights
+
+- An aggregate-ratio gate detects zero of the defects it fails to block
+- Measured: 0 of 250 defects blocked by the ratio gate, 98 of 98 per item
+- Per-item binding proves a value is visible, not that it is correct
+- Two of twelve text-only criteria reject all 34 papers of a second domain
+- Report a gate's capacity, not its detection rate: k_need, three numbers

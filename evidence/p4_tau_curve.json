@@ -1,0 +1,1799 @@
+{
+ "paper_base": {
+  "2004.14974": 1.0,
+  "2112.12870": 0.95,
+  "2210.13777": 1.0,
+  "2305.14251": 0.958333,
+  "2406.19276": 1.0,
+  "2611.34427": 0.762376,
+  "2611.34440": 0.980861,
+  "2611.34492": 0.838649
+ },
+ "records": [
+  {
+   "paper": "2004.14974",
+   "kind": "arith",
+   "old": "0.8",
+   "new": "1.096",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.993421
+  },
+  {
+   "paper": "2004.14974",
+   "kind": "arith",
+   "old": "0.0",
+   "new": "0",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": false,
+   "ratio_after": 1.0
+  },
+  {
+   "paper": "2004.14974",
+   "kind": "arith",
+   "old": "3.2",
+   "new": "4.384",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.993421
+  },
+  {
+   "paper": "2004.14974",
+   "kind": "arith",
+   "old": "1.9",
+   "new": "2.603",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.993421
+  },
+  {
+   "paper": "2004.14974",
+   "kind": "arith",
+   "old": "2.5",
+   "new": "3.425",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.993421
+  },
+  {
+   "paper": "2004.14974",
+   "kind": "population",
+   "old": "0.8",
+   "new": "2.6",
+   "in_N": true,
+   "no_disc": true,
+   "in_untraced": false,
+   "ratio_after": 1.0
+  },
+  {
+   "paper": "2004.14974",
+   "kind": "population",
+   "old": "0.0",
+   "new": "1",
+   "in_N": false,
+   "no_disc": true,
+   "in_untraced": false,
+   "ratio_after": 1.0
+  },
+  {
+   "paper": "2004.14974",
+   "kind": "population",
+   "old": "3.2",
+   "new": "7.4",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": false,
+   "ratio_after": 1.0
+  },
+  {
+   "paper": "2004.14974",
+   "kind": "population",
+   "old": "1.9",
+   "new": "4.8",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.993421
+  },
+  {
+   "paper": "2004.14974",
+   "kind": "population",
+   "old": "2.5",
+   "new": "6",
+   "in_N": false,
+   "no_disc": true,
+   "in_untraced": false,
+   "ratio_after": 1.0
+  },
+  {
+   "paper": "2004.14974",
+   "kind": "fabricated",
+   "old": "0.8",
+   "new": "8317",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.993421
+  },
+  {
+   "paper": "2004.14974",
+   "kind": "fabricated",
+   "old": "0.0",
+   "new": "8317",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.993421
+  },
+  {
+   "paper": "2004.14974",
+   "kind": "fabricated",
+   "old": "3.2",
+   "new": "8317",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.993421
+  },
+  {
+   "paper": "2004.14974",
+   "kind": "fabricated",
+   "old": "1.9",
+   "new": "8317",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.993421
+  },
+  {
+   "paper": "2004.14974",
+   "kind": "fabricated",
+   "old": "2.5",
+   "new": "8317",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.993421
+  },
+  {
+   "paper": "2004.14974",
+   "kind": "unit",
+   "old": "0.8",
+   "new": "0.8 occurrences",
+   "in_N": true,
+   "no_disc": true,
+   "in_untraced": false,
+   "ratio_after": 1.0
+  },
+  {
+   "paper": "2004.14974",
+   "kind": "unit",
+   "old": "0.0",
+   "new": "0.0 occurrences",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": false,
+   "ratio_after": 1.0
+  },
+  {
+   "paper": "2004.14974",
+   "kind": "unit",
+   "old": "3.2",
+   "new": "3.2 occurrences",
+   "in_N": true,
+   "no_disc": true,
+   "in_untraced": false,
+   "ratio_after": 1.0
+  },
+  {
+   "paper": "2004.14974",
+   "kind": "unit",
+   "old": "1.9",
+   "new": "1.9 occurrences",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": false,
+   "ratio_after": 1.0
+  },
+  {
+   "paper": "2004.14974",
+   "kind": "unit",
+   "old": "2.5",
+   "new": "2.5 occurrences",
+   "in_N": true,
+   "no_disc": true,
+   "in_untraced": false,
+   "ratio_after": 1.0
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "arith",
+   "old": "25",
+   "new": "34.25",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.925
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "arith",
+   "old": "25",
+   "new": "34.25",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.925
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "arith",
+   "old": "25",
+   "new": "34.25",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.925
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "arith",
+   "old": "15",
+   "new": "20.55",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.925
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "arith",
+   "old": "2021",
+   "new": "2768.77",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.95
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "population",
+   "old": "25",
+   "new": "51",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.925
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "population",
+   "old": "25",
+   "new": "51",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.925
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "population",
+   "old": "25",
+   "new": "51",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.925
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "population",
+   "old": "15",
+   "new": "31",
+   "in_N": false,
+   "no_disc": false,
+   "in_untraced": false,
+   "ratio_after": 0.948718
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "population",
+   "old": "0",
+   "new": "1",
+   "in_N": false,
+   "no_disc": true,
+   "in_untraced": false,
+   "ratio_after": 0.95
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "fabricated",
+   "old": "25",
+   "new": "8317",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.925
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "fabricated",
+   "old": "25",
+   "new": "8317",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.925
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "fabricated",
+   "old": "25",
+   "new": "8317",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.925
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "fabricated",
+   "old": "15",
+   "new": "8317",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.925
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "fabricated",
+   "old": "0",
+   "new": "8317",
+   "in_N": false,
+   "no_disc": false,
+   "in_untraced": false,
+   "ratio_after": 0.95
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "unit",
+   "old": "25",
+   "new": "25 occurrences",
+   "in_N": true,
+   "no_disc": true,
+   "in_untraced": false,
+   "ratio_after": 0.95
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "unit",
+   "old": "25",
+   "new": "25 occurrences",
+   "in_N": true,
+   "no_disc": true,
+   "in_untraced": false,
+   "ratio_after": 0.95
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "unit",
+   "old": "25",
+   "new": "25 occurrences",
+   "in_N": true,
+   "no_disc": true,
+   "in_untraced": false,
+   "ratio_after": 0.95
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "unit",
+   "old": "15",
+   "new": "15 occurrences",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": false,
+   "ratio_after": 0.95
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "unit",
+   "old": "0",
+   "new": "0 occurrences",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": false,
+   "ratio_after": 0.95
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "temporal",
+   "old": "2020",
+   "new": "2027",
+   "in_N": false,
+   "no_disc": false,
+   "in_untraced": false,
+   "ratio_after": 0.95
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "temporal",
+   "old": "2021",
+   "new": "2028",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.95
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "temporal",
+   "old": "2001",
+   "new": "2008",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": false,
+   "ratio_after": 0.95
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "temporal",
+   "old": "2006",
+   "new": "2013",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.925
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "temporal",
+   "old": "2006",
+   "new": "2013",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.925
+  },
+  {
+   "paper": "2210.13777",
+   "kind": "arith",
+   "old": "0.16",
+   "new": "0.2192",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.982143
+  },
+  {
+   "paper": "2210.13777",
+   "kind": "arith",
+   "old": "0.05",
+   "new": "0.0685",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.982143
+  },
+  {
+   "paper": "2210.13777",
+   "kind": "arith",
+   "old": "0.16",
+   "new": "0.2192",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.982143
+  },
+  {
+   "paper": "2210.13777",
+   "kind": "arith",
+   "old": "64.0",
+   "new": "87.68",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.982143
+  },
+  {
+   "paper": "2210.13777",
+   "kind": "arith",
+   "old": "73.0",
+   "new": "100.01",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.982143
+  },
+  {
+   "paper": "2210.13777",
+   "kind": "population",
+   "old": "0.16",
+   "new": "1.32",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.982143
+  },
+  {
+   "paper": "2210.13777",
+   "kind": "population",
+   "old": "0.05",
+   "new": "1.1",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": false,
+   "ratio_after": 1.0
+  },
+  {
+   "paper": "2210.13777",
+   "kind": "population",
+   "old": "0.16",
+   "new": "1.32",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.982143
+  },
+  {
+   "paper": "2210.13777",
+   "kind": "population",
+   "old": "64.0",
+   "new": "129",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.982143
+  },
+  {
+   "paper": "2210.13777",
+   "kind": "population",
+   "old": "73.0",
+   "new": "147",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.982143
+  },
+  {
+   "paper": "2210.13777",
+   "kind": "fabricated",
+   "old": "0.16",
+   "new": "8317",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.982143
+  },
+  {
+   "paper": "2210.13777",
+   "kind": "fabricated",
+   "old": "0.05",
+   "new": "8317",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.982143
+  },
+  {
+   "paper": "2210.13777",
+   "kind": "fabricated",
+   "old": "0.16",
+   "new": "8317",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.982143
+  },
+  {
+   "paper": "2210.13777",
+   "kind": "fabricated",
+   "old": "64.0",
+   "new": "8317",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.982143
+  },
+  {
+   "paper": "2210.13777",
+   "kind": "fabricated",
+   "old": "73.0",
+   "new": "8317",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.982143
+  },
+  {
+   "paper": "2210.13777",
+   "kind": "unit",
+   "old": "0.16",
+   "new": "0.16 occurrences",
+   "in_N": true,
+   "no_disc": true,
+   "in_untraced": false,
+   "ratio_after": 1.0
+  },
+  {
+   "paper": "2210.13777",
+   "kind": "unit",
+   "old": "0.05",
+   "new": "0.05 occurrences",
+   "in_N": true,
+   "no_disc": true,
+   "in_untraced": false,
+   "ratio_after": 1.0
+  },
+  {
+   "paper": "2210.13777",
+   "kind": "unit",
+   "old": "0.16",
+   "new": "0.16 occurrences",
+   "in_N": true,
+   "no_disc": true,
+   "in_untraced": false,
+   "ratio_after": 1.0
+  },
+  {
+   "paper": "2210.13777",
+   "kind": "unit",
+   "old": "64.0",
+   "new": "64.0 occurrences",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": false,
+   "ratio_after": 1.0
+  },
+  {
+   "paper": "2210.13777",
+   "kind": "unit",
+   "old": "73.0",
+   "new": "73.0 occurrences",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": false,
+   "ratio_after": 1.0
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "arith",
+   "old": "65",
+   "new": "89.05",
+   "in_N": false,
+   "no_disc": false,
+   "in_untraced": false,
+   "ratio_after": 0.958333
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "arith",
+   "old": "25",
+   "new": "34.25",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.947917
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "arith",
+   "old": "0.3",
+   "new": "0.411",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": false,
+   "ratio_after": 0.958333
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "arith",
+   "old": "2023",
+   "new": "2771.51",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.947917
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "arith",
+   "old": "256",
+   "new": "350.72",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.958333
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "population",
+   "old": "65",
+   "new": "131",
+   "in_N": false,
+   "no_disc": false,
+   "in_untraced": false,
+   "ratio_after": 0.958333
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "population",
+   "old": "25",
+   "new": "51",
+   "in_N": false,
+   "no_disc": false,
+   "in_untraced": false,
+   "ratio_after": 0.947917
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "population",
+   "old": "0.3",
+   "new": "1.6",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.947917
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "population",
+   "old": "2023",
+   "new": "4047",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.947917
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "population",
+   "old": "256",
+   "new": "513",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.958333
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "fabricated",
+   "old": "65",
+   "new": "8317",
+   "in_N": false,
+   "no_disc": false,
+   "in_untraced": false,
+   "ratio_after": 0.958333
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "fabricated",
+   "old": "25",
+   "new": "8317",
+   "in_N": false,
+   "no_disc": false,
+   "in_untraced": false,
+   "ratio_after": 0.947917
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "fabricated",
+   "old": "0.3",
+   "new": "8317",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.947917
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "fabricated",
+   "old": "2023",
+   "new": "8317",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.947917
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "fabricated",
+   "old": "256",
+   "new": "8317",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.958333
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "unit",
+   "old": "65",
+   "new": "65 occurrences",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": false,
+   "ratio_after": 0.958333
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "unit",
+   "old": "25",
+   "new": "25 occurrences",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": false,
+   "ratio_after": 0.958333
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "unit",
+   "old": "0.3",
+   "new": "0.3 occurrences",
+   "in_N": true,
+   "no_disc": true,
+   "in_untraced": false,
+   "ratio_after": 0.958333
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "unit",
+   "old": "2023",
+   "new": "2023 occurrences",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": false,
+   "ratio_after": 0.958333
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "unit",
+   "old": "256",
+   "new": "256 occurrences",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.958333
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "temporal",
+   "old": "2023",
+   "new": "2030",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.947917
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "temporal",
+   "old": "2019",
+   "new": "2026",
+   "in_N": false,
+   "no_disc": false,
+   "in_untraced": false,
+   "ratio_after": 0.958333
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "temporal",
+   "old": "2020",
+   "new": "2027",
+   "in_N": false,
+   "no_disc": false,
+   "in_untraced": false,
+   "ratio_after": 0.958333
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "temporal",
+   "old": "2020",
+   "new": "2027",
+   "in_N": false,
+   "no_disc": false,
+   "in_untraced": false,
+   "ratio_after": 0.958333
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "temporal",
+   "old": "2020",
+   "new": "2027",
+   "in_N": false,
+   "no_disc": false,
+   "in_untraced": false,
+   "ratio_after": 0.958333
+  },
+  {
+   "paper": "2406.19276",
+   "kind": "arith",
+   "old": "20.4",
+   "new": "27.948",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.997895
+  },
+  {
+   "paper": "2406.19276",
+   "kind": "arith",
+   "old": "67.2",
+   "new": "92.064",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.997895
+  },
+  {
+   "paper": "2406.19276",
+   "kind": "arith",
+   "old": "61.4",
+   "new": "84.118",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.997895
+  },
+  {
+   "paper": "2406.19276",
+   "kind": "arith",
+   "old": "60.7",
+   "new": "83.159",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.997895
+  },
+  {
+   "paper": "2406.19276",
+   "kind": "arith",
+   "old": "11.8",
+   "new": "16.166",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.997895
+  },
+  {
+   "paper": "2406.19276",
+   "kind": "population",
+   "old": "20.4",
+   "new": "41.8",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.997895
+  },
+  {
+   "paper": "2406.19276",
+   "kind": "population",
+   "old": "67.2",
+   "new": "135.4",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.997895
+  },
+  {
+   "paper": "2406.19276",
+   "kind": "population",
+   "old": "61.4",
+   "new": "123.8",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.997895
+  },
+  {
+   "paper": "2406.19276",
+   "kind": "population",
+   "old": "60.7",
+   "new": "122.4",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.997895
+  },
+  {
+   "paper": "2406.19276",
+   "kind": "population",
+   "old": "11.8",
+   "new": "24.6",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": false,
+   "ratio_after": 1.0
+  },
+  {
+   "paper": "2406.19276",
+   "kind": "fabricated",
+   "old": "20.4",
+   "new": "8317",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.997895
+  },
+  {
+   "paper": "2406.19276",
+   "kind": "fabricated",
+   "old": "67.2",
+   "new": "8317",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.997895
+  },
+  {
+   "paper": "2406.19276",
+   "kind": "fabricated",
+   "old": "61.4",
+   "new": "8317",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.997895
+  },
+  {
+   "paper": "2406.19276",
+   "kind": "fabricated",
+   "old": "60.7",
+   "new": "8317",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.997895
+  },
+  {
+   "paper": "2406.19276",
+   "kind": "fabricated",
+   "old": "11.8",
+   "new": "8317",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.997895
+  },
+  {
+   "paper": "2406.19276",
+   "kind": "unit",
+   "old": "20.4",
+   "new": "20.4 occurrences",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": false,
+   "ratio_after": 1.0
+  },
+  {
+   "paper": "2406.19276",
+   "kind": "unit",
+   "old": "67.2",
+   "new": "67.2 occurrences",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": false,
+   "ratio_after": 1.0
+  },
+  {
+   "paper": "2406.19276",
+   "kind": "unit",
+   "old": "61.4",
+   "new": "61.4 occurrences",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": false,
+   "ratio_after": 1.0
+  },
+  {
+   "paper": "2406.19276",
+   "kind": "unit",
+   "old": "60.7",
+   "new": "60.7 occurrences",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": false,
+   "ratio_after": 1.0
+  },
+  {
+   "paper": "2406.19276",
+   "kind": "unit",
+   "old": "11.8",
+   "new": "11.8 occurrences",
+   "in_N": true,
+   "no_disc": true,
+   "in_untraced": false,
+   "ratio_after": 1.0
+  },
+  {
+   "paper": "2611.34427",
+   "kind": "arith",
+   "old": "160",
+   "new": "219.2",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.757426
+  },
+  {
+   "paper": "2611.34427",
+   "kind": "arith",
+   "old": "1920",
+   "new": "2630.4",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.762376
+  },
+  {
+   "paper": "2611.34427",
+   "kind": "arith",
+   "old": "63.2",
+   "new": "86.584",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.762376
+  },
+  {
+   "paper": "2611.34427",
+   "kind": "arith",
+   "old": "2.7",
+   "new": "3.699",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.762376
+  },
+  {
+   "paper": "2611.34427",
+   "kind": "arith",
+   "old": "141",
+   "new": "193.17",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.757426
+  },
+  {
+   "paper": "2611.34427",
+   "kind": "population",
+   "old": "160",
+   "new": "321",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.757426
+  },
+  {
+   "paper": "2611.34427",
+   "kind": "population",
+   "old": "1920",
+   "new": "3841",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.762376
+  },
+  {
+   "paper": "2611.34427",
+   "kind": "population",
+   "old": "63.2",
+   "new": "127.4",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.762376
+  },
+  {
+   "paper": "2611.34427",
+   "kind": "population",
+   "old": "2.7",
+   "new": "6.4",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.762376
+  },
+  {
+   "paper": "2611.34427",
+   "kind": "population",
+   "old": "141",
+   "new": "283",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.757426
+  },
+  {
+   "paper": "2611.34427",
+   "kind": "fabricated",
+   "old": "160",
+   "new": "8317",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.757426
+  },
+  {
+   "paper": "2611.34427",
+   "kind": "fabricated",
+   "old": "1920",
+   "new": "8317",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.762376
+  },
+  {
+   "paper": "2611.34427",
+   "kind": "fabricated",
+   "old": "63.2",
+   "new": "8317",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.762376
+  },
+  {
+   "paper": "2611.34427",
+   "kind": "fabricated",
+   "old": "2.7",
+   "new": "8317",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.762376
+  },
+  {
+   "paper": "2611.34427",
+   "kind": "fabricated",
+   "old": "141",
+   "new": "8317",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.757426
+  },
+  {
+   "paper": "2611.34427",
+   "kind": "unit",
+   "old": "160",
+   "new": "160 occurrences",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": false,
+   "ratio_after": 0.762376
+  },
+  {
+   "paper": "2611.34427",
+   "kind": "unit",
+   "old": "1920",
+   "new": "1920 occurrences",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.762376
+  },
+  {
+   "paper": "2611.34427",
+   "kind": "unit",
+   "old": "63.2",
+   "new": "63.2 occurrences",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.762376
+  },
+  {
+   "paper": "2611.34427",
+   "kind": "unit",
+   "old": "2.7",
+   "new": "2.7 occurrences",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.762376
+  },
+  {
+   "paper": "2611.34427",
+   "kind": "unit",
+   "old": "141",
+   "new": "141 occurrences",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": false,
+   "ratio_after": 0.762376
+  },
+  {
+   "paper": "2611.34440",
+   "kind": "arith",
+   "old": "88.0",
+   "new": "120.56",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.976077
+  },
+  {
+   "paper": "2611.34440",
+   "kind": "arith",
+   "old": "92.1",
+   "new": "126.177",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.976077
+  },
+  {
+   "paper": "2611.34440",
+   "kind": "arith",
+   "old": "83.3",
+   "new": "114.121",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.976077
+  },
+  {
+   "paper": "2611.34440",
+   "kind": "arith",
+   "old": "44.4",
+   "new": "60.828",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.976077
+  },
+  {
+   "paper": "2611.34440",
+   "kind": "arith",
+   "old": "80.6",
+   "new": "110.422",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.976077
+  },
+  {
+   "paper": "2611.34440",
+   "kind": "population",
+   "old": "88.0",
+   "new": "177",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.976077
+  },
+  {
+   "paper": "2611.34440",
+   "kind": "population",
+   "old": "92.1",
+   "new": "185.2",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.976077
+  },
+  {
+   "paper": "2611.34440",
+   "kind": "population",
+   "old": "83.3",
+   "new": "167.6",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.976077
+  },
+  {
+   "paper": "2611.34440",
+   "kind": "population",
+   "old": "44.4",
+   "new": "89.8",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.976077
+  },
+  {
+   "paper": "2611.34440",
+   "kind": "population",
+   "old": "80.6",
+   "new": "162.2",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.976077
+  },
+  {
+   "paper": "2611.34440",
+   "kind": "fabricated",
+   "old": "88.0",
+   "new": "8317",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.976077
+  },
+  {
+   "paper": "2611.34440",
+   "kind": "fabricated",
+   "old": "92.1",
+   "new": "8317",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.976077
+  },
+  {
+   "paper": "2611.34440",
+   "kind": "fabricated",
+   "old": "83.3",
+   "new": "8317",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.976077
+  },
+  {
+   "paper": "2611.34440",
+   "kind": "fabricated",
+   "old": "44.4",
+   "new": "8317",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.976077
+  },
+  {
+   "paper": "2611.34440",
+   "kind": "fabricated",
+   "old": "80.6",
+   "new": "8317",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.976077
+  },
+  {
+   "paper": "2611.34440",
+   "kind": "unit",
+   "old": "88.0",
+   "new": "88.0 occurrences",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": false,
+   "ratio_after": 0.980861
+  },
+  {
+   "paper": "2611.34440",
+   "kind": "unit",
+   "old": "92.1",
+   "new": "92.1 occurrences",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": false,
+   "ratio_after": 0.980861
+  },
+  {
+   "paper": "2611.34440",
+   "kind": "unit",
+   "old": "83.3",
+   "new": "83.3 occurrences",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": false,
+   "ratio_after": 0.980861
+  },
+  {
+   "paper": "2611.34440",
+   "kind": "unit",
+   "old": "44.4",
+   "new": "44.4 occurrences",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": false,
+   "ratio_after": 0.980861
+  },
+  {
+   "paper": "2611.34440",
+   "kind": "unit",
+   "old": "80.6",
+   "new": "80.6 occurrences",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": false,
+   "ratio_after": 0.980861
+  },
+  {
+   "paper": "2611.34492",
+   "kind": "arith",
+   "old": "0.3",
+   "new": "0.411",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": false,
+   "ratio_after": 0.838649
+  },
+  {
+   "paper": "2611.34492",
+   "kind": "arith",
+   "old": "14",
+   "new": "19.18",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.837711
+  },
+  {
+   "paper": "2611.34492",
+   "kind": "arith",
+   "old": "19",
+   "new": "26.03",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.837711
+  },
+  {
+   "paper": "2611.34492",
+   "kind": "arith",
+   "old": "18",
+   "new": "24.66",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.837711
+  },
+  {
+   "paper": "2611.34492",
+   "kind": "arith",
+   "old": "14",
+   "new": "19.18",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.837711
+  },
+  {
+   "paper": "2611.34492",
+   "kind": "population",
+   "old": "0.3",
+   "new": "1.6",
+   "in_N": true,
+   "no_disc": true,
+   "in_untraced": false,
+   "ratio_after": 0.838649
+  },
+  {
+   "paper": "2611.34492",
+   "kind": "population",
+   "old": "14",
+   "new": "29",
+   "in_N": true,
+   "no_disc": true,
+   "in_untraced": false,
+   "ratio_after": 0.838649
+  },
+  {
+   "paper": "2611.34492",
+   "kind": "population",
+   "old": "19",
+   "new": "39",
+   "in_N": true,
+   "no_disc": true,
+   "in_untraced": false,
+   "ratio_after": 0.838649
+  },
+  {
+   "paper": "2611.34492",
+   "kind": "population",
+   "old": "18",
+   "new": "37",
+   "in_N": true,
+   "no_disc": true,
+   "in_untraced": false,
+   "ratio_after": 0.838649
+  },
+  {
+   "paper": "2611.34492",
+   "kind": "population",
+   "old": "14",
+   "new": "29",
+   "in_N": true,
+   "no_disc": true,
+   "in_untraced": false,
+   "ratio_after": 0.838649
+  },
+  {
+   "paper": "2611.34492",
+   "kind": "fabricated",
+   "old": "0.3",
+   "new": "8317",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.837711
+  },
+  {
+   "paper": "2611.34492",
+   "kind": "fabricated",
+   "old": "14",
+   "new": "8317",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.837711
+  },
+  {
+   "paper": "2611.34492",
+   "kind": "fabricated",
+   "old": "19",
+   "new": "8317",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.837711
+  },
+  {
+   "paper": "2611.34492",
+   "kind": "fabricated",
+   "old": "18",
+   "new": "8317",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.837711
+  },
+  {
+   "paper": "2611.34492",
+   "kind": "fabricated",
+   "old": "14",
+   "new": "8317",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": true,
+   "ratio_after": 0.837711
+  },
+  {
+   "paper": "2611.34492",
+   "kind": "unit",
+   "old": "0.3",
+   "new": "0.3 occurrences",
+   "in_N": true,
+   "no_disc": true,
+   "in_untraced": false,
+   "ratio_after": 0.838649
+  },
+  {
+   "paper": "2611.34492",
+   "kind": "unit",
+   "old": "14",
+   "new": "14 occurrences",
+   "in_N": true,
+   "no_disc": true,
+   "in_untraced": false,
+   "ratio_after": 0.838649
+  },
+  {
+   "paper": "2611.34492",
+   "kind": "unit",
+   "old": "19",
+   "new": "19 occurrences",
+   "in_N": true,
+   "no_disc": true,
+   "in_untraced": false,
+   "ratio_after": 0.838649
+  },
+  {
+   "paper": "2611.34492",
+   "kind": "unit",
+   "old": "18",
+   "new": "18 occurrences",
+   "in_N": true,
+   "no_disc": false,
+   "in_untraced": false,
+   "ratio_after": 0.838649
+  },
+  {
+   "paper": "2611.34492",
+   "kind": "unit",
+   "old": "14",
+   "new": "14 occurrences",
+   "in_N": true,
+   "no_disc": true,
+   "in_untraced": false,
+   "ratio_after": 0.838649
+  }
+ ],
+ "curve": [
+  {
+   "tol": 0.02,
+   "tau": 0.98,
+   "n_pass": 4,
+   "stages": {
+    "E_abs": 38,
+    "E_det": 28,
+    "E_disc": 21,
+    "E_cov": 15,
+    "detected": 68
+   },
+   "escape": 0.6,
+   "p_abs_given_pass": 0.475
+  },
+  {
+   "tol": 0.05,
+   "tau": 0.95,
+   "n_pass": 6,
+   "stages": {
+    "E_abs": 59,
+    "E_det": 28,
+    "E_disc": 21,
+    "E_cov": 15,
+    "detected": 47
+   },
+   "escape": 0.7235,
+   "p_abs_given_pass": 0.4538
+  },
+  {
+   "tol": 0.1,
+   "tau": 0.9,
+   "n_pass": 6,
+   "stages": {
+    "E_abs": 79,
+    "E_det": 28,
+    "E_disc": 21,
+    "E_cov": 15,
+    "detected": 27
+   },
+   "escape": 0.8412,
+   "p_abs_given_pass": 0.6077
+  },
+  {
+   "tol": 0.2,
+   "tau": 0.8,
+   "n_pass": 7,
+   "stages": {
+    "E_abs": 88,
+    "E_det": 28,
+    "E_disc": 21,
+    "E_cov": 15,
+    "detected": 18
+   },
+   "escape": 0.8941,
+   "p_abs_given_pass": 0.5867
+  },
+  {
+   "tol": 0.5,
+   "tau": 0.5,
+   "n_pass": 8,
+   "stages": {
+    "E_abs": 106,
+    "E_det": 28,
+    "E_disc": 21,
+    "E_cov": 15
+   },
+   "escape": 1.0,
+   "p_abs_given_pass": 0.6235
+  },
+  {
+   "tol": 0.001,
+   "tau": 0.999,
+   "n_pass": 3,
+   "stages": {
+    "detected": 106,
+    "E_det": 28,
+    "E_disc": 21,
+    "E_cov": 15
+   },
+   "escape": 0.3765,
+   "p_abs_given_pass": 0.0
+  }
+ ],
+ "mono_escape": true
+}

@@ -1,0 +1,80 @@
+{
+ "generated_by": "02-方法/可重跑/outcome_family_inject.py",
+ "frozen": "C:\\Users\\21246\\Documents\\deepseek-harness\\default-workspace\\model1-arch\\out\\kzs2026\\A\\冻结数字-带kind.json",
+ "resdir": "C:\\Users\\21246\\Documents\\deepseek-harness\\default-workspace\\model1-arch\\out\\kzs2026\\A\\res",
+ "n_items": 953,
+ "n_computed": 932,
+ "n_per": 100,
+ "expected_n_computed": 932,
+ "non_computed_breakdown": {
+  "config": 16,
+  "derived_in_text": 5
+ },
+ "verdict": "ok",
+ "verdict_reason": "21 non-computed: 16 config + 5 derived_in_text",
+ "note": "真实分布注入 + 基线对照。构造样本证明判据『会响』；这一层量它在真实数据上的净增量。",
+ "results": {
+  "J4": {
+   "injected": 100,
+   "baseline": {
+    "total": 953,
+    "no_src": 0,
+    "unclassified": 0,
+    "no_def": 0,
+    "no_quote": 0,
+    "no_derivation": 0,
+    "unbound": 0,
+    "_bad": 0
+   },
+   "after": {
+    "total": 953,
+    "no_src": 100,
+    "unclassified": 0,
+    "no_def": 0,
+    "no_quote": 0,
+    "no_derivation": 0,
+    "unbound": 100,
+    "_bad": 100
+   },
+   "delta": 100
+  },
+  "J5": {
+   "injected": 98,
+   "baseline": {
+    "fact": 946,
+    "declared_only": 0,
+    "unregistered": 0,
+    "fact_rate": 0.9927,
+    "_bad": 0
+   },
+   "after": {
+    "fact": 931,
+    "declared_only": 2,
+    "unregistered": 48,
+    "fact_rate": 0.9769,
+    "_bad": 50
+   },
+   "delta": 50
+  },
+  "J8": {
+   "injected": 98,
+   "baseline": {
+    "traced": 932,
+    "untraced": 0,
+    "unjudgeable": 21,
+    "n_items": 953,
+    "coverage": 1.0,
+    "_bad": 21
+   },
+   "after": {
+    "traced": 834,
+    "untraced": 98,
+    "unjudgeable": 21,
+    "n_items": 953,
+    "coverage": 1.0,
+    "_bad": 119
+   },
+   "delta": 98
+  }
+ }
+}

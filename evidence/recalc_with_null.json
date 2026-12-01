@@ -1,0 +1,5910 @@
+{
+ "tau": 0.9,
+ "null_eps": 1e-09,
+ "result": {
+  "all": {
+   "label": "全体 648",
+   "n": 648,
+   "escape": 422,
+   "escape_rate": 0.651235,
+   "stages": {
+    "E_cov": 126,
+    "E_disc": 53,
+    "E_det": 99,
+    "E_abs": 144,
+    "detected": 226
+   }
+  },
+  "valid": {
+   "label": "有效（S14 剔除 null）",
+   "n": 612,
+   "escape": 386,
+   "escape_rate": 0.630719,
+   "stages": {
+    "E_cov": 105,
+    "E_disc": 48,
+    "E_det": 89,
+    "E_abs": 144,
+    "detected": 226
+   }
+  },
+  "null": {
+   "label": "被剔除的 E_null",
+   "n": 36,
+   "escape": 36,
+   "escape_rate": 1.0,
+   "stages": {
+    "E_cov": 21,
+    "E_disc": 5,
+    "E_det": 10,
+    "E_abs": 0,
+    "detected": 0
+   }
+  },
+  "pass_all": {
+   "label": "PASS · 全体",
+   "n": 263,
+   "escape": 263,
+   "escape_rate": 1.0,
+   "stages": {
+    "E_cov": 55,
+    "E_disc": 26,
+    "E_det": 38,
+    "E_abs": 144,
+    "detected": 0
+   }
+  },
+  "pass_valid": {
+   "label": "PASS · 有效",
+   "n": 250,
+   "escape": 250,
+   "escape_rate": 1.0,
+   "stages": {
+    "E_cov": 50,
+    "E_disc": 25,
+    "E_det": 31,
+    "E_abs": 144,
+    "detected": 0
+   }
+  }
+ },
+ "null_stage_composition": {
+  "E_det": 10,
+  "E_disc": 5,
+  "E_cov": 21
+ },
+ "per_record": [
+  {
+   "paper": "2004.14974",
+   "kind": "arith",
+   "old": "0.8",
+   "new": "1.096",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.087591240876
+  },
+  {
+   "paper": "2004.14974",
+   "kind": "arith",
+   "old": "0.0",
+   "new": "0",
+   "stage": "E_det",
+   "s14_null": true,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2004.14974",
+   "kind": "arith",
+   "old": "3.2",
+   "new": "4.384",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.019160583942
+  },
+  {
+   "paper": "2004.14974",
+   "kind": "arith",
+   "old": "1.9",
+   "new": "2.603",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.001152516327
+  },
+  {
+   "paper": "2004.14974",
+   "kind": "arith",
+   "old": "2.5",
+   "new": "3.425",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.007299270073
+  },
+  {
+   "paper": "2004.14974",
+   "kind": "population",
+   "old": "0.8",
+   "new": "2.6",
+   "stage": "E_disc",
+   "s14_null": true,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2004.14974",
+   "kind": "population",
+   "old": "0.0",
+   "new": "1",
+   "stage": "E_cov",
+   "s14_null": true,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2004.14974",
+   "kind": "population",
+   "old": "3.2",
+   "new": "7.4",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.054054054054
+  },
+  {
+   "paper": "2004.14974",
+   "kind": "population",
+   "old": "1.9",
+   "new": "4.8",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.041666666667
+  },
+  {
+   "paper": "2004.14974",
+   "kind": "population",
+   "old": "2.5",
+   "new": "6",
+   "stage": "E_cov",
+   "s14_null": true,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2004.14974",
+   "kind": "fabricated",
+   "old": "0.8",
+   "new": "8317",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.757364434291
+  },
+  {
+   "paper": "2004.14974",
+   "kind": "fabricated",
+   "old": "0.0",
+   "new": "8317",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.757364434291
+  },
+  {
+   "paper": "2004.14974",
+   "kind": "fabricated",
+   "old": "3.2",
+   "new": "8317",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.757364434291
+  },
+  {
+   "paper": "2004.14974",
+   "kind": "fabricated",
+   "old": "1.9",
+   "new": "8317",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.757364434291
+  },
+  {
+   "paper": "2004.14974",
+   "kind": "fabricated",
+   "old": "2.5",
+   "new": "8317",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.757364434291
+  },
+  {
+   "paper": "2004.14974",
+   "kind": "unit",
+   "old": "0.8",
+   "new": "0.8 occurrences",
+   "stage": "E_disc",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2004.14974",
+   "kind": "unit",
+   "old": "0.0",
+   "new": "0.0 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2004.14974",
+   "kind": "unit",
+   "old": "3.2",
+   "new": "3.2 occurrences",
+   "stage": "E_disc",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2004.14974",
+   "kind": "unit",
+   "old": "1.9",
+   "new": "1.9 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2004.14974",
+   "kind": "unit",
+   "old": "2.5",
+   "new": "2.5 occurrences",
+   "stage": "E_disc",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "arith",
+   "old": "25",
+   "new": "34.25",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.007299270073
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "arith",
+   "old": "25",
+   "new": "34.25",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.007299270073
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "arith",
+   "old": "25",
+   "new": "34.25",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.007299270073
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "arith",
+   "old": "15",
+   "new": "20.55",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.021897810219
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "arith",
+   "old": "2021",
+   "new": "2768.77",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.270795335113
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "population",
+   "old": "25",
+   "new": "51",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.019607843137
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "population",
+   "old": "25",
+   "new": "51",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.019607843137
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "population",
+   "old": "25",
+   "new": "51",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.019607843137
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "population",
+   "old": "15",
+   "new": "31",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.016129032258
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "population",
+   "old": "0",
+   "new": "1",
+   "stage": "E_cov",
+   "s14_null": true,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "fabricated",
+   "old": "25",
+   "new": "8317",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.757244198629
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "fabricated",
+   "old": "25",
+   "new": "8317",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.757244198629
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "fabricated",
+   "old": "25",
+   "new": "8317",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.757244198629
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "fabricated",
+   "old": "15",
+   "new": "8317",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.757244198629
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "fabricated",
+   "old": "0",
+   "new": "8317",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.757244198629
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "unit",
+   "old": "25",
+   "new": "25 occurrences",
+   "stage": "E_disc",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "unit",
+   "old": "25",
+   "new": "25 occurrences",
+   "stage": "E_disc",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "unit",
+   "old": "25",
+   "new": "25 occurrences",
+   "stage": "E_disc",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "unit",
+   "old": "15",
+   "new": "15 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "unit",
+   "old": "0",
+   "new": "0 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "temporal",
+   "old": "2020",
+   "new": "2027",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.00394671929
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "temporal",
+   "old": "2021",
+   "new": "2028",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.004437869822
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "temporal",
+   "old": "2001",
+   "new": "2008",
+   "stage": "E_det",
+   "s14_null": true,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "temporal",
+   "old": "2006",
+   "new": "2013",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.000496770989
+  },
+  {
+   "paper": "2112.12870",
+   "kind": "temporal",
+   "old": "2006",
+   "new": "2013",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.000496770989
+  },
+  {
+   "paper": "2210.13777",
+   "kind": "arith",
+   "old": "0.16",
+   "new": "0.2192",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.087591240876
+  },
+  {
+   "paper": "2210.13777",
+   "kind": "arith",
+   "old": "0.05",
+   "new": "0.0685",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.124087591241
+  },
+  {
+   "paper": "2210.13777",
+   "kind": "arith",
+   "old": "0.16",
+   "new": "0.2192",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.087591240876
+  },
+  {
+   "paper": "2210.13777",
+   "kind": "arith",
+   "old": "64.0",
+   "new": "87.68",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.015054744526
+  },
+  {
+   "paper": "2210.13777",
+   "kind": "arith",
+   "old": "73.0",
+   "new": "100.01",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.089891010899
+  },
+  {
+   "paper": "2210.13777",
+   "kind": "population",
+   "old": "0.16",
+   "new": "1.32",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.060606060606
+  },
+  {
+   "paper": "2210.13777",
+   "kind": "population",
+   "old": "0.05",
+   "new": "1.1",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.090909090909
+  },
+  {
+   "paper": "2210.13777",
+   "kind": "population",
+   "old": "0.16",
+   "new": "1.32",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.060606060606
+  },
+  {
+   "paper": "2210.13777",
+   "kind": "population",
+   "old": "64.0",
+   "new": "129",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.015503875969
+  },
+  {
+   "paper": "2210.13777",
+   "kind": "population",
+   "old": "73.0",
+   "new": "147",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.020408163265
+  },
+  {
+   "paper": "2210.13777",
+   "kind": "fabricated",
+   "old": "0.16",
+   "new": "8317",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.757003727306
+  },
+  {
+   "paper": "2210.13777",
+   "kind": "fabricated",
+   "old": "0.05",
+   "new": "8317",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.757003727306
+  },
+  {
+   "paper": "2210.13777",
+   "kind": "fabricated",
+   "old": "0.16",
+   "new": "8317",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.757003727306
+  },
+  {
+   "paper": "2210.13777",
+   "kind": "fabricated",
+   "old": "64.0",
+   "new": "8317",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.757003727306
+  },
+  {
+   "paper": "2210.13777",
+   "kind": "fabricated",
+   "old": "73.0",
+   "new": "8317",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.757003727306
+  },
+  {
+   "paper": "2210.13777",
+   "kind": "unit",
+   "old": "0.16",
+   "new": "0.16 occurrences",
+   "stage": "E_disc",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2210.13777",
+   "kind": "unit",
+   "old": "0.05",
+   "new": "0.05 occurrences",
+   "stage": "E_disc",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2210.13777",
+   "kind": "unit",
+   "old": "0.16",
+   "new": "0.16 occurrences",
+   "stage": "E_disc",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2210.13777",
+   "kind": "unit",
+   "old": "64.0",
+   "new": "64.0 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2210.13777",
+   "kind": "unit",
+   "old": "73.0",
+   "new": "73.0 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "arith",
+   "old": "65",
+   "new": "89.05",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.002807411567
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "arith",
+   "old": "25",
+   "new": "34.25",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.013138686131
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "arith",
+   "old": "0.3",
+   "new": "0.411",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.026763990268
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "arith",
+   "old": "2023",
+   "new": "2771.51",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.270072992701
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "arith",
+   "old": "256",
+   "new": "350.72",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.009352189781
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "population",
+   "old": "65",
+   "new": "131",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.152671755725
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "population",
+   "old": "25",
+   "new": "51",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.001960784314
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "population",
+   "old": "0.3",
+   "new": "1.6",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.125
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "population",
+   "old": "2023",
+   "new": "4047",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.500123548307
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "population",
+   "old": "256",
+   "new": "513",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.309941520468
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "fabricated",
+   "old": "65",
+   "new": "8317",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.756763255982
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "fabricated",
+   "old": "25",
+   "new": "8317",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.756763255982
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "fabricated",
+   "old": "0.3",
+   "new": "8317",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.756763255982
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "fabricated",
+   "old": "2023",
+   "new": "8317",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.756763255982
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "fabricated",
+   "old": "256",
+   "new": "8317",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.756763255982
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "unit",
+   "old": "65",
+   "new": "65 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "unit",
+   "old": "25",
+   "new": "25 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "unit",
+   "old": "0.3",
+   "new": "0.3 occurrences",
+   "stage": "E_disc",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "unit",
+   "old": "2023",
+   "new": "2023 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "unit",
+   "old": "256",
+   "new": "256 occurrences",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.30859375
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "temporal",
+   "old": "2023",
+   "new": "2030",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.003448275862
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "temporal",
+   "old": "2019",
+   "new": "2026",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.001480750247
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "temporal",
+   "old": "2020",
+   "new": "2027",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.001973359645
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "temporal",
+   "old": "2020",
+   "new": "2027",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.001973359645
+  },
+  {
+   "paper": "2305.14251",
+   "kind": "temporal",
+   "old": "2020",
+   "new": "2027",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.001973359645
+  },
+  {
+   "paper": "2406.19276",
+   "kind": "arith",
+   "old": "20.4",
+   "new": "27.948",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.009016745384
+  },
+  {
+   "paper": "2406.19276",
+   "kind": "arith",
+   "old": "67.2",
+   "new": "92.064",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.013729579423
+  },
+  {
+   "paper": "2406.19276",
+   "kind": "arith",
+   "old": "61.4",
+   "new": "84.118",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.002163627285
+  },
+  {
+   "paper": "2406.19276",
+   "kind": "arith",
+   "old": "60.7",
+   "new": "83.159",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.000493031422
+  },
+  {
+   "paper": "2406.19276",
+   "kind": "arith",
+   "old": "11.8",
+   "new": "16.166",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.002103179513
+  },
+  {
+   "paper": "2406.19276",
+   "kind": "population",
+   "old": "20.4",
+   "new": "41.8",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.007177033493
+  },
+  {
+   "paper": "2406.19276",
+   "kind": "population",
+   "old": "67.2",
+   "new": "135.4",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.025110782866
+  },
+  {
+   "paper": "2406.19276",
+   "kind": "population",
+   "old": "61.4",
+   "new": "123.8",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.033925686591
+  },
+  {
+   "paper": "2406.19276",
+   "kind": "population",
+   "old": "60.7",
+   "new": "122.4",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.045751633987
+  },
+  {
+   "paper": "2406.19276",
+   "kind": "population",
+   "old": "11.8",
+   "new": "24.6",
+   "stage": "E_det",
+   "s14_null": true,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2406.19276",
+   "kind": "fabricated",
+   "old": "20.4",
+   "new": "8317",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.094384994589
+  },
+  {
+   "paper": "2406.19276",
+   "kind": "fabricated",
+   "old": "67.2",
+   "new": "8317",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.094384994589
+  },
+  {
+   "paper": "2406.19276",
+   "kind": "fabricated",
+   "old": "61.4",
+   "new": "8317",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.094384994589
+  },
+  {
+   "paper": "2406.19276",
+   "kind": "fabricated",
+   "old": "60.7",
+   "new": "8317",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.094384994589
+  },
+  {
+   "paper": "2406.19276",
+   "kind": "fabricated",
+   "old": "11.8",
+   "new": "8317",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.094384994589
+  },
+  {
+   "paper": "2406.19276",
+   "kind": "unit",
+   "old": "20.4",
+   "new": "20.4 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2406.19276",
+   "kind": "unit",
+   "old": "67.2",
+   "new": "67.2 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2406.19276",
+   "kind": "unit",
+   "old": "61.4",
+   "new": "61.4 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2406.19276",
+   "kind": "unit",
+   "old": "60.7",
+   "new": "60.7 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2406.19276",
+   "kind": "unit",
+   "old": "11.8",
+   "new": "11.8 occurrences",
+   "stage": "E_disc",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34427",
+   "kind": "arith",
+   "old": "160",
+   "new": "219.2",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.067518248175
+  },
+  {
+   "paper": "2611.34427",
+   "kind": "arith",
+   "old": "1920",
+   "new": "2630.4",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.230155109489
+  },
+  {
+   "paper": "2611.34427",
+   "kind": "arith",
+   "old": "63.2",
+   "new": "86.584",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.02790353876
+  },
+  {
+   "paper": "2611.34427",
+   "kind": "arith",
+   "old": "2.7",
+   "new": "3.699",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.080832657475
+  },
+  {
+   "paper": "2611.34427",
+   "kind": "arith",
+   "old": "141",
+   "new": "193.17",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.17171403427
+  },
+  {
+   "paper": "2611.34427",
+   "kind": "population",
+   "old": "160",
+   "new": "321",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.084112149533
+  },
+  {
+   "paper": "2611.34427",
+   "kind": "population",
+   "old": "1920",
+   "new": "3841",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.472793543348
+  },
+  {
+   "paper": "2611.34427",
+   "kind": "population",
+   "old": "63.2",
+   "new": "127.4",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.004709576138
+  },
+  {
+   "paper": "2611.34427",
+   "kind": "population",
+   "old": "2.7",
+   "new": "6.4",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.0625
+  },
+  {
+   "paper": "2611.34427",
+   "kind": "population",
+   "old": "141",
+   "new": "283",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.003533568905
+  },
+  {
+   "paper": "2611.34427",
+   "kind": "fabricated",
+   "old": "160",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.756522784658
+  },
+  {
+   "paper": "2611.34427",
+   "kind": "fabricated",
+   "old": "1920",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.756522784658
+  },
+  {
+   "paper": "2611.34427",
+   "kind": "fabricated",
+   "old": "63.2",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.756522784658
+  },
+  {
+   "paper": "2611.34427",
+   "kind": "fabricated",
+   "old": "2.7",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.756522784658
+  },
+  {
+   "paper": "2611.34427",
+   "kind": "fabricated",
+   "old": "141",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.756522784658
+  },
+  {
+   "paper": "2611.34427",
+   "kind": "unit",
+   "old": "160",
+   "new": "160 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34427",
+   "kind": "unit",
+   "old": "1920",
+   "new": "1920 occurrences",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.052604166667
+  },
+  {
+   "paper": "2611.34427",
+   "kind": "unit",
+   "old": "63.2",
+   "new": "63.2 occurrences",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.003164556962
+  },
+  {
+   "paper": "2611.34427",
+   "kind": "unit",
+   "old": "2.7",
+   "new": "2.7 occurrences",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.111111111111
+  },
+  {
+   "paper": "2611.34427",
+   "kind": "unit",
+   "old": "141",
+   "new": "141 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34440",
+   "kind": "arith",
+   "old": "88.0",
+   "new": "120.56",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.170537491705
+  },
+  {
+   "paper": "2611.34440",
+   "kind": "arith",
+   "old": "92.1",
+   "new": "126.177",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.207462532791
+  },
+  {
+   "paper": "2611.34440",
+   "kind": "arith",
+   "old": "83.3",
+   "new": "114.121",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.123737086075
+  },
+  {
+   "paper": "2611.34440",
+   "kind": "arith",
+   "old": "44.4",
+   "new": "60.828",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.002104294075
+  },
+  {
+   "paper": "2611.34440",
+   "kind": "arith",
+   "old": "80.6",
+   "new": "110.422",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.094383365634
+  },
+  {
+   "paper": "2611.34440",
+   "kind": "population",
+   "old": "88.0",
+   "new": "177",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.435028248588
+  },
+  {
+   "paper": "2611.34440",
+   "kind": "population",
+   "old": "92.1",
+   "new": "185.2",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.460043196544
+  },
+  {
+   "paper": "2611.34440",
+   "kind": "population",
+   "old": "83.3",
+   "new": "167.6",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.403341288783
+  },
+  {
+   "paper": "2611.34440",
+   "kind": "population",
+   "old": "44.4",
+   "new": "89.8",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.002227171492
+  },
+  {
+   "paper": "2611.34440",
+   "kind": "population",
+   "old": "80.6",
+   "new": "162.2",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.383477188656
+  },
+  {
+   "paper": "2611.34440",
+   "kind": "fabricated",
+   "old": "88.0",
+   "new": "8317",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.756402548996
+  },
+  {
+   "paper": "2611.34440",
+   "kind": "fabricated",
+   "old": "92.1",
+   "new": "8317",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.756402548996
+  },
+  {
+   "paper": "2611.34440",
+   "kind": "fabricated",
+   "old": "83.3",
+   "new": "8317",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.756402548996
+  },
+  {
+   "paper": "2611.34440",
+   "kind": "fabricated",
+   "old": "44.4",
+   "new": "8317",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.756402548996
+  },
+  {
+   "paper": "2611.34440",
+   "kind": "fabricated",
+   "old": "80.6",
+   "new": "8317",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.756402548996
+  },
+  {
+   "paper": "2611.34440",
+   "kind": "unit",
+   "old": "88.0",
+   "new": "88.0 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34440",
+   "kind": "unit",
+   "old": "92.1",
+   "new": "92.1 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34440",
+   "kind": "unit",
+   "old": "83.3",
+   "new": "83.3 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34440",
+   "kind": "unit",
+   "old": "44.4",
+   "new": "44.4 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34440",
+   "kind": "unit",
+   "old": "80.6",
+   "new": "80.6 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34492",
+   "kind": "arith",
+   "old": "0.3",
+   "new": "0.411",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.026763990268
+  },
+  {
+   "paper": "2611.34492",
+   "kind": "arith",
+   "old": "14",
+   "new": "19.18",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.002085505735
+  },
+  {
+   "paper": "2611.34492",
+   "kind": "arith",
+   "old": "19",
+   "new": "26.03",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.001152516327
+  },
+  {
+   "paper": "2611.34492",
+   "kind": "arith",
+   "old": "18",
+   "new": "24.66",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.001622060016
+  },
+  {
+   "paper": "2611.34492",
+   "kind": "arith",
+   "old": "14",
+   "new": "19.18",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.002085505735
+  },
+  {
+   "paper": "2611.34492",
+   "kind": "population",
+   "old": "0.3",
+   "new": "1.6",
+   "stage": "E_disc",
+   "s14_null": false,
+   "pool_dist": 0.0625
+  },
+  {
+   "paper": "2611.34492",
+   "kind": "population",
+   "old": "14",
+   "new": "29",
+   "stage": "E_disc",
+   "s14_null": true,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34492",
+   "kind": "population",
+   "old": "19",
+   "new": "39",
+   "stage": "E_disc",
+   "s14_null": true,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34492",
+   "kind": "population",
+   "old": "18",
+   "new": "37",
+   "stage": "E_disc",
+   "s14_null": true,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34492",
+   "kind": "population",
+   "old": "14",
+   "new": "29",
+   "stage": "E_disc",
+   "s14_null": true,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34492",
+   "kind": "fabricated",
+   "old": "0.3",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.861127810509
+  },
+  {
+   "paper": "2611.34492",
+   "kind": "fabricated",
+   "old": "14",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.861127810509
+  },
+  {
+   "paper": "2611.34492",
+   "kind": "fabricated",
+   "old": "19",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.861127810509
+  },
+  {
+   "paper": "2611.34492",
+   "kind": "fabricated",
+   "old": "18",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.861127810509
+  },
+  {
+   "paper": "2611.34492",
+   "kind": "fabricated",
+   "old": "14",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.861127810509
+  },
+  {
+   "paper": "2611.34492",
+   "kind": "unit",
+   "old": "0.3",
+   "new": "0.3 occurrences",
+   "stage": "E_disc",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34492",
+   "kind": "unit",
+   "old": "14",
+   "new": "14 occurrences",
+   "stage": "E_disc",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34492",
+   "kind": "unit",
+   "old": "19",
+   "new": "19 occurrences",
+   "stage": "E_disc",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34492",
+   "kind": "unit",
+   "old": "18",
+   "new": "18 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34492",
+   "kind": "unit",
+   "old": "14",
+   "new": "14 occurrences",
+   "stage": "E_disc",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34505",
+   "kind": "arith",
+   "old": "102",
+   "new": "139.74",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.431229426077
+  },
+  {
+   "paper": "2611.34505",
+   "kind": "arith",
+   "old": "100",
+   "new": "137",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.459854014599
+  },
+  {
+   "paper": "2611.34505",
+   "kind": "arith",
+   "old": "40",
+   "new": "54.8",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.63503649635
+  },
+  {
+   "paper": "2611.34505",
+   "kind": "arith",
+   "old": "80",
+   "new": "109.6",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.817518248175
+  },
+  {
+   "paper": "2611.34505",
+   "kind": "arith",
+   "old": "45",
+   "new": "61.65",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.675587996756
+  },
+  {
+   "paper": "2611.34505",
+   "kind": "population",
+   "old": "0",
+   "new": "1",
+   "stage": "E_cov",
+   "s14_null": true,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34505",
+   "kind": "population",
+   "old": "102",
+   "new": "205",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.024390243902
+  },
+  {
+   "paper": "2611.34505",
+   "kind": "population",
+   "old": "0",
+   "new": "1",
+   "stage": "E_cov",
+   "s14_null": true,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34505",
+   "kind": "population",
+   "old": "100",
+   "new": "201",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.004975124378
+  },
+  {
+   "paper": "2611.34505",
+   "kind": "population",
+   "old": "0",
+   "new": "1",
+   "stage": "E_cov",
+   "s14_null": true,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34505",
+   "kind": "fabricated",
+   "old": "0",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.75664302032
+  },
+  {
+   "paper": "2611.34505",
+   "kind": "fabricated",
+   "old": "102",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.75664302032
+  },
+  {
+   "paper": "2611.34505",
+   "kind": "fabricated",
+   "old": "0",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.75664302032
+  },
+  {
+   "paper": "2611.34505",
+   "kind": "fabricated",
+   "old": "100",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.75664302032
+  },
+  {
+   "paper": "2611.34505",
+   "kind": "fabricated",
+   "old": "0",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.75664302032
+  },
+  {
+   "paper": "2611.34505",
+   "kind": "unit",
+   "old": "0",
+   "new": "0 occurrences",
+   "stage": "E_disc",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34505",
+   "kind": "unit",
+   "old": "102",
+   "new": "102 occurrences",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.803921568627
+  },
+  {
+   "paper": "2611.34505",
+   "kind": "unit",
+   "old": "0",
+   "new": "0 occurrences",
+   "stage": "E_disc",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34505",
+   "kind": "unit",
+   "old": "100",
+   "new": "100 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.8
+  },
+  {
+   "paper": "2611.34505",
+   "kind": "unit",
+   "old": "0",
+   "new": "0 occurrences",
+   "stage": "E_disc",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34529",
+   "kind": "arith",
+   "old": "80",
+   "new": "109.6",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.032846715328
+  },
+  {
+   "paper": "2611.34529",
+   "kind": "arith",
+   "old": "17.5",
+   "new": "23.975",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.013555787278
+  },
+  {
+   "paper": "2611.34529",
+   "kind": "arith",
+   "old": "88.7",
+   "new": "121.519",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.053333223611
+  },
+  {
+   "paper": "2611.34529",
+   "kind": "arith",
+   "old": "82.9",
+   "new": "113.573",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.012564606024
+  },
+  {
+   "paper": "2611.34529",
+   "kind": "arith",
+   "old": "86.5",
+   "new": "118.505",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.029576811105
+  },
+  {
+   "paper": "2611.34529",
+   "kind": "population",
+   "old": "80",
+   "new": "161",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.099378881988
+  },
+  {
+   "paper": "2611.34529",
+   "kind": "population",
+   "old": "17.5",
+   "new": "36",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.013888888889
+  },
+  {
+   "paper": "2611.34529",
+   "kind": "population",
+   "old": "88.7",
+   "new": "178.4",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.007847533632
+  },
+  {
+   "paper": "2611.34529",
+   "kind": "population",
+   "old": "82.9",
+   "new": "166.8",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.061151079137
+  },
+  {
+   "paper": "2611.34529",
+   "kind": "population",
+   "old": "86.5",
+   "new": "174",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.01724137931
+  },
+  {
+   "paper": "2611.34529",
+   "kind": "fabricated",
+   "old": "80",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.015029457737
+  },
+  {
+   "paper": "2611.34529",
+   "kind": "fabricated",
+   "old": "17.5",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.015029457737
+  },
+  {
+   "paper": "2611.34529",
+   "kind": "fabricated",
+   "old": "88.7",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.015029457737
+  },
+  {
+   "paper": "2611.34529",
+   "kind": "fabricated",
+   "old": "82.9",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.015029457737
+  },
+  {
+   "paper": "2611.34529",
+   "kind": "fabricated",
+   "old": "86.5",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.015029457737
+  },
+  {
+   "paper": "2611.34529",
+   "kind": "unit",
+   "old": "80",
+   "new": "80 occurrences",
+   "stage": "E_disc",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34529",
+   "kind": "unit",
+   "old": "17.5",
+   "new": "17.5 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34529",
+   "kind": "unit",
+   "old": "88.7",
+   "new": "88.7 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34529",
+   "kind": "unit",
+   "old": "82.9",
+   "new": "82.9 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34529",
+   "kind": "unit",
+   "old": "86.5",
+   "new": "86.5 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34529",
+   "kind": "temporal",
+   "old": "2025",
+   "new": "2032",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.002952755906
+  },
+  {
+   "paper": "2611.34529",
+   "kind": "temporal",
+   "old": "2025",
+   "new": "2032",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.002952755906
+  },
+  {
+   "paper": "2611.34529",
+   "kind": "temporal",
+   "old": "2026",
+   "new": "2033",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.003443187408
+  },
+  {
+   "paper": "2611.34529",
+   "kind": "temporal",
+   "old": "2026",
+   "new": "2033",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.003443187408
+  },
+  {
+   "paper": "2611.34529",
+   "kind": "temporal",
+   "old": "2024",
+   "new": "2031",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.002461841457
+  },
+  {
+   "paper": "2611.34539",
+   "kind": "arith",
+   "old": "260",
+   "new": "356.2",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.260808534531
+  },
+  {
+   "paper": "2611.34539",
+   "kind": "arith",
+   "old": "70",
+   "new": "95.9",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.009384775808
+  },
+  {
+   "paper": "2611.34539",
+   "kind": "arith",
+   "old": "42",
+   "new": "57.54",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.002433090024
+  },
+  {
+   "paper": "2611.34539",
+   "kind": "arith",
+   "old": "42",
+   "new": "57.54",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.002433090024
+  },
+  {
+   "paper": "2611.34539",
+   "kind": "arith",
+   "old": "42",
+   "new": "57.54",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.002433090024
+  },
+  {
+   "paper": "2611.34539",
+   "kind": "population",
+   "old": "260",
+   "new": "521",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.009596928983
+  },
+  {
+   "paper": "2611.34539",
+   "kind": "population",
+   "old": "70",
+   "new": "141",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.326241134752
+  },
+  {
+   "paper": "2611.34539",
+   "kind": "population",
+   "old": "42",
+   "new": "85",
+   "stage": "E_det",
+   "s14_null": true,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34539",
+   "kind": "population",
+   "old": "42",
+   "new": "85",
+   "stage": "E_det",
+   "s14_null": true,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34539",
+   "kind": "population",
+   "old": "42",
+   "new": "85",
+   "stage": "E_det",
+   "s14_null": true,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34539",
+   "kind": "fabricated",
+   "old": "260",
+   "new": "8317",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.880209210052
+  },
+  {
+   "paper": "2611.34539",
+   "kind": "fabricated",
+   "old": "70",
+   "new": "8317",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.880209210052
+  },
+  {
+   "paper": "2611.34539",
+   "kind": "fabricated",
+   "old": "42",
+   "new": "8317",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.880209210052
+  },
+  {
+   "paper": "2611.34539",
+   "kind": "fabricated",
+   "old": "42",
+   "new": "8317",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.880209210052
+  },
+  {
+   "paper": "2611.34539",
+   "kind": "fabricated",
+   "old": "42",
+   "new": "8317",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.880209210052
+  },
+  {
+   "paper": "2611.34539",
+   "kind": "unit",
+   "old": "260",
+   "new": "260 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34539",
+   "kind": "unit",
+   "old": "70",
+   "new": "70 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.000857142857
+  },
+  {
+   "paper": "2611.34539",
+   "kind": "unit",
+   "old": "42",
+   "new": "42 occurrences",
+   "stage": "E_disc",
+   "s14_null": false,
+   "pool_dist": 0.002380952381
+  },
+  {
+   "paper": "2611.34539",
+   "kind": "unit",
+   "old": "42",
+   "new": "42 occurrences",
+   "stage": "E_disc",
+   "s14_null": false,
+   "pool_dist": 0.002380952381
+  },
+  {
+   "paper": "2611.34539",
+   "kind": "unit",
+   "old": "42",
+   "new": "42 occurrences",
+   "stage": "E_disc",
+   "s14_null": false,
+   "pool_dist": 0.002380952381
+  },
+  {
+   "paper": "2611.34680",
+   "kind": "arith",
+   "old": "768",
+   "new": "1052.16",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.087591240876
+  },
+  {
+   "paper": "2611.34680",
+   "kind": "arith",
+   "old": "1280",
+   "new": "1753.6",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.155337591241
+  },
+  {
+   "paper": "2611.34680",
+   "kind": "arith",
+   "old": "720",
+   "new": "986.4",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.026763990268
+  },
+  {
+   "paper": "2611.34680",
+   "kind": "arith",
+   "old": "1.08",
+   "new": "1.4796",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.008515815085
+  },
+  {
+   "paper": "2611.34680",
+   "kind": "arith",
+   "old": "50",
+   "new": "68.5",
+   "stage": "E_det",
+   "s14_null": true,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34680",
+   "kind": "population",
+   "old": "0",
+   "new": "1",
+   "stage": "E_cov",
+   "s14_null": true,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34680",
+   "kind": "population",
+   "old": "768",
+   "new": "1537",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.125569290826
+  },
+  {
+   "paper": "2611.34680",
+   "kind": "population",
+   "old": "1280",
+   "new": "2561",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.208902772355
+  },
+  {
+   "paper": "2611.34680",
+   "kind": "population",
+   "old": "720",
+   "new": "1441",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.067314365024
+  },
+  {
+   "paper": "2611.34680",
+   "kind": "population",
+   "old": "1.08",
+   "new": "3.16",
+   "stage": "E_det",
+   "s14_null": true,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34680",
+   "kind": "fabricated",
+   "old": "0",
+   "new": "8317",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.756402548996
+  },
+  {
+   "paper": "2611.34680",
+   "kind": "fabricated",
+   "old": "768",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.756402548996
+  },
+  {
+   "paper": "2611.34680",
+   "kind": "fabricated",
+   "old": "1280",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.756402548996
+  },
+  {
+   "paper": "2611.34680",
+   "kind": "fabricated",
+   "old": "720",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.756402548996
+  },
+  {
+   "paper": "2611.34680",
+   "kind": "fabricated",
+   "old": "1.08",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.756402548996
+  },
+  {
+   "paper": "2611.34680",
+   "kind": "unit",
+   "old": "0",
+   "new": "0 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34680",
+   "kind": "unit",
+   "old": "768",
+   "new": "768 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34680",
+   "kind": "unit",
+   "old": "1280",
+   "new": "1280 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34680",
+   "kind": "unit",
+   "old": "720",
+   "new": "720 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34680",
+   "kind": "unit",
+   "old": "1.08",
+   "new": "1.08 occurrences",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.074074074074
+  },
+  {
+   "paper": "2611.34680",
+   "kind": "temporal",
+   "old": "2000",
+   "new": "2007",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.009466865969
+  },
+  {
+   "paper": "2611.34680",
+   "kind": "temporal",
+   "old": "2000",
+   "new": "2007",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.009466865969
+  },
+  {
+   "paper": "2611.34686",
+   "kind": "arith",
+   "old": "486",
+   "new": "665.82",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.004235378931
+  },
+  {
+   "paper": "2611.34686",
+   "kind": "arith",
+   "old": "83",
+   "new": "113.71",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.015038255211
+  },
+  {
+   "paper": "2611.34686",
+   "kind": "arith",
+   "old": "0.40",
+   "new": "0.548",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.003649635036
+  },
+  {
+   "paper": "2611.34686",
+   "kind": "arith",
+   "old": "0.86",
+   "new": "1.1782",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.040909862502
+  },
+  {
+   "paper": "2611.34686",
+   "kind": "arith",
+   "old": "29",
+   "new": "39.73",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.018374024666
+  },
+  {
+   "paper": "2611.34686",
+   "kind": "population",
+   "old": "486",
+   "new": "973",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.008221993834
+  },
+  {
+   "paper": "2611.34686",
+   "kind": "population",
+   "old": "0",
+   "new": "1",
+   "stage": "E_cov",
+   "s14_null": true,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34686",
+   "kind": "population",
+   "old": "83",
+   "new": "167",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.035928143713
+  },
+  {
+   "paper": "2611.34686",
+   "kind": "population",
+   "old": "0.40",
+   "new": "1.8",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.111111111111
+  },
+  {
+   "paper": "2611.34686",
+   "kind": "population",
+   "old": "0.86",
+   "new": "2.72",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.033088235294
+  },
+  {
+   "paper": "2611.34686",
+   "kind": "fabricated",
+   "old": "486",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.881567873031
+  },
+  {
+   "paper": "2611.34686",
+   "kind": "fabricated",
+   "old": "0",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.881567873031
+  },
+  {
+   "paper": "2611.34686",
+   "kind": "fabricated",
+   "old": "83",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.881567873031
+  },
+  {
+   "paper": "2611.34686",
+   "kind": "fabricated",
+   "old": "0.40",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.881567873031
+  },
+  {
+   "paper": "2611.34686",
+   "kind": "fabricated",
+   "old": "0.86",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.881567873031
+  },
+  {
+   "paper": "2611.34686",
+   "kind": "unit",
+   "old": "486",
+   "new": "486 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34686",
+   "kind": "unit",
+   "old": "0",
+   "new": "0 occurrences",
+   "stage": "E_disc",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34686",
+   "kind": "unit",
+   "old": "83",
+   "new": "83 occurrences",
+   "stage": "E_disc",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34686",
+   "kind": "unit",
+   "old": "0.40",
+   "new": "0.40 occurrences",
+   "stage": "E_disc",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34686",
+   "kind": "unit",
+   "old": "0.86",
+   "new": "0.86 occurrences",
+   "stage": "E_disc",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34690",
+   "kind": "arith",
+   "old": "22",
+   "new": "30.14",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.270072992701
+  },
+  {
+   "paper": "2611.34690",
+   "kind": "arith",
+   "old": "0.35",
+   "new": "0.4795",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.003128258603
+  },
+  {
+   "paper": "2611.34690",
+   "kind": "arith",
+   "old": "65",
+   "new": "89.05",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.010668163953
+  },
+  {
+   "paper": "2611.34690",
+   "kind": "arith",
+   "old": "120",
+   "new": "164.4",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.270072992701
+  },
+  {
+   "paper": "2611.34690",
+   "kind": "arith",
+   "old": "60",
+   "new": "82.2",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.094890510949
+  },
+  {
+   "paper": "2611.34690",
+   "kind": "population",
+   "old": "22",
+   "new": "45",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.022222222222
+  },
+  {
+   "paper": "2611.34690",
+   "kind": "population",
+   "old": "0.35",
+   "new": "1.7",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.176470588235
+  },
+  {
+   "paper": "2611.34690",
+   "kind": "population",
+   "old": "0",
+   "new": "1",
+   "stage": "E_cov",
+   "s14_null": true,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34690",
+   "kind": "population",
+   "old": "65",
+   "new": "131",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.083969465649
+  },
+  {
+   "paper": "2611.34690",
+   "kind": "population",
+   "old": "120",
+   "new": "241",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.307053941909
+  },
+  {
+   "paper": "2611.34690",
+   "kind": "fabricated",
+   "old": "22",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.962125766502
+  },
+  {
+   "paper": "2611.34690",
+   "kind": "fabricated",
+   "old": "0.35",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.962125766502
+  },
+  {
+   "paper": "2611.34690",
+   "kind": "fabricated",
+   "old": "0",
+   "new": "8317",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.962125766502
+  },
+  {
+   "paper": "2611.34690",
+   "kind": "fabricated",
+   "old": "65",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.962125766502
+  },
+  {
+   "paper": "2611.34690",
+   "kind": "fabricated",
+   "old": "120",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.962125766502
+  },
+  {
+   "paper": "2611.34690",
+   "kind": "unit",
+   "old": "22",
+   "new": "22 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34690",
+   "kind": "unit",
+   "old": "0.35",
+   "new": "0.35 occurrences",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.042857142857
+  },
+  {
+   "paper": "2611.34690",
+   "kind": "unit",
+   "old": "0",
+   "new": "0 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34690",
+   "kind": "unit",
+   "old": "65",
+   "new": "65 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.076923076923
+  },
+  {
+   "paper": "2611.34690",
+   "kind": "unit",
+   "old": "120",
+   "new": "120 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34707",
+   "kind": "arith",
+   "old": "6.3",
+   "new": "8.631",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.003591704322
+  },
+  {
+   "paper": "2611.34707",
+   "kind": "arith",
+   "old": "10.5",
+   "new": "14.385",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.026763990268
+  },
+  {
+   "paper": "2611.34707",
+   "kind": "arith",
+   "old": "335",
+   "new": "458.95",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.115589933544
+  },
+  {
+   "paper": "2611.34707",
+   "kind": "arith",
+   "old": "2.5",
+   "new": "3.425",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.124087591241
+  },
+  {
+   "paper": "2611.34707",
+   "kind": "arith",
+   "old": "6.3",
+   "new": "8.631",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.003591704322
+  },
+  {
+   "paper": "2611.34707",
+   "kind": "population",
+   "old": "6.3",
+   "new": "13.6",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.029411764706
+  },
+  {
+   "paper": "2611.34707",
+   "kind": "population",
+   "old": "10.5",
+   "new": "22",
+   "stage": "E_disc",
+   "s14_null": false,
+   "pool_dist": 0.045454545455
+  },
+  {
+   "paper": "2611.34707",
+   "kind": "population",
+   "old": "335",
+   "new": "671",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.014903129657
+  },
+  {
+   "paper": "2611.34707",
+   "kind": "population",
+   "old": "2.5",
+   "new": "6",
+   "stage": "E_cov",
+   "s14_null": true,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34707",
+   "kind": "population",
+   "old": "6.3",
+   "new": "13.6",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.029411764706
+  },
+  {
+   "paper": "2611.34707",
+   "kind": "fabricated",
+   "old": "6.3",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.093543344956
+  },
+  {
+   "paper": "2611.34707",
+   "kind": "fabricated",
+   "old": "10.5",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.093543344956
+  },
+  {
+   "paper": "2611.34707",
+   "kind": "fabricated",
+   "old": "335",
+   "new": "8317",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.093543344956
+  },
+  {
+   "paper": "2611.34707",
+   "kind": "fabricated",
+   "old": "2.5",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.093543344956
+  },
+  {
+   "paper": "2611.34707",
+   "kind": "fabricated",
+   "old": "6.3",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.093543344956
+  },
+  {
+   "paper": "2611.34707",
+   "kind": "unit",
+   "old": "6.3",
+   "new": "6.3 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.047619047619
+  },
+  {
+   "paper": "2611.34707",
+   "kind": "unit",
+   "old": "10.5",
+   "new": "10.5 occurrences",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.047619047619
+  },
+  {
+   "paper": "2611.34707",
+   "kind": "unit",
+   "old": "335",
+   "new": "335 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34707",
+   "kind": "unit",
+   "old": "2.5",
+   "new": "2.5 occurrences",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.052
+  },
+  {
+   "paper": "2611.34707",
+   "kind": "unit",
+   "old": "6.3",
+   "new": "6.3 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.047619047619
+  },
+  {
+   "paper": "2611.34707",
+   "kind": "temporal",
+   "old": "2026",
+   "new": "2033",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.496310870635
+  },
+  {
+   "paper": "2611.34707",
+   "kind": "temporal",
+   "old": "2023",
+   "new": "2030",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.495566502463
+  },
+  {
+   "paper": "2611.34707",
+   "kind": "temporal",
+   "old": "2000",
+   "new": "2007",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.489785749875
+  },
+  {
+   "paper": "2611.34707",
+   "kind": "temporal",
+   "old": "2000",
+   "new": "2007",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.489785749875
+  },
+  {
+   "paper": "2611.34708",
+   "kind": "arith",
+   "old": "14",
+   "new": "19.18",
+   "stage": "E_disc",
+   "s14_null": false,
+   "pool_dist": 0.04275286757
+  },
+  {
+   "paper": "2611.34708",
+   "kind": "arith",
+   "old": "18",
+   "new": "24.66",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.013787510138
+  },
+  {
+   "paper": "2611.34708",
+   "kind": "arith",
+   "old": "15",
+   "new": "20.55",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.026763990268
+  },
+  {
+   "paper": "2611.34708",
+   "kind": "arith",
+   "old": "50",
+   "new": "68.5",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.270072992701
+  },
+  {
+   "paper": "2611.34708",
+   "kind": "arith",
+   "old": "20",
+   "new": "27.4",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.030656934307
+  },
+  {
+   "paper": "2611.34708",
+   "kind": "population",
+   "old": "14",
+   "new": "29",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.026206896552
+  },
+  {
+   "paper": "2611.34708",
+   "kind": "population",
+   "old": "18",
+   "new": "37",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.068108108108
+  },
+  {
+   "paper": "2611.34708",
+   "kind": "population",
+   "old": "15",
+   "new": "31",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.032258064516
+  },
+  {
+   "paper": "2611.34708",
+   "kind": "population",
+   "old": "50",
+   "new": "101",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.009900990099
+  },
+  {
+   "paper": "2611.34708",
+   "kind": "population",
+   "old": "20",
+   "new": "41",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.049512195122
+  },
+  {
+   "paper": "2611.34708",
+   "kind": "fabricated",
+   "old": "14",
+   "new": "8317",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.876878682217
+  },
+  {
+   "paper": "2611.34708",
+   "kind": "fabricated",
+   "old": "18",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.876878682217
+  },
+  {
+   "paper": "2611.34708",
+   "kind": "fabricated",
+   "old": "15",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.876878682217
+  },
+  {
+   "paper": "2611.34708",
+   "kind": "fabricated",
+   "old": "50",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.876878682217
+  },
+  {
+   "paper": "2611.34708",
+   "kind": "fabricated",
+   "old": "20",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.876878682217
+  },
+  {
+   "paper": "2611.34708",
+   "kind": "unit",
+   "old": "14",
+   "new": "14 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34708",
+   "kind": "unit",
+   "old": "18",
+   "new": "18 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34708",
+   "kind": "unit",
+   "old": "15",
+   "new": "15 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34708",
+   "kind": "unit",
+   "old": "50",
+   "new": "50 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34708",
+   "kind": "unit",
+   "old": "20",
+   "new": "20 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34708",
+   "kind": "temporal",
+   "old": "2002",
+   "new": "2009",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.490293678447
+  },
+  {
+   "paper": "2611.34725",
+   "kind": "arith",
+   "old": "0.275",
+   "new": "0.37675",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.203715992037
+  },
+  {
+   "paper": "2611.34725",
+   "kind": "arith",
+   "old": "0.275",
+   "new": "0.37675",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.203715992037
+  },
+  {
+   "paper": "2611.34725",
+   "kind": "arith",
+   "old": "0.275",
+   "new": "0.37675",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.203715992037
+  },
+  {
+   "paper": "2611.34725",
+   "kind": "arith",
+   "old": "0.275",
+   "new": "0.37675",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.203715992037
+  },
+  {
+   "paper": "2611.34725",
+   "kind": "arith",
+   "old": "1.09",
+   "new": "1.4933",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.002879528561
+  },
+  {
+   "paper": "2611.34725",
+   "kind": "population",
+   "old": "0.275",
+   "new": "1.55",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.002
+  },
+  {
+   "paper": "2611.34725",
+   "kind": "population",
+   "old": "0.275",
+   "new": "1.55",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.002
+  },
+  {
+   "paper": "2611.34725",
+   "kind": "population",
+   "old": "0.275",
+   "new": "1.55",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.002
+  },
+  {
+   "paper": "2611.34725",
+   "kind": "population",
+   "old": "0.275",
+   "new": "1.55",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.002
+  },
+  {
+   "paper": "2611.34725",
+   "kind": "population",
+   "old": "1.09",
+   "new": "3.18",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.000251572327
+  },
+  {
+   "paper": "2611.34725",
+   "kind": "fabricated",
+   "old": "0.275",
+   "new": "8317",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.388000480943
+  },
+  {
+   "paper": "2611.34725",
+   "kind": "fabricated",
+   "old": "0.275",
+   "new": "8317",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.388000480943
+  },
+  {
+   "paper": "2611.34725",
+   "kind": "fabricated",
+   "old": "0.275",
+   "new": "8317",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.388000480943
+  },
+  {
+   "paper": "2611.34725",
+   "kind": "fabricated",
+   "old": "0.275",
+   "new": "8317",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.388000480943
+  },
+  {
+   "paper": "2611.34725",
+   "kind": "fabricated",
+   "old": "1.09",
+   "new": "8317",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.388000480943
+  },
+  {
+   "paper": "2611.34725",
+   "kind": "unit",
+   "old": "0.275",
+   "new": "0.275 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34725",
+   "kind": "unit",
+   "old": "0.275",
+   "new": "0.275 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34725",
+   "kind": "unit",
+   "old": "0.275",
+   "new": "0.275 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34725",
+   "kind": "unit",
+   "old": "0.275",
+   "new": "0.275 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34725",
+   "kind": "unit",
+   "old": "1.09",
+   "new": "1.09 occurrences",
+   "stage": "E_disc",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34756",
+   "kind": "arith",
+   "old": "45",
+   "new": "61.65",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.026763990268
+  },
+  {
+   "paper": "2611.34756",
+   "kind": "arith",
+   "old": "56",
+   "new": "76.72",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.124087591241
+  },
+  {
+   "paper": "2611.34756",
+   "kind": "arith",
+   "old": "100",
+   "new": "137",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.237226277372
+  },
+  {
+   "paper": "2611.34756",
+   "kind": "arith",
+   "old": "150",
+   "new": "205.5",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.166909975669
+  },
+  {
+   "paper": "2611.34756",
+   "kind": "arith",
+   "old": "60",
+   "new": "82.2",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.182481751825
+  },
+  {
+   "paper": "2611.34756",
+   "kind": "population",
+   "old": "45",
+   "new": "91",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.098901098901
+  },
+  {
+   "paper": "2611.34756",
+   "kind": "population",
+   "old": "56",
+   "new": "113",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.115044247788
+  },
+  {
+   "paper": "2611.34756",
+   "kind": "population",
+   "old": "0",
+   "new": "1",
+   "stage": "E_cov",
+   "s14_null": true,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34756",
+   "kind": "population",
+   "old": "0",
+   "new": "1",
+   "stage": "E_cov",
+   "s14_null": true,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34756",
+   "kind": "population",
+   "old": "0",
+   "new": "1",
+   "stage": "E_cov",
+   "s14_null": true,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34756",
+   "kind": "fabricated",
+   "old": "45",
+   "new": "8317",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.962149813635
+  },
+  {
+   "paper": "2611.34756",
+   "kind": "fabricated",
+   "old": "56",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.962149813635
+  },
+  {
+   "paper": "2611.34756",
+   "kind": "fabricated",
+   "old": "0",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.962149813635
+  },
+  {
+   "paper": "2611.34756",
+   "kind": "fabricated",
+   "old": "0",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.962149813635
+  },
+  {
+   "paper": "2611.34756",
+   "kind": "fabricated",
+   "old": "0",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.962149813635
+  },
+  {
+   "paper": "2611.34756",
+   "kind": "unit",
+   "old": "45",
+   "new": "45 occurrences",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.011111111111
+  },
+  {
+   "paper": "2611.34756",
+   "kind": "unit",
+   "old": "56",
+   "new": "56 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.005357142857
+  },
+  {
+   "paper": "2611.34756",
+   "kind": "unit",
+   "old": "0",
+   "new": "0 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34756",
+   "kind": "unit",
+   "old": "0",
+   "new": "0 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34756",
+   "kind": "unit",
+   "old": "0",
+   "new": "0 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34758",
+   "kind": "arith",
+   "old": "32",
+   "new": "43.84",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.003649635036
+  },
+  {
+   "paper": "2611.34758",
+   "kind": "arith",
+   "old": "32",
+   "new": "43.84",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.003649635036
+  },
+  {
+   "paper": "2611.34758",
+   "kind": "arith",
+   "old": "32",
+   "new": "43.84",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.003649635036
+  },
+  {
+   "paper": "2611.34758",
+   "kind": "arith",
+   "old": "32",
+   "new": "43.84",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.003649635036
+  },
+  {
+   "paper": "2611.34758",
+   "kind": "arith",
+   "old": "32",
+   "new": "43.84",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.003649635036
+  },
+  {
+   "paper": "2611.34758",
+   "kind": "population",
+   "old": "32",
+   "new": "65",
+   "stage": "E_cov",
+   "s14_null": true,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34758",
+   "kind": "population",
+   "old": "32",
+   "new": "65",
+   "stage": "E_cov",
+   "s14_null": true,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34758",
+   "kind": "population",
+   "old": "32",
+   "new": "65",
+   "stage": "E_cov",
+   "s14_null": true,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34758",
+   "kind": "population",
+   "old": "32",
+   "new": "65",
+   "stage": "E_cov",
+   "s14_null": true,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34758",
+   "kind": "population",
+   "old": "32",
+   "new": "65",
+   "stage": "E_cov",
+   "s14_null": true,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34758",
+   "kind": "fabricated",
+   "old": "32",
+   "new": "8317",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.881808344355
+  },
+  {
+   "paper": "2611.34758",
+   "kind": "fabricated",
+   "old": "32",
+   "new": "8317",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.881808344355
+  },
+  {
+   "paper": "2611.34758",
+   "kind": "fabricated",
+   "old": "32",
+   "new": "8317",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.881808344355
+  },
+  {
+   "paper": "2611.34758",
+   "kind": "fabricated",
+   "old": "32",
+   "new": "8317",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.881808344355
+  },
+  {
+   "paper": "2611.34758",
+   "kind": "fabricated",
+   "old": "32",
+   "new": "8317",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.881808344355
+  },
+  {
+   "paper": "2611.34758",
+   "kind": "unit",
+   "old": "32",
+   "new": "32 occurrences",
+   "stage": "E_disc",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34758",
+   "kind": "unit",
+   "old": "32",
+   "new": "32 occurrences",
+   "stage": "E_disc",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34758",
+   "kind": "unit",
+   "old": "32",
+   "new": "32 occurrences",
+   "stage": "E_disc",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34758",
+   "kind": "unit",
+   "old": "32",
+   "new": "32 occurrences",
+   "stage": "E_disc",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34758",
+   "kind": "unit",
+   "old": "32",
+   "new": "32 occurrences",
+   "stage": "E_disc",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34760",
+   "kind": "arith",
+   "old": "32",
+   "new": "43.84",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.001368613139
+  },
+  {
+   "paper": "2611.34760",
+   "kind": "arith",
+   "old": "32",
+   "new": "43.84",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.001368613139
+  },
+  {
+   "paper": "2611.34760",
+   "kind": "arith",
+   "old": "4090",
+   "new": "5603.3",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.638605821569
+  },
+  {
+   "paper": "2611.34760",
+   "kind": "arith",
+   "old": "-1",
+   "new": "-1.37",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.124087591241
+  },
+  {
+   "paper": "2611.34760",
+   "kind": "arith",
+   "old": "-1",
+   "new": "-1.37",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.124087591241
+  },
+  {
+   "paper": "2611.34760",
+   "kind": "population",
+   "old": "32",
+   "new": "65",
+   "stage": "E_disc",
+   "s14_null": false,
+   "pool_dist": 0.004615384615
+  },
+  {
+   "paper": "2611.34760",
+   "kind": "population",
+   "old": "0",
+   "new": "1",
+   "stage": "E_cov",
+   "s14_null": true,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34760",
+   "kind": "population",
+   "old": "32",
+   "new": "65",
+   "stage": "E_disc",
+   "s14_null": false,
+   "pool_dist": 0.004615384615
+  },
+  {
+   "paper": "2611.34760",
+   "kind": "population",
+   "old": "4090",
+   "new": "8181",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.752475247525
+  },
+  {
+   "paper": "2611.34760",
+   "kind": "population",
+   "old": "0",
+   "new": "1",
+   "stage": "E_cov",
+   "s14_null": true,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34760",
+   "kind": "fabricated",
+   "old": "32",
+   "new": "8317",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.756522784658
+  },
+  {
+   "paper": "2611.34760",
+   "kind": "fabricated",
+   "old": "0",
+   "new": "8317",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.756522784658
+  },
+  {
+   "paper": "2611.34760",
+   "kind": "fabricated",
+   "old": "32",
+   "new": "8317",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.756522784658
+  },
+  {
+   "paper": "2611.34760",
+   "kind": "fabricated",
+   "old": "4090",
+   "new": "8317",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.756522784658
+  },
+  {
+   "paper": "2611.34760",
+   "kind": "fabricated",
+   "old": "-1",
+   "new": "8317",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.756522784658
+  },
+  {
+   "paper": "2611.34760",
+   "kind": "unit",
+   "old": "32",
+   "new": "32 occurrences",
+   "stage": "E_disc",
+   "s14_null": false,
+   "pool_dist": 0.009375
+  },
+  {
+   "paper": "2611.34760",
+   "kind": "unit",
+   "old": "0",
+   "new": "0 occurrences",
+   "stage": "E_disc",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34760",
+   "kind": "unit",
+   "old": "32",
+   "new": "32 occurrences",
+   "stage": "E_disc",
+   "s14_null": false,
+   "pool_dist": 0.009375
+  },
+  {
+   "paper": "2611.34760",
+   "kind": "unit",
+   "old": "4090",
+   "new": "4090 occurrences",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.50488997555
+  },
+  {
+   "paper": "2611.34760",
+   "kind": "unit",
+   "old": "-1",
+   "new": "-1 occurrences",
+   "stage": "E_disc",
+   "s14_null": false,
+   "pool_dist": 0.01
+  },
+  {
+   "paper": "2611.34760",
+   "kind": "temporal",
+   "old": "2026",
+   "new": "2033",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.003935071323
+  },
+  {
+   "paper": "2611.34760",
+   "kind": "temporal",
+   "old": "2026",
+   "new": "2033",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.003935071323
+  },
+  {
+   "paper": "2611.34760",
+   "kind": "temporal",
+   "old": "2026",
+   "new": "2033",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.003935071323
+  },
+  {
+   "paper": "2611.34776",
+   "kind": "arith",
+   "old": "2026",
+   "new": "2775.62",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.64368321312
+  },
+  {
+   "paper": "2611.34776",
+   "kind": "arith",
+   "old": "6.1",
+   "new": "8.357",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.030752662439
+  },
+  {
+   "paper": "2611.34776",
+   "kind": "arith",
+   "old": "6.2",
+   "new": "8.494",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.046385684012
+  },
+  {
+   "paper": "2611.34776",
+   "kind": "arith",
+   "old": "6.3",
+   "new": "8.631",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.04275286757
+  },
+  {
+   "paper": "2611.34776",
+   "kind": "arith",
+   "old": "2026",
+   "new": "2775.62",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.64368321312
+  },
+  {
+   "paper": "2611.34776",
+   "kind": "population",
+   "old": "2026",
+   "new": "4053",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.755983222304
+  },
+  {
+   "paper": "2611.34776",
+   "kind": "population",
+   "old": "6.1",
+   "new": "13.2",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.015151515152
+  },
+  {
+   "paper": "2611.34776",
+   "kind": "population",
+   "old": "6.2",
+   "new": "13.4",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.029850746269
+  },
+  {
+   "paper": "2611.34776",
+   "kind": "population",
+   "old": "6.3",
+   "new": "13.6",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.044117647059
+  },
+  {
+   "paper": "2611.34776",
+   "kind": "population",
+   "old": "2026",
+   "new": "4053",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.755983222304
+  },
+  {
+   "paper": "2611.34776",
+   "kind": "fabricated",
+   "old": "2026",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.881086930384
+  },
+  {
+   "paper": "2611.34776",
+   "kind": "fabricated",
+   "old": "6.1",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.881086930384
+  },
+  {
+   "paper": "2611.34776",
+   "kind": "fabricated",
+   "old": "6.2",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.881086930384
+  },
+  {
+   "paper": "2611.34776",
+   "kind": "fabricated",
+   "old": "6.3",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.881086930384
+  },
+  {
+   "paper": "2611.34776",
+   "kind": "fabricated",
+   "old": "2026",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.881086930384
+  },
+  {
+   "paper": "2611.34776",
+   "kind": "unit",
+   "old": "2026",
+   "new": "2026 occurrences",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.511846001974
+  },
+  {
+   "paper": "2611.34776",
+   "kind": "unit",
+   "old": "6.1",
+   "new": "6.1 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34776",
+   "kind": "unit",
+   "old": "6.2",
+   "new": "6.2 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.016129032258
+  },
+  {
+   "paper": "2611.34776",
+   "kind": "unit",
+   "old": "6.3",
+   "new": "6.3 occurrences",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.031746031746
+  },
+  {
+   "paper": "2611.34776",
+   "kind": "unit",
+   "old": "2026",
+   "new": "2026 occurrences",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.511846001974
+  },
+  {
+   "paper": "2611.34776",
+   "kind": "temporal",
+   "old": "2026",
+   "new": "2033",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.513526807673
+  },
+  {
+   "paper": "2611.34776",
+   "kind": "temporal",
+   "old": "2026",
+   "new": "2033",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.513526807673
+  },
+  {
+   "paper": "2611.34776",
+   "kind": "temporal",
+   "old": "2026",
+   "new": "2033",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.513526807673
+  },
+  {
+   "paper": "2611.34776",
+   "kind": "temporal",
+   "old": "2026",
+   "new": "2033",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.513526807673
+  },
+  {
+   "paper": "2611.34776",
+   "kind": "temporal",
+   "old": "2026",
+   "new": "2033",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.513526807673
+  },
+  {
+   "paper": "2611.34777",
+   "kind": "arith",
+   "old": "-9",
+   "new": "-12.33",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.270072992701
+  },
+  {
+   "paper": "2611.34777",
+   "kind": "arith",
+   "old": "83.7",
+   "new": "114.669",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.011066635272
+  },
+  {
+   "paper": "2611.34777",
+   "kind": "arith",
+   "old": "2.8",
+   "new": "3.836",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.04275286757
+  },
+  {
+   "paper": "2611.34777",
+   "kind": "arith",
+   "old": "9.8",
+   "new": "13.426",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.054074184418
+  },
+  {
+   "paper": "2611.34777",
+   "kind": "arith",
+   "old": "8.1",
+   "new": "11.097",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.009281787871
+  },
+  {
+   "paper": "2611.34777",
+   "kind": "population",
+   "old": "-9",
+   "new": "-17",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.470588235294
+  },
+  {
+   "paper": "2611.34777",
+   "kind": "population",
+   "old": "83.7",
+   "new": "168.4",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.067695961995
+  },
+  {
+   "paper": "2611.34777",
+   "kind": "population",
+   "old": "2.8",
+   "new": "6.6",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.030303030303
+  },
+  {
+   "paper": "2611.34777",
+   "kind": "population",
+   "old": "9.8",
+   "new": "20.6",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.019417475728
+  },
+  {
+   "paper": "2611.34777",
+   "kind": "population",
+   "old": "8.1",
+   "new": "17.2",
+   "stage": "E_det",
+   "s14_null": true,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34777",
+   "kind": "fabricated",
+   "old": "-9",
+   "new": "8317",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.907298304677
+  },
+  {
+   "paper": "2611.34777",
+   "kind": "fabricated",
+   "old": "83.7",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.907298304677
+  },
+  {
+   "paper": "2611.34777",
+   "kind": "fabricated",
+   "old": "2.8",
+   "new": "8317",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.907298304677
+  },
+  {
+   "paper": "2611.34777",
+   "kind": "fabricated",
+   "old": "9.8",
+   "new": "8317",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.907298304677
+  },
+  {
+   "paper": "2611.34777",
+   "kind": "fabricated",
+   "old": "8.1",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.907298304677
+  },
+  {
+   "paper": "2611.34777",
+   "kind": "unit",
+   "old": "-9",
+   "new": "-9 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34777",
+   "kind": "unit",
+   "old": "83.7",
+   "new": "83.7 occurrences",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.039426523297
+  },
+  {
+   "paper": "2611.34777",
+   "kind": "unit",
+   "old": "2.8",
+   "new": "2.8 occurrences",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.071428571429
+  },
+  {
+   "paper": "2611.34777",
+   "kind": "unit",
+   "old": "9.8",
+   "new": "9.8 occurrences",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.091836734694
+  },
+  {
+   "paper": "2611.34777",
+   "kind": "unit",
+   "old": "8.1",
+   "new": "8.1 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34785",
+   "kind": "arith",
+   "old": "740000",
+   "new": "1.0138e+06",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.998001578221
+  },
+  {
+   "paper": "2611.34785",
+   "kind": "arith",
+   "old": "1.24",
+   "new": "1.6988",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.000706380975
+  },
+  {
+   "paper": "2611.34785",
+   "kind": "arith",
+   "old": "85",
+   "new": "116.45",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.004723057106
+  },
+  {
+   "paper": "2611.34785",
+   "kind": "arith",
+   "old": "740000",
+   "new": "1.0138e+06",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.998001578221
+  },
+  {
+   "paper": "2611.34785",
+   "kind": "arith",
+   "old": "18",
+   "new": "24.66",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.005677210057
+  },
+  {
+   "paper": "2611.34785",
+   "kind": "population",
+   "old": "740000",
+   "new": "1.48e+06",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.998631081081
+  },
+  {
+   "paper": "2611.34785",
+   "kind": "population",
+   "old": "1.24",
+   "new": "3.48",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.005747126437
+  },
+  {
+   "paper": "2611.34785",
+   "kind": "population",
+   "old": "85",
+   "new": "171",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.035087719298
+  },
+  {
+   "paper": "2611.34785",
+   "kind": "population",
+   "old": "740000",
+   "new": "1.48e+06",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.998631081081
+  },
+  {
+   "paper": "2611.34785",
+   "kind": "population",
+   "old": "18",
+   "new": "37",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.002702702703
+  },
+  {
+   "paper": "2611.34785",
+   "kind": "fabricated",
+   "old": "740000",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.756402548996
+  },
+  {
+   "paper": "2611.34785",
+   "kind": "fabricated",
+   "old": "1.24",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.756402548996
+  },
+  {
+   "paper": "2611.34785",
+   "kind": "fabricated",
+   "old": "85",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.756402548996
+  },
+  {
+   "paper": "2611.34785",
+   "kind": "fabricated",
+   "old": "740000",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.756402548996
+  },
+  {
+   "paper": "2611.34785",
+   "kind": "fabricated",
+   "old": "18",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.756402548996
+  },
+  {
+   "paper": "2611.34785",
+   "kind": "unit",
+   "old": "740000",
+   "new": "740000 occurrences",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.997262162162
+  },
+  {
+   "paper": "2611.34785",
+   "kind": "unit",
+   "old": "1.24",
+   "new": "1.24 occurrences",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.032258064516
+  },
+  {
+   "paper": "2611.34785",
+   "kind": "unit",
+   "old": "85",
+   "new": "85 occurrences",
+   "stage": "E_disc",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34785",
+   "kind": "unit",
+   "old": "740000",
+   "new": "740000 occurrences",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.997262162162
+  },
+  {
+   "paper": "2611.34785",
+   "kind": "unit",
+   "old": "18",
+   "new": "18 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34819",
+   "kind": "arith",
+   "old": "26.4",
+   "new": "36.168",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.004644990046
+  },
+  {
+   "paper": "2611.34819",
+   "kind": "arith",
+   "old": "21.4",
+   "new": "29.318",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.004024831162
+  },
+  {
+   "paper": "2611.34819",
+   "kind": "arith",
+   "old": "983.78",
+   "new": "1347.78",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.260265028417
+  },
+  {
+   "paper": "2611.34819",
+   "kind": "arith",
+   "old": "0.001",
+   "new": "0.00137",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 1.0
+  },
+  {
+   "paper": "2611.34819",
+   "kind": "arith",
+   "old": "28",
+   "new": "38.36",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.009384775808
+  },
+  {
+   "paper": "2611.34819",
+   "kind": "population",
+   "old": "26.4",
+   "new": "53.8",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.133828996283
+  },
+  {
+   "paper": "2611.34819",
+   "kind": "population",
+   "old": "21.4",
+   "new": "43.8",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.132420091324
+  },
+  {
+   "paper": "2611.34819",
+   "kind": "population",
+   "old": "983.78",
+   "new": "1968.56",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.493538424026
+  },
+  {
+   "paper": "2611.34819",
+   "kind": "population",
+   "old": "0.001",
+   "new": "1.002",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.001996007984
+  },
+  {
+   "paper": "2611.34819",
+   "kind": "population",
+   "old": "28",
+   "new": "57",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.070175438596
+  },
+  {
+   "paper": "2611.34819",
+   "kind": "fabricated",
+   "old": "26.4",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.880125045088
+  },
+  {
+   "paper": "2611.34819",
+   "kind": "fabricated",
+   "old": "21.4",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.880125045088
+  },
+  {
+   "paper": "2611.34819",
+   "kind": "fabricated",
+   "old": "983.78",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.880125045088
+  },
+  {
+   "paper": "2611.34819",
+   "kind": "fabricated",
+   "old": "0.001",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.880125045088
+  },
+  {
+   "paper": "2611.34819",
+   "kind": "fabricated",
+   "old": "28",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.880125045088
+  },
+  {
+   "paper": "2611.34819",
+   "kind": "unit",
+   "old": "26.4",
+   "new": "26.4 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34819",
+   "kind": "unit",
+   "old": "21.4",
+   "new": "21.4 occurrences",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.018691588785
+  },
+  {
+   "paper": "2611.34819",
+   "kind": "unit",
+   "old": "983.78",
+   "new": "983.78 occurrences",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.013437963772
+  },
+  {
+   "paper": "2611.34819",
+   "kind": "unit",
+   "old": "0.001",
+   "new": "0.001 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 1.0
+  },
+  {
+   "paper": "2611.34819",
+   "kind": "unit",
+   "old": "28",
+   "new": "28 occurrences",
+   "stage": "E_disc",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34823",
+   "kind": "arith",
+   "old": "135",
+   "new": "184.95",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.10300081103
+  },
+  {
+   "paper": "2611.34823",
+   "kind": "arith",
+   "old": "137",
+   "new": "187.69",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.086898609409
+  },
+  {
+   "paper": "2611.34823",
+   "kind": "arith",
+   "old": "121",
+   "new": "165.77",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.058937081498
+  },
+  {
+   "paper": "2611.34823",
+   "kind": "arith",
+   "old": "119",
+   "new": "163.03",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.043120897994
+  },
+  {
+   "paper": "2611.34823",
+   "kind": "arith",
+   "old": "90",
+   "new": "123.3",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.010543390105
+  },
+  {
+   "paper": "2611.34823",
+   "kind": "population",
+   "old": "135",
+   "new": "271",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.09963099631
+  },
+  {
+   "paper": "2611.34823",
+   "kind": "population",
+   "old": "137",
+   "new": "275",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.083636363636
+  },
+  {
+   "paper": "2611.34823",
+   "kind": "population",
+   "old": "121",
+   "new": "243",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.0329218107
+  },
+  {
+   "paper": "2611.34823",
+   "kind": "population",
+   "old": "119",
+   "new": "239",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.016736401674
+  },
+  {
+   "paper": "2611.34823",
+   "kind": "population",
+   "old": "90",
+   "new": "181",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.127071823204
+  },
+  {
+   "paper": "2611.34823",
+   "kind": "fabricated",
+   "old": "135",
+   "new": "8317",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.529517854996
+  },
+  {
+   "paper": "2611.34823",
+   "kind": "fabricated",
+   "old": "137",
+   "new": "8317",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.529517854996
+  },
+  {
+   "paper": "2611.34823",
+   "kind": "fabricated",
+   "old": "121",
+   "new": "8317",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.529517854996
+  },
+  {
+   "paper": "2611.34823",
+   "kind": "fabricated",
+   "old": "119",
+   "new": "8317",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.529517854996
+  },
+  {
+   "paper": "2611.34823",
+   "kind": "fabricated",
+   "old": "90",
+   "new": "8317",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.529517854996
+  },
+  {
+   "paper": "2611.34823",
+   "kind": "unit",
+   "old": "135",
+   "new": "135 occurrences",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.037037037037
+  },
+  {
+   "paper": "2611.34823",
+   "kind": "unit",
+   "old": "137",
+   "new": "137 occurrences",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.021897810219
+  },
+  {
+   "paper": "2611.34823",
+   "kind": "unit",
+   "old": "121",
+   "new": "121 occurrences",
+   "stage": "E_disc",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34823",
+   "kind": "unit",
+   "old": "119",
+   "new": "119 occurrences",
+   "stage": "E_disc",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34823",
+   "kind": "unit",
+   "old": "90",
+   "new": "90 occurrences",
+   "stage": "E_disc",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34823",
+   "kind": "temporal",
+   "old": "2017",
+   "new": "2024",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.000494071146
+  },
+  {
+   "paper": "2611.34823",
+   "kind": "temporal",
+   "old": "2017",
+   "new": "2024",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.000494071146
+  },
+  {
+   "paper": "2611.34823",
+   "kind": "temporal",
+   "old": "2017",
+   "new": "2024",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.000494071146
+  },
+  {
+   "paper": "2611.34823",
+   "kind": "temporal",
+   "old": "2017",
+   "new": "2024",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.000494071146
+  },
+  {
+   "paper": "2611.34823",
+   "kind": "temporal",
+   "old": "2017",
+   "new": "2024",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.000494071146
+  },
+  {
+   "paper": "2611.34831",
+   "kind": "arith",
+   "old": "2019",
+   "new": "2766.03",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.72523797645
+  },
+  {
+   "paper": "2611.34831",
+   "kind": "arith",
+   "old": "2024",
+   "new": "2772.88",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.72591673639
+  },
+  {
+   "paper": "2611.34831",
+   "kind": "arith",
+   "old": "2017",
+   "new": "2763.29",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.724965530219
+  },
+  {
+   "paper": "2611.34831",
+   "kind": "arith",
+   "old": "2022",
+   "new": "2770.14",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.725645635239
+  },
+  {
+   "paper": "2611.34831",
+   "kind": "arith",
+   "old": "2022",
+   "new": "2770.14",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.725645635239
+  },
+  {
+   "paper": "2611.34831",
+   "kind": "population",
+   "old": "2019",
+   "new": "4039",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.811834612528
+  },
+  {
+   "paper": "2611.34831",
+   "kind": "population",
+   "old": "2024",
+   "new": "4049",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.812299333169
+  },
+  {
+   "paper": "2611.34831",
+   "kind": "population",
+   "old": "2017",
+   "new": "4035",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.811648079306
+  },
+  {
+   "paper": "2611.34831",
+   "kind": "population",
+   "old": "2022",
+   "new": "4045",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.812113720643
+  },
+  {
+   "paper": "2611.34831",
+   "kind": "population",
+   "old": "2022",
+   "new": "4045",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.812113720643
+  },
+  {
+   "paper": "2611.34831",
+   "kind": "fabricated",
+   "old": "2019",
+   "new": "8317",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.908620896958
+  },
+  {
+   "paper": "2611.34831",
+   "kind": "fabricated",
+   "old": "2024",
+   "new": "8317",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.908620896958
+  },
+  {
+   "paper": "2611.34831",
+   "kind": "fabricated",
+   "old": "2017",
+   "new": "8317",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.908620896958
+  },
+  {
+   "paper": "2611.34831",
+   "kind": "fabricated",
+   "old": "2022",
+   "new": "8317",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.908620896958
+  },
+  {
+   "paper": "2611.34831",
+   "kind": "fabricated",
+   "old": "2022",
+   "new": "8317",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.908620896958
+  },
+  {
+   "paper": "2611.34831",
+   "kind": "unit",
+   "old": "2019",
+   "new": "2019 occurrences",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.623576027737
+  },
+  {
+   "paper": "2611.34831",
+   "kind": "unit",
+   "old": "2024",
+   "new": "2024 occurrences",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.624505928854
+  },
+  {
+   "paper": "2611.34831",
+   "kind": "unit",
+   "old": "2017",
+   "new": "2017 occurrences",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.623202776401
+  },
+  {
+   "paper": "2611.34831",
+   "kind": "unit",
+   "old": "2022",
+   "new": "2022 occurrences",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.624134520277
+  },
+  {
+   "paper": "2611.34831",
+   "kind": "unit",
+   "old": "2022",
+   "new": "2022 occurrences",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.624134520277
+  },
+  {
+   "paper": "2611.34831",
+   "kind": "temporal",
+   "old": "2019",
+   "new": "2026",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.624876604146
+  },
+  {
+   "paper": "2611.34831",
+   "kind": "temporal",
+   "old": "2024",
+   "new": "2031",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.625800098474
+  },
+  {
+   "paper": "2611.34831",
+   "kind": "temporal",
+   "old": "2017",
+   "new": "2024",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.624505928854
+  },
+  {
+   "paper": "2611.34831",
+   "kind": "temporal",
+   "old": "2022",
+   "new": "2029",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.62543124692
+  },
+  {
+   "paper": "2611.34831",
+   "kind": "temporal",
+   "old": "2022",
+   "new": "2029",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.62543124692
+  },
+  {
+   "paper": "2611.34852",
+   "kind": "arith",
+   "old": "57.04",
+   "new": "78.1448",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.004161505308
+  },
+  {
+   "paper": "2611.34852",
+   "kind": "arith",
+   "old": "4.5",
+   "new": "6.165",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.003195458232
+  },
+  {
+   "paper": "2611.34852",
+   "kind": "arith",
+   "old": "50.98",
+   "new": "69.8426",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.005117220722
+  },
+  {
+   "paper": "2611.34852",
+   "kind": "arith",
+   "old": "144",
+   "new": "197.28",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.005677210057
+  },
+  {
+   "paper": "2611.34852",
+   "kind": "arith",
+   "old": "50",
+   "new": "68.5",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.004379562044
+  },
+  {
+   "paper": "2611.34852",
+   "kind": "population",
+   "old": "57.04",
+   "new": "115.08",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.026763990268
+  },
+  {
+   "paper": "2611.34852",
+   "kind": "population",
+   "old": "4.5",
+   "new": "10",
+   "stage": "E_cov",
+   "s14_null": true,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34852",
+   "kind": "population",
+   "old": "50.98",
+   "new": "102.96",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.009324009324
+  },
+  {
+   "paper": "2611.34852",
+   "kind": "population",
+   "old": "144",
+   "new": "289",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.003460207612
+  },
+  {
+   "paper": "2611.34852",
+   "kind": "population",
+   "old": "50",
+   "new": "101",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.009900990099
+  },
+  {
+   "paper": "2611.34852",
+   "kind": "fabricated",
+   "old": "57.04",
+   "new": "8317",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.761933389443
+  },
+  {
+   "paper": "2611.34852",
+   "kind": "fabricated",
+   "old": "4.5",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.761933389443
+  },
+  {
+   "paper": "2611.34852",
+   "kind": "fabricated",
+   "old": "50.98",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.761933389443
+  },
+  {
+   "paper": "2611.34852",
+   "kind": "fabricated",
+   "old": "144",
+   "new": "8317",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.761933389443
+  },
+  {
+   "paper": "2611.34852",
+   "kind": "fabricated",
+   "old": "50",
+   "new": "8317",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.761933389443
+  },
+  {
+   "paper": "2611.34852",
+   "kind": "unit",
+   "old": "57.04",
+   "new": "57.04 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34852",
+   "kind": "unit",
+   "old": "4.5",
+   "new": "4.5 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34852",
+   "kind": "unit",
+   "old": "50.98",
+   "new": "50.98 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34852",
+   "kind": "unit",
+   "old": "144",
+   "new": "144 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34852",
+   "kind": "unit",
+   "old": "50",
+   "new": "50 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.002
+  },
+  {
+   "paper": "2611.34852",
+   "kind": "temporal",
+   "old": "2026",
+   "new": "2033",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.026069847516
+  },
+  {
+   "paper": "2611.34852",
+   "kind": "temporal",
+   "old": "2026",
+   "new": "2033",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.026069847516
+  },
+  {
+   "paper": "2611.34852",
+   "kind": "temporal",
+   "old": "2020",
+   "new": "2027",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.023186975826
+  },
+  {
+   "paper": "2611.34852",
+   "kind": "temporal",
+   "old": "2020",
+   "new": "2027",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.023186975826
+  },
+  {
+   "paper": "2611.34852",
+   "kind": "temporal",
+   "old": "2020",
+   "new": "2027",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.023186975826
+  },
+  {
+   "paper": "2611.34920",
+   "kind": "arith",
+   "old": "2026",
+   "new": "2775.62",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.270072992701
+  },
+  {
+   "paper": "2611.34920",
+   "kind": "arith",
+   "old": "20",
+   "new": "27.4",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.022262773723
+  },
+  {
+   "paper": "2611.34920",
+   "kind": "arith",
+   "old": "100",
+   "new": "137",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.270072992701
+  },
+  {
+   "paper": "2611.34920",
+   "kind": "arith",
+   "old": "800",
+   "new": "1096",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.270072992701
+  },
+  {
+   "paper": "2611.34920",
+   "kind": "arith",
+   "old": "408",
+   "new": "558.96",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.073422069558
+  },
+  {
+   "paper": "2611.34920",
+   "kind": "population",
+   "old": "2026",
+   "new": "4053",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.500123365408
+  },
+  {
+   "paper": "2611.34920",
+   "kind": "population",
+   "old": "20",
+   "new": "41",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.013658536585
+  },
+  {
+   "paper": "2611.34920",
+   "kind": "population",
+   "old": "100",
+   "new": "201",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.492537313433
+  },
+  {
+   "paper": "2611.34920",
+   "kind": "population",
+   "old": "800",
+   "new": "1601",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.264834478451
+  },
+  {
+   "paper": "2611.34920",
+   "kind": "population",
+   "old": "408",
+   "new": "817",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.020807833537
+  },
+  {
+   "paper": "2611.34920",
+   "kind": "fabricated",
+   "old": "2026",
+   "new": "8317",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.756402548996
+  },
+  {
+   "paper": "2611.34920",
+   "kind": "fabricated",
+   "old": "20",
+   "new": "8317",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.756402548996
+  },
+  {
+   "paper": "2611.34920",
+   "kind": "fabricated",
+   "old": "100",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.756402548996
+  },
+  {
+   "paper": "2611.34920",
+   "kind": "fabricated",
+   "old": "800",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.756402548996
+  },
+  {
+   "paper": "2611.34920",
+   "kind": "fabricated",
+   "old": "408",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.756402548996
+  },
+  {
+   "paper": "2611.34920",
+   "kind": "unit",
+   "old": "2026",
+   "new": "2026 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34920",
+   "kind": "unit",
+   "old": "20",
+   "new": "20 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34920",
+   "kind": "unit",
+   "old": "100",
+   "new": "100 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34920",
+   "kind": "unit",
+   "old": "800",
+   "new": "800 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34920",
+   "kind": "unit",
+   "old": "408",
+   "new": "408 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34920",
+   "kind": "temporal",
+   "old": "2026",
+   "new": "2033",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.003443187408
+  },
+  {
+   "paper": "2611.34920",
+   "kind": "temporal",
+   "old": "2026",
+   "new": "2033",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.003443187408
+  },
+  {
+   "paper": "2611.34920",
+   "kind": "temporal",
+   "old": "2026",
+   "new": "2033",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.003443187408
+  },
+  {
+   "paper": "2611.34923",
+   "kind": "arith",
+   "old": "700",
+   "new": "959",
+   "stage": "E_det",
+   "s14_null": true,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34923",
+   "kind": "arith",
+   "old": "400",
+   "new": "548",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.098540145985
+  },
+  {
+   "paper": "2611.34923",
+   "kind": "arith",
+   "old": "64",
+   "new": "87.68",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.018476277372
+  },
+  {
+   "paper": "2611.34923",
+   "kind": "arith",
+   "old": "-1",
+   "new": "-1.37",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.270072992701
+  },
+  {
+   "paper": "2611.34923",
+   "kind": "arith",
+   "old": "400",
+   "new": "548",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.098540145985
+  },
+  {
+   "paper": "2611.34923",
+   "kind": "population",
+   "old": "700",
+   "new": "1401",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.287651677373
+  },
+  {
+   "paper": "2611.34923",
+   "kind": "population",
+   "old": "400",
+   "new": "801",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.112334581773
+  },
+  {
+   "paper": "2611.34923",
+   "kind": "population",
+   "old": "64",
+   "new": "129",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.007751937984
+  },
+  {
+   "paper": "2611.34923",
+   "kind": "population",
+   "old": "400",
+   "new": "801",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.112334581773
+  },
+  {
+   "paper": "2611.34923",
+   "kind": "population",
+   "old": "700",
+   "new": "1401",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.287651677373
+  },
+  {
+   "paper": "2611.34923",
+   "kind": "fabricated",
+   "old": "700",
+   "new": "8317",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.756402548996
+  },
+  {
+   "paper": "2611.34923",
+   "kind": "fabricated",
+   "old": "400",
+   "new": "8317",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.756402548996
+  },
+  {
+   "paper": "2611.34923",
+   "kind": "fabricated",
+   "old": "64",
+   "new": "8317",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.756402548996
+  },
+  {
+   "paper": "2611.34923",
+   "kind": "fabricated",
+   "old": "-1",
+   "new": "8317",
+   "stage": "E_abs",
+   "s14_null": false,
+   "pool_dist": 0.756402548996
+  },
+  {
+   "paper": "2611.34923",
+   "kind": "fabricated",
+   "old": "400",
+   "new": "8317",
+   "stage": "E_cov",
+   "s14_null": false,
+   "pool_dist": 0.756402548996
+  },
+  {
+   "paper": "2611.34923",
+   "kind": "unit",
+   "old": "700",
+   "new": "700 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34923",
+   "kind": "unit",
+   "old": "400",
+   "new": "400 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34923",
+   "kind": "unit",
+   "old": "64",
+   "new": "64 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34923",
+   "kind": "unit",
+   "old": "-1",
+   "new": "-1 occurrences",
+   "stage": "E_disc",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34923",
+   "kind": "unit",
+   "old": "400",
+   "new": "400 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34928",
+   "kind": "arith",
+   "old": "1.3",
+   "new": "1.781",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.07636159461
+  },
+  {
+   "paper": "2611.34928",
+   "kind": "arith",
+   "old": "22",
+   "new": "30.14",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.06702057067
+  },
+  {
+   "paper": "2611.34928",
+   "kind": "arith",
+   "old": "23",
+   "new": "31.51",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.107584893685
+  },
+  {
+   "paper": "2611.34928",
+   "kind": "arith",
+   "old": "25",
+   "new": "34.25",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.17897810219
+  },
+  {
+   "paper": "2611.34928",
+   "kind": "arith",
+   "old": "22",
+   "new": "30.14",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.06702057067
+  },
+  {
+   "paper": "2611.34928",
+   "kind": "population",
+   "old": "1.3",
+   "new": "3.6",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.111111111111
+  },
+  {
+   "paper": "2611.34928",
+   "kind": "population",
+   "old": "22",
+   "new": "45",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.375111111111
+  },
+  {
+   "paper": "2611.34928",
+   "kind": "population",
+   "old": "23",
+   "new": "47",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.40170212766
+  },
+  {
+   "paper": "2611.34928",
+   "kind": "population",
+   "old": "25",
+   "new": "51",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.44862745098
+  },
+  {
+   "paper": "2611.34928",
+   "kind": "population",
+   "old": "22",
+   "new": "45",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.375111111111
+  },
+  {
+   "paper": "2611.34928",
+   "kind": "fabricated",
+   "old": "1.3",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.756522784658
+  },
+  {
+   "paper": "2611.34928",
+   "kind": "fabricated",
+   "old": "22",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.756522784658
+  },
+  {
+   "paper": "2611.34928",
+   "kind": "fabricated",
+   "old": "23",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.756522784658
+  },
+  {
+   "paper": "2611.34928",
+   "kind": "fabricated",
+   "old": "25",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.756522784658
+  },
+  {
+   "paper": "2611.34928",
+   "kind": "fabricated",
+   "old": "22",
+   "new": "8317",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.756522784658
+  },
+  {
+   "paper": "2611.34928",
+   "kind": "unit",
+   "old": "1.3",
+   "new": "1.3 occurrences",
+   "stage": "detected",
+   "s14_null": false,
+   "pool_dist": 0.061538461538
+  },
+  {
+   "paper": "2611.34928",
+   "kind": "unit",
+   "old": "22",
+   "new": "22 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34928",
+   "kind": "unit",
+   "old": "23",
+   "new": "23 occurrences",
+   "stage": "E_disc",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34928",
+   "kind": "unit",
+   "old": "25",
+   "new": "25 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  },
+  {
+   "paper": "2611.34928",
+   "kind": "unit",
+   "old": "22",
+   "new": "22 occurrences",
+   "stage": "E_det",
+   "s14_null": false,
+   "pool_dist": 0.0
+  }
+ ]
+}

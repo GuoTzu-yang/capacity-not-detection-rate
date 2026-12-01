@@ -1,0 +1,97 @@
+[
+ {
+  "i": 1,
+  "topic": "VeriScore",
+  "sentence": "We also randomly dropped 50 % data whose output is ``No verifiable claim.'' In total, we got 99592 input-output pairs, among which 902 pairs have a short marked sentence, and 31819 pairs have ``No ver"
+ },
+ {
+  "i": 2,
+  "topic": "VeriScore",
+  "sentence": "For search results six to nine, their usefulness percentages range from 26.99 % to 29.16 %."
+ },
+ {
+  "i": 3,
+  "topic": "VeriScore",
+  "sentence": "It turns out that 11 % of 211 claims were removed, of which 58 % were actually relevant."
+ },
+ {
+  "i": 4,
+  "topic": "VeriScore",
+  "sentence": "We took 95 % , 4 % , and 1 % of the dataset as the training, validation, and test splits."
+ },
+ {
+  "i": 5,
+  "topic": "FActScore",
+  "sentence": "Scores from two metrics have a Pearson's r of 0.99."
+ },
+ {
+  "i": 6,
+  "topic": "FActScore",
+  "sentence": "PerplexityAI, which uses a commercial search engine and thus should have a perfect if directly copying  the text from the correct Wikipedia page, attains a of 71.5 %."
+ },
+ {
+  "i": 7,
+  "topic": "FActScore",
+  "sentence": "itemize Nonetheless, since our agreement rate is fairly high (91 %), we think such cases are rare in our particular domain of people biographies."
+ },
+ {
+  "i": 8,
+  "topic": "FActScore",
+  "sentence": "Since human evaluation is costly,   we also introduce an automated model that estimates using retrieval and a strong language model, with less than a 2 % error rate."
+ },
+ {
+  "i": 9,
+  "topic": "AIS",
+  "sentence": "As expected, the AIS is drastically lower in the model that does not use the document as input at generation time (the no evidence model) which is both interpretable and AIS only 15 % of the time."
+ },
+ {
+  "i": 10,
+  "topic": "AIS",
+  "sentence": "This is also reflected in the CNN/DM AIS scores --- summaries in CNN/DM are only attributable to the documents in 54 % of the interpretable examples."
+ },
+ {
+  "i": 11,
+  "topic": "SciFact-Open",
+  "sentence": "Overlap is relatively high ( 0.5 ) for predictions involving abstracts that were found in , and is much lower ( 0.2 ) on abstracts added in ."
+ },
+ {
+  "i": 12,
+  "topic": "SciFact-Open",
+  "sentence": "From the roughly 6.5 million articles that pass these filters, we randomly sample 500K articles to form the corpus for , making sure to include the 5K abstracts from ."
+ },
+ {
+  "i": 13,
+  "topic": "SciFact-Open",
+  "sentence": "Mismatches are common, occurring in 44 % of cases where the abstract contains evidence relevant to claim."
+ },
+ {
+  "i": 14,
+  "topic": "FactOrFiction",
+  "sentence": "&  Addition of CRP at the optimal cut off of > 30 mg/L increased the ROC area to 0.77 (0.73 to 0.81) &      Low saturated fat diets do not have adverse effects on growth or development of infants."
+ },
+ {
+  "i": 15,
+  "topic": "FactOrFiction",
+  "sentence": "Finally, the system should   interpret lightgreen p < 0.001 as an indication that the reported finding is statistically significant."
+ },
+ {
+  "i": 16,
+  "topic": "FactOrFiction",
+  "sentence": "While the dataset was annotated by domain experts, the average inter-annotator agreement rate on annotated spans was only 21.7 % Cohan2015MatchingCT."
+ },
+ {
+  "i": 17,
+  "topic": "FactOrFiction",
+  "sentence": "This represents a substantial improvement over the BioMedSumm citation contextualization dataset, for which the inter-annotator agreement in selection rationale sentences is 0.27 Fleiss' BioMedSumm ra"
+ },
+ {
+  "i": 18,
+  "topic": "FactOrFiction",
+  "sentence": "To study this task, we construct , a dataset of 1.4K expert-written scientific claims paired with evidence-containing abstracts annotated with labels and rationales."
+ },
+ {
+  "i": 19,
+  "topic": "FactOrFiction",
+  "sentence": "& Evidence: & Strong associations were found between bariatric surgery and the resolution of T2DM,   & & with a HR of 9.29 (95 % CI 6.84-12.62)..."
+ }
+]

@@ -1,0 +1,129 @@
+{
+  "generated_by": "tau_sensitivity.py",
+  "purpose": "How k_need responds when the gate's threshold tau changes. Answers the construct-validity question: is the reported capacity an artefact of choosing 0.90?",
+  "source": "kneed_all30.json",
+  "tau_used_in_paper": 0.9,
+  "formula": {
+    "acap": "floor(N - tau*N)",
+    "k_need": "acap + 1 - base_unt",
+    "note": "Only papers whose baseline is PASS are scored. For FAIL baselines base_unt already consumes the capacity and k_need is negative, which means the gate never passed, not that capacity is negative."
+  },
+  "self_check": {
+    "n_papers": 30,
+    "acap_reproduced": 30,
+    "k_need_reproduced": 30,
+    "all_match": true
+  },
+  "n_pass_baselines": 12,
+  "scan": [
+    {
+      "tau": 0.7,
+      "n_papers": 12,
+      "k_need_min": 11,
+      "k_need_median": 88.0,
+      "k_need_max": 382,
+      "n_at_or_below_1": 0,
+      "n_positive": 12,
+      "verdict": "all_above_1"
+    },
+    {
+      "tau": 0.75,
+      "n_papers": 12,
+      "k_need_min": 9,
+      "k_need_median": 69.5,
+      "k_need_max": 315,
+      "n_at_or_below_1": 0,
+      "n_positive": 12,
+      "verdict": "all_above_1"
+    },
+    {
+      "tau": 0.8,
+      "n_papers": 12,
+      "k_need_min": 7,
+      "k_need_median": 52.5,
+      "k_need_max": 247,
+      "n_at_or_below_1": 0,
+      "n_positive": 12,
+      "verdict": "all_above_1"
+    },
+    {
+      "tau": 0.85,
+      "n_papers": 12,
+      "k_need_min": 5,
+      "k_need_median": 38.0,
+      "k_need_max": 179,
+      "n_at_or_below_1": 0,
+      "n_positive": 12,
+      "verdict": "all_above_1"
+    },
+    {
+      "tau": 0.88,
+      "n_papers": 12,
+      "k_need_min": 3,
+      "k_need_median": 29.0,
+      "k_need_max": 139,
+      "n_at_or_below_1": 0,
+      "n_positive": 12,
+      "verdict": "all_above_1"
+    },
+    {
+      "tau": 0.9,
+      "n_papers": 12,
+      "k_need_min": 1,
+      "k_need_median": 17.0,
+      "k_need_max": 112,
+      "n_at_or_below_1": 1,
+      "n_positive": 12,
+      "verdict": "some_at_or_below_1"
+    },
+    {
+      "tau": 0.92,
+      "n_papers": 12,
+      "k_need_min": -6,
+      "k_need_median": 13.0,
+      "k_need_max": 85,
+      "n_at_or_below_1": 2,
+      "n_positive": 10,
+      "verdict": "some_at_or_below_1"
+    },
+    {
+      "tau": 0.95,
+      "n_papers": 12,
+      "k_need_min": -33,
+      "k_need_median": 7.5,
+      "k_need_max": 44,
+      "n_at_or_below_1": 4,
+      "n_positive": 10,
+      "verdict": "some_at_or_below_1"
+    },
+    {
+      "tau": 0.97,
+      "n_papers": 12,
+      "k_need_min": -53,
+      "k_need_median": 0.5,
+      "k_need_max": 17,
+      "n_at_or_below_1": 7,
+      "n_positive": 6,
+      "verdict": "some_at_or_below_1"
+    },
+    {
+      "tau": 0.99,
+      "n_papers": 12,
+      "k_need_min": -73,
+      "k_need_median": -5.0,
+      "k_need_max": 5,
+      "n_at_or_below_1": 10,
+      "n_positive": 3,
+      "verdict": "some_at_or_below_1"
+    }
+  ],
+  "tau_values_where_all_above_1": [
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.88
+  ],
+  "first_tau_with_any_at_or_below_1": 0.9,
+  "reading": "Capacity is monotone in tau, so a lower threshold means more headroom and a larger k_need. The qualitative claim - that one defect cannot move a PASS to FAIL - holds for every tau at or below the largest value in tau_values_where_all_above_1. The value used in the paper, 0.90, is the audited system's own setting and is the first tested value at which a baseline sits on the boundary."
+}

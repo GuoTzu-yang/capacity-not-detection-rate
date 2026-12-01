@@ -1,0 +1,146 @@
+{
+ "total": 864,
+ "resolvable": 758,
+ "virtual": 73,
+ "failed": 33,
+ "mismatch": 0,
+ "fail_kinds": {
+  "bad-seg": 11,
+  "no-file": 22
+ },
+ "fail_detail": [
+  [
+   "kappa.comparisons.模型 vs 作者.n",
+   "bad-seg:模型 vs 作者"
+  ],
+  [
+   "kappa.comparisons.模型 vs 作者.agree",
+   "bad-seg:模型 vs 作者"
+  ],
+  [
+   "kappa.comparisons.模型 vs 作者.po",
+   "bad-seg:模型 vs 作者"
+  ],
+  [
+   "kappa.comparisons.模型 vs 作者.pe",
+   "bad-seg:模型 vs 作者"
+  ],
+  [
+   "kappa.comparisons.模型 vs 作者.kappa",
+   "bad-seg:模型 vs 作者"
+  ],
+  [
+   "kappa.comparisons.模型 vs 作者.dist_a.human",
+   "bad-seg:模型 vs 作者"
+  ],
+  [
+   "kappa.comparisons.模型 vs 作者.dist_a.gate",
+   "bad-seg:模型 vs 作者"
+  ],
+  [
+   "kappa.comparisons.模型 vs 作者.dist_a.probe",
+   "bad-seg:模型 vs 作者"
+  ],
+  [
+   "kappa.comparisons.模型 vs 作者.dist_b.human",
+   "bad-seg:模型 vs 作者"
+  ],
+  [
+   "kappa.comparisons.模型 vs 作者.dist_b.probe",
+   "bad-seg:模型 vs 作者"
+  ],
+  [
+   "kappa.comparisons.模型 vs 作者.dist_b.gate",
+   "bad-seg:模型 vs 作者"
+  ],
+  [
+   "audit.agreement",
+   "no-file:audit"
+  ],
+  [
+   "audit.n_sample",
+   "no-file:audit"
+  ],
+  [
+   "audit.d_auto",
+   "no-file:audit"
+  ],
+  [
+   "audit.d_excused",
+   "no-file:audit"
+  ],
+  [
+   "audit.n_untraced",
+   "no-file:audit"
+  ],
+  [
+   "audit.agree_count",
+   "no-file:audit"
+  ],
+  [
+   "meta.timing_total",
+   "no-file:meta"
+  ],
+  [
+   "meta.step_1",
+   "no-file:meta"
+  ],
+  [
+   "meta.step_2",
+   "no-file:meta"
+  ],
+  [
+   "meta.step_3",
+   "no-file:meta"
+  ],
+  [
+   "meta.step_4",
+   "no-file:meta"
+  ],
+  [
+   "meta.step_5",
+   "no-file:meta"
+  ],
+  [
+   "meta.step_6",
+   "no-file:meta"
+  ],
+  [
+   "meta.step_7",
+   "no-file:meta"
+  ],
+  [
+   "meta.step_8",
+   "no-file:meta"
+  ],
+  [
+   "meta.step_9",
+   "no-file:meta"
+  ],
+  [
+   "context.paper_tokens",
+   "no-file:context"
+  ],
+  [
+   "context.n_distinct_all",
+   "no-file:context"
+  ],
+  [
+   "context.max_load",
+   "no-file:context"
+  ],
+  [
+   "context.median_load",
+   "no-file:context"
+  ],
+  [
+   "context.n_sections_with_numbers",
+   "no-file:context"
+  ],
+  [
+   "context.max_load_pct",
+   "no-file:context"
+  ]
+ ],
+ "mismatch_detail": []
+}

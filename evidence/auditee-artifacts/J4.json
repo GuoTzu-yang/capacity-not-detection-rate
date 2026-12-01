@@ -1,0 +1,510 @@
+{
+ "judgement": "J4",
+ "judge": "j4_itemprov.py",
+ "judge_sha": "dcccfeaf42fda3e33fecc0ec62a09c26e1676e96dd34d00cc8e405e8ed6eece7",
+ "note": "J4 = 条目级出处（kind 必填 / 公式常数要定义 / computed 要来源 / narrative 要原句 / derived_in_text 要推导说明）",
+ "mutations": [
+  "M1-never-fire",
+  "M2-always-fire",
+  "M3-blind-kind",
+  "M4-blind-def",
+  "M5-blind-src",
+  "M6-blind-quote",
+  "M7-blind-derived",
+  "M8-reject-all",
+  "M9-def-all-kinds"
+ ],
+ "mutation_rows": [
+  {
+   "mutation": "M1-never-fire",
+   "status": "applied",
+   "flips": [
+    {
+     "sample": "s1-nodef",
+     "base": "bad",
+     "mutated": "bad",
+     "flipped": false
+    },
+    {
+     "sample": "s2-ok",
+     "base": "ok",
+     "mutated": "ok",
+     "flipped": false
+    },
+    {
+     "sample": "s3-unclass",
+     "base": "bad",
+     "mutated": "ok",
+     "flipped": true
+    },
+    {
+     "sample": "s4-nosrc",
+     "base": "bad",
+     "mutated": "bad",
+     "flipped": false
+    },
+    {
+     "sample": "s5-narr-quoted",
+     "base": "ok",
+     "mutated": "ok",
+     "flipped": false
+    },
+    {
+     "sample": "s6-narr-bare",
+     "base": "bad",
+     "mutated": "bad",
+     "flipped": false
+    },
+    {
+     "sample": "s7-derived-bare",
+     "base": "bad",
+     "mutated": "bad",
+     "flipped": false
+    }
+   ]
+  },
+  {
+   "mutation": "M2-always-fire",
+   "status": "applied",
+   "flips": [
+    {
+     "sample": "s1-nodef",
+     "base": "bad",
+     "mutated": "bad",
+     "flipped": false
+    },
+    {
+     "sample": "s2-ok",
+     "base": "ok",
+     "mutated": "bad",
+     "flipped": true
+    },
+    {
+     "sample": "s3-unclass",
+     "base": "bad",
+     "mutated": "bad",
+     "flipped": false
+    },
+    {
+     "sample": "s4-nosrc",
+     "base": "bad",
+     "mutated": "bad",
+     "flipped": false
+    },
+    {
+     "sample": "s5-narr-quoted",
+     "base": "ok",
+     "mutated": "bad",
+     "flipped": true
+    },
+    {
+     "sample": "s6-narr-bare",
+     "base": "bad",
+     "mutated": "bad",
+     "flipped": false
+    },
+    {
+     "sample": "s7-derived-bare",
+     "base": "bad",
+     "mutated": "bad",
+     "flipped": false
+    }
+   ]
+  },
+  {
+   "mutation": "M3-blind-kind",
+   "status": "applied",
+   "flips": [
+    {
+     "sample": "s1-nodef",
+     "base": "bad",
+     "mutated": "bad",
+     "flipped": false
+    },
+    {
+     "sample": "s2-ok",
+     "base": "ok",
+     "mutated": "ok",
+     "flipped": false
+    },
+    {
+     "sample": "s3-unclass",
+     "base": "bad",
+     "mutated": "ok",
+     "flipped": true
+    },
+    {
+     "sample": "s4-nosrc",
+     "base": "bad",
+     "mutated": "bad",
+     "flipped": false
+    },
+    {
+     "sample": "s5-narr-quoted",
+     "base": "ok",
+     "mutated": "ok",
+     "flipped": false
+    },
+    {
+     "sample": "s6-narr-bare",
+     "base": "bad",
+     "mutated": "bad",
+     "flipped": false
+    },
+    {
+     "sample": "s7-derived-bare",
+     "base": "bad",
+     "mutated": "bad",
+     "flipped": false
+    }
+   ]
+  },
+  {
+   "mutation": "M4-blind-def",
+   "status": "applied",
+   "flips": [
+    {
+     "sample": "s1-nodef",
+     "base": "bad",
+     "mutated": "ok",
+     "flipped": true
+    },
+    {
+     "sample": "s2-ok",
+     "base": "ok",
+     "mutated": "ok",
+     "flipped": false
+    },
+    {
+     "sample": "s3-unclass",
+     "base": "bad",
+     "mutated": "bad",
+     "flipped": false
+    },
+    {
+     "sample": "s4-nosrc",
+     "base": "bad",
+     "mutated": "bad",
+     "flipped": false
+    },
+    {
+     "sample": "s5-narr-quoted",
+     "base": "ok",
+     "mutated": "ok",
+     "flipped": false
+    },
+    {
+     "sample": "s6-narr-bare",
+     "base": "bad",
+     "mutated": "bad",
+     "flipped": false
+    },
+    {
+     "sample": "s7-derived-bare",
+     "base": "bad",
+     "mutated": "bad",
+     "flipped": false
+    }
+   ]
+  },
+  {
+   "mutation": "M5-blind-src",
+   "status": "applied",
+   "flips": [
+    {
+     "sample": "s1-nodef",
+     "base": "bad",
+     "mutated": "bad",
+     "flipped": false
+    },
+    {
+     "sample": "s2-ok",
+     "base": "ok",
+     "mutated": "ok",
+     "flipped": false
+    },
+    {
+     "sample": "s3-unclass",
+     "base": "bad",
+     "mutated": "bad",
+     "flipped": false
+    },
+    {
+     "sample": "s4-nosrc",
+     "base": "bad",
+     "mutated": "ok",
+     "flipped": true
+    },
+    {
+     "sample": "s5-narr-quoted",
+     "base": "ok",
+     "mutated": "ok",
+     "flipped": false
+    },
+    {
+     "sample": "s6-narr-bare",
+     "base": "bad",
+     "mutated": "bad",
+     "flipped": false
+    },
+    {
+     "sample": "s7-derived-bare",
+     "base": "bad",
+     "mutated": "bad",
+     "flipped": false
+    }
+   ]
+  },
+  {
+   "mutation": "M6-blind-quote",
+   "status": "applied",
+   "flips": [
+    {
+     "sample": "s1-nodef",
+     "base": "bad",
+     "mutated": "bad",
+     "flipped": false
+    },
+    {
+     "sample": "s2-ok",
+     "base": "ok",
+     "mutated": "ok",
+     "flipped": false
+    },
+    {
+     "sample": "s3-unclass",
+     "base": "bad",
+     "mutated": "bad",
+     "flipped": false
+    },
+    {
+     "sample": "s4-nosrc",
+     "base": "bad",
+     "mutated": "bad",
+     "flipped": false
+    },
+    {
+     "sample": "s5-narr-quoted",
+     "base": "ok",
+     "mutated": "ok",
+     "flipped": false
+    },
+    {
+     "sample": "s6-narr-bare",
+     "base": "bad",
+     "mutated": "ok",
+     "flipped": true
+    },
+    {
+     "sample": "s7-derived-bare",
+     "base": "bad",
+     "mutated": "bad",
+     "flipped": false
+    }
+   ]
+  },
+  {
+   "mutation": "M7-blind-derived",
+   "status": "applied",
+   "flips": [
+    {
+     "sample": "s1-nodef",
+     "base": "bad",
+     "mutated": "bad",
+     "flipped": false
+    },
+    {
+     "sample": "s2-ok",
+     "base": "ok",
+     "mutated": "ok",
+     "flipped": false
+    },
+    {
+     "sample": "s3-unclass",
+     "base": "bad",
+     "mutated": "bad",
+     "flipped": false
+    },
+    {
+     "sample": "s4-nosrc",
+     "base": "bad",
+     "mutated": "bad",
+     "flipped": false
+    },
+    {
+     "sample": "s5-narr-quoted",
+     "base": "ok",
+     "mutated": "ok",
+     "flipped": false
+    },
+    {
+     "sample": "s6-narr-bare",
+     "base": "bad",
+     "mutated": "bad",
+     "flipped": false
+    },
+    {
+     "sample": "s7-derived-bare",
+     "base": "bad",
+     "mutated": "ok",
+     "flipped": true
+    }
+   ]
+  },
+  {
+   "mutation": "M8-reject-all",
+   "status": "applied",
+   "flips": [
+    {
+     "sample": "s1-nodef",
+     "base": "bad",
+     "mutated": "bad",
+     "flipped": false
+    },
+    {
+     "sample": "s2-ok",
+     "base": "ok",
+     "mutated": "bad",
+     "flipped": true
+    },
+    {
+     "sample": "s3-unclass",
+     "base": "bad",
+     "mutated": "bad",
+     "flipped": false
+    },
+    {
+     "sample": "s4-nosrc",
+     "base": "bad",
+     "mutated": "bad",
+     "flipped": false
+    },
+    {
+     "sample": "s5-narr-quoted",
+     "base": "ok",
+     "mutated": "bad",
+     "flipped": true
+    },
+    {
+     "sample": "s6-narr-bare",
+     "base": "bad",
+     "mutated": "bad",
+     "flipped": false
+    },
+    {
+     "sample": "s7-derived-bare",
+     "base": "bad",
+     "mutated": "bad",
+     "flipped": false
+    }
+   ]
+  },
+  {
+   "mutation": "M9-def-all-kinds",
+   "status": "applied",
+   "flips": [
+    {
+     "sample": "s1-nodef",
+     "base": "bad",
+     "mutated": "bad",
+     "flipped": false
+    },
+    {
+     "sample": "s2-ok",
+     "base": "ok",
+     "mutated": "bad",
+     "flipped": true
+    },
+    {
+     "sample": "s3-unclass",
+     "base": "bad",
+     "mutated": "bad",
+     "flipped": false
+    },
+    {
+     "sample": "s4-nosrc",
+     "base": "bad",
+     "mutated": "bad",
+     "flipped": false
+    },
+    {
+     "sample": "s5-narr-quoted",
+     "base": "ok",
+     "mutated": "bad",
+     "flipped": true
+    },
+    {
+     "sample": "s6-narr-bare",
+     "base": "bad",
+     "mutated": "bad",
+     "flipped": false
+    },
+    {
+     "sample": "s7-derived-bare",
+     "base": "bad",
+     "mutated": "bad",
+     "flipped": false
+    }
+   ]
+  }
+ ],
+ "samples": [
+  {
+   "id": "s1-nodef",
+   "expect": "bad",
+   "sensitive_to": [
+    "M4-blind-def"
+   ]
+  },
+  {
+   "id": "s2-ok",
+   "expect": "ok",
+   "sensitive_to": [
+    "M2-always-fire",
+    "M8-reject-all",
+    "M9-def-all-kinds"
+   ]
+  },
+  {
+   "id": "s3-unclass",
+   "expect": "bad",
+   "sensitive_to": [
+    "M1-never-fire",
+    "M3-blind-kind"
+   ]
+  },
+  {
+   "id": "s4-nosrc",
+   "expect": "bad",
+   "sensitive_to": [
+    "M5-blind-src"
+   ]
+  },
+  {
+   "id": "s5-narr-quoted",
+   "expect": "ok",
+   "sensitive_to": [
+    "M2-always-fire",
+    "M8-reject-all",
+    "M9-def-all-kinds"
+   ]
+  },
+  {
+   "id": "s6-narr-bare",
+   "expect": "bad",
+   "sensitive_to": [
+    "M6-blind-quote"
+   ]
+  },
+  {
+   "id": "s7-derived-bare",
+   "expect": "bad",
+   "sensitive_to": [
+    "M7-blind-derived"
+   ]
+  }
+ ],
+ "baseline_wrong": [],
+ "fake_tests": [],
+ "fake_ratio": "0/7"
+}

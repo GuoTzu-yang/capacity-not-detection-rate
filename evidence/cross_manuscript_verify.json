@@ -1,0 +1,49 @@
+{
+ "generated_by": "02-方法/可重跑/cross_manuscript_verify.py",
+ "purpose": "用项目自带的 verify.py 复算 §5.7 跨稿表的六个数字；早期一版发现它们原本只在叙述文档里，早期一版改为可复算",
+ "command_template": "python verify.py out/kzs2026/<P>/paper.tex --json",
+ "claimed_from": "05-文档/论文/03-出处三级.md §5.7",
+ "rows": [
+  {
+   "paper": "A",
+   "n_numbers": 370,
+   "n_untraced": 3,
+   "traced": 367,
+   "ratio": 0.9918918918918919,
+   "claimed_num": 367,
+   "claimed_den": 370,
+   "matches_claim": true,
+   "verify_exit": 1,
+   "untraced_tokens": [
+    "-173",
+    "-12",
+    "4600"
+   ]
+  },
+  {
+   "paper": "B",
+   "n_numbers": 398,
+   "n_untraced": 0,
+   "traced": 398,
+   "ratio": 1.0,
+   "claimed_num": 398,
+   "claimed_den": 398,
+   "matches_claim": true,
+   "verify_exit": 0,
+   "untraced_tokens": []
+  },
+  {
+   "paper": "C",
+   "n_numbers": 402,
+   "n_untraced": 0,
+   "traced": 402,
+   "ratio": 1.0,
+   "claimed_num": 402,
+   "claimed_den": 402,
+   "matches_claim": true,
+   "verify_exit": 0,
+   "untraced_tokens": []
+  }
+ ],
+ "all_match": true
+}

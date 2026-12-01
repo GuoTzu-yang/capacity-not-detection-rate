@@ -1,0 +1,10 @@
+{
+ "kind": "forged-pointer-probe",
+ "base": "out/kzs2026/A/冻结数字-可解引用.json",
+ "outputs": "out/_kzs_audit/A/结果",
+ "forged": 50,
+ "traced": 882,
+ "untraced": 50,
+ "unjudgeable": 21,
+ "cmd": "把 50 条 observed_at 改成 conv.json#/no/such/path 后跑 J8"
+}

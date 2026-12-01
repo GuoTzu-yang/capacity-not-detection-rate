@@ -1,0 +1,19 @@
+{
+ "task": "A",
+ "checks": 15,
+ "failed": 4,
+ "passed": 11,
+ "stale": 0,
+ "levels": {
+  "constructed": 8,
+  "measured": 0,
+  "asserted": 0
+ },
+ "levels_total": 15,
+ "judgement_level_checks": 7,
+ "asserted_incidents": 1,
+ "asserted_ids": [
+  "R02-1"
+ ],
+ "note": "数字由 model.build() 现算；judgement_level_checks 用「检查 id 以 J 开头」识别"
+}

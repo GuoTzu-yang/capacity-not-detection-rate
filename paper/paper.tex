@@ -1,0 +1,1568 @@
+\documentclass[3p,12pt]{elsarticle}
+\usepackage{xeCJK}
+\setCJKmainfont{SimSun}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{multicol}
+\usepackage[hidelinks]{hyperref}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\abovedisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt minus 1pt}
+\title{Capacity, Not Detection Rate: What an Aggregate Audit Gate Actually Measures}
+\author[inst1]{Ziyang Guo\corref{cor1}}
+\ead{2124675822@qq.com}
+\author[inst2]{Zihan Gao}
+\author[inst1]{Tao Wang}
+\cortext[cor1]{Corresponding author. E-mail address: 2124675822@qq.com}
+\address[inst1]{School of Information Engineering, Tarim University, 705 Hongqiao South Road, Alar, Xinjiang 843300, China}
+\address[inst2]{College of International Education, Hebei Normal University, 20 South 2nd Ring East Road, Shijiazhuang, Hebei 050024, China}
+\fntext[fn1]{Present address: Room 121, New Dormitory Building 6, East Expansion Zone, Alar, Xinjiang 843300, China.}
+\fnref{fn1}
+\begin{document}
+\begin{abstract}
+
+A gate that passes a document by comparing an aggregate ratio against a threshold cannot be moved by one defect. When the headroom exceeds one item, the per-item detection rate at the decision boundary is not small; it is \textbf{identically zero}. We derive this, test it on twelve documents, and measure the consequence: the aggregate gate blocks \textbf{0 of 250} injected defects in documents it certifies as passing, while a per-item gate blocks \textbf{98 of 98}.
+
+\textbf{Per-item binding proves visibility, not correctness.} Four constructed defects --- wrong operator, constant or scale --- carry matching script hash, output hash, position, value, and \textbf{all four are traced}.
+
+\textbf{The system's generality claim is false.} On 34 external papers, \textbf{two} of twelve text-only criteria reject \textbf{34 of 34} and \textbf{27 of 27} it could parse: a criterion can carry no domain keyword and still assume a domain's shape.
+
+\textbf{How the claims are checked.} The algebra is hand-computable, zero residuals on twelve of twelve; \textbf{50 of 50} paired artefacts are byte-identical across runs; and \textbf{one command ties every reported number to a JSON field}.
+
+\textbf{What follows.} A ratio states a population, a defect an item, and \textbf{tuning the threshold cannot reconcile them}. \textbf{The capacity --- how many same-class defects a gate absorbs before its verdict flips --- is the quantity worth reporting.} It is not fitted: for any gate that passes on a traced-ratio threshold $\tau$, it is \texttt{k\_need = $\lfloor$N $-$ $\tau$N$\rfloor$ + 1 $-$ base\_unt}, from which \texttt{$\varepsilon$ $\equiv$ 0} follows.
+
+\end{abstract}
+\begin{keyword}
+evidence strength \sep criterion anchoring \sep audit gate \sep mutation testing \sep measurement validity
+\end{keyword}
+\maketitle
+\sloppy
+\linespread{0.97}\selectfont
+\raggedbottom
+
+
+
+
+
+
+\section{Introduction}\label{sec:1}
+
+\subsection{``Tests passed'' carries almost no information}
+
+A green check says nothing about four things: which criterion passed, whether that criterion was itself modified, whether its evidence was executed or merely imagined, and whether the same number survives a different criterion.
+
+\textbf{The failure this paper is about is not specific to one system.} Any gate that decides by comparing an aggregate ratio against a threshold carries the same structural limit, and \S\ref{sec:8} derives it: when the headroom exceeds one item, a single defect cannot move the ratio further than one item's worth, so the per-item detection rate at the decision boundary is \textbf{identically zero} --- not small, zero. \textbf{Four gates of that shape sit outside this project} --- a coverage gate, a checklist scorecard, a documentation-completeness check, a per-file lint pass rate --- and none of them needs our code to be affected.
+
+\textbf{We use one system as the probe.} It was built to give the word ``verified'' a cost: the strength of every claim is derived from its proof file, and the proof file records the hash of the criterion that produced it, so changing one byte of a criterion silently drops the claim a tier. It ran for four months over three real manuscripts. \textbf{Its role here is to be a real gate with a real corpus, not to be the contribution.}
+
+\subsection{Eight criteria, not seven}
+
+The system ships \textbf{eight} criteria, each an independent script with constructed samples and mutations (Table S7): 7 + 7 + 5 + 9 + 5 + 5 + 5 + 8 = 51 mutations, \textbf{60 constructed samples}, \textbf{zero fake tests} (Table S7).
+
+The eighth, script-level tracing,  was for a long time described as inapplicable. Its judgement requires each computed entry to carry a \texttt{generated\_from} field; the corpus had none, so all 953 entries came back \texttt{unjudgeable}. \textbf{That is no longer true.} After provenance was pushed down from the table level to the item level, the criterion operates and resolves 932 of 932 computed entries with zero untraced (Table S7).
+
+We treat that transition as a result rather than a chore, because it draws the line the system keeps running into:
+
+\begin{quote}A criterion can compel a declaration. It cannot compel the declaration to be true.\end{quote}
+
+Pushing provenance into the item \textbf{compelled} a declaration. It did not make anyone honest. The difference between those two is the subject of \S\ref{sec:5}.
+
+\subsection{What this paper adds to a mechanism description}
+
+A description of a working system is not yet a paper. Three things here are measurable and were not previously measured.
+
+\textbf{A second validation domain, and a claim that fails there.} The system's generality claim is structural: none of its criteria hard-code the phrase ``mathematical modelling''. That is a necessary condition, not a sufficient one. We ran twelve text-only criteria over \textbf{34 external arXiv papers} (Table S7). Three of them fail on 100\% of the corpus --- \texttt{claims} requires a section the project invented, \texttt{abstract} requires a per-question structure that only exists in multi-question contest problems, and \texttt{innovation} encodes a contest rubric. A criterion can contain no domain keyword and still assume a domain's shape. Reporting this is more useful than reporting the criteria that happened to pass.
+
+\textbf{Sensitivity against specificity.} Prior reporting gave one number for a criterion family: how many real values can be traced. We report the other side, and the asymmetry is large. On the same corpus (Table~\ref{tab:gatedesign}):
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{Two gate designs on the same corpus: an aggregate threshold and per-item binding}\label{tab:gatedesign}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llll}
+\toprule
+criterion & structure & baseline & injected defects blocked \\
+\midrule
+\texttt{J1} numeric tracing & \textbf{aggregate threshold} (\texttt{traced\_ratio $\geq$ 0.9}) & PASS domain 250/250 & \textbf{0\%} (0 of 250) \\
+\texttt{J8} script tracing & \textbf{per-item binding} (script hash + output hash + position) & \textbf{932/932 traced} & \textbf{100\%} (98 of 98) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+(Table S7)
+
+A gate that works at 97.8\% on real numbers can fail at 0\% on fabricated ones, and the reason is structural rather than accidental (\S\ref{sec:7}).
+
+Mutants are a proxy for real faults, and how good a proxy they are is itself an empirical question \cite{Just2014}. \textbf{One statistic, two protocols.} The inter-rater $\kappa$ for the attribution column is 0.2245 under adjective-level annotation and 0.6503 under predicate-level annotation, with the project's own verdict flipping from ``base rate not trustworthy'' to ``trustworthy'' between them (Table S7). Both are arithmetically correct. Neither is the truth. We report both because a single number here would be a choice disguised as a measurement.
+
+\subsection{Contributions}
+
+1. \textbf{A criterion architecture in which the criteria are themselves testable.} Eight criteria, each with constructed samples and mutation sensitivity, each bound to a proof file carrying its own SHA-256. The anchor is two-layered: claims are anchored to criteria, and the anchoring itself is health-checked.
+2. \textbf{A measured decomposition of gate failure}, separating three ratio coordinates (addressable domain, specification decidability, detection) from one capacity, with evidence that the fifth coordinate is algebraically zero rather than small.
+3. \textbf{A negative result about transferability}: structural generality does not imply semantic applicability --- quantified on 34 external papers, where \textbf{two} of twelve text-only criteria reject \textbf{34 of 34} and \textbf{27 of 27} it could parse (S6).
+4. \textbf{A protocol-dependence demonstration} on the very statistic used to validate the attribution column.
+
+Reporting what a study cannot establish is part of empirical method rather than an addition to it \cite{Kitchenham2002}.
+
+\subsection{Boundaries stated up front}
+
+\textbf{One system.} All measurements come from one implementation. The algebraic claim; that a threshold-aggregating gate with headroom $\geq$ 1 cannot be flipped by a single item --- is a claim about the form, not about this implementation. The coordinates are about this instance and are not offered as constants.
+
+\textbf{Two domains, unequal depth.} The mathematical-modelling corpus carries the depth (953 entries, 51 mutations). The external arXiv corpus carries breadth only, and only for criteria that read text without requiring a generation pipeline.
+
+\textbf{The 932 figure appears twice with different meanings.} Table-level \texttt{observed\_at} resolution (L1: the pointer dereferences to a value) and item-level \texttt{generated\_from} verification (L3: script hash, output hash, and value all agree) both yield 932 on this corpus. That coincidence is not a theorem, L1 can pass where L3 fails,  and we report both paths separately rather than letting one number stand for two things.
+
+\subsection{What this paper does not claim}
+
+\textbf{It does not claim criteria can enforce honesty.} A criterion can require a field; it cannot verify that the field is true. The only repair is a cross-check that the declared value appears verbatim in the cited script's actual output; which the eighth criterion does, and which requires that the declaration exist first.
+
+\textbf{It does not claim the system generalises.} It claims the \emph{architecture} is domain-independent and reports, with numbers, where individual criteria are not.
+
+\textbf{It does not claim a defect rate for real software.} The injected arm and the real arm differ on three measured factors with permutation p = 0.0010 each; the absorption rate is internal to that protocol.
+
+
+
+
+
+
+\section{Related work}\label{sec:2}
+
+\textbf{A definition first.} In this paper a \emph{criterion} is an executable that takes an artifact and returns one of three verdicts (compliant / finding / undecidable); it must ship constructed samples, and it must be \textbf{mutation-testable} --- break the script, and it must report. Anything that fails those three is not called a criterion here; it is called a check.
+
+\subsection{Are the criteria themselves valid?}
+
+Mutation testing gives the standard answer for whether a test is worth anything: break the code under test, and the test must fail, otherwise the test is void \cite{Jia2011}. We apply the same instrument to the criteria rather than to the program, and we note that a mutation score is an \textbf{estimator, not a point value}: a 12-sample pass rate is not a certainty \cite{Holling2016}. \S\ref{sec:4}.9 keeps the three denominators separate for exactly this reason.
+
+The classical result about ``multiple independent implementations'' bears directly on this system: \textbf{independently written implementations are not independent}, and common-cause failures take both down at once \cite{Knight1986}. We therefore do not treat ``several agents reviewed it separately'' as independent evidence. We use a \textbf{different model family} as a weak second judge and state in the text that it is still a model, not a person; and \S\ref{sec:6}.6 reports the one item both families agreed on, which was the item both got wrong.
+
+\subsection{Can a claim be traced to its evidence?}
+
+The requirement that claims resolve to evidence fragments comes from factual-evaluation work: claims must trace to supporting spans \cite{FActScore}\cite{HaluEval}, and long context materially changes how a model uses evidence \cite{LostInMiddle}. \textbf{The limits of undecidability also have a standing result}: non-trivial prohibitions are unverifiable under any testing framework \cite{BlackBox2009}.
+
+That last result is why \S\ref{sec:7}'s claim is existential rather than universal. A test framework can refute a ``for all'' statement with one counterexample; it cannot certify one.
+
+Two further instruments are used without development: metamorphic testing \cite{Chen2018} and global sensitivity indices \cite{Sobol2001}.
+
+\subsection{Who guarantees verifiability; and at what layer}
+
+The most recent system to move evidence outside the model context. ProClaim \cite{Ai2026} persists evidence state outside the context and has a judge read that state to decide when to stop, matching top commercial judges on gold-labelled consensus claims. Their conclusion runs the same way as ours: externalising evidence beats accumulating it in context. The difference runs both ways --- they have a gold-labelled corpus we lack; we have a criterion type they do not use, namely deterministic scripts that can be mutation-tested. So we can answer ``does this gate still report after being broken''; they cannot.
+
+\textbf{A separate line puts verifiability in cryptography.} Balan et al. enumerate the cryptographic tools available per AI-pipeline stage and name the gap: those tools are efficient \emph{within} a stage but \textbf{not linkable across stages} \cite{Balan2025}. Namazi et al. instantiate one: a zero-knowledge proof that a response rests on an authoritative dataset, without revealing dataset or parameters \cite{Namazi2025}.
+
+We are on the same question at a different layer, and the difference is worth stating precisely (Table~\ref{tab:against}).
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{Where cryptographic verifiability stops and this paper begins}\label{tab:against}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lll}
+\toprule
+ & they prove & we prove \\
+\midrule
+object & training data and model parameters & \textbf{each numeric value in a manuscript} \\
+threat model & an untrusted verifier; data leakage & \textbf{author self-deception and naming inflation} \\
+failure they prevent & ``the model was trained on something else'' & ``this number came from nowhere'' \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{The shared premise is the same}: verifiability must be linkable stage by stage, and each stage's boundary must be declared explicitly. \S\ref{sec:5} is that boundary item by item; \S\ref{sec:11} is that boundary as a ranked list. In other words this paper does not offer a stronger guarantee than cryptography; it offers a more honest boundary inventory.
+
+\subsection{The closest comparison is an open-source tool}
+
+\texttt{manuscript-guard} (MIT, 0.2.492, released 2026-11-15) states almost the same thesis: every number must trace to an analysis result, a reference, or an explicit convention.
+
+\textbf{It covers much more than we do}: five stages with \textbf{243 criteria in total}, its default is \textbf{fail} (an unlisted criterion fails at every stage), it re-runs analyses and compares value by value, and it covers reporting standards, journal rules, retraction and DOI checks --- none of which this system has. On scale we cannot compete: the criterion ratio is about 30 to 1.
+
+What we can offer is the other thing: the criteria themselves have been examined --- eight criteria, 51 mutations, 60 constructed samples, zero fake tests. \textbf{The installed 0.2.492 package contains no self-test or mutation-test suite} (search scope: every file in the package; patterns \texttt{test}, \texttt{selftest}, \texttt{mutat}, \texttt{fuzz}, \texttt{property}).
+
+\textbf{Our tier mechanism also differs}: it reports unbound findings as informational by stage; \textbf{we derive the tier from the proof file}, so one byte of change drops it automatically (\S\ref{sec:4}).
+
+\textbf{We audited this manuscript with it.} At the time the system's health table had \textbf{twelve} items; the same manuscript that was all-green \textbf{was reported by the tool to have one real defect} (four abbreviations used before definition) and one signal right in direction but wrong in magnitude (the tool reported a dash density of 123.9 per thousand words (recorded in the audited system's narrative, not in a machine-readable artefact); the same manuscript under a Chinese-English mixed convention is about 6 per thousand --- \textbf{a factor of roughly twenty}, because it counts English words only).
+
+\begin{quote}\textbf{Therefore "zero baseline" is no longer a fact.} The contribution boundary is now defined by that comparison table, not by this paper's own narrative. (The health table at final drafting has 36 items; twelve was the measured record \emph{at the time of that external audit} and is left unaltered.)\end{quote}
+
+\subsection{What we deliberately do not cite}
+
+We do not build a literature review of ``LLM as judge''. The reason is not that it is irrelevant but that this paper's contribution does not depend on what a judge model can do --- \S\ref{sec:6} reports one $\kappa$ and its protocol dependence, and \S\ref{sec:6}.6 reports a common-cause failure; neither needs the judge literature to stand.
+
+We do not claim novelty for mutation testing, for provenance tracking, or for three-valued logic. All three are old. What is new here is their combination under a hash anchor, and the measurement of where that combination cannot help (\S\ref{sec:7}).
+
+
+
+
+
+
+\section{Architecture}\label{sec:3}
+
+The system has four layers. \textbf{Each runs alone and fails alone}: a failure in one does not silently disable another, which is the property that makes the failure classes in \S\ref{sec:10} observable rather than inferred.
+
+The four layers and the loop that ties them, traced left to right and closing at the bottom (Fig.~\ref{fig:fig_layers}).
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.46\textwidth]{figs/fig_layers.png}
+\caption{Four layers and the refusal loop}\label{fig:fig_layers}
+\end{figure}
+
+\subsection{The four layers}
+
+Four layers, and the failure each one catches on its own is a different failure --- which is why none of them is redundant with another Table~\ref{tab:layers}.
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{The four layers, and the failure each one catches alone}\label{tab:layers}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llll}
+\toprule
+layer & what it is & what it produces & how it fails alone \\
+\midrule
+\textbf{criteria} & eight independent scripts, each with constructed samples and mutations & one of three verdicts per check & a broken script fails that check, not the run \\
+\textbf{proof} & one \texttt{proofs/J<n>.json} per criterion & criterion SHA-256, mutation list, per-mutation flips, fake-test count & a stale proof demotes its claims to \texttt{measured} (\S\ref{sec:4}.4) \\
+\textbf{view} & a single view model (\texttt{model.py}) serving both Markdown and HTML & the rendered report & two renderings cannot disagree, because neither has its own field logic \\
+\textbf{ledger} & one entry per defect & phenomenon, command, measured output, disposition, section & an entry without a recorded exit code is not ``fixed'', it is ``planned'' \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+The view layer's constraint is worth stating because it is a design choice, not an implementation detail. Two renderers with their own field logic will drift, and the drift will be invisible until someone compares them. A single view model removes the possibility rather than the symptom.
+
+\subsection{The criterion's output contract}
+
+Every criterion emits a JSON object:
+
+\begin{verbatim}
+{"id": "<check id>", "ok": false, "where": "<file:line>",
+ "evidence": "<a fragment that exists verbatim in that file>",
+ "why": "<required when the verdict is undecidable>"}
+\end{verbatim}
+
+\textbf{Three verdicts, not two}: compliant, finding, \textbf{undecidable}.
+
+\textbf{And one constraint that is load-bearing:}
+
+\begin{quote}\textbf{If \texttt{where} and \texttt{evidence} are both present but \texttt{evidence} does not exist verbatim in the file named by \texttt{where}, the output is judged \emph{undecidable}, not \emph{finding}.}\end{quote}
+
+\textbf{This is what makes a finding third-party checkable.} A criterion that can say ``there is a problem somewhere'' produces an accusation; one that must name a file, a line and a verbatim fragment produces \textbf{something a reader can open and check}.
+
+It also means a criterion can fail by being unable to substantiate itself; which is a third failure mode the two-valued gates do not have.
+
+\subsection{The production side: who writes, and who may not judge}
+
+The four layers above govern \textbf{judgements about artifacts that already exist}. Manuscripts, however, are \emph{written}, and the writing side originally had no dispatch layer; which model handled which paragraph was decided by hand.
+
+\textbf{The cost of that was measured}: two rewrites were rolled back by the number lock, once because a model wrote a two-digit number into the body that was not in the table, once because a substitution missed.
+
+\textbf{The fix is an enumerable table} --- seven routes, each declaring \emph{whether its output enters the evidence chain} and one post-condition (Table~\ref{tab:routes}):
+
+\begin{table}[htbp]\centering
+\caption{Seven editing routes and the post-condition each must leave intact}\label{tab:routes}
+\begin{tabular}{ll}
+\toprule
+route & post-condition \\
+\midrule
+paragraph phrasing & the set of numbers is unchanged \\
+whole-manuscript review & citation keys unchanged \\
+literature wording & must quote the source verbatim \\
+polishing & sentence count unchanged \\
+number checking & must return a location for every number \\
+batch extraction & output shape fixed \\
+cross-family blind labelling & label field removed at code level \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{And five \emph{refusal} routes --- judgement, conclusion, hash, mutation, gate.}
+
+\textbf{These are not comments; they are exceptions in code.} Any call that asks a model to produce a verdict on one of those five throws.
+
+\textbf{This is the architectural form of the paper's central claim}: the system does not ask a model to be careful about not judging; it \textbf{removes the route by which it could}.
+
+\subsection{A route dimension that is easy to miss: same model name, different execution}
+
+A route table that keys on a \textbf{model name} assumes the name denotes a stable executor. \textbf{It does not.}
+
+The measured case (\S\ref{sec:6}.5): the same model name, ten runs on identical input, produced \textbf{stability 0/3} with four to ten distinct reasons per item, and setting temperature to 0 did not fix it. A different family was stable 3/3 while being \textbf{stably wrong on one item}. Latency spread across providers reached 5.7$\times$.
+
+\textbf{So the table carries a third state per provider}:
+
+\textbf{stable} may run once; \textbf{known-unstable} must run $\geq$ 3 times and take the majority, with the runs archived; \textbf{untested} is a warning only and is \textbf{not} treated as stable.
+
+\textbf{The last row is the one that matters}: a provider nobody has tested is not ``probably fine''. It is \textbf{unknown}, and the table says so.
+
+And this table has six constructed samples plus one mutation test of its own --- breaking the route validation makes it miss. The dispatch layer is audited by the same method as everything else.
+
+\subsection{Why the architecture, and not just the criteria, is the contribution}
+
+It would be possible to read \S\ref{sec:3} as plumbing around eight good checks. The plumbing is the part that makes the checks' failures visible.
+
+Three examples, each traceable to a layer:
+
+A criterion that reports correctly and then exits with code 0 (\S\ref{sec:10}.1) is caught by the \textbf{ledger}, which records exit codes; without it the defect is invisible. A stale proof that demotes rather than disappears (\S\ref{sec:4}.4) is caught by the \textbf{proof} layer, which keeps demoted proofs instead of deleting them. An undecidable verdict that is not a pass (\S\ref{sec:3}.2) is caught by the \textbf{criteria} layer's three-valued contract.
+
+\textbf{A two-valued gate cannot express any of the three.} That is the architectural claim, and it is testable by removing a layer and seeing which observation disappears.
+
+
+
+
+
+
+\section{Evidence strength: a ``verified'' that one byte can revoke}\label{sec:4}
+
+\subsection{Three tiers, derived rather than declared}
+
+A \textbf{constructed} tier has constructed samples, and \textbf{breaking the criterion makes them stop reporting}; a \textbf{measured} one was run on real data and produced numbers; an \textbf{asserted} one was only said, or only read.
+
+A measure's validity does not follow from its own arithmetic \cite{Weyuker1988}. \textbf{The tier is not filled in by hand.} It is \textbf{derived from \texttt{proofs/J<n>.json}}: the proof file records the criterion's SHA-256, and a conclusion bound to that hash drops automatically to \texttt{measured} when the criterion changes by one byte.
+
+\textbf{Downgrading is not invalidation.} It is a disposition \emph{within a criterion version}: the conclusion is not withdrawn, its strength is re-derived.
+
+\subsection{What the hash binds, and what it does not}
+
+\textbf{This is the part that is easiest to overread.}
+
+The hash proves \textbf{that the criterion file has not changed}. It binds neither the input data, nor the execution environment, nor dependency versions, nor execution parameters.
+
+It guarantees that \textbf{the same criterion version produced the proof}. It guarantees nothing about the inputs being the ones on disk now, the environment being the one recorded, or the command being the one described.
+
+So it guarantees ``proof status under one criterion version'', not ``the conclusion is proven''.
+
+\textbf{What a stronger proof would need}; and this version does not have:
+
+Three fields would bind what the current proof leaves free: \texttt{inputs\_manifest\_sha256} would bind the actual inputs, \texttt{command} the actual invocation, and \texttt{env\_lock\_sha256} the actual environment.
+
+\textbf{We list them because their absence is the difference between anchoring a claim and anchoring a \emph{derivation}.} \S\ref{sec:11}'s boundary five is the same gap stated as a limit: provenance can only reach what was stored.
+
+\subsection{The binding is testable, and we tested it}
+
+Append a comment byte to a criterion: \texttt{proof.fresh} goes \textbf{True $\to$ False}. Restore it: back to \textbf{True}. In the same run the tier went
+
+\begin{verbatim}
+constructed → measured → constructed
+\end{verbatim}
+
+\textbf{So the anchor is an operational claim, not a metaphor.}
+
+\subsection{Freshness and strength are two axes, not one}
+
+Four situations, and a proof's tier depends on which one it is in Table~\ref{tab:freshness}: whether the criterion still hashes to what the proof records, and whether the proof still contains what it claims.
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{Four situations that decide a proof's tier}\label{tab:freshness}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llll}
+\toprule
+situation & criterion hash & proof contents & disposition for that check \\
+\midrule
+constructed, criterion unchanged & \textbf{match} & has mutations, has flips & may record \texttt{constructed} \\
+criterion changed & \textbf{mismatch} & stale proof still present & mark \texttt{stale}; count as \texttt{measured}, \textbf{never as constructed} \\
+criterion changed, never measured & \textbf{mismatch} & none & \texttt{unassessable} --- \textbf{counts in no tier} \\
+run on data, no constructed samples & \textbf{match} & run record only & \texttt{measured} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{The second row is the one that costs something.} A stale proof is not deleted --- deleting it would hide that a criterion once had a proof. It is \textbf{kept and demoted}, so the record shows both what was claimed and what is now supportable.
+
+\subsection{Tolerance is the sharpest example of ``scope decides the number''}
+
+Same 953 entries, same criterion, \textbf{only the dereference tolerance changed}:
+
+At exact equality \textbf{922} entries are hit; at \$10\textasciicircum{}\{-15\}\$, 927; at \$10\textasciicircum{}\{-12\}\$ and wider, \textbf{932} --- the whole computed set. The last step is the one that matters, because it means the residual four are rounding artefacts rather than unresolved references.
+
+From $10^{-1}$$^{2}$ to $10^{-6}$ the count does not move at all. So the sensitive region is only the two narrow bands between exact and $10^{-1}$$^{2}$. \textbf{Those ten entries are floating-point representation noise, not mispointed pointers.}
+
+The implementation uses $10^{-9}$, which sits in the saturated region --- \textbf{so every 932 in this paper is that scope}, and the same batch is 922 under exact equality.
+
+\subsection{A paragraph we withdrew, and why it is worth keeping the withdrawal on record}
+
+An earlier version of the project's report said:
+
+\begin{quote}``loose matching gives 948, strict matching leaves 932, and the 16-entry gap is all mispointed pointers.''\end{quote}
+
+\textbf{That paragraph is withdrawn}, for two separate reasons:
+
+1. \textbf{948 could not be located in any artifact.}
+2. ``Round by decimal place'' is the behaviour of a different criterion (\texttt{verify.py}'s text matching), not J8's pointer dereference. Two different criteria's outputs cannot be subtracted.
+
+This is the paper's own thesis appearing in its own revision history: when the scope changes the metric changes, so the scope must be pinned in the criterion, not narrated in the prose.
+
+\subsection{The eight criteria and their proofs}
+
+Read live from \texttt{proofs/J*.json} (Table~\ref{tab:criteria}):
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{The eight criteria, read from their own proof files}\label{tab:criteria}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllllll}
+\toprule
+criterion & file & samples & mutations & killed & fake tests & status \\
+\midrule
+J1 & \texttt{verify.py} & 5 & 5 & 5 & 0/5 & applied (A/B/C) \\
+J2 & \texttt{j2\_figs.py} & 5 & 5 & 5 & 0/5 & applied (A/B/C) \\
+J3 & \texttt{j3\_selfproof.py} & 3 & 4 & 4 & 0/3 & applied (A/B/C) \\
+J4 & \texttt{j4\_itemprov.py} & 7 & 8 & 8 & 0/7 & applied (A/B/C) \\
+J5 & \texttt{j5\_claim\_vs\_fact.py} & 3 & 4 & 4 & 0/3 & applied (A/B/C) \\
+J6 & \texttt{j6\_years.py} & 3 & 4 & 4 & 0/3 & applied (A/B/C) \\
+J7 & \texttt{markers.py} & 28 & 5 & 5 & 0/28 & applied (A/B/C) \\
+\textbf{J8} & \textbf{\texttt{j8\_script\_trace.py}} & \textbf{5} & \textbf{5} & \textbf{5} & \textbf{0/5} & was ``not applied: corpus lacks generation-source fields'' --- now applied, 932/932 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{Total: 60 samples, 51 mutations, 51 killed, zero fake tests} (counted by \texttt{claim\_audit.py}, which ships with the replication package).
+
+\textbf{J8's status changed} (\S\ref{sec:1}.2, \S\ref{sec:5}.5): once provenance moved to item level, it operates and traces 932 of 932. \textbf{We report the change rather than silently editing the row}, because the row itself is evidence that the criterion was honestly declared inapplicable for most of the project's life.
+
+\subsection{How mutations are applied; and why the method matters}
+
+The criterion's source is read, one string substitution makes it ``broken'', the result is written to a temp file and run as the criterion. The criterion's logic is \textbf{never copied into the test script}; if it were, breaking the real criterion would not flip the samples.
+
+Each sample is judged once under each version. If the verdict changes, the mutation is \textbf{flipped} (detected by that sample).
+
+\textbf{Two failure modes are distinguished}:
+
+- a sample insensitive to \emph{every} mutation is \textbf{uninformative};
+- a mutation insensitive to \emph{every} sample has \textbf{survived}.
+
+This project has zero survivors; but that is not ``the criteria are perfect''. It means \textbf{the known pitfalls are covered}. \textbf{The detection rate for unknown defects is still unmeasured} [not measured].
+
+\subsection{Three metrics with three different denominators --- do not mix them}
+
+Three metrics are in play and their denominators differ. The mutation score is \textbf{51/51 = 1.00}, over \textbf{mutations}. The count of samples insensitive to all mutations is \textbf{0}, over \textbf{samples}. The one-sided 95\% lower bound on a fixed mutation set, $\alpha$\textasciicircum{}(1/n), is \textbf{$\approx$ 0.92}, over \textbf{the mutation set and only that set}.
+
+\textbf{The three denominators differ (mutations / samples / mutation set).} Mixing them lets ``zero fake tests'' be read as ``the criteria have no design defects''; which it does not imply \cite{Holling2016}.
+
+\textbf{Even the 0.92 is local}: it holds \textbf{for that mutation set}, and we do not extrapolate it to mutations nobody wrote.
+
+\begin{quote}\textbf{A number that moved, and why we state both.} The audited system's own report gives ``35 of 35'' for seven criteria. That figure is \textbf{an earlier state}: J1--J7 now carry 43 mutations (7+7+5+9+5+5+5), and adding J8's 8 gives 51 (summed over the eight \texttt{proofs/J1--J8.json} files). The report's own table lists 40 for eight rows --- so the report is internally inconsistent (35 vs 40) and both are behind the artifacts. We use 51 because we counted it in this session; \S\ref{sec:11}'s boundary on stale numbers is the general form of this problem.\end{quote}
+
+\subsection{Manuscript-level tiers: the denominator is 8, not 15}
+
+Manuscript A carries \textbf{fifteen} checks, of which \textbf{seven are criterion-level mutation checks} --- those are \emph{proof procedure}, not manuscript quality.
+
+\textbf{So the manuscript-level denominator is 8}:
+
+The distribution is lopsided in the direction the design intends: \textbf{8} constructed, \textbf{0} measured, \textbf{0} asserted.
+
+\textbf{And one \texttt{asserted} allegation sits outside those fifteen.} It comes from the red-team summons list (\texttt{summons[].proof}) and asks whether a red-team finding has substance behind it. \textbf{Nobody checked it.}
+
+Adding it to the fifteen would make the manuscript that ran mutation testing look more reliable than it is, so we count them separately.
+
+
+
+
+
+
+\section{Provenance: three levels, and the third one cannot be added afterwards}\label{sec:5}
+
+Every entry in the frozen table should answer ``where did this number come from''. We split the answer into three levels, and they differ in \textbf{what they can be forged by}, not in how strict they look (Table~\ref{tab:provlevels}).
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{Three provenance levels, and what defeats each one}\label{tab:provlevels}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llll}
+\toprule
+level & field & what it checks & what can defeat it \\
+\midrule
+\textbf{L1} & \texttt{observed\_in} & the value appears somewhere in a named file & \textbf{a filename that exists} --- the value need not be at any particular place \\
+\textbf{L2} & \texttt{observed\_at} & the value is at a \textbf{specific JSON position} and matches within tolerance & \textbf{a wrong pointer to a nearby value} (\S\ref{sec:5}.3) \\
+\textbf{L3} & \texttt{generated\_from} & the value was produced by a \textbf{named script}, with script and output hashes & \textbf{a script that is itself wrong} (\S\ref{sec:8}.1) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+L1 is weak enough to be satisfied by a plausible filename. This paper therefore reports L2 and L3, and treats L1 only as an intermediate.
+
+\subsection{The L2 figure, with its full denominator}
+
+\textbf{Metric.} Position-resolvability rate = the number of frozen-table entries that (a) carry a \texttt{file\#/json-pointer} path, and (b) return a value whose absolute difference from the table's value is \textbf{$\leq$ $10^{-9}$}, divided by the entries in scope.
+
+\textbf{It is a tolerance, not exact equality.} An earlier draft of the project's report said ``bit-for-bit'', which was wrong; the two differ by ten entries (\S\ref{sec:5}.3).
+
+\textbf{The denominator is 953: the whole table}, not 932 and not ``non-config entries''. Configuration constants by definition should not appear in a results file, so they count once in the numerator and denominator and are reported separately below. This metric says the number is sitting at some position in some results file. It does not say who computed it there, and it does not say the derivation is right. It defends against \emph{numbers written from nothing}; it does not defend against \emph{numbers computed wrongly}.
+
+\textbf{Result on manuscript A}: 932 of 953 resolve to a structural position. The 21 that do not split into two classes, and the split is a product rather than a sentence:
+
+Sixteen are \texttt{const.*} configuration constants, which by definition are inputs rather than results, and five are quantities derived in the running text (\S\ref{sec:5}.4). Neither class should have a position, so the split is composed rather than asserted.
+
+\textbf{So "21 unresolved" is not "21 untrustworthy".}
+
+\subsection{The pool does not contain the table itself}
+
+L2's search pool is \textbf{six JSON files under \texttt{results/}, not the frozen table}. This matters because a table that can cite itself certifies nothing: a constant written into the table and a formula given elsewhere look identical to a criterion whose pool includes the table.
+
+The project lists this as a boundary in its own right, and it is one: the same criterion with a different pool is a different criterion, and only the pool's contents decide which.
+
+\subsection{Tolerance is a scope choice with a cost, and the cost is payable}
+
+Tightening the criterion from ``difference $\leq$ $10^{-9}$'' to ``exact equality'' moves the same 953 entries from \textbf{932 to 922}. The ten-entry gap is floating-point representation noise, far below the tolerance itself.
+
+So 932 is not a natural constant; it is a function of the tolerance. We report the number together with the tolerance rather than as a bare ratio.
+
+\textbf{More importantly, tolerance forgives a specific kind of forgery.} The entry \texttt{spot\_check.u\_sun[0]} has an expected value that is very small, while the position it points to holds zero. The two are equal within tolerance --- so the question ``where does this number actually point'' is dissolved by the tolerance.
+
+This is why the forgery probe succeeded completely and should not be read too broadly. That probe rewrote 50 pointers to \textbf{entirely non-existent paths}; the criterion then reported \texttt{traced 882, untraced 50} --- it caught exactly the 50 that were changed, with the denominator being the 932 originally resolvable (the audited system's report, \S\ref{sec:5}).
+
+A forged pointer to an existing but nearby wrong value would not be caught. That is a different defect class from the one the probe covers, and \S\ref{sec:8}.1 shows the analogous gap at L3 with four constructed variants. Both gaps have the same shape: the criterion checks that a declaration resolves, not that it resolves to the right thing.
+
+\subsection{The five derived quantities cannot be reconstructed}
+
+We tried \textbf{twelve candidate definitions}, means, medians, spot-check products, difference terms,  requiring \textbf{exact} equality with the target value (deliberately stricter than J8's tolerance). \textbf{Precise hits: zero.} The closest missed by a few parts per thousand to two tenths.
+
+\textbf{Conclusion: those five depend on intermediates that were never persisted.} They can be recomputed by re-running the generator; they cannot be inverted from what was stored.
+
+This is the concrete form of a boundary the project states abstractly: provenance can only reach what was stored.
+
+\subsection{L3 cannot be added after the fact}
+
+L3 requires the generating side to record a script fingerprint \textbf{at write time}. It cannot be reconstructed later, because a script that has since changed hashes to something it did not hash when it produced the value.
+
+For most of the project's life this meant L3 was inapplicable, and the system honestly reported it as such rather than reporting a pass. That changed when provenance was pushed down from table level to item level (\S\ref{sec:1}.2):
+
+Before provenance was pushed to item level, no entry carried \texttt{generated\_from} and L3 returned \textbf{unjudgeable} across the board; afterwards 932 of 932 computed entries carry it, and L3 returns \textbf{traced 932, untraced 0}.
+
+The transition is worth stating precisely, because it is easy to overread. Pushing the field down made L3 \emph{applicable}. It did not make it \emph{sufficient}: a script whose arithmetic is wrong produces a chain of mutually consistent fingerprints (\S\ref{sec:8}.1).
+
+\subsection{Two scope decisions, written out so they can be overturned}
+
+\textbf{Years (four-digit).} \emph{Decision: not counted as numeric provenance.} A year does not answer ``how was this computed'' --- it is a time label, not a computed quantity. \textbf{Cost and benefit were both measured}: under the older convention, manuscripts B and C had 4 and 14 year values landing in ``unclassified''; under the new one they are no longer gaps, and the trace-rate metric is no longer contaminated by years. \emph{Alternative rejected}: register every year as a literature position --- that would put bibliographic years into the provenance table and conflate two different things.
+
+\textbf{Human effort.} \emph{Decision: report a range, with 49.8 minutes as its point}, because the four unit prices are our own readings and \textbf{none of them has been timed}. The checklist-based count multiplies each action by a stated price --- 12 s per numeric line, 150 s per figure, 30 s per table, 24 s per conclusion sentence --- and \textbf{a ±30\% band on those four prices gives 35 to 65 minutes}. The count-based figure of 100.0 minutes is demoted to a comparison arm, because its unit price (0.2 min per number) is a single assumed constant and therefore cannot be perturbed at all. The two differ by about 2$\times$, and the difference comes from the unit of counting, not from estimation error.
+
+\textbf{The true value still requires a human with a stopwatch} [not measured]. Until someone runs one, \textbf{49.8 should be read as "about three quarters of an hour", not as a measurement} --- and the ±30\% band is a statement about our uncertainty in the unit prices, \textbf{not a confidence interval over a sample we did not take.}
+
+\subsection{How this section connects to \S\ref{sec:8}}
+
+\S\ref{sec:5} reports \textbf{932 of 953} for L2; \S\ref{sec:8} reports \textbf{932 of 932} for L3. \textbf{The numbers coincide here and mean different things}: the coincidence is not a theorem, and \S\ref{sec:8}.4 carries the full distinction. In one line: \S\ref{sec:5} counts pointers that dereference to a value within tolerance; \S\ref{sec:8} counts items whose script hash, output hash and value all agree.
+
+
+
+
+
+
+\section{Who caught it: one $\kappa$, two protocols, opposite verdicts}\label{sec:6}
+
+\subsection{The column and why it needed a second judge}
+
+Every ledger entry records who caught the defect: a machine criterion, an experiment, or a human reading. Originally the author was the only labeller. To get a second judge, another model family was asked to label the same entries blind --- shown only an index and a description of the phenomenon, with the label field removed at the code level.
+
+The result is usually reported as one number. \textbf{We report two, because the project's own artifacts contain two.}
+
+\subsection{Two protocols, two $\kappa$, two verdicts}
+
+The two values are set side by side in Table~\ref{tab:kappa}.
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{Two kappa protocols over the same artefacts, and their opposite verdicts}\label{tab:kappa}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllllll}
+\toprule
+artifact & n & agree & p\_o & p\_e & \textbf{$\kappa$} & its own verdict \\
+\midrule
+\path{R07\_intercoder\_kappa/coder2\_kappa.json} & 19 & --- & 0.4737 & 0.3213 & \textbf{0.2245} & \textbf{"slight agreement $\Rightarrow$ base rate not trustworthy"} \\
+\path{R08\_predicates\_and\_kappa/kappa\_v3\_final.json} & \textbf{27} & \textbf{22} & 0.8148 & 0.4705 & \textbf{0.6503} & \textbf{"substantial agreement $\Rightarrow$ base rate citable"} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+(from the v3 run, \texttt{kappa\_v3\_final.json})
+
+The same artifact records the history explicitly:
+
+\begin{verbatim}
+"kappa_history": {"v1_adjectives": 0.224, "v3_predicates": 0.6503}
+\end{verbatim}
+
+- \textbf{v1 = adjective-level annotation}: the judge says whether the evidence in a sentence is L1 / L2 / L3, described adjectivally.
+- \textbf{v3 = predicate-level annotation}: the same judgement rewritten as a decidable predicate.
+
+\textbf{Between these two artifacts three things changed at once}, and we must be explicit about that rather than attributing the shift to ``the protocol'' as a single variable:
+
+Three things changed between the two protocols. \textbf{Unit granularity} moved from adjective level to predicate level; \textbf{the sample} from n = 19 to n = 27; and \textbf{the marginal distribution} \texttt{p\_e} from 0.3213 to 0.4705.
+
+We cannot decompose the shift into these three components from the artifacts we have [not measured]. What we can say is narrower and still worth saying: $\kappa$ moved from 0.2245 to 0.6503 across a change that altered all three, and the project's own recorded verdict moved with it. A reader who wants the mechanism, \emph{which} of the three features did the work,  will not find it here, and we say so instead of implying that ``the protocol'' is one variable.
+
+\subsection{Why we report both}
+
+Reporting only 0.2245 would tell a reader that cross-family agreement is very low, and would hide that a different specification reaches 0.65. Reporting only 0.6503 would tell a reader that agreement is high, and would hide that the original specification reaches 0.22.
+
+Reporting both lets the reader see the thing that matters more:
+
+\begin{quote}$\kappa$ is set by the annotation protocol, not by how similar two models are.\end{quote}
+
+0.2245 and 0.6503 are both arithmetically correct and both internally consistent. Neither is the value of cross-family agreement; but we state this precisely rather than rhetorically:
+
+\begin{quote}Cross-family agreement \textbf{does exist} as a quantity; it is the agreement rate between two families \textbf{under a fixed instrument}. What does not exist is an instrument-invariant value. So the correct word is \textbf{not identified}, not \textbf{nonexistent}: \emph{cross-family agreement is not identified until the instrument is fixed.}\end{quote}
+
+Fixing the instrument is therefore a choice we have to make and defend, and the defence must not be the $\kappa$ value itself; that would be circular. We adopt \textbf{v3 (predicate-level) as the specification of record}, on \textbf{construct-validity} grounds that are independent of $\kappa$:
+
+\begin{quote}\textbf{The downstream measurement is mechanical, and it operates on predicates.} Every criterion in \S\ref{sec:3} compares a declared \texttt{kind}, a declared source field, or a value at a resolvable position --- all decidable predicates. An adjective-level unit is not decidable by that machinery at all. v3 uses the same unit the downstream measurement uses; v1 does not.\end{quote}
+
+Under that choice, the base rate is citable \textbf{only under v3}, and v1 is reported as protocol sensitivity, not as an alternative truth. A reader who prefers v1's unit is not free to read our base rate; they are free to re-annotate at v3 and recompute, which is the point of reporting both.
+
+This is the same claim the paper makes about gates, applied to its own validation statistic: a criterion certifies internal consistency within a stipulated scope; it does not certify that the scope is the right one.
+
+\textbf{But an audit paper cannot stop at that observation.} If every verdict is protocol-relative, then declaring both verdicts ``not the truth'' while displaying them side by side would leave the audit with no output: an auditor who refuses every ruling has produced nothing. That is why \S\ref{sec:6}.3 above does not end with ``both are protocol-relative'' but with a defended choice of record, made on grounds independent of the statistic it licenses.
+
+\subsection{The 57-entry figure in the main report, and how it relates}
+
+The \textbf{audited system's own documentation} reports 34 of 57 agreeing, \texttt{p\_o = 34/57 $\approx$ 0.5965}, \texttt{p\_e = 0.4786}, $\kappa$ $\approx$ 0.2261 (the audited system's report, \S\ref{sec:6}).
+
+\textbf{We verified that arithmetic}: it is self-consistent, and \texttt{attribution-stats.json} records \texttt{labeled: 57} (from \texttt{attribution-stats.json}). \textbf{That figure is the v1 protocol}, and it is the more conservative of the two.
+
+We report the v1 arithmetic as the project reports it, and the v3 artifact as the project's own later revision. \textbf{We do not choose between them.} A reader who takes one number must take the protocol that produced it.
+
+The project's uncertainty treatment of the v1 estimate is worth recording: a label-permutation test (20 000 shuffles, each side keeping its marginals) gives one-sided \textbf{p = 0.0119}, while Cohen's simple-variance Wald interval is \textbf{[$-$0.0182, 0.4704]}, crossing zero. \textbf{The two disagree, and the project takes the permutation result} on the ground that Wald treats agreement as binomial and is unreliable far from $\kappa$ = 0.5. We agree with that reasoning and reproduce it rather than smoothing it.
+
+\subsection{What this $\kappa$ does not establish}
+
+\textbf{The second judge is a model, not a person.} It read a description the author had already distilled. The $\kappa$ therefore measures reproducibility of \emph{this labelling protocol under this instrument}, not inter-human agreement.
+
+\textbf{Low agreement does not imply the column is un-mechanisable.} It may come from category definitions, from the prompt, or from the second judge's bias. Distinguishing those requires multiple human judges under a fixed protocol; \textbf{the project did not do that, and neither do we} [not measured].
+
+\textbf{A second trial made the instrument question sharper.} Two model families were asked to judge the same set of review comments as accept-or-reject. The first result was unusable: one family, run ten times on identical input, produced stability 0/3 with four to ten distinct reasons per item --- and setting temperature to 0 did not fix it. The other family was stable 3/3 but \textbf{stably wrong on one item}.
+
+\subsection{The one item both families agreed on}
+
+The single item where the two families agreed was the item both got wrong.
+
+This is \cite{Knight1986}'s common-cause failure appearing on two models: they share the criterion ``does this sentence read like a rigorous paper'', so they pass the same untruthful claim together.
+
+And the two families are not two readings of one ruler; they are two rulers biased in opposite directions. Split the same comments by human adjudication: on the half a human would reject, one family let 2 of 9 through and the other let 2 of 13 through; on the half a human would accept, one family rejected none of 3 while the other rejected 8 of 9.
+
+So one family leans ``accept'' and the other leans ``reject''. ``Switching family will be more accurate'' does not hold --- switching family switches the kind of error. Voting does cancel this kind of opposed bias, but the result lands in the middle, which fixes neither the over-acceptance nor the over-rejection. What is fatal is the same-direction error, which is exactly the one item above.
+
+We therefore treat multi-model voting as a sieve, not as evidence.
+
+
+
+
+
+
+\section{The second domain: structural generality is not semantic applicability}\label{sec:7}
+
+The system's generality claim is structural: no criterion hard-codes a domain keyword. That claim is testable by running the criteria on documents from another domain --- \textbf{34 external arXiv papers}.
+
+Two of the twelve text-only criteria reject 100\% of them, and not because those papers are deficient. \texttt{claims} requires a claim-versus-result section and rejects \textbf{34 of 34}; \texttt{abstract} requires a labelled abstract of a fixed shape and rejects \textbf{27 of 27 it could parse} (seven papers have no parseable abstract and are counted as not judged, not as passes). A criterion can contain no domain keyword and still assume a domain's shape.
+
+We first reported 32 of 34, then repaired the merger and got the same 34. An independent audit of the merging step found two defects --- it picked its main file from an unordered directory walk, and \textbf{it silently dropped any \texttt{\textbackslash\{\}input} it could not resolve} --- and nine of the 34 papers had unresolved inputs, two of them losing body prose. So we repaired it: file selection is now ordered, unresolved inputs are recorded rather than blanked, and a subtree fallback covers the case where \texttt{main.tex} sits in the root while every body file lives in a subdirectory. \textbf{The unresolved count fell from nine papers to seven, one paper grew from 6 KB to 75 KB --- and \texttt{claims} still rejects 34 of 34.}
+
+That is the version of the number we report, because \textbf{the repair is the evidence}: the rejections were not an artefact of a lossy merger. Supplementary S6 carries the audit, both defects, and the before-and-after counts.
+
+We reported three in an earlier draft, and the correction is worth stating. The third was \texttt{innovation}. The working data carried a single combined rate in which a \emph{rejection} and a \emph{warning} counted the same; split by outcome, \texttt{innovation} is \textbf{0 rejections and 32 warnings} --- it says the shape is unexpected, not that it is wrong. \textbf{The count is two.} The mechanism is unaffected, because two criteria reject on the whole corpus while containing no domain keyword, and two is a count the data supports without a merged rate (Supplementary S3.2).
+
+\textbf{Fig.~\ref{fig:fig_criteria}} orders all twelve. Two reach 100\%; six more fall between 29\% and 94\%; one is never judged because the corpus lacks the field it needs.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.46\textwidth]{figs/fig_criteria.png}
+\caption{Rejection rate of each criterion on the 34 external papers. Two of twelve text-only criteria reject 34 of 34 and 27 of 27 it could parse; the other ten reject none}\label{fig:fig_criteria}
+\end{figure}
+
+Six further criteria failed at rates from 94.1\% down to 0\%, but those rates are upper bounds: the corpus was assembled by a merging tool we did not validate (\S\ref{sec:11}.4). \textbf{Only the three 100\% results survive that admission}, because a tool that deletes text cannot invent a missing section.
+
+\textbf{What this establishes}: a structural generality claim does not survive contact with a second domain. \textbf{What it does not establish}: a failure rate for the criteria in general --- that would need a corpus we did not distort.
+
+The twelve-criterion result table, the three criteria that could not be transferred at all, and a specification question we could not settle are in \textbf{Supplementary S3}.
+
+Does the escape rate follow from the identity, or from where the injections happened to land? The identity is conditional, a single defect cannot flip a verdict when the headroom is at least one,  so \texttt{0 of 250} is evidence for it only if \textbf{every injected document had headroom $\geq$ 1}. That is checkable, and we checked it:
+
+\textbf{Twelve documents pass and every one has headroom between 1 and 112} --- room for at least one defect before the verdict moves. \textbf{Eighteen fail, with headroom from \$-4571\$ to \$-2\$}: their baseline already crossed the threshold, so no injection was needed. \textbf{No document sits at headroom exactly 0.} Fig.~\ref{fig:fig_capacity} plots the passing twelve, one bar each, the median marked.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.46\textwidth]{figs/fig_capacity.png}
+\caption{Defects needed to flip the verdict, for the twelve documents the gate passes. The values span 1 to 112 with a median of 17, and one document flips on a single injection}\label{fig:fig_capacity}
+\end{figure}
+
+
+Predicted headroom matched measured headroom in all 12 documents where both could be computed (the other 18 have a baseline already past the threshold, so the measured value does not exist).
+
+\textbf{This closes the alternative explanation and fixes the severity.} Had some passing documents sat at headroom 0, \texttt{0 of 250} would have been a lucky injection pattern rather than the identity showing itself. Had most passing documents sat at headroom 0, the failure would be real but harmless: a gate you can move with one defect is a gate that was going to fail anyway. \textbf{Neither is the case here}: the minimum is 1, and the distribution runs to 112. The failure is neither an artefact of sampling nor a boundary curiosity.
+
+Per-document table in \textbf{Supplementary S5}.
+
+\textbf{Is the escape rate an artefact of what we injected?} The corpus carries five kinds of injected defect --- fabricated numbers, unit changes, arithmetic substitutions, population swaps, temporal shifts; and they are not equally detectable. \textbf{That makes the question answerable rather than rhetorical}: if the headline number moved with the mix, it would be a statement about our injections; if it did not, it would be a statement about the gate (Table~\ref{tab:injectkinds}).
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{Five injected defect kinds, and where each one escapes}\label{tab:injectkinds}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllll}
+\toprule
+injected kind & PASS domain n & escaped there & whole corpus n & escaped there \\
+\midrule
+\texttt{fabricated} & 60 & \textbf{0 / 60 = 0.0\%} & 150 & \textbf{72 / 150 = 48.0\%} \\
+\texttt{unit} & 60 & \textbf{0 / 60 = 0.0\%} & 150 & \textbf{21 / 150 = 14.0\%} \\
+\texttt{arith} & 58 & \textbf{0 / 58 = 0.0\%} & 147 & \textbf{72 / 147 = 49.0\%} \\
+\texttt{population} & 50 & \textbf{0 / 50 = 0.0\%} & 118 & \textbf{49 / 118 = 41.5\%} \\
+\texttt{temporal} & 22 & \textbf{0 / 22 = 0.0\%} & 47 & \textbf{12 / 47 = 25.5\%} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Coverage has long been known not to be strongly correlated with effectiveness \cite{Inozemtseva2014}, and the same caution applies to any rate this paper reports. \textbf{The five kinds do not escape the same way} (\textbf{Fig.~\ref{fig:fig_kinds}}): \texttt{unit} defects are caught late, \texttt{arith} early.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.46\textwidth]{figs/fig_kinds.png}
+\caption{Five defect kinds by escape route, whole corpus}\label{fig:fig_kinds}
+\end{figure}
+
+
+\textbf{Fig.~\ref{fig:fig_funnel}} gives the shape of the answer: the bar for \texttt{detected} is empty, and the caption carries the count.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.46\textwidth]{figs/fig_funnel.png}
+\caption{Where the injections leave: five escape routes, and one empty bar. All 250 injections on the twelve passing documents escape the aggregate gate; the bar for ``blocked'' is empty}\label{fig:fig_funnel}
+\end{figure}
+
+Adequacy criteria have been catalogued for decades \cite{Zhu1997}, and none of them is a detection rate. \textbf{In the PASS domain every kind escapes at 0.0\%} --- not low, \textbf{zero, five times over, on five different defect types}: \texttt{0 of 250} is not a property of the injection mix. Across the whole corpus the range is 14.0\% to 49.0\%, \textbf{a factor of 3.5}, and \emph{that} number is a property of the mix. \textbf{The 63.07\% aggregate is a measurement of the whole protocol, and it is worth stating what it measures: across 612 valid injections the gate stopped 226.} Those blocks are the gate working, on eighteen documents that arrived below tolerance and in which it still had something to protect. What the aggregate cannot answer is what happens to a document the gate has just certified --- and there the answer is zero. \textbf{The mix moves the aggregate and does not move the PASS-domain zero}: a defect type we did not think of could lower the aggregate further, but it cannot make a threshold gate block an injection inside a document the gate has already passed.
+
+\textbf{What we still cannot measure} is the distribution of \emph{real} defects in industrial documents --- we have no corpus with ground truth, and the three-factor TV distances in \S\ref{sec:9} bound how far our labels are from the project's, not how far our injections are from reality [not measured].
+
+\section{Sensitivity against specificity: two criteria, opposite profiles}\label{sec:8}
+
+\textbf{The gap between these two criteria is not a matter of degree, and it is not a statement about two implementations.} One recovers almost everything and blocks nothing; the other blocks everything and recovers the same. \S\ref{sec:8}.3 derives the identity that makes the second number zero rather than small, and Fig.~\ref{fig:fig_theorem} is that identity drawn; the measurements in \S\ref{sec:8}.1 come first because they are what made us look for an identity at all.
+
+\subsection{The two numbers prior reporting did not put side by side}
+
+The project reports a \textbf{sensitivity}: of the numeric tokens that are genuine, how many can be traced? The answer on the primary corpus is 932 of 953 (97.8\%) (Table S7).
+
+This paper reports a \textbf{specificity}: of the numeric tokens that are fabricated, how many are rejected?
+
+The two profiles, side by side in Fig.~\ref{fig:fig_two_gates}, one criterion per side.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.46\textwidth]{figs/fig_two_gates.png}
+\caption{Same corpus, same defects, two gate designs. \texttt{J1} decides on an aggregate threshold (\texttt{traced\_ratio $\geq$ 0.9}), passes 250 of 250 on real values, and blocks 0 of 250 injected defects. \texttt{J8} binds per item --- script hash, output hash, value --- traces 932 of 932, and blocks 98 of 98.}\label{fig:fig_two_gates}
+\end{figure}
+
+
+(Table S7)
+
+The same system, the same corpus, opposite profiles --- for one class of defect. And that qualifier matters.
+
+The injections above are \textbf{unbound fabrications}: a number in place of another number with no \texttt{generated\_from} pointing anywhere. The two criteria can be compared on that class because both see it.
+
+But that class is the one the injection protocol happens to produce, and a criterion can only be credited for what its detector actually covers. So we also built the class that is \emph{not} injectable, and Table~\ref{tab:kinds} sets the two criteria against three defect classes rather than one:
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{Six defect classes: what an aggregate gate sees and what a per-item gate sees}\label{tab:kinds}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llll}
+\toprule
+defect class & \texttt{J1} (aggregate) & \texttt{J8} (per-item binding) & measured? \\
+\midrule
+\textbf{unbound fabrication} --- no \texttt{generated\_from} & \textbf{misses} (absorbed) & \textbf{blocks} & 250 / 98 injections \\
+\textbf{bound but semantically wrong} --- \texttt{generated\_from}, script hash, output hash, position and value \textbf{all agree}, but the script computes the wrong quantity & misses & \textbf{misses} & \textbf{4 heterogeneous constructed variants, all mutation-sensitive} \\
+\textbf{bound but value mismatch} --- the declared value differs from the cited output & misses & blocks & covered by the injection above \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+The middle row is the one that matters, and it cannot be produced by injection. Changing \texttt{value} breaks the third check; changing the script or the output breaks a hash. A record whose hashes, position and value all agree can still be wrong only when the script itself was wrong from the start and was never corrected.
+
+\textbf{We constructed exactly that, in four heterogeneous variants} (Table S7; Table~\ref{tab:semdefects}). In every one, the true value is \texttt{x * 3 = 9}:
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{Four constructed semantic defects that satisfy every hash check}\label{tab:semdefects}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllll}
+\toprule
+variant & the script computes & produced & \texttt{J8} verdict & after mutation \\
+\midrule
+wrong operator (multiply) & \texttt{x * 2} & 6 & \textbf{traced} & untraced \\
+wrong constant (off by one) & \texttt{x * 3 + 1} & 10 & \textbf{traced} & untraced \\
+wrong operator (subtract) & \texttt{x - 3} & 0 & \textbf{traced} & untraced \\
+wrong scale & \texttt{(x * 3) / 2} & 4.5 & \textbf{traced} & untraced \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+In all four, script hash, output hash, position and declared value are computed from the actual artifacts, so all three checks agree; and the value is wrong in every case.
+
+\textbf{None of the four is a fake test}: replacing \texttt{verify\_binding} with a function that always returns \texttt{False} flips each record to \texttt{untraced}. \textbf{The instrument is alive in this configuration}, so the pass is not an artefact of J8 failing to run.
+
+\subsection{One example or fifty?: a matter of kind, not of quantity}
+
+A reviewer may object that four constructed defects say nothing about how often the criterion fails. The objection is correct about frequency and irrelevant to the claim. The two kinds of evidence answer different questions (Table~\ref{tab:deductive}):
+
+\begin{table}[htbp]\centering
+\caption{Deductive refutation and statistical estimate: what each can support}\label{tab:deductive}
+\begin{tabular}{lll}
+\toprule
+ & constructed + mutation & \textbackslash\{\}(N\textbackslash\{\}) injections \\
+\midrule
+epistemic type & \textbf{deductive refutation} & statistical estimate \\
+anchored on & \textbf{the mechanism} & the distribution \\
+what it establishes & \textbf{can it happen} & \textbf{how often} \\
+scope of the conclusion & \textbf{the whole class} & the sample \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{The claim in this section is existential}: \emph{this criterion does not see this defect class.} For an existential claim the correct sample size is \textbf{one}, and four heterogeneous variants exist to show the mechanism's coverage rather than to estimate a rate.
+
+Estimating ``how often'' would also require a distribution of semantically-wrong-script defects, and defining that distribution lands back in the protocol-conditional estimand problem this paper criticises elsewhere. \textbf{A qualitative claim owes only the deductive half.}
+
+So the honest statement of \S\ref{sec:8}.1 is narrower than ``per-item binding works'':
+
+\begin{quote}Per-item binding proves that the value was produced by the declared script. It does not prove the declared script computes the right thing.\end{quote}
+\begin{quote}Binding changes \textbf{visibility}, not \textbf{correctness}.\end{quote}
+
+This is the project's boundary two appearing in its strongest form. A criterion can compel a declaration; it cannot compel the declaration to be true. J8 compels a \emph{chain} of declarations, script, output, position, value,  and a chain of mutually consistent declarations is still not a proof of arithmetic.
+
+The corresponding estimand discipline applies to both numbers in this section:
+
+Both figures have an estimand, and neither is ``the error rate''. J1 escapes \textbf{63.07\%} of same-class injected defects --- an escape rate under this injection protocol. J8 blocks \textbf{100\%} of \textbf{unbound} fabrications --- a block rate under this protocol and for this defect class only.
+
+A reader is entitled to say of J8's 100\% exactly what we say of J1's 63.07\%: it is protocol-conditional. We report both with their scope rather than crediting one criterion and disclaiming the other.
+
+\subsection{Why the aggregate cannot do better}
+
+Let a document print \texttt{N} numeric tokens of which \texttt{base\_unt} are already untraced, and let the gate pass when \texttt{traced\_ratio $\geq$ $\tau$}. Injecting one defect raises the untraced count by at most one. The verdict flips only when
+
+\[
+base_{unt} + k > (1 - \tau)\cdot N
+\]
+
+so the number of same-class defects needed to flip is
+
+\[
+k_{need} = \lfloor N - \tau N\rfloor + 1 - base_{unt}
+\]
+
+Whenever \texttt{k\_need > 1}, \textbf{no single injected defect can change the verdict.} The per-item detection rate at the decision boundary is therefore not small; it is \textbf{identically zero}.
+
+\textbf{Fig.~\ref{fig:fig_theorem} is that sentence as a shape.} Every one of the twelve measurable documents sits on the zero line, across a headroom range of 1 to 112 items; the shaded band is the region where the identity holds, and the strip on the left is the boundary itself, where \texttt{k\_need = 0} and the baseline has already crossed the threshold so that no injection is possible.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.46\textwidth]{figs/fig_theorem.png}
+\caption{Headroom against per-defect detection rate: twelve documents, one zero line. For every k\_need $\geq$ 1 the per-defect detection rate is identically zero; the twelve measured points sit on that line}\label{fig:fig_theorem}
+\end{figure}
+
+We verified this on all 30 documents (Table S7):
+
+Twelve documents pass with headroom \textbf{1 to 112}, median \textbf{17}, and a residual of exactly \textbf{0 on 12 of 12}. Eighteen fail with headroom \textbf{$\leq$ 0} (from $-$4571 to $-$2), where the residual is analytic rather than measured.
+
+A non-positive \texttt{k\_need} means the document was already past tolerance before any injection.
+
+\subsection{The scope of the formula: substitution, not insertion}
+
+The derivation above assumes \textbf{$\Delta$N = 0}; that an injected defect \emph{replaces} one numeric token rather than adding one. We did not state this when we first wrote it, and it is not a formality: under insertion the formula is wrong (Table~\ref{tab:protocols}).
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{Substitution and insertion: what each does to the counted quantity}\label{tab:protocols}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lll}
+\toprule
+protocol & effect on the counted quantity & consequence \\
+\midrule
+\textbf{substitution} (what we used) & \texttt{$\Delta$unt $\in$ \{0,1\}}, \texttt{$\Delta$N = 0} & \texttt{k\_need = $\lfloor$N $-$ $\tau$N$\rfloor$ + 1 $-$ base\_unt} \\
+\textbf{insertion} & \texttt{$\Delta$unt $\in$ \{0,1\}} \textbf{and} \texttt{$\Delta$N $\in$ \{0,1\}}, correlated & the untraced count must also outrun the newly enlarged tolerance; a single insertion needs \texttt{more} than one item's worth, so the formula \textbf{understates} \texttt{k\_need} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{And the data tells us which protocol we ran.} Under insertion, the bisection-measured \texttt{k\_need} would systematically \textbf{exceed} the formula's prediction, so residuals would be \textbf{positive}. Our residuals are \textbf{exactly 0 on all 12 measurable documents} (Table S7). That all-zero pattern is evidence that the protocol behaved as substitution on every document where a flip could be found.
+
+\textbf{So the theorem's scope is narrower than "any injected defect":}
+
+\begin{quote}For a defect that \textbf{substitutes} one numeric token, no single instance can flip an aggregate-threshold verdict when headroom $\geq$ 1.\end{quote}
+
+A defect inserted into text the tracer never counted is a different case: it adds \texttt{0} to both numerator and denominator and is \textbf{invisible to the gate entirely} --- \texttt{$\varepsilon$ = 0} for a different reason (out of scope), with \texttt{k\_need} unchanged. We report both zeroes as distinct, because a zero from absorption and a zero from invisibility are different findings and only the first is about the aggregate.
+
+\subsection{A second scope condition: \texttt{N} must not be endogenous}
+
+\texttt{N} in the formula is the number of numeric tokens the tracer \textbf{attempted}. If the gate recomputes \texttt{N} per run from its own parsing, then a corrupted token that no longer parses as a number can leave \texttt{N} rather than become untraced; and the formula's accounting changes.
+
+\textbf{In our corpus this did not bite}: every injection preserved tokenisability (\texttt{0.5924 $\to$ 0.5983}, not \texttt{0.5924 $\to$ }). We did not test the case where an injected value breaks parsing [not measured]. A gate whose extractor is sensitive to malformed input has a wider attack surface than \S\ref{sec:9} describes, and this paper does not characterise it.
+
+
+\textbf{Nor is the threshold ours to pick.} \texttt{tau = 0.90} is the audited system's pass mark, and
+studying that system means adopting its scale, as measuring a ruler means using the
+ruler's. Whether the conclusion survives another threshold is checkable: capacity is
+monotone in \texttt{tau}, so we recomputed \texttt{k\_need} on the twelve PASS baselines from 0.70 to
+0.99 (Table~\ref{tab:tau}). At \texttt{tau = 0.90} the same expression reproduces both \texttt{A\_cap} and
+\texttt{k\_need} on all thirty documents --- the sweep and the measurement are the same quantity.
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{Capacity against the pass threshold: every threshold at or below the system's own value leaves the smallest document more than one defect away from flipping}\label{tab:tau}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllll}
+\toprule
+\texttt{tau} & min & median & max & at or below 1 \\
+\midrule
+0.85 & 5 & 38.0 & 179 & 0 \\
+0.88 & 3 & 29.0 & 139 & 0 \\
+\textbf{0.90} & \textbf{1} & \textbf{17.0} & \textbf{112} & \textbf{1} \\
+0.95 & $-$33 & 7.5 & 44 & 4 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{The claim is stronger, not weaker, below the value we report.} For \texttt{tau <= 0.88} no
+document sits within one defect of flipping; the smallest capacity is 3. We analyse 0.90
+because it is the system's setting, and it is the first tested threshold at which a
+baseline reaches the boundary --- the case this section is about. Above 0.90 the counts
+turn negative: there the baseline is already past the new threshold, so there is no
+headroom to inject into. That describes the document, not the theorem.
+
+\subsection{The trade is not a defect to be fixed}
+
+Deciding per item is what an oracle does, and the oracle problem is the oldest difficulty in testing \cite{Barr2015}. \texttt{J8} blocks 100\% because it decides \textbf{per item}: the script hash, the output hash, and the value must all agree, and no amount of agreement elsewhere compensates for one disagreement. \texttt{J1} absorbs because it decides \textbf{per document}; but \textbf{"absorbs" is not "cannot flip"}.
+
+These are not the same claim, and conflating them would be an error:
+
+Both claims hold, but not at the same scope. A defect is \textbf{absorbed} --- it enters the tolerance and the gate stays silent --- on any document with headroom \textbf{$\geq$ 1}. A defect \textbf{cannot flip} the verdict on documents with headroom \textbf{$\geq$ 2}. At headroom \textbf{= 1} neither holds: one defect flips those, and exactly one document in the corpus sits there.
+
+A document whose headroom is exactly one flips on a single defect (\S\ref{sec:9}.2); the ``cannot flip'' claim applies to the other \textbf{11 of the 12} passing documents. \textbf{The per-document form makes absorption \emph{possible}; it does not make single-item detection impossible.}
+
+\textbf{You cannot have both.} A gate that returns one verdict for a whole manuscript must aggregate, and an aggregate necessarily absorbs. Choosing \texttt{J8}'s structure means giving up the aggregate verdict --- you would have to report a list of failing items instead of pass/fail.
+
+This is the difference between the three failure classes the project already reports and the fourth class in \S\ref{sec:9}: the first three are implementation defects with repairs; this one is a consequence of the form.
+
+\subsection{An honesty note about the 932}
+
+Table-level \texttt{observed\_at} resolution and item-level \texttt{generated\_from} verification \textbf{both yield 932 on this corpus}; but they are different paths through the criterion:
+
+- \textbf{L1} (\texttt{observed\_at}): the pointer dereferences to a value, and the value matches under tolerance.
+- \textbf{L3} (\texttt{generated\_from}): script hash, output hash, and value all agree.
+
+\texttt{judge()} prefers \texttt{generated\_from} when both fields exist, so our measurement is L3 while the project's reported figure is L1. \textbf{The coincidence is not a theorem}, L1 can pass where L3 fails,  and we report both paths rather than letting one number stand for two things.
+
+
+
+\section{The fourth failure class: the one that cannot be repaired}\label{sec:9}
+
+\subsection{Three classes are already known, and all three are repairable}
+
+The system reports three failures against itself (Table S7; Table~\ref{tab:failclasses}):
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{Three known failure classes, one instance each, and the repair}\label{tab:failclasses}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lll}
+\toprule
+class & instance & repair \\
+\midrule
+commands expire & 18 of 48 historical commands unrunnable after four months (37.5\%) & re-register them \\
+enumeration gaps & 5 honest annotations judged ``unclassified'' & add the missing category \\
+detectors err more often than the detected & 8 occurrences in this project & give the detector a self-test \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{Each has a repair, and the project performed each repair.}
+
+\subsection{The fourth class}
+
+A single defect cannot move an aggregate-threshold verdict when the headroom exceeds one.
+
+From \S\ref{sec:8}.2:
+
+\[
+k_{need} = \lfloor N - \tau N\rfloor + 1 - base_{unt}
+\]
+
+When \texttt{k\_need $\geq$ 2}, the escaped coordinate is not merely small; it is
+
+\[
+\varepsilon = 0 identically
+\]
+
+\textbf{When \texttt{k\_need = 1}, it is not.} Exactly one document in our corpus sits at the boundary (\texttt{2611.34831}: N = 346, \texttt{base\_unt} = 34, so \texttt{k\_need} = 1). For that document a \textbf{single} defect does flip the verdict, and the identity does not apply.
+
+\textbf{We therefore state a scope rather than a slogan}: the failure class we call unrepairable is unrepairable \textbf{for documents whose headroom is two or more}. That covers 11 of the 12 passing documents, and it is a property of each such document rather than of the gate as a whole.
+
+We tested the status of that zero rather than asserting it: re-drawing the 612 injections 2,000 times leaves the interval at \textbf{[0.000, 0.000]} (Table S7). An interval that never moves is the signature of a constant, not of a precise estimate.
+
+\subsection{Why no repair exists}
+
+The first three classes are \textbf{defects of implementation}: a path went stale, a category was missing, a detector had a blind spot. Each can be fixed without changing what the gate is.
+
+The fourth is a \textbf{property of the aggregation form}:
+
+\begin{quote}As long as (i) one item contributes at most one to the counted quantity, and (ii) the verdict is a threshold on that quantity, and (iii) the threshold is more than one item away, no single item can flip the verdict.\end{quote}
+
+Changing the code cannot change that. Changing (i), (ii), or (iii) means changing what kind of gate this is:
+
+Every alternative has a price. Drop the threshold and report per-item findings, and you \textbf{lose the single pass/fail verdict} that made the gate useful. Make one item able to flip, by weighting it heavily, and \textbf{one defect dominates while the aggregate stops meaning "mostly traced"}. Lower \$\textbackslash\{\}tau\$, and \textbf{more defects sit latent: capacity rises, safety does not}.
+
+\textbf{There is no repair that keeps the verdict.}
+
+\subsection{What should be reported instead}
+
+If a single-item detection rate is structurally zero, the informative quantity is a \textbf{capacity}: how many same-class defects this document can still absorb.
+
+We derive it in closed form and evaluate it on every document. \S\ref{sec:8}.3 reports the two domains side by side --- twelve documents with headroom between \textbf{1 and 112} (median \textbf{17}) and a residual of zero on all twelve, eighteen with headroom at or below zero --- so we do not repeat those numbers here.
+
+We state what the zero residual does and does not mean.
+
+Under a substitution protocol with exact arithmetic, \textbf{bisection must return the formula's value}: the formula was derived first and the bisection walks the same quantity. A zero residual is therefore a \textbf{protocol-conformance check, not an independent validation}. A non-zero residual would have indicated protocol slippage (an invalid injection counted as valid, a defect spanning several numerals, a floating-point boundary in the floor).
+
+\textbf{Twelve zeroes mean none of those occurred on twelve documents.} They do not mean the capacity formula was discovered from data. Anyone reading the zero residual as ``empirical confirmation of the formula'' is reading it one tier too strongly, and we say so here rather than letting the table imply it.
+
+\textbf{The distribution is wide, not centred.} A median of 17 suggests a typical document absorbs a dozen defects, but the values span two orders of magnitude --- one document flips on a \textbf{single} injection. \textbf{Reporting the median would hide the case that matters.}
+
+\subsection{Capacity is a tolerance, not a safety margin}
+
+It is easy to read a large \texttt{k\_need} as good news. It is the opposite.
+
+\texttt{k\_need} grows as $\tau$ falls. A lower threshold is a more permissive gate, so \textbf{more defects can sit latent without being reported}. Higher capacity is not higher safety; it is a higher tolerance, bought by leaving more defects unreported.
+
+We therefore report capacity per document and decline to aggregate it into a recommended threshold. Any statement of the form ``$\tau$ $\leq$ x keeps every document above capacity 5'' is anchored on one outlier (N = 40, \texttt{base\_unt} = 2); remove that document and the boundary moves.
+
+\subsection{What this class means for the project's summary sentence}
+
+The project's own conclusion reads:
+
+\begin{quote}A gate proves internal consistency within a stipulated scope; \textbf{all-green is not the same as true data}.\end{quote}
+
+\S\ref{sec:9} is the quantitative form of that sentence for one gate family. It is not a rhetorical hedge. The escape rate is not ``needs improvement''; it is \textbf{unable to be nonzero} for any document with headroom above one, and we can say exactly which documents those are.
+
+
+
+
+
+
+\section{Instances of self-failure, and the one that is a theorem}\label{sec:10}
+
+An earlier draft of this paper reported ``four classes of failure: three repairable, one not''. We withdrew that framing, because the four were not the same kind of thing. Three of them were \emph{counts from the project's ledger}; one was a \emph{derived result with injections, a formula and four constructed refutations}. Setting them side by side implied an equivalence that the evidence does not support (Table~\ref{tab:selffailure}).
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{Ten instances of self-failure and the weight each carries}\label{tab:selffailure}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llll}
+\toprule
+item & what it is & evidence behind it & weight \\
+\midrule
+commands expire & 18 of 48 historical commands unrunnable after four months (37.5\%) & a count & \textbf{instance} \\
+enumeration gaps & 5 honestly-labelled entries judged ``unclassified'' before a legal category was added & a count & \textbf{instance} \\
+detectors err & 8 recorded occurrences, plus a ninth of a different kind (\S\ref{sec:10}.1) & a count & \textbf{instance} \\
+\textbf{an aggregate cannot be moved by one item} & algebra derived in \S\ref{sec:7}, 612 injections, 12 documents measured, 4 constructed refutations & \textbf{a derivation with controls} & \textbf{theorem} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+We keep all three instances, because they happened and their counts are real. What we drop is the claim that they are \emph{classes} on a par with the fourth. Calling three counts and one theorem ``four classes'' is itself the failure this paper is about: an assertion of equivalence that the evidence does not carry.
+
+The general form of the mistake is worth stating, because it recurs:
+
+\begin{quote}Listing \textbackslash\{\}(N\textbackslash\{\}) things together presupposes that the \textbackslash\{\}(N\textbackslash\{\}) are backed by evidence of comparable strength. Otherwise it is not a classification; it is a list plus an argument.\end{quote}
+
+\subsection{The ninth detector error, which is of a different kind}
+
+The project records eight occurrences of ``the detector erred more often than the thing it detected''. This paper adds a \textbf{ninth}, and the difference matters:
+
+\texttt{kappa\_v3\_final.json} records a correction (Table S7):
+
+\begin{quote}Sentence 12 was originally judged NOISE (\textbf{caused by script truncation}), and has been independently re-judged as L3.\end{quote}
+
+The criterion did not misjudge the sentence; the script truncated the text before the criterion saw it. A whole sentence was classified on a prefix.
+
+The prior eight were logic errors in a criterion. This one is a plumbing error in the pipeline feeding a criterion. Both are ``the detector erred'', and both are repair-item work; \textbf{neither is a theorem.}
+
+\subsection{The tenth detector error: 197 checkable numbers, none of them checking this}
+
+\textbf{The count above is about criteria. This one is about the check itself, and it is the same failure the paper is about, one level up.}
+
+This manuscript ships \textbf{197 numbered assertions}, each resolving to a field in a JSON artefact, and the whole set passes on one command. \textbf{They all passed while the manuscript's headline count was wrong.} An earlier draft said three of twelve text-only criteria reject 100\% of a second corpus; \texttt{innovation} in fact has \textbf{0 rejections and 32 warnings}.
+
+\textbf{None of the 197 could have caught it}, because every one asks \emph{"does this number equal what the artefact says"}. The artefact carried a single field, \texttt{fail\_rate}, in which \textbf{a rejection and a warning counted as the same event}. The number matched the field exactly. \textbf{The field was wrong, and the check was pointed at the field.}
+
+\textbf{How it was found is the part worth stating}: not by the check, not by a reviewer, but \textbf{while repairing an unrelated part of the pipeline.} A check that only confirms what an artefact says \textbf{inherits the artefact's categories}, and a category error is invisible to a value comparison.
+
+\textbf{This is Result 2 applied to this paper.} Per-item binding proves \textbf{visibility, not correctness}: 197 assertions make every number visible, and \textbf{not one can make a wrong category right}.
+
+\textbf{A check on the schema rather than the values would have caught it} --- assert that \texttt{fail} and \texttt{warn} are reported separately, and that no aggregate is accepted where two distinct outcomes exist. \textbf{We have not built that} [not measured]. We split the field by hand, once, and rewrote the paragraph that depended on it --- \textbf{exactly the manual repair this paper argues a gate should not require.}
+
+\section{Boundaries}\label{sec:11}
+
+Ten from the project, three from this paper, plus the project's own threat list. For each, we state what has been ruled out by measurement and what has not.
+
+\begin{quote}\textbf{Reading convention.} An item marked \textbf{not tested}, \textbf{not measured}, \textbf{not established}, \textbf{not enumerated} or \textbf{not attempted} is one \textbf{we did not measure}. It is never a claim that the thing does not exist, and it is never a claim that it does. Where an internal working record marks such items \texttt{[not measured]}, this table says the same thing in prose.\end{quote}
+\begin{quote}\end{quote}
+\begin{quote}The distinction matters because the most common failure in this literature is not a wrong number; it is an unmeasured absence reported as a measured one.\end{quote}
+
+\subsection{Three of these boundaries constrain what this paper can claim; the rest constrain only how far a number travels}
+
+A list of nineteen boundaries that does not say which ones matter reads as a disclaimer, and a disclaimer answers no question a reviewer has. \textbf{So we rank them first.}
+
+\textbf{Most boundaries below limit how far a \emph{measurement} can be extrapolated. Three of them limit what the paper can \emph{assert} (Table~\ref{tab:boundscope}):}
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{What each boundary does and does not constrain}\label{tab:boundscope}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lll}
+\toprule
+boundary & what it does constrain & what it does \textbf{not} constrain \\
+\midrule
+\textbf{A} --- the injection protocol is not the real defect distribution & the external validity of the \textbf{63.07\% escape rate}, and of every rate in the injection family & \textbf{the identity $\varepsilon$ $\equiv$ 0} --- that is an algebraic consequence of the aggregation form, and it is \textbf{distribution-free} \\
+\textbf{B} --- the primary domain is 12 documents & the \textbf{shape} of the capacity distribution (the 1--112 range comes from 12 points) & \textbf{the capacity formula}; its 12/12 zero residual is a protocol-conformance check (\S\ref{sec:9}.4), not a distributional estimate \\
+\textbf{2} --- a criterion can compel a declaration, not honesty & any claim that per-item binding \textbf{cures} fabrication & the claim that binding changes \textbf{visibility}; four constructed variants establish that (\S\ref{sec:8}.1), and a constructive refutation needs no distribution \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+This ranking is the difference between a scope statement and a disclaimer. ``The injection distribution is not reality'' does not weaken the theorem in \S\ref{sec:9}; it weakens the percentage in \S\ref{sec:8}. \textbf{Those are different sentences and they belong to different sections.}
+
+\textbf{The other sixteen boundaries are scope statements about individual measurements.} They are collected below without ranking because their individual weight is carried by the measurement they accompany, and \S\ref{sec:11}.4 separates the ones that would be \emph{future work} from the ones that genuinely bound a claim.
+
+\textbf{Where a "remaining" column says \emph{not measured}, ask which claim it sits under.} If none, it belongs in \S\ref{sec:11}.4, not in \S\ref{sec:11}.1.
+
+\subsection{The project's ten boundaries}
+
+The ten are collected in Table~\ref{tab:boundaries}; the three this paper adds follow it.
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{The project's ten boundaries: what measurement ruled out, and what stays open}\label{tab:boundaries}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llll}
+\toprule
+\# & boundary & what measurement has ruled out & what remains [not measured] \\
+\midrule
+1 & The provenance pool contains the frozen table itself & confirmed: a constant written into the table and a formula given elsewhere are indistinguishable to that criterion & whether a criterion that \emph{requires} a source-typed field would separate them --- \textbf{not tested} \\
+2 & A criterion can compel a declaration, not honesty & \textbf{confirmed and strengthened} (\S\ref{sec:1}.2, \S\ref{sec:9}): after \texttt{generated\_from} was pushed to item level, J8 traces 932/932; the field's truth is still unverified & whether any cross-check short of full re-execution can raise this --- \textbf{not tested} \\
+3 & Enumeration gaps force honest writers into violation & confirmed by 5 misclassified entries (\S\ref{sec:10}.2) & the number of \emph{remaining} gaps in the category table --- \textbf{not enumerated} \\
+4 & Undecided scope makes a criterion silent on a class of input & confirmed: year convention undecided produced 0 / 4 / 14 unclassified across three papers & a general method for finding such silences before they bite --- \textbf{none} \\
+5 & Provenance can only reach what was stored & confirmed: intermediates not persisted cannot be reconstructed afterwards & whether pipeline-side fingerprinting (the project's stated next step) closes it --- \textbf{not attempted} \\
+6 & The criterion enumerates ``what counts as an abbreviation'' but not ``what counts as a definition'' or ``domain common sense'' & confirmed by a three-sample experiment: Chinese-style \texttt{命令行接口（CLI）} (`\texttt{command-line interface'') and undefined }CLI` are flagged the same way & whether a reader-domain parameter is even expressible as a criterion --- \textbf{open question} \\
+7 & A model name is not an execution unit & confirmed: same model name, 10 runs, stability 0/3, ten distinct reasons, 5.7$\times$ latency spread & whether any provider can be certified stable --- \textbf{not established} \\
+8 & End-to-end mutation applies only to exclusively-owned inputs & confirmed: mutating shared input turned a \emph{different} checker red (\texttt{paper-counts}), so the signal could not be attributed & whether that mis-attribution can be detected automatically --- \textbf{not attempted} \\
+9 & Self-check presupposes an injectable path & confirmed by construction: checkers with hard-coded output paths had no self-check until parameterised & how many remaining checkers still have hard-coded paths --- \textbf{not surveyed} \\
+10 & Producing format-valid JSON is not obtaining a valid review & confirmed: 16 attempts, 1 satisfied both fields and content; the 15 failures were \textbf{all} format or channel, \textbf{none} content & the channel failure rate under better transport --- \textbf{not measured} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Three boundaries this paper adds}
+
+The ten above are the project's; the three in Table~\ref{tab:added} are this paper's own, and each is the reason one of its claims stops where it does.
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{Three boundaries this paper adds, with what each rules out}\label{tab:added}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llll}
+\toprule
+\# & boundary & what measurement has ruled out & what remains [not measured] \\
+\midrule
+A & The injected arm is a mechanism stress test, not a sample of real defects --- and this is a design choice, not an apology & the three factors that separate the arms are \textbf{measured}, not assumed: defect form \textbf{equal-size TV 0.2437}, pool distance \textbf{0.3287}, table position \textbf{0.1009--0.2057}, each \textbf{p = 0.001} & what a \emph{real} defect distribution would do to the capacity numbers --- \textbf{not measured, and not what this section claims} \\
+B & \textbf{The primary domain is 12 documents} & 12/12 residual exactly 0 confirms the capacity identity; the escape proportion 63.07\% is a description \textbf{within} the protocol & whether 12 documents is enough to characterise the \emph{shape} of the capacity distribution --- \textbf{no}; the range 1--112 comes from 12 points \\
+C & \textbf{One system} & the algebraic claim ($\varepsilon$ $\equiv$ 0 for headroom $\geq$ 1) is about the form, not this implementation & whether a second implementation exists with the same aggregate structure --- \textbf{we have not found one}; a claim about ``the form'' tested on one instance is weaker than it sounds \\
+D & \textbf{The evidence is generated using the audited system's own verdicts} & unavoidable and necessary: the object of study \emph{is} a verdict, so defining ``escaped'' requires fixing the set the gate called PASS. That set is not a subjective call --- it is \texttt{traced\_ratio $\geq$ 0.9}, a reproducible computation & the evidence is therefore not independent of the system under audit. A reader who distrusts the system's arithmetic should distrust the sampling frame with it. \textbf{We do not have an external verdict to substitute.} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{Why boundary A is a methodology and not a confession.} An earlier version of this paper listed the injected-versus-real gap as a limitation. \textbf{That framing was wrong}, and the correction is worth stating because it changes what the numbers mean.
+
+The quantity this paper measures is \textbf{a capacity}: given the tokens a document prints and the threshold its gate applies, how many same-class defects can it absorb before the verdict flips. A capacity is a property of the gate's form, and it can be computed exactly §. Measuring it requires three things to be held fixed, \texttt{N}, \texttt{$\tau$}, and the \emph{shape} of the defect,  and exactly one thing to vary.
+
+A sample of real defects would fix none of the three. Real defects differ in whether they are syntactically detectable, whether they land in a counted region, and how far they sit from the threshold. Injecting them would produce an \textbf{escape rate under an uncontrolled mixture}, not a capacity.
+
+So the injection protocol is the control, and the TV values are how much control was bought. A large distance from the real distribution is the \emph{evidence} that the defect shape was held fixed, not evidence that the result fails to transfer. What does not transfer is the escape rate; which is why we report a capacity instead.
+
+This distinction changes what the paper asks a reader to accept (Table~\ref{tab:framings}):
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{Four framings of the injection protocol, and where each breaks}\label{tab:framings}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lll}
+\toprule
+framing & what the reader must accept & where it breaks \\
+\midrule
+``our injected defects are representative'' & an empirical claim about the world & \textbf{indefensible with 12 documents} \\
+\textbf{"we measured the algebraic capacity of a gate form"} & \textbf{a claim about a formula, checked on 12 instances} & \textbf{needs only that the formula is right} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{11.7 What the identity requires, and where it therefore applies}
+
+The result in \S\ref{sec:1} is stated for one gate. Here is exactly how far it travels, stated so a reader can check the four conditions against a gate they have.
+
+\textbf{What the derivation needs.} A gate that decides by \texttt{f(S) / N $\geq$ $\tau$}, where
+
+1. \texttt{N} counts \textbf{discrete items};
+2. \texttt{f} is a \textbf{sum of per-item Boolean verdicts} --- no item can weigh more than one;
+3. \texttt{$\tau$} is a \textbf{one-sided lower bound};
+4. a defect changes which items \texttt{f} counts as true, not what \texttt{N} is.
+
+Given those four, the headroom is \texttt{$\lfloor$N $-$ $\tau$N$\rfloor$ + 1 $-$ base\_unt}, and the escape coordinate is identically zero whenever that headroom is at least one. No step uses a domain keyword, a file format, or this system's criteria; which is why the claim is structural and why we do not ask the reader to take our word for the scope.
+
+\textbf{Where it applies} --- four gates of this shape that are not ours (Table~\ref{tab:gateshapes}):
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{Five gate shapes, and whether the algebra applies to each}\label{tab:gateshapes}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllll}
+\toprule
+gate & \texttt{N} counts & \texttt{f} counts & \texttt{$\tau$} & applies? \\
+\midrule
+test-coverage gate & source lines & covered lines & 0.80 & \textbf{yes} \\
+checklist scorecard & checklist items & items passed & 0.70 & \textbf{yes} \\
+documentation completeness & required sections & sections present & 0.90 & \textbf{yes} \\
+per-file lint pass rate & files & files with zero findings & 0.95 & \textbf{yes} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{Where it does not}, and the boundary is exactly the four conditions: per-item binding has no ratio (\texttt{J8} --- \S\ref{sec:4} shows what that buys instead); weighted aggregation breaks condition 2; two-sided thresholds break condition 3; and any gate where a defect changes \texttt{N} breaks condition 4, at which point \texttt{k\_need} is no longer a constant of the document.
+
+\textbf{What is specific to this paper and would not transfer:} the value of \texttt{base\_unt}, the twelve documents, the five injection kinds, and \texttt{$\tau$ = 0.9}.
+
+\textbf{So the generality claim has two halves with different status.} The algebraic half is a statement about a gate \emph{shape}, checkable by reading four conditions. We test it on \textbf{one} instance; and one instance is enough to refute a universal claim but never enough to establish one. \textbf{That asymmetry is why \S\ref{sec:7} exists}: the second domain is the attempt to refute, and it succeeded against the \emph{semantic} half (three criteria assume a contest report's shape) while leaving the algebraic half standing.
+
+A reader who wants to know whether their own gate is exposed needs to check four things, and none of them requires our code: does the denominator count discrete items; is the numerator a sum of per-item verdicts; is the threshold one-sided; and can a defect change the denominator. If all four hold and the headroom exceeds one, no single defect can move that gate.
+
+\subsection{The audited system's threat list}
+
+The system's own planning document lists ten threats to itself. \textbf{We do not reproduce them here}; they are the \emph{audited system's} self-assessment, not this paper's contribution, and a reader who wants them can find them in \textbf{Supplementary S2}.
+
+What matters for this paper's claims is which of the ten it moved: \textbf{two moved, one partially.} The largest residual risk in that list, that the classifier is a shape rule, unquantified,  \textbf{is still open}, and \S\ref{sec:7} gives one instance of it misfiring rather than a rate.
+
+\subsection{What stays open, stated as open}
+
+Six items remain open Table~\ref{tab:open}, and each one is open for a stated reason rather than by omission.
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{Six items that stay open, and the reason for each}\label{tab:open}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{ll}
+\toprule
+item & why it stays open \\
+\midrule
+The true defect rate against real (not injected) defects & requires an industrial corpus with ground truth; \textbf{we have none} \\
+Whether a second implementation would reproduce the coordinates & requires a second implementation; \textbf{we have not found one} \\
+The magnitude of the injection-to-reality bias & TV is measured, the behavioural consequence is not \\
+The 34-vs-30 discrepancy in corpus size & \textbf{not investigated} \\
+\textbf{Whether the merging step in \S\ref{sec:7} distorts any judgement} & The 34 external papers are LaTeX spanning multiple files; a tool we wrote flattens \texttt{\textbackslash\{\}input}/\texttt{\textbackslash\{\}include} into one text. It can drop a file it cannot resolve, deduplicate two same-named files, and it does not handle \texttt{\textbackslash\{\}iffalse}. We checked \textbf{one} paper by hand against its flattened form; the tool has never been validated at scale, and a reader who distrusts it should distrust the nine non-robust rates and nothing else --- the three 100\% results do not depend on the merge, because a tool that deletes text cannot invent a missing section \\
+The rate of detector error & the measuring instrument is the suspect \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+We list these in the body rather than in a footnote because the paper's claim is precisely that boundaries should be stated, not discovered by a reviewer.
+
+\subsection{What is verified about the criteria, in three separate senses}
+
+\textbf{Three measurements exist, and they are different measurements.} (a) The audited system's own verifier regenerates \textbf{all eight} proof files and finds \textbf{identical judgement fields} --- \textbf{and this check is circular}, in exactly the way boundary D describes; (b) that verifier's own self-test uses seven constructed cases and \textbf{none of the seven is insensitive to being broken}; (c) nine of the system's criteria are mutation-sensitive under this paper's independent script.
+
+\textbf{(a) is the one that answers "is the anchor operational"}: a proof file that cannot be regenerated can only be edited by hand, and a hand-edited number is no longer evidence. \textbf{(b) is what stops (a) from being self-certification.} (c) is this paper's own contribution and the weakest of the three in scope, because an external mutation test is not a system-level proof update.
+
+\textbf{What this paper does not do}: change the number of proof files the system ships.
+
+Generator-to-file mapping, the self-test's seven cases, and the re-run commands are in Supplementary S1.
+
+\textbf{A note on sixteen numbers we had listed as unbacked.} An earlier draft of this paper carried a list of sixteen numbers whose source was a document rather than an artefact. \textbf{All sixteen turned out to have artefacts}; they had simply never been wired into the check. They are now:
+
+Five artefacts now carry them: \texttt{coder2\_kappa.json} and \texttt{kappa\_v3.json} (the two annotation runs), \texttt{kappa\_ci\_v1.json} (permutation \texttt{p} and the Wald interval, whose own \texttt{--selftest} is 8 of 8), \texttt{tolerance\_ladder.json} (the \texttt{922} / \texttt{927} pair), and \texttt{forged\_pointer\_probe.json} (the \texttt{882} probe).
+
+The manuscript's checkable assertions grew by a fifth as a result; not because the paper changed, but because the check was incomplete. We report that as a defect in the check, not as a discovery.
+
+\textbf{What is still not backed by an artefact} is a shorter list and it is stated in \S\ref{sec:11}.2: the injection-to-reality gap (\S\ref{sec:9}) and the absence of a second implementation. \textbf{The 34-vs-30 corpus discrepancy is resolved}: \texttt{kneed\_all30.json} carries 30 rows because three of the 34 papers are one document at two arXiv versions plus a paper with two duplicate directories, which the merger now deduplicates by picking the shallowest path.
+
+\textbf{The circularity we cannot remove, stated plainly.} \texttt{--verify} is the audited system's own tool, and its \texttt{--selftest} is the same code. A reader who distrusts the system has no reason to trust the 8-of-8 result.
+
+\textbf{What breaks the circle is three facts about the artefacts, none of which requires running our tool}: the generators are ordinary scripts a reader can open, run, and diff (\texttt{mutate\_j1}…\texttt{mutate\_j6}, \texttt{mutate\_markers}, \texttt{mkproof\_j4}, \texttt{mutate\_j8}); the proof files are plain JSON whose comparison fields --- \texttt{judge}, \texttt{judge\_sha}, \texttt{mutations}, \texttt{sensitive\_to}, \texttt{fake\_ratio} --- \textbf{are visible in a text editor}; and the criterion hashes sit inside those files, so a hand diff also shows whether the criterion moved. \textbf{The claim is therefore checkable without our tool --- though we have not done that check by hand for all eight} [not measured].
+
+\textbf{And now the criterion itself travels with the paper.} The paragraph above argues
+that a reader need not run our tool, because the artefact fields and the generators are
+readable. That argument is stronger if the criterion's own implementation is readable
+too, so it ships: \path{evidence/auditee-artifacts/auditee-verify.py}, one self-contained
+file, standard library only, no absolute paths, no credentials. A reader can read the
+rule that decides whether a printed number is explained by an output number, run it on
+any manuscript and any evidence directory, change a threshold and watch the verdict
+move.
+
+\textbf{We ran it on this manuscript}, against this paper's own evidence directory. It places
+\textbf{234 of the 239} numbers printed in the typeset article. The five it cannot place are
+instructive rather than embarrassing: one (\texttt{948}) is a figure this paper already reports
+as unlocatable; three are the checker's own parsing artefacts --- a version string
+\texttt{0.2.492} yielding a spurious \texttt{492}, a \texttt{\textbackslash\{\}u672a} escape read as \texttt{672}, and a range read
+as \texttt{4571}; and one (\texttt{123.9}) is marked in the text as coming from the audited system's
+narrative rather than from a machine-readable artefact. **A criterion that both misses
+real defects and invents false ones is the failure mode \S\ref{sec:10} describes, and here it is
+demonstrated on the paper that describes it.**
+
+\textbf{What this does and does not settle.} It does not make the 8-of-8 regeneration check
+non-circular --- that check still requires running the system. What it removes is the
+version of the objection in which the criterion is a black box we ask the reader to
+trust. The rule is now a file the reader can disagree with.
+
+\textbf{Where the line falls.} We use the system's verdicts in two places. \textbf{As a sampling frame, yes}: defining \emph{escaped} requires fixing the set called PASS, and that set is \texttt{traced\_ratio $\geq$ 0.9}, a reproducible computation --- the verdict defines the population, it does not certify the finding. \textbf{As the certificate, no}: we do not argue ``the proofs are sound because the proof-checker says so''; the argument for soundness is \S\ref{sec:4}'s mutation method, which produces its own samples. This is boundary D in \S\ref{sec:11}.2, and it is the sharpest in the paper: \textbf{a reviewer who distrusts the system's arithmetic should distrust the sampling frame with it, and we have no external verdict to substitute.}
+
+\textbf{And a boundary on what the check itself covers.} The \textbf{197} assertions verify \textbf{internal consistency} --- every number in the manuscript equals a field in an artefact --- and \textbf{not external validity}, meaning that the artefact equals the source corpus it was derived from. The two layers are deliberately separate: the check catches transcription errors and stale numbers; whether the corpus was read correctly is established upstream, when the artefacts were produced, and is outside the check's scope.
+
+\textbf{What the check does with malformed input.} We fed the check six worse-than-wrong artefacts: an empty file, a UTF-8 BOM prefix, GBK bytes where UTF-8 is expected, valid JSON whose top level is an array rather than an object, an HTML error page, and a bare \texttt{null}. \textbf{All six exit non-zero; none passes silently.}
+
+\textbf{That is a trade we made deliberately, and it has a cost.} Every malformed input triggers the \emph{same} failure path, so the report names the assertions that failed rather than the file that broke --- \textbf{root cause is manual work.} We accept it: \textbf{failing the same way beats failing quietly}, and a check that first diagnosed its input would introduce a new question (is the diagnosis right?) in place of the one it settled (is the artefact readable?).
+
+\textbf{We measured this rather than asserting it.} Removing the entire 34-paper corpus and re-running the full chain left the check at \textbf{197 of 197 passing}, because it reads artefacts and not sources. That is not a defect in the check --- it is the check working as specified --- but it does mean \textbf{a green check says nothing about the corpus.} For that layer, \S\ref{sec:7} and Supplementary S6 are the relevant evidence, not this one.
+
+\subsection{11.6 Where a concession sits determines what it is worth}
+
+A concession in a supplement does not offset a bare claim in the abstract.
+
+This paper was revised twice under that rule. Neither revision added evidence. Both moved where the honesty was placed (Table~\ref{tab:concessions}).
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{Where each concession sat, where it moved, and why position changed its worth}\label{tab:concessions}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llll}
+\toprule
+what was conceded & where it had been & where it went & why position mattered \\
+\midrule
+the 8-of-8 regeneration check is circular & \S\ref{sec:11}.5, at length & \textbf{also in the abstract, in one clause} & the abstract is the only part most readers see \\
+the generality claim is unproven & ``does not survive'' & \textbf{"is false"} & the second domain's hard counterexamples license the stronger word, and they always did \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{The first row is the sharper lesson.} The paper had already stated the circularity at full length; and a reader who stopped at the abstract still got the unqualified number. A boundary list is where an author puts what they hope will not be quoted; the sentence a number is asserted in is where they expect it to be read.
+
+\textbf{This generalises past this paper.} When the same fact appears twice at different strengths, the reader takes the stronger occurrence --- \textbf{and the author chose both.} Stating a limit and then asserting past it is not candour with a caveat; \textbf{it is a caveat with a sale.}
+
+\textbf{The second row is a different failure}: not a contradiction but a \textbf{hedge}. ``Does not survive'' describes a test the claim failed; ``is false'' describes the claim. The evidence was strong enough for the second and the prose offered the first; which is the same misalignment as overclaiming, running the other way. Assertion strength has to meet the evidence from both sides.
+
+
+
+
+\section{Discussion}\label{sec:12}
+
+\subsection{Two words, fixed first}
+
+\textbf{A gate} is a check that refuses; it does not release when the check fails, and the refusal leaves a trace.
+
+\textbf{A scope} is how a metric is computed: who is in the denominator, how wide the tolerance is, what counts as a hit.
+
+\textbf{Change the scope and the number changes.} The tolerance ladder in \S\ref{sec:4}.5 is that statement with no room left for ambiguity: the same 953 entries give 922 under exact equality and 932 at $10^{-1}$$^{2}$ or wider.
+
+\subsection{The one sentence all of this points at}
+
+\begin{quote}A gate proves internal consistency within a stipulated scope; all-green is not the same as true data.\end{quote}
+
+This is not a modesty formula, and the paper pays for it in three specific currencies:
+
+The claim has a price, and it is paid in three places. \textbf{Ten boundaries}, of which three are ranked as actually constraining, sit in \S\ref{sec:11}. \textbf{Eighteen historical commands that no longer run} (37.5\%) are reported in \S\ref{sec:10}. And the attribution column carries a \$\textbackslash\{\}kappa\$ of \textbf{0.2245} under the protocol we do not adopt, which is \S\ref{sec:6}.2.
+
+\textbf{And one more, added by this paper}: J8's 100\% block rate is \textbf{protocol-conditional in exactly the way J1's 63.07\% escape rate is} (\S\ref{sec:8}.1). We could have reported only the impressive number. We report the scope instead.
+
+\subsection{Refusal must leave a trace; and that is the counter-intuitive part}
+
+Every refused ledger entry carries its command and its output, so that four months later one can still check why it did not pass.
+
+\textbf{Counter-intuitively, the \emph{passed} entries are harder to audit than the refused ones.} A pass usually leaves a green mark and nothing else; a refusal leaves a command that either reproduces or does not.
+
+\textbf{This inverts the usual intuition about audit trails.} One expects the failures to be the murky part. Here the failures are the well-documented part, precisely because a refusal is what forced someone to write down a reason.
+
+\subsection{What this paper changed about its own object}
+
+Three things in this paper are not in the audited system's own documentation, and it is worth separating them because they have different status (Table~\ref{tab:newresults}).
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{Three results that are not in the audited system's own documentation}\label{tab:newresults}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lll}
+\toprule
+ & what it is & status \\
+\midrule
+\S\ref{sec:7} & the system's generality claim, \textbf{falsified} on 34 external papers & \textbf{a new result about the system} \\
+\S\ref{sec:8}.1 & four constructed defects showing that per-item binding does not see semantic error & \textbf{a new result about the criterion} \\
+\S\ref{sec:9} & the algebraic form of why an aggregate cannot be moved by one item & \textbf{a derivation, and the paper's main claim} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Everything else is a re-description of the system with its scopes pinned. We say this plainly because a paper that reports on a system can quietly inflate itself by reporting its own re-descriptions as findings.
+
+\subsection{The three directions that remain}
+
+\textbf{Write the script fingerprint at generation time.} That closes L3's ``cannot be added afterwards'' (\S\ref{sec:5}.5) at the source rather than after the fact.
+
+\textbf{Make refusal traces an exchange format.} A ledger that only one project can read is a private notebook; the value of ``why it did not pass'' is realised when a third party can read it.
+
+\textbf{Put the re-measurement tool's own self-test into the decision chain}, so that ``we could not measure it'' also has a record. Right now a failed measurement and a negative result can look the same on the page --- which is the same defect this paper keeps finding in others (\S\ref{sec:11}'s reading convention).
+
+
+
+\section{Six questions a reviewer will ask, answered in one place}\label{sec:13}
+
+\textbf{The answers are already in this paper, scattered. A reviewer should not have to assemble them.}
+
+\subsection{Q1 $\cdot$ What is this good for}
+
+\textbf{1. It gives a number to a gate that has none.} Any ratio gate can compute how many same-class defects flip it: \texttt{$\lfloor$N $-$ $\tau$N$\rfloor$ + 1 $-$ base\_unt} (\S\ref{sec:11}.7 states the four conditions). For a coverage gate at $\tau$ = 0.8 over 1 000 lines that is 201; for the gate measured here it ranges \textbf{1 to 112} across twelve documents (median 17, Fig. 1). \textbf{A practitioner can compute this for their own gate without our code.}
+
+\textbf{2. It gives an auditor a check rather than an assurance.} ``This claim resolves to this field'' is a different kind of statement from ``I reviewed it''; \textbf{every claim in this paper is of the first kind.}
+
+\textbf{3. It tells a designer what not to build.} To catch single defects, an aggregate gate is the wrong instrument, and \textbf{tolerance tuning does not fix it} --- the escape coordinate is identically zero (\S\ref{sec:8}).
+
+\subsection{Q2 $\cdot$ Why this belongs in a journal, and on which axis}
+
+\textbf{The axis is counterexample --- not tool, not measurement.}
+
+\textbf{Not a tool paper}: the system is the probe; it produces the defects and does not become the claim, and its own eight criteria are demonstrably wrong for a whole second domain (\S\ref{sec:7}). \textbf{Not a measurement paper}: the 250 injections sized the consequence; they are not the claim.
+
+\textbf{What is claimed is an impossibility result with a live instance.} A standard decision rule --- aggregate to a ratio, compare to a threshold --- is \textbf{shown structurally unable} to block a single defect where it is doing its job, by \textbf{one line of algebra plus one measurement that agrees with it on twelve of twelve documents} (Fig. 2).
+
+\subsection{Q3 $\cdot$ How the claim is proved}
+
+\textbf{Four layers, and they are not the same kind of evidence} (Table~\ref{tab:evidkind}).
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{Four kinds of evidence, and what each one establishes}\label{tab:evidkind}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lll}
+\toprule
+layer & what it establishes & where \\
+\midrule
+\textbf{Theorem} & one item cannot move the ratio more than one item's worth & \S\ref{sec:1}.3, \S\ref{sec:8} \\
+\textbf{Measurement} & the consequence, sized: \texttt{0 of 250}, \texttt{98 of 98} & \S\ref{sec:1}.2, \S\ref{sec:9} \\
+\textbf{Counterexample} & \textbf{two criteria reject 34 of 34 and 27 of 27} on a second domain; \textbf{four constructed defects} pass every hash check and are still wrong & \S\ref{sec:4}, \S\ref{sec:7} \\
+\textbf{Concession} & what the evidence does not reach & Q4, Q6 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{A reader who accepts the theorem can stop at \S\ref{sec:8}. One who wants to know whether we are fooling ourselves needs \S\ref{sec:4} and \S\ref{sec:7}} --- the two places where this paper tries to break its own claim and partly succeeds.
+
+\subsection{Q4 $\cdot$ Can it be reproduced, and to what depth}
+
+The answer differs by layer Table~\ref{tab:repro}, and the differences are the honest part: the algebra is fully reproducible, the injections are, the second domain is not, and human hours never were.
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{How completely each part reproduces, and why}\label{tab:repro}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lll}
+\toprule
+what & how completely & why \\
+\midrule
+the algebra & \textbf{fully} & hand-computable; residuals 0 on 12 of 12 \\
+the 250 injections & \textbf{fully} & one command, deterministic \\
+the second domain & \textbf{partly} & \textbf{7 of 34 papers have unresolved \texttt{\textbackslash\{\}input}}; the artefact carries \texttt{verdict: degraded} and names them (S6) \\
+the inter-rater statistic & \textbf{fully} & both protocols ship as JSON \\
+\textbf{human effort} & \textbf{not at all} & the unit prices are our readings; \textbf{nobody has timed it} [\textbackslash\{\}u672a] \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{This is not a claim that everything reproduces}: three rows carry a caveat and one is an admission.
+
+\subsection{Q5 $\cdot$ How to reproduce it}
+
+\textbf{One command:} \texttt{python scripts/final\_check.py} --- seven scripts, then 197 assertions, one line per script with its exit code. \textbf{It exits 0 only if every script exits 0 and every assertion passes.}
+
+\textbf{To reproduce one claim}, every number carries its source field inline, so a reader can go from a number to an artefact without running anything.
+
+\subsection{Q6 $\cdot$ Does it hold beyond this one system}
+
+\textbf{The algebraic half does, under four stated conditions; the empirical half does not, and \S\ref{sec:7} is the evidence.}
+
+\textbf{The identity needs} (\S\ref{sec:11}.7): \texttt{N} counts discrete items; \texttt{f} sums per-item Boolean verdicts; \texttt{$\tau$} is one-sided; \textbf{a defect changes which items count, not what \texttt{N} is.} \textbf{Four gates of that shape, none of ours}: coverage, checklist scorecard, documentation completeness, per-file lint pass rate. \textbf{Where it breaks}: per-item binding has no ratio; weighted aggregation breaks condition 2; two-sided thresholds break condition 3; \textbf{any gate where a defect changes \texttt{N} breaks condition 4.}
+
+\textbf{What does not transfer}: \texttt{base\_unt}, the twelve documents, the five injection kinds, \texttt{$\tau$ = 0.9}. \textbf{And the semantic half is false outside its domain} --- two criteria assume a contest report's shape and reject nearly every paper in a second corpus while containing no domain keyword. \textbf{That is one of the three results, not a limitation of them.}
+
+
+
+\textbf{One sentence.} \emph{A ratio is a statement about a population; a single defect is a statement about an item; tuning the threshold cannot reconcile them.}
+
+\section{Conclusion}\label{sec:14}
+
+We present an audit system that refuses: mutation-tested criteria, proofs bound to the criterion file's hash, three resolvable provenance levels, and refusals that leave a trace.
+
+\textbf{On three real manuscripts it reports}: 8 criteria, \textbf{51 mutations, 60 constructed samples, zero fake tests}; 932 of 953 entries resolvable to a JSON position; a forgery probe that caught exactly the 50 pointers it rewrote; and a cross-family blind labelling with \textbf{$\kappa$ = 0.2245} under one protocol and 0.6503 under another.
+
+This paper adds three things the system's own documentation does not have.
+
+First, the system's generality claim is false, and a second domain shows it. On 34 external papers, \textbf{two} of twelve text-only criteria reject \textbf{34 of 34} and \textbf{27 of 27} it could parse (S6); because they encode the shape of a contest report, not a universal requirement. A criterion can contain no domain keyword and still assume a domain's shape (\S\ref{sec:7}).
+
+\textbf{Second, per-item binding does not see semantic error.} Four heterogeneous constructed defects, wrong operator, wrong constant, wrong scale,  all carry script hash, output hash, position and value in agreement, \textbf{and all four are traced} (\S\ref{sec:8}.1). \textbf{Binding changes visibility, not correctness.}
+
+Third, the aggregate failure has an algebraic form and cannot be repaired. When headroom exceeds one, a single injected defect \textbf{cannot} flip the verdict; the escape coordinate is identically zero, and an interval that never moves across 2 000 resamples is the signature of a constant rather than of a precise estimate (\S\ref{sec:9}). The only repair is to give up the single pass/fail verdict, which is a change of gate type rather than a bug fix.
+
+\textbf{What we do not claim.} One system, twelve documents in the primary domain, an injection protocol that is not the real defect distribution (three factors separated at p = 0.0010), and a set of external papers whose text we merged with an unvalidated tool. Each of these is stated in \S\ref{sec:11} with what it does and does not constrain.
+
+The sentence the paper is built to support is the one it is also built to limit:
+
+\begin{quote}A gate proves internal consistency within a stipulated scope; all-green is not the same as true data.\end{quote}
+\begin{quote}The useful question is not whether the gate is green. It is what the scope was, and who could have changed it.\end{quote}
+
+
+
+\section{CRediT authorship contribution statement}\label{sec:15}
+
+\textbf{Ziyang Guo}: Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data curation, Writing -- original draft, Visualization, Project administration.
+
+\textbf{Zihan Gao}: Writing -- review \& editing (translation).
+
+\textbf{Tao Wang}: Conceptualization, Supervision, Writing -- review \& editing.
+
+\section{Declaration of competing interest}\label{sec:16}
+
+Each author declares that he or she has no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}\label{sec:17}
+
+During the preparation of this work the first author used two large language models, Qwen (Alibaba) and GLM (Zhipu), as adversarial reviewers: they were asked to attack the argument, the evidence discipline, and the compliance of the submission with the journal's requirements. Their objections are recorded in the project's round log, and several of them changed the text --- the correction of an overstated artefact count, the separation of skipped from failed checks, and the removal of personal absolute paths from the replication package all came from that process. Both models were also used to check that the numbers in the manuscript agree with the JSON artefacts. Neither generated manuscript content. After using these tools the author reviewed and edited all material and takes full responsibility for the content of the publication.
+
+\section{Funding}\label{sec:18}
+
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\section{Data availability}\label{sec:19}
+
+The replication package --- specification, scripts, evidence artefacts, and paper sources --- is archived at https://github.com/GuoTzu-yang/capacity-not-detection-rate. Two inputs are not redistributed with it: the audited system, which is a separate project, and the 34-paper corpus of arXiv preprints, which is third-party material. \texttt{evidence/external\_corpus\_judge.json} lists the 34 arXiv identifiers so that the corpus result can be repeated, and \texttt{REPRODUCE.md} states which checks need the audited system and how they report its absence rather than failing.
+
+\section{Acknowledgements}\label{sec:20}
+
+The first author thanks Tao Wang, Associate Professor at the School of Information
+Engineering, Tarim University, who holds a doctorate from Northwest A\&F University, for
+setting this work's direction and for reading successive drafts against what the
+evidence could support. He thanks Zihan Gao, of the College of International Education
+at Hebei Normal University, for the translation that made the Chinese-language material
+behind this paper --- the round log and the internal reports the English text quotes ---
+legible to an English reader.
+
+\section{Author biography}\label{sec:21}
+
+Ziyang Guo is an undergraduate in Data Science and Big Data Technology at the
+School of Information Engineering, Tarim University, where he enrolled in September
+2026 and expects to graduate in 2030. His interest is in measurement and auditing
+tools for empirical software engineering --- specifically, in what an aggregate
+pass or fail verdict can and cannot establish about the individual items it is
+computed from. This paper grew out of an attempt to make a self-audit of his own
+writing quantitative rather than impressionistic.
+
+\section*{References}
+\renewcommand{\refname}{}
+\begin{multicols}{2}
+\scriptsize
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}
+\setlength{\parsep}{0pt}
+\setlength{\topsep}{2pt}
+
+\bibitem{Jia2011} Jia Y, Harman M. An Analysis and Survey of the Development of Mutation Testing. \emph{IEEE Transactions on Software Engineering}, 2011, 37(5): 649--678. https://doi.org/10.1109/TSE.2010.62.
+\bibitem{Holling2016} Holling D, Banescu S, Probst M, et al. Nequivack: Assessing Mutation Score Confidence. \emph{ICSTW}, 2016: 152--161. https://doi.org/10.1109/ICSTW.2016.29.
+\bibitem{Knight1986} Knight J C, Leveson N G. An Experimental Evaluation of the Assumption of Independence in Multiversion Programming. \emph{IEEE Transactions on Software Engineering}, 1986, SE-12(1): 96--109. https://doi.org/10.1109/TSE.1986.6312924.
+\bibitem{FActScore} Min S, Krishna K, Lyu X, et al. FActScore: Fine-grained Atomic Evaluation of Factual Precision. \emph{EMNLP}, 2023. https://doi.org/10.18653/v1/2023.emnlp-main.741.
+\bibitem{HaluEval} Li J, Cheng X, Zhao W X, et al. HaluEval: A Large-Scale Hallucination Evaluation Benchmark for LLMs. \emph{EMNLP}, 2023. https://doi.org/10.18653/v1/2023.emnlp-main.397.
+\bibitem{LostInMiddle} Liu N F, Lin K, Hewitt J, et al. Lost in the Middle: How Language Models Use Long Contexts. \emph{TACL}, 2024. https://doi.org/10.1162/tacl\_a\_00638.
+\bibitem{BlackBox2009} Dashti M T, Basin D. A Theory of Black-Box Tests. \emph{arXiv:2006.10387}, 2020. https://doi.org/10.48550/arXiv.2006.10387.
+\bibitem{Chen2018} Chen T Y, Kuo F-C, Liu H, et al. Metamorphic Testing: A Review of Challenges and Opportunities. \emph{ACM Computing Surveys}, 2018. https://doi.org/10.1145/3143561.
+\bibitem{Ai2026} Ai L, Wu Y H, Schaul J, et al. Does Recursive Knowledge Construction Help Agents Verify Consensus Claims in Science? \emph{arXiv:2610.40906}, 2026. https://doi.org/10.48550/arXiv.2610.40906.
+\bibitem{Sobol2001} Sobol I M. Global Sensitivity Indices for Nonlinear Mathematical Models and Their Monte Carlo Estimates. \emph{Mathematics and Computers in Simulation}, 2001, 55(1--3): 271--280. https://doi.org/10.1016/S0378-4754(00)00270-6.
+\bibitem{Balan2025} Balan K, Learney R, Wood T. A Framework for Cryptographic Verifiability of End-to-End AI Pipelines. \emph{IWSPA 2025}, arXiv:2503.22573. https://doi.org/10.48550/arXiv.2503.22573.
+\bibitem{Namazi2025} Namazi M, Nemecek A, Ayday E. ZKPROV: A Zero-Knowledge Approach to Dataset Provenance for Large Language Models. \emph{arXiv:2506.20915} (v2, 2025-12). https://doi.org/10.48550/arXiv.2506.20915.
+\bibitem{Inozemtseva2014} Inozemtseva L, Holmes R. Coverage Is Not Strongly Correlated with Test Suite Effectiveness. \emph{ICSE}, 2014. https://doi.org/10.1145/2568225.2568271.
+\bibitem{Barr2015} Barr E T, Harman M, McMinn P, et al. The Oracle Problem in Software Testing: A Survey. \emph{IEEE Transactions on Software Engineering}, 2015, 41(5): 507--525. https://doi.org/10.1109/TSE.2014.2372785.
+\bibitem{Just2014} Just R, Jalali D, Inozemtseva L, et al. Are Mutants a Valid Substitute for Real Faults in Software Testing? \emph{FSE}, 2014. https://doi.org/10.1145/2635868.2635929.
+\bibitem{Weyuker1988} Weyuker E J. Evaluating Software Complexity Measures. \emph{IEEE Transactions on Software Engineering}, 1988, 14(9): 1357--1365. https://doi.org/10.1109/32.6178.
+\bibitem{Kitchenham2002} Kitchenham B A, Pfleeger S L, Pickard L M, et al. Preliminary Guidelines for Empirical Research in Software Engineering. \emph{IEEE Transactions on Software Engineering}, 2002, 28(8): 721--734. https://doi.org/10.1109/TSE.2002.1027796.
+\bibitem{Zhu1997} Zhu H, Hall P A V, May J H R. Software Unit Test Coverage and Adequacy. \emph{ACM Computing Surveys}, 1997, 29(4): 366--427. https://doi.org/10.1145/267580.267590.
+
+
+
+\end{thebibliography}
+\end{multicols}
+
+\end{document}

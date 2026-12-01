@@ -1,0 +1,37 @@
+[
+ {
+  "tag": "C0_base",
+  "rc": 0,
+  "n_notfound": 0
+ },
+ {
+  "tag": "M2a_qualifier",
+  "rc": 0,
+  "n_notfound": 0
+ },
+ {
+  "tag": "M2b_newnum",
+  "rc": 2,
+  "n_notfound": 1
+ },
+ {
+  "tag": "M2c_newnum_iе",
+  "rc": 2,
+  "n_notfound": 1
+ },
+ {
+  "tag": "M2d_omission",
+  "rc": 0,
+  "n_notfound": 0
+ },
+ {
+  "tag": "M2e_negation",
+  "rc": 0,
+  "n_notfound": 0
+ },
+ {
+  "tag": "C1_absent",
+  "rc": 2,
+  "n_notfound": 1
+ }
+]

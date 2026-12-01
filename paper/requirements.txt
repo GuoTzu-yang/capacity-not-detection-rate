@@ -1,0 +1,64 @@
+# Requirements for the replication package
+#
+# Two audiences, two answers. Read the section that matches what you want to do.
+#
+# ─────────────────────────────────────────────────────────────────────────────
+# 1. I want to verify the paper's numbers (the usual case)
+# ─────────────────────────────────────────────────────────────────────────────
+#
+#      pip install nothing
+#
+# The nine checks under scripts/final_check.py need **zero** third-party packages.
+# Measured by AST-scanning every .py in the package:
+#
+#     claim_audit.py            stdlib only  (io, json, os, re, sys, math, hashlib)
+#     merge_paper.py            stdlib + _paths (local)
+#     section_audit.py          stdlib + _paths
+#     pdf_lint.py               stdlib + _paths
+#     gate_samples.py           stdlib + _paths + gate            (audited system)
+#     outcome_family_inject.py  stdlib + _paths + j4/j5/j8         (audited system)
+#     external_corpus_judge.py  stdlib + _paths + gate            (audited system)
+#     semantic_defect_probe.py  stdlib + _paths + j8_script_trace  (audited system)
+#     cross_manuscript_verify.py stdlib + _paths                   (audited system)
+#
+# The four marked "audited system" import modules this repository does not ship.
+# Without them those checks print SKIP and exit 2, which final_check counts as
+# skipped, not failed. That is why the chain still exits 0 on a machine that has
+# none of them — measured on this machine: nine checks, five SKIP, exit 0.
+#
+# External binaries used by two of the checks:
+#
+#     pdftotext   (Poppler)   needed by section_audit.py and pdf_lint.py
+#                             version used here: 24.04.0
+#                             Windows: MiKTeX ships it in miktex\bin\x64
+#                             Debian/Ubuntu: apt-get install poppler-utils
+#                             macOS: brew install poppler
+#                             absent -> those two checks print SKIP and exit 2
+#
+#     python >= 3.8           syntax floor of the release tree, measured:
+#                             one walrus operator in scripts/repro/90_oracle_sample.py
+#                             (the development tree needs 3.9 for builtin generics)
+#                             tested here on CPython 3.12.14
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 2. I want to regenerate the figures
+# ─────────────────────────────────────────────────────────────────────────────
+#
+# Only scripts/make_figs*.py, scripts/make_graphical_abstract.py and
+# scripts/page_visual_check.py import third-party code. These are the versions
+# this package was built with; they were read from the installed modules, not
+# guessed.
+
+Pillow==13.0.0
+matplotlib==3.11.2
+numpy==2.3.5
+pandas==3.0.1
+
+# Note on the pins: they are exact because that is what produced the committed
+# PNG/PDF files, and figure layout is sensitive to matplotlib's version. If you
+# only want to re-run the checks in section 1, installing any of these is
+# unnecessary and none of them is imported by the check chain.
+#
+# figstyle (a local plotting helper) is imported by make_figs.py but is not on
+# PyPI and is not shipped here; it is a convenience wrapper around matplotlib.
+# The committed figures are the artefacts; regenerating them is optional.

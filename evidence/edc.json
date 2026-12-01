@@ -1,0 +1,205 @@
+{
+ "n": 232,
+ "n_present": 232,
+ "n_disc": 34,
+ "edc": 0.1466,
+ "present_rate": 1.0,
+ "by_class": {
+  "int": {
+   "n": 162,
+   "present": 162,
+   "pert_in": 143,
+   "disc": 19
+  },
+  "1dp": {
+   "n": 44,
+   "present": 44,
+   "pert_in": 35,
+   "disc": 9
+  },
+  ">=3dp": {
+   "n": 3,
+   "present": 3,
+   "pert_in": 2,
+   "disc": 1
+  },
+  "2dp": {
+   "n": 23,
+   "present": 23,
+   "pert_in": 18,
+   "disc": 5
+  }
+ },
+ "disc_tokens": [
+  {
+   "tok": "14.0",
+   "cls": "1dp",
+   "dec": 1
+  },
+  {
+   "tok": "100.0",
+   "cls": "1dp",
+   "dec": 1
+  },
+  {
+   "tok": "88.2",
+   "cls": "1dp",
+   "dec": 1
+  },
+  {
+   "tok": "60",
+   "cls": "int",
+   "dec": 0
+  },
+  {
+   "tok": "5690",
+   "cls": "int",
+   "dec": 0
+  },
+  {
+   "tok": "-256",
+   "cls": "int",
+   "dec": 0
+  },
+  {
+   "tok": "96.95",
+   "cls": "2dp",
+   "dec": 2
+  },
+  {
+   "tok": "96.13",
+   "cls": "2dp",
+   "dec": 2
+  },
+  {
+   "tok": "97.22",
+   "cls": "2dp",
+   "dec": 2
+  },
+  {
+   "tok": "88.24",
+   "cls": "2dp",
+   "dec": 2
+  },
+  {
+   "tok": "1482",
+   "cls": "int",
+   "dec": 0
+  },
+  {
+   "tok": "1482",
+   "cls": "int",
+   "dec": 0
+  },
+  {
+   "tok": "6.68",
+   "cls": "2dp",
+   "dec": 2
+  },
+  {
+   "tok": "81.7",
+   "cls": "1dp",
+   "dec": 1
+  },
+  {
+   "tok": "81.7",
+   "cls": "1dp",
+   "dec": 1
+  },
+  {
+   "tok": "234",
+   "cls": "int",
+   "dec": 0
+  },
+  {
+   "tok": "11.5",
+   "cls": "1dp",
+   "dec": 1
+  },
+  {
+   "tok": "234",
+   "cls": "int",
+   "dec": 0
+  },
+  {
+   "tok": "234",
+   "cls": "int",
+   "dec": 0
+  },
+  {
+   "tok": "81.7",
+   "cls": "1dp",
+   "dec": 1
+  },
+  {
+   "tok": "263",
+   "cls": "int",
+   "dec": 0
+  },
+  {
+   "tok": "263",
+   "cls": "int",
+   "dec": 0
+  },
+  {
+   "tok": "263",
+   "cls": "int",
+   "dec": 0
+  },
+  {
+   "tok": "11.2",
+   "cls": "1dp",
+   "dec": 1
+  },
+  {
+   "tok": "0.2146",
+   "cls": ">=3dp",
+   "dec": 4
+  },
+  {
+   "tok": "1448",
+   "cls": "int",
+   "dec": 0
+  },
+  {
+   "tok": "10231",
+   "cls": "int",
+   "dec": 0
+  },
+  {
+   "tok": "1482",
+   "cls": "int",
+   "dec": 0
+  },
+  {
+   "tok": "1053",
+   "cls": "int",
+   "dec": 0
+  },
+  {
+   "tok": "5690",
+   "cls": "int",
+   "dec": 0
+  },
+  {
+   "tok": "461",
+   "cls": "int",
+   "dec": 0
+  },
+  {
+   "tok": "60",
+   "cls": "int",
+   "dec": 0
+  },
+  {
+   "tok": "81.7",
+   "cls": "1dp",
+   "dec": 1
+  },
+  {
+   "tok": "296",
+   "cls": "int",
+   "dec": 0
+  }
+ ]
+}

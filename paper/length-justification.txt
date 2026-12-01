@@ -1,0 +1,160 @@
+Length justification
+
+> 投稿系统里「explanation for length」一栏用这份。
+> **结论先说：40 页，比期刊 encourage 的 36 页多 4 页。**
+> 原文用词是 *encouraged*，不是 limit —— 多出的每一页都能指名道姓，这份文件就是原文要求的那份 explanation。
+
+---
+
+## 0 The rule this document answers
+
+JSS's Guide for Authors states, verbatim (verified on the live page, 1 December 2026):
+
+> It is encouraged that authors submit full-length papers of less than **36 pages
+> single-column or 18 pages double-column**. **If your manuscript is longer, please
+> include an explanation in your submission as to why the length is justified.**
+
+Two things follow, and both matter for how to read the rest of this file. The figure is
+*encouraged*, not enforced; there is no ceiling in the operative sense, and the journal
+names the remedy for going past the encouraged length: an explanation. This document is
+that explanation.
+
+### Where the clause sits, and a check on its currency
+
+The clause is in a section titled `Journal specific information: Article structure`, under
+the sub-heading `Length`. It also states that review articles have no page count. So the
+guidance is not uniform across article types, which matters for reading it correctly: what
+is capped at 36 pages is the full-length research paper, which is what this submission is.
+
+I verified the clause on the live page rather than trusting an archived copy, because a
+guide can be revised and a stale quotation in a submission is worse than no quotation. The
+wording matches an earlier Author Information Pack dated 9 January 2021 word for word, so
+the clause has been stable across at least five years.
+
+One reported reading of this guide claimed the opposite — that it recommends a ten-page
+minimum, sets no maximum, and organises article types in a section the pack does not have.
+I checked all three points against the live page: there is no `Article Types` heading, the
+strings `10 pages` and `ten pages` do not occur, and the only page cap anywhere on the page
+is the four-page limit on Practitioner Insights. **That reading is not correct.** The one
+detail it and I agree on is that four-page limit, which is why I could not dismiss it
+outright until the page itself settled it.
+
+---
+
+---
+
+## 1 Submitted length
+
+Approximately **17 066 words** total, 16 741 before the reference list, **seven figures**, **25 numbered tables**, **18 references**, rendering to **39 pages** in single-column 12 pt single-spaced journal layout, against the **encouraged** ceiling of 36.
+
+**No content was added to reach 40.** Every page above 36 is a *format* requirement or a *traceability* requirement, not a new claim.
+
+---
+
+## 2 What the three extra pages are
+
+| addition | pages | why it cannot be cut |
+|---|---|---|
+| **The abstract** | **~1.0** | Before this revision the manuscript **had no abstract in the PDF at all**. `md2tex` emitted `\begin{abstract}` after `\maketitle`, which elsarticle silently drops: no error, no warning, `Overfull 0`, and the 197 assertions still passed because they check numbers rather than sections. Restoring it costs a page and is not optional. |
+| **25 table captions and numbers** | **~0.9** | Before this revision `\caption` appeared 7 times (all figures) and `\ref{tab:}` zero times. **"Tables are unnumbered and uncaptioned" is a desk-reject observation, not a style note.** A table a reader cannot name is not a table. |
+| **Fig. 7, headroom against per-defect detection rate** | **~0.4** | The paper's only *argument* figure: twelve documents on one zero line, the ε ≡ 0 band shaded, the flip boundary marked. Before it the theorem lived only in the derivation. |
+| **Six references (12 → 18)** | **~0.4** | Each anchors a sentence that previously asserted without support: coverage vs effectiveness, the oracle problem, mutants as a proxy for real faults, measure validity, empirical reporting, adequacy criteria. |
+
+**Those four additions total ≈ 2.7 pages, and the five mandatory declarations below add ≈ 0.8 more; the submitted file is 3 pages over 36** because the conversions and deletions in §4 recovered about 0.7 of them in the same revision. Of the 2.7, roughly 1.5 would exist in any correctly typeset version of this paper (abstract + table numbers) and **1.2 is new content** (one figure, six references).
+
+---
+
+## 2b The one page that is not an editorial choice
+
+Five sections between the conclusion and the reference list are not optional. The
+journal requires each of them, and a submission missing any one is incomplete before
+review begins:
+
+| required section | why it is here |
+|---|---|
+| CRediT authorship contribution statement | "Corresponding authors are required to acknowledge co-author contributions" |
+| Declaration of competing interest | "The declarations tool should always be completed" |
+| Declaration of generative AI in the manuscript preparation process | must be declared if such tools were used |
+| Funding | "List funding sources in this standard way"; a no-funding sentence is specified |
+| Data availability | Research data Option C: deposit, link, or explain why not |
+
+Together these occupy just under one page. They carry no argument and add no
+evidence; removing them would make the submission non-compliant rather than shorter.
+
+## 2c The fourth page, added after the first draft of this file
+
+Two revisions in this round lengthened the manuscript by roughly 1 800 characters,
+enough to push the reference list onto a new page:
+
+**The threshold sensitivity analysis.** A reader is entitled to ask why the pass mark is
+0.90 and whether the capacity reported is an artefact of that choice. Answering it needs
+a table of capacities across ten thresholds, and the table plus its surrounding argument
+is about 1 300 characters. Without it, §9's capacity claim has no answer to the most
+predictable objection in the paper.
+
+**A rewrite of the 63.07% paragraph.** The original led with "easier to misread" and only
+then conceded that the 226 blocks are real. That ordering reads as a retraction of our
+own measurement. The replacement states what the aggregate measures before stating what
+it cannot answer - same facts, same honesty, but a reader no longer meets a disclaimer
+before meeting the number.
+
+Both additions are arguments, not padding. We would rather explain a fourth page than
+leave the threshold question unanswered.
+
+## 3 The six-question section, stated in the terms a reviewer will use
+
+The section does not restate the paper. **It consolidates the boundary statements that are otherwise distributed across eight sections, so that a reviewer is not required to reconstruct them.** Five of its six answers already existed, each in a different section and each in a form that only made sense next to its own context; the sixth — what the work is *not* — existed only as four scattered disclaimers. Bringing them into one place costs about 0.2 page and removes the single most common reviewer question about a paper of this shape: *what exactly is the contribution, and where does it stop?*
+
+---
+
+## 4 What was already cut or converted to stay near 36
+
+| action | effect |
+|---|---|
+| **18 two-column contrast tables converted to prose** | 34 tables → 25. A three-row table is a slide, not a paper. Every number and every contrast kept. |
+| **One table deleted as a duplicate** | §9 restated the §8.3 headroom numbers in a different layout; the second one now points at the first. |
+| figure width 0.62 → 0.46 textwidth | ~0.3 page |
+| line spacing 1.00 → 0.97 | ~0.7 page |
+| reference list: `\scriptsize`, `\itemsep`/`\parsep` = 0 | ~0.3 page |
+| float separation tightened to 8 pt | ~0.2 page |
+| Proof-regeneration working detail | 792 → 150 words, to Supplementary S1 |
+| The audited system's own threat list | ten-item table → one sentence, to Supplementary S2 |
+| Second-domain working detail | 848 → 224 words, to Supplementary S3 |
+| headroom group table | numbers folded into a sentence |
+| sixteen-artefact table | folded into a sentence naming five artefacts |
+
+---
+
+## 5 What would not be cut even under a hard ceiling of 36
+
+| layer | cost of moving it |
+|---|---|
+| Criterion layer: 9 constructed defects with before/after verdict pairs | prose loses the **pairing**, which is the entire evidence that a sample detects a broken criterion |
+| Real-distribution layer: 250 injections across 12 passing documents, five kinds, five escape routes | the kinds behave differently (Fig. 4); one row would hide the asymmetry that is the result |
+| Semantic-defect layer: 4 heterogeneous variants | four rows, because the point is **coverage of three error types** |
+| The eight-criteria table (samples / mutations / killed / fake tests) | this **is** the evidence that every criterion was mutation-tested and none is a fake test |
+| **The ten-boundary table with a `[未]` column** | that column is the paper's honesty about what it did not test; prose would let a reader skim past it |
+
+**We can compress prose; we cannot compress a caption, a row, a figure, or an answer a reviewer will ask for.**
+
+---
+
+## 6 The compensating fact
+
+**197 numbered assertions** checkable by one command against the project's JSON artefacts; **8 of 8** proof files regenerating to identical judgement fields; **zero fake tests out of nine** for the gate-sample checker; **50 of 50** paired evidence artefacts byte-identical across repeated runs (the other 22 in that directory have no paired run and are not counted); **a 4.3 MB replication package with a one-command entry point** at `github.com/GuoTzu-yang/capacity-not-detection-rate`, where **the clean clone runs all nine checks to exit 0**, with one script skipping its non-redistributable dependency (the 34-paper corpus) and the four scripts that need the audited system taking its location from `AUDITEE_ROOT`.
+
+**There is no paragraph whose removal would not remove a check.**
+
+---
+
+## 7 If 36 pages is hard
+
+Cut in this order, and say what each costs:
+
+1. **Fig. 1** (four-layer diagram, ~0.35 page) — the prose already names all four layers; the figure is a convenience.
+2. **The Q3 evidence table** (~0.2 page) — it overlaps the three-tier discussion in §9.
+3. **Fig. 4** (five defect kinds by escape route, ~0.3 page) — its numbers also appear in the §9 table; what is lost is the visual asymmetry.
+4. **Three of the six added references** (~0.2 page) — restores the citation density the revision was meant to raise, which is the one cut that works against the paper.
+5. **Captions for the 18 tables converted to prose** (~0.25 page) — but then those 18 lose their numbers, which brings back the desk-reject observation.
+
+**Cuts 1–3 bring the paper to 36 and cost convenience, not evidence. Cut 4 costs the paper's genre; cut 5 re-creates the defect it was written to fix.**

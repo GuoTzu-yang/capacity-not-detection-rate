@@ -1,0 +1,11 @@
+# build artefacts
+paper/*.aux
+paper/*.out
+paper/*.spl
+paper/*.log
+__pycache__/
+*.pyc
+*.zip
+paper/pages/
+paper/pages_all/
+paper/sheet_*.png

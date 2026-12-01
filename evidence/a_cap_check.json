@@ -1,0 +1,112 @@
+{
+ "rows": [
+  {
+   "paper": "2004.14974",
+   "N": 152,
+   "base_unt": 0,
+   "acap": 15,
+   "remain": 15,
+   "n_inj": 20,
+   "max_unt": 1.0,
+   "inc": 1.0,
+   "over": false,
+   "passed": true,
+   "base_ratio": 1.0
+  },
+  {
+   "paper": "2112.12870",
+   "N": 40,
+   "base_unt": 2,
+   "acap": 3,
+   "remain": 1,
+   "n_inj": 25,
+   "max_unt": 3.0,
+   "inc": 1.0,
+   "over": false,
+   "passed": true,
+   "base_ratio": 0.95
+  },
+  {
+   "paper": "2210.13777",
+   "N": 56,
+   "base_unt": 0,
+   "acap": 5,
+   "remain": 5,
+   "n_inj": 20,
+   "max_unt": 1.0,
+   "inc": 1.0,
+   "over": false,
+   "passed": true,
+   "base_ratio": 1.0
+  },
+  {
+   "paper": "2305.14251",
+   "N": 96,
+   "base_unt": 4,
+   "acap": 9,
+   "remain": 5,
+   "n_inj": 25,
+   "max_unt": 5.0,
+   "inc": 1.0,
+   "over": false,
+   "passed": true,
+   "base_ratio": 0.9583
+  },
+  {
+   "paper": "2406.19276",
+   "N": 475,
+   "base_unt": 0,
+   "acap": 47,
+   "remain": 47,
+   "n_inj": 20,
+   "max_unt": 1.0,
+   "inc": 1.0,
+   "over": false,
+   "passed": true,
+   "base_ratio": 1.0
+  },
+  {
+   "paper": "2611.34427",
+   "N": 202,
+   "base_unt": 48,
+   "acap": 20,
+   "remain": -28,
+   "n_inj": 20,
+   "max_unt": 49.01,
+   "inc": 1.01,
+   "over": true,
+   "passed": false,
+   "base_ratio": 0.7624
+  },
+  {
+   "paper": "2611.34440",
+   "N": 209,
+   "base_unt": 4,
+   "acap": 20,
+   "remain": 16,
+   "n_inj": 20,
+   "max_unt": 5.0,
+   "inc": 1.0,
+   "over": false,
+   "passed": true,
+   "base_ratio": 0.9809
+  },
+  {
+   "paper": "2611.34492",
+   "N": 1066,
+   "base_unt": 172,
+   "acap": 106,
+   "remain": -66,
+   "n_inj": 20,
+   "max_unt": 173.01,
+   "inc": 1.01,
+   "over": true,
+   "passed": false,
+   "base_ratio": 0.8386
+  }
+ ],
+ "med_ratio": 0.0667,
+ "n_over": 2,
+ "n_inc_small": 8,
+ "verdict": "算术必然"
+}
