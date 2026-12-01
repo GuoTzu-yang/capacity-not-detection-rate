@@ -41,6 +41,7 @@ PLAN = [
 IGNORE = shutil.ignore_patterns(
     "_replication", "_compile_*.log", "*.aux", "*.out", "*.spl", "*.log",
     "__pycache__", "*.pyc", "pages", "pages_all", "sheet_*.png",
+    "_*.png",
     "*.zip", "_old", "_backup_before_*", "_08-*",
 )
 
